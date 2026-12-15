@@ -293,7 +293,7 @@ body.drawer-open{overflow:hidden}
 <li>任務池中有 10 個公開的範例任務，請玩家閱讀。範例任務也在任務池裡，可能被抽到。</li>
 <li>每位玩家發揮創意，寫任務加入任務池中。</li>
 <li>所有玩家寫完後，每位玩家抽取 2 張。</li>
-<li>完成任務就能拿 <span class="pts">1 皮斯</span>；沒完成的任務，結算時每張扣 <span class="pts neg">1 皮斯</span>（被猜中作廢的不扣）。</li>
+<li>完成任務就能拿 <span class="pts">1 皮斯</span>；沒完成的任務，結算時每張扣 <span class="pts neg">1 皮斯</span>。</li>
 </ol>
 <div class="two">
 <div class="card" style="border-top:4px solid #e0445a"><h3 style="color:#ff6b80">立即任務</h3><p>完成後馬上向大家宣告，領 <span class="pts">1 皮斯</span></p><p class="red">例：讓小青跟我擊掌</p></div>
@@ -659,7 +659,7 @@ function renderHand() {
   if (!cur.length) { setHTML(el, '<p class="note">你還沒有任務。</p>'); return; }
   const hs = [...cur].sort((a, b) => a.n - b.n);
   const done = hs.filter(t => t.status === 'done').length;
-  const minus = hs.filter(t => t.status === 'active').length;
+  const minus = hs.filter(t => t.status !== 'done').length;
   const up = t => {
     const ph = S.myPh.filter(p => p.task === t.id);
     return `<div class="upbox"><p class="note">上傳完成這個任務的照片，可以一次選多張。主持人公開前，其他人看不到。</p>
@@ -668,7 +668,7 @@ function renderHand() {
   };
   const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
     <div class="row"><span class="tx">${esc(t.text)}</span><button class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
-  setHTML(el, `<p>已完成 <b>${done}</b> 張${minus ? `，還有 ${minus} 張進行中（結算前沒完成，每張扣 <span class="pts neg">1 皮斯</span>）` : ''}</p>` +
+  setHTML(el, `<p>已完成 <b>${done}</b> 張${minus ? `，沒完成 ${minus} 張（結算時每張扣 <span class="pts neg">1 皮斯</span>）` : ''}</p>` +
     hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
     ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中作廢</span>' : ''}
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
@@ -794,7 +794,7 @@ function missionStats(ids) {
     const sm = S.sums[uid];
     const cards = sm && Number(sm.round || 0) === round() && Number(sm.epoch || 0) === epoch() ? (sm.cards || []) : [];
     const nowDone = cards.filter(c => c.type !== 'acc' && c.status === 'done').length;
-    const extraFail = cards.filter(c => c.status !== 'void' && !(c.type === 'acc' ? okHid(uid, c.id) : c.status === 'done')).length;
+    const extraFail = cards.filter(c => c.status === 'void' || !(c.type === 'acc' ? okHid(uid, c.id) : c.status === 'done')).length;
     st[uid] = {acc: acc[uid] || 0, done: nowDone + (acc[uid] || 0), extraFail, king: 0, reported: !!cards.length || !!(sm && Number(sm.round || 0) === round())};
   }
   const max = Math.max(0, ...ids.map(id => st[id].done));
@@ -837,7 +837,7 @@ function renderPHost() {
   ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>`; })() : ''}
   <div class="row"><button id="h-reveal" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
   <h3>未完成扣分、任務王與手動調整</h3>
-  <p class="note">系統依照大家抽到的任務自動計算：沒完成的任務每張扣 1（被猜中作廢的不扣）；完成最多任務的唯一一人得任務王 3 皮斯。累積任務以你的判定為準。有需要可以在「調整」輸入正負數手動加減。</p>
+  <p class="note">系統依照大家抽到的任務自動計算：沒完成的任務（含被猜中作廢）每張扣 1；完成最多任務的唯一一人得任務王 3 皮斯。累積任務以你的判定為準。有需要可以在「調整」輸入正負數手動加減。</p>
   ${(() => { const st = missionStats(ids), adj = S.cfg.adj || {};
     return `<div class="tw"><table><tr><th>玩家</th><th>完成任務</th><th>未完成扣分</th><th>任務王</th><th>調整</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}${st[id].reported ? '' : ' <span class="tag">未回報</span>'}</td><td>${esc(st[id].done)}</td><td>${st[id].extraFail ? '−' + esc(st[id].extraFail) : '0'}</td><td>+${esc(st[id].king)}</td><td><input class="adj" type="number" inputmode="numeric" step="1" data-uid="${esc(id)}" data-k="j:${esc(id)}" data-def="${esc(adj[id] ?? '')}" aria-label="${esc(nameOf(id))} 的手動調整"></td></tr>`).join('')}</table></div>`; })()}
   <div class="row"><button id="h-adj">儲存調整並計算</button></div>
