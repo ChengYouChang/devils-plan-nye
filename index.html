@@ -447,7 +447,7 @@ body.drawer-open{overflow:hidden}
 <section class="band"><div class="in">
 <p><a href="#pice" class="note">← 回規則書</a></p>
 <h2><small>今晚的五位玩家</small>人物介紹</h2>
-<ul class="players"><li class="pl"><img src="img/avatar/jack.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">規則的締造者</p><h3>承祐 <small>Jack</small></h3><p>心狠手辣的主辦人，規則自己寫，漏洞也自己留。</p><p class="note">球員兼裁判的最高境界，據說每條規則背後都藏著一扇只有本人知道的後門。</p></div></li><li class="pl"><img src="img/avatar/tina.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">三面間諜</p><h3>庭儀 <small>Tina</small></h3><p>笑容背後藏著三套計畫，連自己都不知道哪套是真的。</p><p class="note">被抓包時只會微微一笑，然後默默啟動第四套。</p></div></li><li class="pl"><img src="img/avatar/ariel.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">微笑刺客</p><h3>瑞兒 <small>Ariel</small></h3><p>人畜無害的微笑是最強武器，回過神來你的皮斯已經不見了。</p><p class="note">最危險的人，往往看起來最無辜。千萬別在對視時眨眼。</p></div></li><li class="pl"><img src="img/avatar/kevin.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">名偵探</p><h3>峻賢 <small>Kevin</small></h3><p>推理遊戲的佼佼者，福爾摩斯都會畏懼三分。</p><p class="note">你還沒開口，秘密任務就已經被看穿；質疑一出手，從不落空。</p></div></li><li class="pl"><img src="img/avatar/ching.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">撲克臉之王</p><h3>小青 <small>Ching</small></h3><p>拿到一手爛牌也能笑得像拿到同花順。</p><p class="note">臉上永遠讀不出任何情報，收皮斯時連眉毛都不會動一下。</p></div></li></ul>
+<ul class="players"><li class="pl"><img src="img/avatar/jack.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">球員兼裁判</p><h3>承祐 <small>YoBro</small></h3><p>心狠手辣的主持人，一邊主持一邊偷偷收割皮斯。</p><p class="note">嘴上說公平公正，眼神早已鎖定你的布袋；最危險的位置，就是離麥克風最近的那個。</p></div></li><li class="pl"><img src="img/avatar/tina.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">三面間諜</p><h3>庭儀 <small>Tina</small></h3><p>笑容背後藏著三套計畫，連自己都不知道哪套是真的。</p><p class="note">被抓包時只會微微一笑，然後默默啟動第四套。</p></div></li><li class="pl"><img src="img/avatar/ariel.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">微笑刺客</p><h3>瑞兒 <small>Ariel</small></h3><p>人畜無害的微笑是最強武器，回過神來你的皮斯已經不見了。</p><p class="note">最危險的人，往往看起來最無辜。千萬別在對視時眨眼。</p></div></li><li class="pl"><img src="img/avatar/kevin.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">名偵探</p><h3>峻賢 <small>Kevin</small></h3><p>推理遊戲的佼佼者，福爾摩斯都會畏懼三分。</p><p class="note">你還沒開口，秘密任務就已經被看穿；質疑一出手，從不落空。</p></div></li><li class="pl"><img src="img/avatar/ching.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">撲克臉之王</p><h3>小青 <small>Ching</small></h3><p>拿到一手爛牌也能笑得像拿到同花順。</p><p class="note">臉上永遠讀不出任何情報，收皮斯時連眉毛都不會動一下。</p></div></li></ul>
 </div></section>
 </div>
 <div data-view="award" hidden>
@@ -709,12 +709,12 @@ function renderDraw() {
 }
 
 // 玩家頭像：依主持人設定的名字對應（中英文皆可）
-const AVATAR = {'庭儀': 'tina', 'tina': 'tina', '承祐': 'jack', 'jack': 'jack', '峻賢': 'kevin', 'kevin': 'kevin',
+const AVATAR = {'庭儀': 'tina', 'tina': 'tina', '承祐': 'jack', 'jack': 'jack', 'yobro': 'jack', '峻賢': 'kevin', 'kevin': 'kevin',
   '小青': 'ching', 'ching': 'ching', '瑞兒': 'ariel', 'ariel': 'ariel'};
 // 每位玩家一句白爛介紹（對不到名字的用 default）；改這裡時同步修改 #players 人物介紹頁
 const BIO = {
   tina: '笑容背後藏著三套計畫，連自己都不知道哪套是真的',
-  jack: '心狠手辣的主辦人，規則自己寫，漏洞也自己留',
+  jack: '心狠手辣的主持人，一邊主持一邊偷偷收割皮斯',
   kevin: '是個推理遊戲的佼佼者，福爾摩斯都會畏懼三分',
   ching: '撲克臉大師，拿到一手爛牌也能笑得像拿到同花順',
   ariel: '人畜無害的微笑是最強武器，回過神來你的皮斯已經不見了',
