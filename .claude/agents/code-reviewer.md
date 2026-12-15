@@ -17,7 +17,8 @@ Check, in this order:
 1. **Correctness**: logic errors, wrong selectors or ids, state that is read before it
    is ready, unhandled promise rejections, async races between snapshot listeners.
 2. **Privacy and access rules** (`firestore.rules`). The intended model:
-   - Strangers (signed in anonymously, no valid binding) read only `roster` names and `meta/host`.
+   - Strangers (signed in anonymously, no valid binding) read only `roster` names and `meta/host`,
+     and may read/delete their own `bind/{uid}`.
    - `data/users/{pid}` (drawn tasks): only that player.
    - `acct/{pid}`, `accph/{pid}` (accumulated tasks, photos), `predictions/{pid}`: that player
      and the host; predictions are written only by the player.
@@ -25,9 +26,11 @@ Check, in this order:
    - `pool/{id}`: a bound player creates entries only as `author == own pid` with `ex == false`,
      updates only `taken`, deletes only their own; the host may do anything.
      `pool/{id}/locks`: any member.
-   - `bind/{uid}`: created only by that uid with the correct password from `secrets`.
-   - Host only: `config/*`, `roster`, `secrets`, `reveal_ph`; host = `meta/host`, which only the
-     organiser's Google account can claim.
+   - `bind/{uid}`: created/updated only by that uid with the correct password from `secrets`,
+     keys only `pid`/`pw`/`at`.
+   - Members (bound player or host) read `config/*`, `players`, `pool`, `reveal_ph`; only the
+     host writes `config/*`, `roster`, `reveal_ph`. `secrets`: host only, read and write.
+     Host = `meta/host`, which only the organiser's Google account can claim.
    Any new Firestore path or checked field needs a matching rule. Flag rules looser than needed.
 3. **Security**: user text inserted into HTML must go through `esc()`; no secrets in the repo.
 4. **Compatibility**: must run on iOS Safari 15+ (no syntax or APIs newer than that
