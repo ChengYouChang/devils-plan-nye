@@ -19,7 +19,8 @@ Check, in this order:
 2. **Privacy and access rules** (`firestore.rules`). The intended model:
    - Strangers (signed in anonymously, no valid binding) read only `roster` names and `meta/host`,
      and may read/delete their own `bind/{uid}`.
-   - `data/users/{pid}` (drawn tasks): only that player.
+   - `data/users/{pid}` (drawn tasks): that player, plus the host for corrections (the host UI
+     must not display task text unless the organiser chose that).
    - `acct/{pid}`, `accph/{pid}` (accumulated tasks, photos), `predictions/{pid}`: that player
      and the host; predictions are written only by the player.
    - `players/{pid}`: written by that player or the host.

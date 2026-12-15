@@ -61,9 +61,9 @@ service cloud.firestore {
         allow read, write: if member();
       }
     }
-    // drawn tasks: only the player themself
+    // drawn tasks: the player themself, plus the host for corrections
     match /data/users/{pid}/{tid} {
-      allow read, write: if me(pid);
+      allow read, write: if me(pid) || isHost();
     }
     // accumulated tasks and photos: the player, plus the host for the reveal
     match /acct/{pid}/{rest=**} {
