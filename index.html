@@ -608,7 +608,7 @@ function avatarOf(name) {
   const k = String(name || '').trim().toLowerCase();
   const key = k in AVATAR ? k : Object.keys(AVATAR).find(a => k.includes(a));
   const hit = key && AVATAR[key];
-  return hit ? 'img/avatar/' + hit + '.webp' : '';
+  return hit ? 'img/avatar/' + hit + '.webp' : 'img/avatar/default.svg'; // 其他名字（如「測試」）用空白頭像
 }
 function photoSrc(v) { return typeof v === 'string' && v.startsWith('data:image/') ? v : ''; }
 
