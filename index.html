@@ -134,6 +134,11 @@ textarea{min-height:72px}
 .task.done{border-color:#8b5cf6;background:rgba(124,77,230,.24)}
 .task.void{opacity:.5}
 .task.void .tx{text-decoration:line-through}
+#m-hand .task:not(.done):not(.void){background:#221743;border-color:#8b6fd6;box-shadow:0 0 14px rgba(168,116,255,.22)}
+#m-hand .task:not(.done):not(.void) .tx{color:#fff;font-weight:700}
+#m-hand .task.done{background:#0d0a16;border-color:var(--line)}
+#m-hand .task.done .tx{color:var(--mute);opacity:.75;text-decoration:line-through}
+#m-hand .task.done .tag{opacity:.55}
 .tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
 .tag.x{border-color:var(--red);color:#c39dff}
 .tag.judge{color:var(--mute)}.tag.judge.ok{border-color:#4ade80;color:#86efac}.tag.judge.ng{border-color:#9ca3af;color:#d1d5db;text-decoration:line-through}
