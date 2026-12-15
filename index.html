@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0812;--bg2:#161126;--ink:#ece8f4;--mute:#a49cb8;--red:#a874ff;--red2:#3b1f72;--line:#2c2342;--silver:linear-gradient(180deg,#ffffff 0%,#c9c4d6 45%,#8a8399 55%,#e9e6f0 100%)}
+:root{color-scheme:dark;--bg:#0a0812;--bg2:#161126;--ink:#f5f2fb;--mute:#bdb5d2;--red:#a874ff;--red2:#3b1f72;--line:#40345e;--silver:linear-gradient(180deg,#ffffff 0%,#c9c4d6 45%,#8a8399 55%,#e9e6f0 100%)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -97,7 +97,7 @@ h3.sub{font-family:"Noto Serif TC",serif;font-size:clamp(24px,6vw,30px);margin-t
 .slip:nth-child(odd){transform:rotate(-1deg)}.slip:nth-child(even){transform:rotate(.8deg)}
 .slip.now{border-top:6px solid #e0445a}.slip.acc{border-top:6px solid #3b82f6}
 .slip.now .k{color:#c62f45}.slip.acc .k{color:#2563eb}
-.tag.now{border-color:#e0445a;color:#ff6b80}.tag.acc{border-color:#3b82f6;color:#7fb0ff}
+.tag.now{border-color:#f0566c;color:#ff8496}.tag.acc{border-color:#5b9bff;color:#9cc3ff}
 .slip .k{display:block;font-size:12px;font-weight:700;color:#6d3fd1;margin-bottom:4px}
 @media(max-width:380px){.slip{font-size:13px;padding:10px 6px}}
 
@@ -131,11 +131,11 @@ textarea{min-height:72px}
 .res{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-weight:700;font-size:15px}
 .status{border:1px dashed var(--red);padding:12px 14px;color:var(--mute);margin:12px 0}
 .task{border:1px solid var(--line);padding:12px;margin-top:10px;background:var(--bg)}
-.task.done{border-color:#6d3fd1;background:rgba(109,63,209,.18)}
+.task.done{border-color:#8b5cf6;background:rgba(124,77,230,.24)}
 .task.void{opacity:.5}
 .task.void .tx{text-decoration:line-through}
 .tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
-.tag.x{border-color:var(--red);color:var(--red)}
+.tag.x{border-color:var(--red);color:#c39dff}
 .tag.judge{color:var(--mute)}.tag.judge.ok{border-color:#4ade80;color:#86efac}.tag.judge.ng{border-color:#9ca3af;color:#d1d5db;text-decoration:line-through}
 .host{border:2px solid #6d3fd1;padding:16px;margin-top:28px}
 .host>h3{margin-top:0}
