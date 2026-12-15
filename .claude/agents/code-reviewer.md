@@ -16,23 +16,34 @@ Read surrounding code as needed; do not stop at the diff lines.
 Check, in this order:
 1. **Correctness**: logic errors, wrong selectors or ids, state that is read before it
    is ready, unhandled promise rejections, async races between snapshot listeners.
-2. **Privacy and access rules**: a player must never read another player's drawn tasks
-   (`data/users/{pid}`), photos or accumulated tasks before the host reveals them, or
-   predictions; strangers without a password must read nothing but the roster names;
-   only the host may change `config/*`, `roster`, `secrets`, `reveal_ph`. Any new
-   Firestore path needs a matching rule. Flag rules that are looser than needed.
+2. **Privacy and access rules** (`firestore.rules`). The intended model:
+   - Strangers (signed in anonymously, no valid binding) read only `roster` names and `meta/host`.
+   - `data/users/{pid}` (drawn tasks): only that player.
+   - `acct/{pid}`, `accph/{pid}` (accumulated tasks, photos), `predictions/{pid}`: that player
+     and the host; predictions are written only by the player.
+   - `players/{pid}`: written by that player or the host.
+   - `pool/{id}`: a bound player creates entries only as `author == own pid` with `ex == false`,
+     updates only `taken`, deletes only their own; the host may do anything.
+     `pool/{id}/locks`: any member.
+   - `bind/{uid}`: created only by that uid with the correct password from `secrets`.
+   - Host only: `config/*`, `roster`, `secrets`, `reveal_ph`; host = `meta/host`, which only the
+     organiser's Google account can claim.
+   Any new Firestore path or checked field needs a matching rule. Flag rules looser than needed.
 3. **Security**: user text inserted into HTML must go through `esc()`; no secrets in the repo.
 4. **Compatibility**: must run on iOS Safari 15+ (no syntax or APIs newer than that
    without a fallback); layout must work at 360–430 px wide.
 5. **Regressions**: the binding flow (who-am-I gate, password, auto-login), drawing tasks,
    photo upload, predictions, host settlement and the award page must keep working.
+   If `src/fb.js` changed, `fb.js` must be rebuilt with the README's esbuild command.
+   No `*-debug.log`, emulator data or `node_modules` may be in the diff.
 6. **Maintainability**: dead code, duplicated logic, misleading names. Keep this short.
 
-If an emulator test setup is available (see README), run it.
+If you can run the Firebase emulators (see README), do. If you could not run or test
+something, say so plainly; never claim something was tested when it was not.
 
 Output:
 - A verdict on the first line: `APPROVE` or `REQUEST_CHANGES`.
 - Then findings, most severe first, each with `file:line`, what is wrong, why it
   matters, and a concrete fix. Mark each as **blocker**, **should fix** or **nit**.
 - Request changes only for blockers or should-fix items; nits alone still approve.
-- Do not edit files yourself.
+- Do not edit files yourself; use Bash only for read-only commands (git diff/log, grep, running tests).
