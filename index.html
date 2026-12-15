@@ -170,7 +170,9 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .p2{min-height:150px}.podium .p3{min-height:115px}
 .podium .nm{font-weight:900;font-size:clamp(15px,4.5vw,22px);overflow-wrap:anywhere}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
-#load-bar{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(70vw,320px);height:8px;border-radius:99px;overflow:hidden;background:rgba(168,116,255,.2)}
+#load-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(80vw,420px);display:flex;flex-direction:column;align-items:center;gap:22px}
+#load-box img{width:100%;height:auto}
+#load-bar{width:min(70vw,320px);height:8px;border-radius:99px;overflow:hidden;background:rgba(168,116,255,.2)}
 #load-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6d3fd1,#c9a6ff);box-shadow:0 0 10px rgba(201,166,255,.8);transition:width .4s ease}
 #load-bar.done{display:none}
 @media(prefers-reduced-motion:reduce){#load-bar i{transition:none}}
@@ -251,7 +253,7 @@ body.drawer-open{overflow:hidden}
 </style>
 </head>
 <body class="locked">
-<div id="who-gate" role="dialog" aria-modal="true" aria-label="我是誰"><div id="load-bar" role="progressbar" aria-label="載入中" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i style="width:10%"></i></div><div class="in">
+<div id="who-gate" role="dialog" aria-modal="true" aria-label="我是誰"><div id="load-box"><img src="img/title.webp" alt="魔鬼的計謀" width="948" height="632"><div id="load-bar" role="progressbar" aria-label="載入中" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i style="width:10%"></i></div></div><div class="in" hidden>
 <h1>魔鬼的計謀</h1>
 <div class="status gate" hidden></div>
 <div class="card joinbox" hidden></div>
@@ -532,7 +534,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(fa
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
-const prog = n => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) return; const i = b.firstElementChild; if (parseFloat(i.style.width) >= n) return; i.style.width = n + '%'; b.setAttribute('aria-valuenow', n); if (n >= 100) { b.classList.add('done'); b.setAttribute('aria-hidden', 'true'); } };
+const prog = n => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) return; const i = b.firstElementChild; if (parseFloat(i.style.width) >= n) return; i.style.width = n + '%'; b.setAttribute('aria-valuenow', n); if (n >= 100) { b.classList.add('done'); b.setAttribute('aria-hidden', 'true'); $('#load-box').hidden = true; $('#who-gate .in').hidden = false; } };
 const trickle = setInterval(() => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) { clearInterval(trickle); return; } const w = parseFloat(b.firstElementChild.style.width) || 10; b.firstElementChild.style.width = (w + (90 - w) * 0.04).toFixed(1) + '%'; }, 400);
 const gate = msg => { prog(100); $$('.gate').forEach(e => { e.textContent = msg; e.hidden = !msg; }); renderJoin(); };
 const nameOf = id => (S.roster[id] && S.roster[id].name) || (S.players[id] && S.players[id].name) || '未命名玩家';
