@@ -736,8 +736,6 @@ function renderHand() {
   const cur = curHand();
   if (!cur.length) { setHTML(el, '<p class="note">你還沒有任務。</p>'); return; }
   const hs = [...cur].sort((a, b) => a.n - b.n);
-  const done = hs.filter(t => t.status === 'done').length;
-  const minus = hs.filter(t => t.status !== 'done').length;
   const up = t => {
     const ph = S.myPh.filter(p => p.task === t.id);
     return `<div class="upbox"><p class="note">上傳完成這個任務的照片，可以一次選多張。主持人公開前，其他人看不到。</p>
@@ -746,7 +744,7 @@ function renderHand() {
   };
   const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
     <div class="row"><span class="tx">${esc(t.text)}</span><button class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
-  setHTML(el, `<p>已完成 <b>${done}</b> 張${minus ? `，沒完成 ${minus} 張（結算時每張扣 <span class="pts neg">1 皮斯</span>）` : ''}</p>` +
+  setHTML(el, `<p>任務若未完成扣 <span class="pts neg">1 皮斯</span></p>` +
     hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
     ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中作廢</span>' : ''}
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
@@ -1209,10 +1207,10 @@ document.addEventListener('click', e => {
 /* ---------- data ---------- */
 const FB_CONFIG = window.FB_CONFIG;
 async function init() {
+  const timer = setTimeout(() => gate('連不上資料，請確認網路後重新整理。'), 15000);
   if (!window.FB) await new Promise(r => addEventListener('fb-loaded', r, {once: true}));
   prog(30);
-  if (!FB_CONFIG || !FB_CONFIG.apiKey) { gate('網站還沒設定好資料庫。'); return; }
-  const timer = setTimeout(() => gate('連不上資料，請確認網路後重新整理。'), 15000);
+  if (!FB_CONFIG || !FB_CONFIG.apiKey) { clearTimeout(timer); gate('網站還沒設定好資料庫。'); return; }
   const F = FB.start(FB_CONFIG, new URLSearchParams(location.search).get('emu'));
   S.F = F;
   if (new URLSearchParams(location.search).get('emu')) window.__S = S;
