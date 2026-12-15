@@ -226,6 +226,13 @@ body.drawer-open{overflow:hidden}
 #d-me .ph{display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--mute)}
 #d-me .nm{font-size:20px;font-weight:700}
 #d-me .st{font-size:14px;color:var(--mute);margin-top:2px}
+.pl-btn{margin:0 0 20px}
+.players{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.players .pl{display:flex;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#21113f,#120a22)}
+.players img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--red);box-shadow:0 0 22px rgba(168,116,255,.6)}
+.players h3{margin:2px 0 6px;font-size:22px}.players h3 small{font-size:14px;color:var(--mute);font-weight:400}
+.players p{margin:0 0 4px}
+.players .pl-t{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:#e7dbff;padding:2px 10px;border-radius:999px;background:var(--red2);border:1px solid var(--red)}
 #d-me .bio{font-size:14px;line-height:1.45;color:#d9c8ff;margin-top:2px}
 </style>
 </head>
@@ -261,6 +268,7 @@ body.drawer-open{overflow:hidden}
 </div></header>
 
 <section class="band" id="pice"><div class="in">
+<p class="pl-btn"><a class="btn" href="#players">人物介紹</a></p>
 <h2>皮斯爭奪戰</h2>
 <ul class="rules">
 <li>開局每人拿 <span class="pts">3 皮斯</span></li>
@@ -424,6 +432,13 @@ body.drawer-open{overflow:hidden}
 <div class="host" id="p-host" hidden></div>
 </div></section>
 </div>
+<div data-view="players" hidden>
+<section class="band"><div class="in">
+<p><a href="#pice" class="note">← 回規則書</a></p>
+<h2><small>今晚的五位玩家</small>人物介紹</h2>
+<ul class="players"><li class="pl"><img src="img/avatar/jack.webp" alt="承祐（Jack）的頭像" width="256" height="256" loading="lazy"><div><p class="pl-t">規則的締造者</p><h3>承祐 <small>Jack</small></h3><p>心狠手辣的主辦人，規則自己寫，漏洞也自己留。</p><p class="note">球員兼裁判的最高境界，據說每條規則背後都藏著一扇只有本人知道的後門。</p></div></li><li class="pl"><img src="img/avatar/ariel.webp" alt="瑞兒（Ariel）的頭像" width="256" height="256" loading="lazy"><div><p class="pl-t">微笑刺客</p><h3>瑞兒 <small>Ariel</small></h3><p>人畜無害的微笑是最強武器，回過神來你的皮斯已經不見了。</p><p class="note">最危險的人，往往看起來最無辜。千萬別在對視時眨眼。</p></div></li><li class="pl"><img src="img/avatar/kevin.webp" alt="峻賢（Kevin）的頭像" width="256" height="256" loading="lazy"><div><p class="pl-t">名偵探</p><h3>峻賢 <small>Kevin</small></h3><p>推理遊戲的佼佼者，福爾摩斯都會畏懼三分。</p><p class="note">你還沒開口，秘密任務就已經被看穿；質疑一出手，從不落空。</p></div></li><li class="pl"><img src="img/avatar/tina.webp" alt="庭儀（Tina）的頭像" width="256" height="256" loading="lazy"><div><p class="pl-t">三面間諜</p><h3>庭儀 <small>Tina</small></h3><p>笑容背後藏著三套計畫，連自己都不知道哪套是真的。</p><p class="note">被抓包時只會微微一笑，然後默默啟動第四套。</p></div></li><li class="pl"><img src="img/avatar/ching.webp" alt="小青（Ching）的頭像" width="256" height="256" loading="lazy"><div><p class="pl-t">撲克臉之王</p><h3>小青 <small>Ching</small></h3><p>拿到一手爛牌也能笑得像拿到同花順。</p><p class="note">臉上永遠讀不出任何情報，收皮斯時連眉毛都不會動一下。</p></div></li></ul>
+</div></section>
+</div>
 <div data-view="award" hidden>
 <section class="band"><div class="in">
 <p><a href="#sec-award" class="note">← 回規則書</a></p>
@@ -459,7 +474,7 @@ body.drawer-open{overflow:hidden}
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VIEWS = ['mission', 'predict', 'award'];
+const VIEWS = ['mission', 'predict', 'award', 'players'];
 const TYPE = {now: '立即任務', acc: '累積任務'};
 
 function route() {
