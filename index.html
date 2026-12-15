@@ -176,7 +176,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 body.locked{overflow:hidden}
 /* Flip 7 跑道 */
 .f7{display:flex;align-items:stretch;gap:10px;margin:14px 0 4px}
-.f7-track{position:relative;flex:1 1 auto;height:58px;margin:30px 0 34px;border-radius:10px;background:repeating-linear-gradient(180deg,#2a2045 0 18px,#3a2d5e 18px 19px);border:1px solid var(--line)}
+.f7-track{position:relative;flex:1 1 auto;height:58px;margin:30px 0 40px;border-radius:10px;background:repeating-linear-gradient(180deg,#2a2045 0 18px,#3a2d5e 18px 19px);border:1px solid var(--line)}
 .f7-start{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--mute)}
 .f7-ln{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#e9e6f0;border-radius:2px}
 .f7-ln b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;font-size:15px;white-space:nowrap;line-height:1.1;text-align:center}
@@ -203,6 +203,7 @@ body[data-v="timer"] #drawer-btn{display:none}
 #t-face.over{border-color:#e0445a;background:#3a1020;animation:tflash .5s 4 alternate}#t-face.over #t-num{color:#ff8496}
 @keyframes tflash{to{background:#6a1830}}
 @media(prefers-reduced-motion:reduce){#t-face.over{animation:none}#t-bar i{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .t-ctl{display:flex;gap:8px}.t-ctl button{flex:1 1 0}
 .t-set{display:flex;align-items:center;gap:8px;margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:12px}
 .t-set b{flex:1 1 auto;text-align:center;font-size:17px}
@@ -442,11 +443,12 @@ body.drawer-open{overflow:hidden}
 <div class="t-games" role="group" aria-label="選遊戲"><button data-tg="scout">Scout</button><button data-tg="dani">達尼</button><button data-tg="flip7">Flip 7</button></div>
 <div class="t-phases" id="t-phases" role="group" aria-label="選階段" hidden></div>
 <p class="t-hint" id="t-hint"></p>
-<button id="t-face" aria-label="開始或下一手"><span id="t-num" aria-live="off">30</span><span id="t-sub">點這裡開始</span><span id="t-bar"><i></i></span></button>
+<button id="t-face"><span id="t-num">30</span><span id="t-sub">點這裡開始</span><span id="t-bar"><i></i></span></button>
 <div class="t-ctl"><button id="t-go">開始</button><button class="ghost" id="t-pause" disabled>暫停</button><button class="ghost" id="t-reset">重來</button></div>
 <div class="t-set"><button class="ghost" data-tadj="-5" aria-label="少 5 秒">−5</button><b id="t-len">每一手 30 秒</b><button class="ghost" data-tadj="5" aria-label="多 5 秒">+5</button></div>
 <div class="t-opts"><button class="ghost small" id="t-sound" aria-pressed="true">聲音：開</button><button class="ghost small" id="t-def">恢復建議秒數</button></div>
-<p class="note" style="margin-top:14px">時間到會響一聲（iPhone 要關掉靜音模式才聽得到）。秒數改了會記在這支手機。</p>
+<span class="sr" id="t-live" role="status" aria-live="polite"></span>
+<p class="note" style="margin-top:14px">計時中請保持螢幕亮著。時間到會響一聲（iPhone 要關掉靜音模式才聽得到）。秒數改了會記在這支手機。</p>
 </div></section>
 </div>
 <footer>跨年夜 魔鬼的計謀・玩家規則書</footer>
@@ -1287,7 +1289,7 @@ function fmt(s){s=Math.max(0,Math.ceil(s));return s>=60?Math.floor(s/60)+':'+('0
 function audio(){
   if(!sound)return null;
   try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();}
-  if(ac.state==='suspended')ac.resume();}catch(e){return null;}
+  if(ac.state!=='running'){var r=ac.resume();if(r&&r.catch)r.catch(function(){});}}catch(e){return null;}
   return ac;
 }
 function beep(freq,dur,vol){
@@ -1309,8 +1311,12 @@ function paint(){
   $('#t-bar i').style.transform='scaleX('+(len?Math.max(0,left)/len:0)+')';
   f.classList.toggle('warn',!done&&s<=5&&(running||left<len));
   f.classList.toggle('over',done);
-  $('#t-sub').textContent=done?'時間到！點這裡換下一手':running?'點這裡換下一手':left<len?'暫停中':'點這裡開始';
-  $('#t-go').textContent=(running||left<len||done)?'下一手':'開始';
+  var multi=GAMES[game].phases.length>1,nx=multi?GAMES[game].phases[(phase+1)%GAMES[game].phases.length].label:'';
+  var nextTxt=multi?(done?'進入'+nx:'重新計時'):'下一手';
+  var subTxt=multi?nextTxt:'換下一手';
+  $('#t-sub').textContent=done?'時間到！點這裡'+subTxt:running?'點這裡'+subTxt:left<len?'暫停中':'點這裡開始';
+  $('#t-go').textContent=(running||left<len||done)?nextTxt:'開始';
+  $('#t-live').textContent=done?'時間到':'';
   $('#t-pause').textContent=(!running&&left<len&&!done)?'繼續':'暫停';
   $('#t-pause').disabled=!(running||(left<len&&!done));
   $('#t-len').textContent=ph().label+' '+fmt(len)+(len>=60?'':' 秒');
@@ -1326,11 +1332,17 @@ function tick(){
   paint();
 }
 function run(){
-  endAt=Date.now()+left*1000;running=true;done=false;lastBeep=Math.ceil(left);
+  endAt=Date.now()+left*1000;running=true;done=false;lastBeep=left>5?Math.ceil(left):-1;
   clearInterval(timer);timer=setInterval(tick,100);lock(true);paint();
 }
+function setLen(n){
+  var old=len;len=n;
+  if(running){left=Math.min(len,(endAt-Date.now())/1000);endAt=Date.now()+left*1000;}
+  else if(done||left>=old){left=len;done=false;}else left=Math.min(left,len);
+  paint();
+}
 function stop(){running=false;clearInterval(timer);timer=null;lock(false);}
-function next(){audio();stop();left=len;run();}
+function next(){audio();stop();var G=GAMES[game];if(done&&G.phases.length>1){select(game,(phase+1)%G.phases.length);}left=len;run();}
 function reset(){stop();done=false;left=len;paint();}
 function select(g,p){
   stop();game=g;phase=p||0;len=savedLen();left=len;done=false;
@@ -1354,16 +1366,13 @@ document.addEventListener('click',function(e){
   if(t.dataset.tg){if(t.dataset.tg!==game)history.replaceState(null,'','#timer-'+t.dataset.tg);select(t.dataset.tg,0);return;}
   if(t.dataset.tp){select(game,+t.dataset.tp);return;}
   if(t.dataset.tadj){
-    var old=len;len=Math.min(MAX,Math.max(MIN,len+(+t.dataset.tadj)));store(key(),len);
-    if(running){left=Math.min(len,(endAt-Date.now())/1000);endAt=Date.now()+left*1000;}
-    else if(done||left>=old){left=len;done=false;}else left=Math.min(left,len);
-    paint();return;
+    var n=Math.min(MAX,Math.max(MIN,len+(+t.dataset.tadj)));store(key(),n);setLen(n);return;
   }
   if(t.id==='t-face'||t.id==='t-go'){next();return;}
   if(t.id==='t-pause'){audio();if(running){left=Math.max(0,(endAt-Date.now())/1000);stop();paint();}else if(left<len&&!done)run();return;}
   if(t.id==='t-reset'){reset();return;}
   if(t.id==='t-sound'){sound=!sound;store('timer:sound',sound?'on':'off');t.setAttribute('aria-pressed',sound);t.textContent='聲音：'+(sound?'開':'關');if(sound)beep(1200,0.08,0.2);return;}
-  if(t.id==='t-def'){try{localStorage.removeItem(key());}catch(e){}len=ph().sec;if(!running){left=len;done=false;}else left=Math.min(left,len);paint();return;}
+  if(t.id==='t-def'){try{localStorage.removeItem(key());}catch(e){}setLen(ph().sec);return;}
 });
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(running){lock(true);tick();}}});
 var sb=$('#t-sound');if(sb){sb.setAttribute('aria-pressed',sound);sb.textContent='聲音：'+(sound?'開':'關');}
