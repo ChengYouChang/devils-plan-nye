@@ -64,6 +64,8 @@ ul.rules li{margin-bottom:8px}
 .rank div{background:var(--bg2);padding:10px 2px;font-size:13px;color:var(--mute)}
 .rank b{display:block;font-size:clamp(14px,4.2vw,20px);white-space:nowrap;color:var(--ink);font-family:"Noto Serif TC",serif}
 .rank div:first-child{background:var(--red2)}
+.rank.dn div{background:var(--bg2)}.rank.dn div.win{background:var(--red2)}
+.rk-t{margin:14px 0 0;font-weight:700}
 .skill{border-left:3px solid var(--red);padding:8px 12px;background:rgba(168,116,255,.1);margin-top:10px}
 .skill b{color:var(--red)}.skill b .pts{margin:0 2px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
@@ -250,10 +252,10 @@ body.drawer-open{overflow:hidden}
 
 <div class="card" id="dani"><div class="gh"><h3><span>2</span>達尼的次人格</h3><img src="img/game-dany.webp" alt="達尼的次人格盒子" width="260" height="227"></div>
 <p>共進行三局，每局結束都依結果發<span class="pts">皮斯</span>。達尼依照遊戲規則抽出。</p>
-<ul class="rules">
-<li><b>次人格陣營獲勝</b>：次人格每人 <span class="pts">1 皮斯</span></li>
-<li><b>達尼獲勝</b>：達尼 <span class="pts">4 皮斯</span></li>
-</ul>
+<p class="rk-t">次人格陣營獲勝</p>
+<div class="rank dn"><div><b>達尼</b>0 枚</div><div class="win"><b>次人格</b>1 枚</div><div class="win"><b>次人格</b>1 枚</div><div class="win"><b>次人格</b>1 枚</div><div class="win"><b>次人格</b>1 枚</div></div>
+<p class="rk-t">達尼獲勝</p>
+<div class="rank dn"><div class="win"><b>達尼</b>4 枚</div><div><b>次人格</b>0 枚</div><div><b>次人格</b>0 枚</div><div><b>次人格</b>0 枚</div><div><b>次人格</b>0 枚</div></div>
 <div class="skill"><b>奪權・花 <span class="pts">1 皮斯</span></b>：推翻決定者的答案，改由你來回答。每次投票只能奪權一次。</div>
 </div>
 
