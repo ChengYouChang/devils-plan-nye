@@ -156,6 +156,17 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 #who-gate .in{max-width:520px}
 #who-gate h1{text-align:center;margin-bottom:8px}
 body.locked{overflow:hidden}
+#drawer-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(168,116,255,.45)}
+#drawer-btn .cnt{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:#140b26;color:#fff;font-size:13px;line-height:22px;text-align:center}
+#drawer-bd{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(90vw,440px);background:var(--bg2);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;visibility:hidden}
+body.drawer-open #drawer{transform:none;visibility:visible}
+body.drawer-open #drawer-bd{opacity:1;pointer-events:auto}
+body.drawer-open{overflow:hidden}
+#drawer .dh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+#drawer .dh h3{margin:0;flex:1;font-size:20px}
+#drawer .db{overflow-y:auto;padding:16px 18px calc(24px + env(safe-area-inset-bottom));flex:1}
+@media(prefers-reduced-motion:reduce){#drawer,#drawer-bd{transition:none}}
 </style>
 </head>
 <body class="locked">
@@ -308,9 +319,8 @@ body.locked{overflow:hidden}
 <div id="m-draw"></div></div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="step" id="step-h" data-st="todo"><div class="sh"><span class="no">3</span><h3>我的任務</h3><span class="st">未開始</span></div>
-<p class="note">只有你自己看得到。完成或被猜中時，記得點一下更新。</p>
-<div id="m-hand"></div></div>
-<input type="file" id="ph-file" accept="image/*" multiple hidden aria-label="選擇照片">
+<p class="note">你的任務收在右下角的「我的任務」側邊欄，隨時點開查看和更新。</p>
+<div class="row"><button class="small" data-drawer="open">打開我的任務</button></div></div>
 <div class="host" id="m-host" hidden></div>
 
 </div></section>
@@ -407,6 +417,7 @@ document.addEventListener('change', e => {
     }
   }).finally(() => { S.uploading = false; renderHand(); });
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
@@ -587,7 +598,21 @@ function renderDraw() {
 
 function photoSrc(v) { return typeof v === 'string' && v.startsWith('data:image/') ? v : ''; }
 
+function renderDrawerBtn() {
+  const b = $('#drawer-btn'); if (!b) return;
+  b.hidden = !S.me;
+  const act = curHand().filter(t => t.status === 'active').length;
+  b.querySelector('.cnt').textContent = act;
+  const n = $('#d-name'); if (n) n.textContent = S.me ? nameOf(S.me) + ' 的任務' : '我的任務';
+  if (!S.me) setDrawer(false);
+}
+function setDrawer(open) {
+  document.body.classList.toggle('drawer-open', open);
+  const b = $('#drawer-btn'); if (b) b.setAttribute('aria-expanded', open);
+  const d = $('#drawer'); if (d) d.setAttribute('aria-hidden', !open);
+}
 function renderHand() {
+  renderDrawerBtn();
   const el = $('#m-hand'); if (!S.me) { setHTML(el, ''); return; }
   const cur = curHand();
   if (!cur.length) { setHTML(el, '<p class="note">你還沒有任務。</p>'); return; }
@@ -815,8 +840,10 @@ async function resizePhoto(file) {
 }
 
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-drawer-close]')) { setDrawer(false); return; }
   const t = e.target.closest('button'); if (!t) return;
   const id = t.id, ds = t.dataset;
+  if (ds.drawer) { setDrawer(ds.drawer === 'open' ? true : ds.drawer === 'close' ? false : !document.body.classList.contains('drawer-open')); return; }
   if (ds.who !== undefined) { S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = $('.joinbox:not([hidden]) .who-pw'); if (i) i.focus(); }
   else if (t.classList.contains('who-bind')) {
     const pw = (t.parentElement.querySelector('.who-pw').value || '').trim().toLowerCase();
@@ -1066,5 +1093,12 @@ if(left<=0)go();setTimeout(go,5000);
 b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');});
 })();
 </script>
+<button id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false">我的任務<span class="cnt">0</span></button>
+<div id="drawer-bd" data-drawer-close></div>
+<aside id="drawer" aria-label="我的任務" aria-hidden="true">
+<div class="dh"><h3 id="d-name">我的任務</h3><button class="small ghost" data-drawer="close" aria-label="收起">收起</button></div>
+<div class="db"><p class="note">只有你自己看得到。完成或被猜中時，記得點一下更新。</p><div id="m-hand"></div>
+<input type="file" id="ph-file" accept="image/*" multiple hidden aria-label="選擇照片"></div>
+</aside>
 </body>
 </html>
