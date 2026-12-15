@@ -600,11 +600,12 @@ function photoSrc(v) { return typeof v === 'string' && v.startsWith('data:image/
 
 function renderDrawerBtn() {
   const b = $('#drawer-btn'); if (!b) return;
-  b.hidden = !S.me;
-  const act = curHand().filter(t => t.status === 'active').length;
-  b.querySelector('.cnt').textContent = act;
-  const n = $('#d-name'); if (n) n.textContent = S.me ? nameOf(S.me) + ' 的任務' : '我的任務';
-  if (!S.me) setDrawer(false);
+  b.hidden = !(S.me || S.owner);
+  const act = S.me ? curHand().filter(t => t.status === 'active').length : 0;
+  const c = b.querySelector('.cnt'); c.textContent = act; c.hidden = !S.me;
+  const n = $('#d-name'); if (n) n.textContent = S.me ? nameOf(S.me) + ' 的任務' : '先選你的玩家身分';
+  const dn = $('#d-note'); if (dn) dn.hidden = !S.me;
+  if (!S.me && !S.owner) setDrawer(false);
 }
 function setDrawer(open) {
   document.body.classList.toggle('drawer-open', open);
@@ -1097,7 +1098,7 @@ b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidt
 <div id="drawer-bd" data-drawer-close></div>
 <aside id="drawer" aria-label="我的任務" aria-hidden="true">
 <div class="dh"><h3 id="d-name">我的任務</h3><button class="small ghost" data-drawer="close" aria-label="收起">收起</button></div>
-<div class="db"><p class="note">只有你自己看得到。完成或被猜中時，記得點一下更新。</p><div id="m-hand"></div>
+<div class="db"><div class="card joinbox" hidden></div><p class="note" id="d-note">只有你自己看得到。完成或被猜中時，記得點一下更新。</p><div id="m-hand"></div>
 <input type="file" id="ph-file" accept="image/*" multiple hidden aria-label="選擇照片"></div>
 </aside>
 </body>
