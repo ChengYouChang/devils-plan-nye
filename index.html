@@ -311,7 +311,6 @@ body.drawer-open{overflow:hidden}
 <p class="note" style="margin-top:6px">總分每過一條線得 <span class="pts">1 皮斯</span>。有人到 200 分，這一局打完遊戲就結束。</p>
 <div class="skill"><b>花 <span class="pts">1 皮斯</span></b>：使用一次 Flip 3 卡的效果。</div>
 <p style="margin-top:12px;color:var(--mute);font-size:15px">平手：最後一局得分高的人勝，還是平手就猜拳。</p>
-<a class="btn tbtn" href="#timer-flip7">計時器</a>
 </div>
 </div></section>
 
@@ -441,7 +440,7 @@ body.drawer-open{overflow:hidden}
 <section class="band"><div class="in">
 <p><a href="#scout" class="note" id="t-back">← 回規則書</a></p>
 <h2><small>主遊戲</small>計時器</h2>
-<div class="t-games" role="group" aria-label="選遊戲"><button data-tg="scout">Scout</button><button data-tg="dani">達尼</button><button data-tg="flip7">Flip 7</button></div>
+<div class="t-games" role="group" aria-label="選遊戲"><button data-tg="scout">Scout</button><button data-tg="dani">達尼</button></div>
 <div class="t-phases" id="t-phases" role="group" aria-label="選階段" hidden></div>
 <p class="t-hint" id="t-hint"></p>
 <button id="t-face"><span id="t-num">30</span><span id="t-sub">點這裡開始</span><span id="t-bar"><i></i></span></button>
@@ -1282,12 +1281,11 @@ b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidt
 (function(){
 var $=function(s){return document.querySelector(s);};
 var GAMES={
-  scout:{name:'Scout',card:'scout',phases:[{k:'turn',label:'每一手',sec:30,hint:'輪到的人決定：出牌、挖角，或挖角再出牌。'}]},
+  scout:{name:'Scout',card:'scout',phases:[{k:'turn',label:'每一手',sec:60,hint:'輪到的人決定：出牌、挖角，或挖角再出牌。'}]},
   dani:{name:'達尼的次人格',card:'dani',phases:[
     {k:'make',label:'創作',sec:60,hint:'主動人格挑記憶卡、排好順序。'},
     {k:'talk',label:'討論',sec:90,hint:'其他人格一起討論要選哪個答案。'},
-    {k:'answer',label:'回答',sec:20,hint:'決定者說出最後答案（要奪權也在這時候）。'}]},
-  flip7:{name:'Flip 7',card:'flip7',phases:[{k:'turn',label:'每一手',sec:10,hint:'輪到的人決定：再翻一張，還是停手。'}]}
+    {k:'answer',label:'回答',sec:20,hint:'決定者說出最後答案（要奪權也在這時候）。'}]}
 };
 var MIN=5,MAX=600,STEP=5;
 var game='scout',phase=0,len=30,left=30,endAt=0,running=false,timer=null,lastBeep=-1,ac=null,wl=null,done=false;
