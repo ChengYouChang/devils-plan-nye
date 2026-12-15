@@ -152,9 +152,19 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .p2{min-height:150px}.podium .p3{min-height:115px}
 .podium .nm{font-weight:900;font-size:clamp(15px,4.5vw,22px);overflow-wrap:anywhere}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
+#who-gate{position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(90% 60% at 30% 10%,#5b2aa8 0%,transparent 60%),radial-gradient(80% 60% at 80% 30%,#3a1680 0%,transparent 60%),var(--bg);padding:max(8vh,32px) max(5vw,18px) 40px}
+#who-gate .in{max-width:520px}
+#who-gate h1{text-align:center;margin-bottom:8px}
+body.locked{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="who-gate" role="dialog" aria-modal="true" aria-label="我是誰"><div class="in">
+<h1>魔鬼的計謀</h1>
+<div class="status gate">連線中…</div>
+<div class="card joinbox" hidden></div>
+<p class="note host-login" style="margin-top:28px;text-align:center"></p>
+</div></div>
 <nav><div class="scroll">
 <a href="#top">主頁面</a><a href="#pice">皮斯</a><a href="#mission">秘密任務</a><a href="#scout">Scout</a><a href="#dani">達尼的次人格</a><a href="#flip7">Flip 7</a><a href="#predict">預言與結算</a><a href="#award">頒獎</a>
 </div></nav>
@@ -240,7 +250,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 <p class="note">第一名同分就猜拳決定；最後一名同分一起受罰。</p>
 <a class="btn" href="#award">看頒獎台</a>
 </div></section>
-<section class="band"><div class="in"><div class="host" id="h-roster-box" hidden></div><div class="host" id="h-factory-box" hidden></div><p class="note" id="host-login" style="margin-top:28px;text-align:center"></p></div></section>
+<section class="band"><div class="in"><div class="host" id="h-roster-box" hidden></div><div class="host" id="h-factory-box" hidden></div><p class="note host-login" style="margin-top:28px;text-align:center"></p></div></section>
 </div>
 <div data-view="mission" hidden>
 <section class="band alt"><div class="in">
@@ -450,11 +460,12 @@ function watchSums() {
 const PWCH = 'abcdefghjkmnpqrstuvwxyz23456789';
 const genPw = () => Array.from(crypto.getRandomValues(new Uint32Array(6)), n => PWCH[n % PWCH.length]).join('');
 function renderHostLogin() {
-  const el = $('#host-login'); if (!el) return;
-  if (!S.uid) { el.innerHTML = ''; return; }
-  if (S.owner) setHTML(el, '<button class="small ghost" id="host-out">主持人登出</button>');
-  else if (S.hostTaken === false || !S.isGoogle) setHTML(el, '<button class="small ghost" id="host-in">主持人登入（Google）</button>');
-  else setHTML(el, '這個 Google 帳號不是主持人。<button class="small ghost" id="host-out">登出</button>');
+  $$('.host-login').forEach(el => {
+    if (!S.uid) { el.innerHTML = ''; return; }
+    if (S.owner) setHTML(el, '<button class="small ghost" data-host="out">主持人登出</button>');
+    else if (!S.isGoogle) setHTML(el, '<button class="small ghost" data-host="in">主持人登入（Google）</button>');
+    else setHTML(el, '這個 Google 帳號不是主持人。<button class="small ghost" data-host="out">登出</button>');
+  });
 }
 function renderRoster() {
   renderHostLogin();
@@ -498,7 +509,11 @@ function renderAll() {
 }
 
 function renderJoin() {
-  const boxes = $$('.joinbox');
+  const open = !!(S.me || S.owner);
+  $('#who-gate').hidden = open; document.body.classList.toggle('locked', !open);
+  renderHostLogin();
+  const boxes = $$(open ? '.joinbox:not(#who-gate .joinbox)' : '#who-gate .joinbox');
+  $$('.joinbox').forEach(b => { if (!boxes.includes(b)) b.hidden = true; });
   if (S.me) {
     boxes.forEach(b => b.hidden = true);
     if (S.cfgReady && S.playersReady && !joined() && !S.joining) {
@@ -513,7 +528,7 @@ function renderJoin() {
   let h = '<h3>我是誰？</h3>';
   if (!ids.length) h += '<p class="note">主持人還沒建立玩家名單。</p>';
   else {
-    h += '<p>點你的名字，輸入主持人給你的密碼。這支手機之後打開就會自動登入。</p><div class="row">' +
+    h += '<p>點你的名字，輸入主持人給你的密碼才能進入。這支手機之後打開就會自動登入。</p><div class="row">' +
       ids.map(id => `<button class="small${S.who === id ? '' : ' ghost'}" data-who="${esc(id)}">${esc(S.roster[id].name)}</button>`).join('') + '</div>';
     if (S.who && S.roster[S.who]) h += `<div class="row"><input class="who-pw" data-k="whopw" value="${esc(S.d.whopw || '')}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="${esc(S.roster[S.who].name)} 的密碼" aria-label="密碼"><button class="who-bind" ${S.binding ? 'disabled' : ''}>${S.binding ? '確認中…' : '進入'}</button></div>`;
   }
@@ -812,8 +827,8 @@ document.addEventListener('click', e => {
       .catch(e => { console.error(e); S.whoMsg = e && e.code === 'permission-denied' ? '密碼不對，請再試一次。' : '連線失敗，請稍後再試。'; })
       .finally(() => { S.binding = false; renderJoin(); });
   }
-  else if (id === 'host-in') act(async () => { await S.F.google(); location.reload(); });
-  else if (id === 'host-out') act(async () => { await S.F.logout(); location.reload(); });
+  else if (ds.host === 'in') act(async () => { await S.F.google(); location.reload(); });
+  else if (ds.host === 'out') act(async () => { await S.F.logout(); location.reload(); });
   else if (id === 'r-add' && S.owner) {
     const name = ($('#r-name').value || '').trim(); if (!name) return;
     const pid = 'p' + Date.now().toString(36);
