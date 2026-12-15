@@ -534,7 +534,7 @@ document.addEventListener('input', e => { const k = e.target.dataset && e.target
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 const prog = n => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) return; const i = b.firstElementChild; if (parseFloat(i.style.width) >= n) return; i.style.width = n + '%'; b.setAttribute('aria-valuenow', n); if (n >= 100) { b.classList.add('done'); b.setAttribute('aria-hidden', 'true'); } };
 const trickle = setInterval(() => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) { clearInterval(trickle); return; } const w = parseFloat(b.firstElementChild.style.width) || 10; b.firstElementChild.style.width = (w + (90 - w) * 0.04).toFixed(1) + '%'; }, 400);
-const gate = msg => { prog(100); $$('.gate').forEach(e => { e.textContent = msg; e.hidden = !msg; }); };
+const gate = msg => { prog(100); $$('.gate').forEach(e => { e.textContent = msg; e.hidden = !msg; }); renderJoin(); };
 const nameOf = id => (S.roster[id] && S.roster[id].name) || (S.players[id] && S.players[id].name) || '未命名玩家';
 const joined = () => !!S.players[S.me] && Number(S.players[S.me].epoch || 0) === epoch();
 const round = () => Number(S.cfg.round || 0);
@@ -633,9 +633,10 @@ function renderAll() {
 }
 
 function renderJoin() {
-  const open = !!(S.me || S.owner);
+  const open = !!(S.me || S.owner) && $('#load-bar').classList.contains('done');
   $('#who-gate').hidden = open; document.body.classList.toggle('locked', !open);
   renderHostLogin();
+  if (!open && (S.me || S.owner)) { $$('.joinbox').forEach(b => b.hidden = true); return; }
   const boxes = $$(open ? '.joinbox:not(#who-gate .joinbox)' : '#who-gate .joinbox');
   $$('.joinbox').forEach(b => { if (!boxes.includes(b)) b.hidden = true; });
   if (S.me) {
