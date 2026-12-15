@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨年夜 魔鬼的計謀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0812;--bg2:#161126;--ink:#ece8f4;--mute:#a49cb8;--red:#a874ff;--red2:#3b1f72;--line:#2c2342;--silver:linear-gradient(180deg,#ffffff 0%,#c9c4d6 45%,#8a8399 55%,#e9e6f0 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,6vw,72px);padding-inline:max(5vw,18px)}
+.in{max-width:760px;margin:0 auto}
+h1,h2{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,10vw,56px);letter-spacing:.04em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,7vw,40px);margin-bottom:18px}
+h2 small{display:block;font:700 14px/1.4 "Noto Sans TC",sans-serif;color:var(--red);margin-bottom:8px}
+h3{font-size:20px;margin:28px 0 8px}
+p{margin:0 0 12px}
+b{color:#fff}
+.red{color:var(--red)}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,8,18,.94);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,12px);max-width:860px;margin:0 auto}
+.scroll{overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--red2);outline:none}
+.hero{background:radial-gradient(90% 60% at 30% 10%,#5b2aa8 0%,transparent 60%),radial-gradient(80% 60% at 80% 30%,#3a1680 0%,transparent 60%),var(--bg);text-align:center;padding-top:clamp(36px,8vw,80px)}
+.hero svg{width:min(62vw,280px);height:auto;display:block;margin:0 auto 22px;filter:drop-shadow(0 18px 30px rgba(140,80,255,.45))}
+.banner{position:relative;width:min(100vw,600px);margin:calc(-1*clamp(36px,8vw,80px)) 0 8px 50%;transform:translateX(-50%);aspect-ratio:1/1;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.banner img{position:absolute;display:block;height:auto;opacity:0;pointer-events:none;user-select:none}
+.banner .bg{inset:0;width:100%;height:100%}
+.banner .p{transform:translateY(3%);filter:blur(6px) brightness(.4)}
+.banner .ttl{transform:scale(1.08);filter:drop-shadow(0 0 0 rgba(190,150,255,0))}
+.banner.go .bg{animation:bnBg 1.2s ease-out forwards}
+.banner.go .p{animation:bnP 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.banner.go .ttl{animation:bnT 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes bnBg{to{opacity:1}}
+@keyframes bnP{to{opacity:1;transform:none;filter:none}}
+@keyframes bnT{60%{filter:drop-shadow(0 0 18px rgba(190,150,255,.9))}to{opacity:1;transform:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}}
+@media(min-width:620px){.banner{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,#000 80%,transparent);mask-composite:intersect}}
+@media(prefers-reduced-motion:reduce){.banner img{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .sub{color:var(--mute);font-size:15px;margin-top:10px}
+.goal{margin:26px auto 0;max-width:520px;border:1px solid var(--red);padding:16px 18px;font-size:18px}
+.flow{list-style:none;padding:0;margin:28px auto 0;max-width:620px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flow li{background:var(--bg2);padding:12px 6px;font-size:14px;font-weight:700;line-height:1.35;border-top:3px solid var(--red)}
+.flow li span{display:block;font-family:"Noto Serif TC",serif;font-size:22px;color:var(--red)}
+.alt{background:var(--bg2)}
+ul.rules{padding-left:1.2em;margin:0 0 12px}
+ul.rules li{margin-bottom:8px}
+.pts{display:inline-block;background:#6d3fd1;color:#fff;font-weight:900;padding:0 9px;border-radius:999px;font-size:14px;line-height:24px;margin-left:4px;white-space:nowrap}
+.pts.neg{background:transparent;border:1px solid var(--red);color:var(--red)}
+.card{border:1px solid var(--line);background:var(--bg);padding:20px;margin-top:16px}
+.alt .card{background:var(--bg)}
+.card h3{margin-top:0;font-family:"Noto Serif TC",serif;font-size:24px}
+.card h3 span{color:var(--red);margin-right:10px}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.gh h3{margin:0}
+.gh img{height:96px;width:auto;flex:none;border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.rank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 14px;text-align:center}
+.rank div{background:var(--bg2);padding:10px 2px;font-size:13px;color:var(--mute)}
+.rank b{display:block;font-size:clamp(14px,4.2vw,20px);white-space:nowrap;color:var(--ink);font-family:"Noto Serif TC",serif}
+.rank div:first-child{background:var(--red2)}
+.skill{border-left:3px solid var(--red);padding:8px 12px;background:rgba(168,116,255,.1);margin-top:10px}
+.skill b{color:var(--red)}.skill b .pts{margin:0 2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.two .card{margin-top:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#6d3fd1;color:#fff;font-weight:900;display:grid;place-items:center}
+.award{border-color:var(--red);background:linear-gradient(160deg,#2a1656,var(--bg)) !important}
+.tbd{text-align:center;border:1px dashed var(--red);padding:28px;color:var(--mute);font-size:18px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 18px 40px}
+
+[hidden]{display:none!important}
+.task.slim{padding:8px 12px}.task.slim .row{margin:4px 0 0}.task.slim .tx{flex:1 1 auto}
+.upbox{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.upbox .gal{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+.step{border:2px solid var(--line);border-radius:14px;padding:16px;background:#170e2b;margin-top:16px}
+.step+.arrow+.step{margin-top:0}
+.step[data-st=todo],.step[data-st=done]{opacity:.45;filter:grayscale(.85)}
+.step[data-st=on]{border-color:#a874ff;box-shadow:0 0 0 3px rgba(168,116,255,.25),0 0 26px rgba(168,116,255,.35)}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sh h3{margin:0;flex:1;font-family:"Noto Serif TC",serif;font-size:24px}
+.sh .no{width:34px;height:34px;border-radius:50%;background:#6d3fd1;color:#fff;font-weight:900;display:grid;place-items:center;flex:none}
+.sh .st{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);flex:none}
+.step[data-st=on] .st{background:#a874ff;border-color:#a874ff;color:#140b26}
+.arrow{width:0;height:0;margin:10px auto;border-left:16px solid transparent;border-right:16px solid transparent;border-top:20px solid #6d3fd1}
+.ops{background:#241640;border-top:3px solid #6d3fd1}
+.ops .task,.ops .card,.ops .gal figure{background:#170e2b}
+h3.sub{font-family:"Noto Serif TC",serif;font-size:clamp(24px,6vw,30px);margin-top:40px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.slip{background:#efe9f8;color:#1b1430;padding:14px 10px 12px;font-size:14px;line-height:1.45;box-shadow:0 4px 10px rgba(0,0,0,.4);position:relative;min-height:110px}
+.slip:nth-child(odd){transform:rotate(-1deg)}.slip:nth-child(even){transform:rotate(.8deg)}
+.slip.now{border-top:6px solid #e0445a}.slip.acc{border-top:6px solid #3b82f6}
+.slip.now .k{color:#c62f45}.slip.acc .k{color:#2563eb}
+.tag.now{border-color:#e0445a;color:#ff6b80}.tag.acc{border-color:#3b82f6;color:#7fb0ff}
+.slip .k{display:block;font-size:12px;font-weight:700;color:#6d3fd1;margin-bottom:4px}
+@media(max-width:380px){.slip{font-size:13px;padding:10px 6px}}
+
+.btn,button{font:700 16px/1.2 "Noto Sans TC",sans-serif;background:#6d3fd1;color:#fff;border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button.small{padding:6px 12px;min-height:36px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn{display:inline-block;text-decoration:none;margin-top:6px}
+a.btn[href^="#"]{padding-right:36px;border-radius:10px 0 0 10px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%);transition:transform .15s}
+a.btn[href^="#"]:hover,a.btn[href^="#"]:focus-visible{background:#8655f0;transform:translateX(4px);outline:none}
+@media(prefers-reduced-motion:reduce){a.btn[href^="#"]{transition:none}}
+input,select,textarea{font:16px "Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+textarea{min-height:72px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row>*{flex:1 1 140px}
+.row>button{flex:0 0 auto}
+.note{color:var(--mute);font-size:14px}
+.tg>summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;color:var(--red)}
+.tg[open]>summary{margin-bottom:6px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 6px}
+.exc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.exc h4{margin:0 0 4px;font-size:16px}
+.exc .who{font-size:13px;color:var(--mute);margin:0 0 6px}
+.ln{display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+.ln.r{flex-direction:row-reverse}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 "Noto Sans TC",sans-serif;color:#fff}
+.av.q{background:#0f9b8e}.av.j{background:#6d3fd1}
+.bb{background:#241b3a;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.45}
+.ln.r .bb{background:#3b2a63}
+.res{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-weight:700;font-size:15px}
+.status{border:1px dashed var(--red);padding:12px 14px;color:var(--mute);margin:12px 0}
+.task{border:1px solid var(--line);padding:12px;margin-top:10px;background:var(--bg)}
+.task.done{border-color:#6d3fd1;background:rgba(109,63,209,.18)}
+.task.void{opacity:.5}
+.task.void .tx{text-decoration:line-through}
+.tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
+.tag.x{border-color:var(--red);color:var(--red)}
+.tag.judge{color:var(--mute)}.tag.judge.ok{border-color:#4ade80;color:#86efac}.tag.judge.ng{border-color:#9ca3af;color:#d1d5db;text-decoration:line-through}
+.host{border:2px solid #6d3fd1;padding:16px;margin-top:28px}
+.host>h3{margin-top:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.gal figure{margin:0;background:var(--bg);border:1px solid var(--line)}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.gal figcaption{font-size:13px;padding:6px 8px;color:var(--mute)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.tw{overflow-x:auto}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:24px 0;text-align:center}
+.podium .p{background:var(--bg2);border-top:4px solid #6d3fd1;padding:12px 4px}
+.podium .p1{min-height:200px;background:linear-gradient(180deg,#3b1f72,var(--bg2))}
+.podium .p2{min-height:150px}.podium .p3{min-height:115px}
+.podium .nm{font-weight:900;font-size:clamp(15px,4.5vw,22px);overflow-wrap:anywhere}
+.podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
+</style>
+</head>
+<body>
+<nav><div class="scroll">
+<a href="#top">主頁面</a><a href="#pice">皮斯</a><a href="#mission">秘密任務</a><a href="#scout">Scout</a><a href="#dani">達尼的次人格</a><a href="#flip7">Flip 7</a><a href="#predict">預言與結算</a><a href="#award">頒獎</a>
+</div></nav>
+<div data-view="home">
+<header class="band hero" id="top"><div class="in">
+<div class="banner" id="banner" role="img" aria-label="魔鬼的計謀 跨年夜：Jack、Ariel、Kevin、Tina、Ching 五位玩家">
+<img class="bg" src="img/bg.webp" alt="" width="1200" height="1200">
+<img class="p" src="img/tina.webp" alt="" style="left:11.33%;top:14.65%;width:56.0%;animation-delay:0.5s">
+<img class="p" src="img/jack.webp" alt="" style="left:35.22%;top:11.26%;width:52.0%;animation-delay:1.2s">
+<img class="p" src="img/ariel.webp" alt="" style="left:32.49%;top:33.92%;width:34.67%;animation-delay:1.9s">
+<img class="p" src="img/ching.webp" alt="" style="left:10.22%;top:42.06%;width:40.0%;animation-delay:2.6s">
+<img class="p" src="img/kevin.webp" alt="" style="left:45.9%;top:38.8%;width:43.33%;animation-delay:3.3s">
+<img class="ttl" src="img/title.webp" alt="" style="left:10.35%;top:51.37%;width:79%;animation-delay:4.3s">
+</div>
+<h1 class="sr">跨年夜 魔鬼的計謀</h1>
+<p class="sub">5 位玩家・沒有淘汰，努力爭取<span class="pts">皮斯</span>吧！</p>
+<ol class="flow">
+<li><span>1</span>秘密任務</li>
+<li><span>2</span>三個主遊戲</li>
+<li><span>3</span>皮斯預言</li>
+<li><span>4</span>結算與獎懲</li>
+</ol>
+</div></header>
+
+<section class="band" id="pice"><div class="in">
+<h2>皮斯爭奪戰</h2>
+<ul class="rules">
+<li>開局每人拿 <span class="pts">1 皮斯</span></li>
+<li><span class="pts">皮斯</span>放在<b>自己的布袋</b>裡藏好，不用告訴別人有幾枚。</li>
+<li>每個主遊戲都有一招<b>花 <span class="pts">1 皮斯</span></b>的特殊效果，不限次數，有<span class="pts">皮斯</span>就能用。花掉的<span class="pts">皮斯</span>繳回公庫。</li>
+<li><span class="pts">皮斯</span>不會變負數，扣到 0 為止。</li>
+<li><span class="pts">皮斯</span>可以交易或送人，玩家自行決定。</li>
+</ul>
+</div></section>
+
+
+<section class="band alt" id="sec-mission"><div class="in">
+<h2>秘密任務</h2>
+<p>完成個人秘密任務來賺取<span class="pts">皮斯</span></p>
+<a class="btn" href="#mission">前往秘密任務</a>
+</div></section>
+<section class="band"><div class="in">
+<h2>主遊戲 - 三個桌遊挑戰賽</h2>
+<p>照各自原本的規則玩，這裡只列<span class="pts">皮斯</span>獎勵和特殊效果。</p>
+
+<div class="card" id="scout"><div class="gh"><h3><span>1</span>Scout</h3><img src="img/game-scout.webp" alt="Scout 盒子" width="260" height="435"></div>
+<div class="rank"><div><b>第一名</b>4 枚</div><div><b>第二名</b>2 枚</div><div><b>第三名</b>2 枚</div><div><b>第四名</b>1 枚</div><div><b>第五名</b>0 枚</div></div>
+<div class="skill"><b>花 <span class="pts">1 皮斯</span></b>：在一輪中途，把自己的手牌全部翻面。</div>
+<p style="margin-top:12px;color:var(--mute);font-size:15px">平手：最後一輪得分高的人勝，還是平手就猜拳。</p>
+</div>
+
+<div class="card" id="dani"><div class="gh"><h3><span>2</span>達尼的次人格</h3><img src="img/game-dany.webp" alt="達尼的次人格盒子" width="260" height="227"></div>
+<p>共進行三局，每局結束都依結果發<span class="pts">皮斯</span>。達尼依照遊戲規則抽出。</p>
+<ul class="rules">
+<li><b>次人格陣營獲勝</b>：次人格每人 <span class="pts">1 皮斯</span></li>
+<li><b>達尼獲勝</b>：達尼 <span class="pts">4 皮斯</span></li>
+</ul>
+<div class="skill"><b>奪權・花 <span class="pts">1 皮斯</span></b>：推翻決定者的答案，改由你來回答。每次投票只能奪權一次。</div>
+</div>
+
+<div class="card" id="flip7"><div class="gh"><h3><span>3</span>Flip 7</h3><img src="img/game-flip7.webp" alt="Flip 7 盒子" width="260" height="379"></div>
+<ul class="rules">
+<li>總分到 150、200、250 分，各得 <span class="pts">1 皮斯</span></li>
+<li>第一名再加 <span class="pts">2 皮斯</span></li>
+</ul>
+<div class="skill"><b>花 <span class="pts">1 皮斯</span></b>：使用一次 Flip 3 卡的效果。</div>
+<p style="margin-top:12px;color:var(--mute);font-size:15px">平手：最後一局得分高的人勝，還是平手就猜拳。</p>
+</div>
+</div></section>
+
+
+<section class="band alt" id="sec-end"><div class="in">
+<h2><small>最後的審判</small>預言與結算</h2>
+<p>成功預言其他玩家的<span class="pts">皮斯</span>數量將獲得獎勵</p>
+<a class="btn" href="#predict">前往預言與結算</a>
+</div></section>
+<section class="band" id="sec-award"><div class="in">
+<h2><small>跨年之前</small>頒獎與懲罰</h2>
+<div class="two">
+<div class="card award"><h3>第一名獎勵</h3><p>九族文化村門票免費，由其他人分擔。</p></div>
+<div class="card"><h3>懲罰</h3><p><b class="pen-who">最後一名</b>去九族文化村時要穿醜衣服，衣服由其他人決定。</p></div>
+</div>
+<p class="note">第一名同分就猜拳決定；最後一名同分一起受罰。</p>
+<a class="btn" href="#award">看頒獎台</a>
+</div></section>
+<section class="band"><div class="in"><div class="host" id="h-roster-box" hidden></div><div class="host" id="h-factory-box" hidden></div><p class="note" id="host-login" style="margin-top:28px;text-align:center"></p></div></section>
+</div>
+<div data-view="mission" hidden>
+<section class="band alt"><div class="in">
+<p><a href="#sec-mission" class="note">← 回規則書</a></p>
+<h2>秘密任務</h2>
+<p style="font:700 16px/1.5 'Noto Sans TC',sans-serif;color:var(--red)">偷偷完成自己的任務，同時揭穿別人的任務。</p>
+<ol class="steps">
+<li>任務池中有 10 個公開的範例任務，請玩家閱讀。範例任務也在任務池裡，可能被抽到。</li>
+<li>每位玩家發揮創意，寫任務加入任務池中。</li>
+<li>所有玩家寫完後，每位玩家抽取 2 張。</li>
+<li>完成任務就能拿 <span class="pts">1 皮斯</span>，基本的 2 張沒完成也不扣<span class="pts">皮斯</span>。</li>
+</ol>
+<div class="two">
+<div class="card" style="border-top:4px solid #e0445a"><h3 style="color:#ff6b80">立即任務</h3><p>完成後馬上向大家宣告，領 <span class="pts">1 皮斯</span></p><p class="red">例：讓小青跟我擊掌</p></div>
+<div class="card" style="border-top:4px solid #3b82f6"><h3 style="color:#7fb0ff">累積任務</h3><p>最終結算時一起算，完成得 <span class="pts">1 皮斯</span></p><p class="red">例：拍到 5 張腳掌照片</p></div>
+</div>
+<h3>範例任務</h3>
+<div class="slips" id="m-ex"><p class="note">讀取中…</p></div>
+<h3 class="sub">質疑</h3>
+<p>隨時可以猜某位玩家正在執行的任務，次數不限。說對大意就算，雙方自行判定。</p>
+<ul class="rules">
+<li><b>猜中</b>：質疑者得到 <span class="pts">1 皮斯</span>，該任務作廢。</li>
+<li><b>猜錯</b>：被質疑者得到 <span class="pts">1 皮斯</span></li>
+</ul>
+<div class="ex">
+<div class="exc"><h4 style="color:#5fe0b0">✓ 質疑成功</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
+<div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你擊掌？</span></div>
+<div class="ln r"><span class="av j">峻</span><span class="bb">……被你猜中了。</span></div>
+<p class="res">小青得到 <span class="pts">1 皮斯</span>，峻賢這張任務作廢。</p></div>
+<div class="exc"><h4 style="color:#ff8a9a">✗ 質疑失敗</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
+<div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你比讚？</span></div>
+<div class="ln r"><span class="av j">峻</span><span class="bb">不是喔！</span></div>
+<p class="res">峻賢得到 <span class="pts">1 皮斯</span>，任務繼續有效。</p></div>
+</div>
+<h3 class="sub">加抽任務</h3>
+<ul class="rules">
+<li>玩家隨時可以從系統中加抽任務，增加完成任務的獎勵。</li>
+<li>結算時，從第 3 張起，未完成的任務扣 <span class="pts neg">1 皮斯</span></li>
+</ul>
+<h3 class="sub">任務王 👑</h3>
+<ul class="rules">
+<li>完成最多任務的玩家得到 <span class="pts">3 皮斯</span></li>
+<li>最多任務的玩家如果超過一個，就都不拿取<span class="pts">皮斯</span>。</li>
+</ul>
+</div></section>
+<section class="band ops"><div class="in">
+<h2><small>開始操作</small>我的秘密任務</h2>
+<div class="status gate">連線中…</div>
+<div class="card joinbox" hidden></div>
+<div class="step" id="step-w" data-st="todo"><div class="sh"><span class="no">1</span><h3>寫任務</h3><span class="st">未開始</span></div>
+<p>寫好的任務只有你自己看得到。</p>
+<div id="m-write"></div></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="step" id="step-d" data-st="todo"><div class="sh"><span class="no">2</span><h3>抽任務</h3><span class="st">未開始</span></div>
+<div id="m-draw"></div></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="step" id="step-h" data-st="todo"><div class="sh"><span class="no">3</span><h3>我的任務</h3><span class="st">未開始</span></div>
+<p class="note">只有你自己看得到。完成或被猜中時，記得點一下更新。</p>
+<div id="m-hand"></div></div>
+<input type="file" id="ph-file" accept="image/*" multiple hidden aria-label="選擇照片">
+<div class="host" id="m-host" hidden></div>
+
+</div></section>
+</div>
+<div data-view="predict" hidden>
+<section class="band alt"><div class="in">
+<p><a href="#sec-end" class="note">← 回規則書</a></p>
+<h2>預言與結算</h2>
+<ol class="steps">
+<li><b>預言</b>：每位玩家預言其他玩家的總<span class="pts">皮斯</span>數，包含布袋<span class="pts">皮斯</span>和<span style="color:#7fb0ff;font-weight:700">累積秘密任務</span>的完成獎勵。</li>
+<li><b>打開布袋</b>：每人公開自己的<span class="pts">皮斯</span>數。</li>
+<li><b>結算秘密任務</b>：累積任務、加抽扣分、任務王。</li>
+<li><b>預言獎勵</b>：每猜中一人得 <span class="pts">1 皮斯</span>。</li>
+</ol>
+</div></section>
+<section class="band ops"><div class="in">
+<h2><small>開始操作</small>我的預言</h2>
+<div class="status gate">連線中…</div>
+<div class="card joinbox" hidden></div>
+<div class="step" id="step-p" data-st="todo"><div class="sh"><span class="no">1</span><h3>寫下預言</h3><span class="st">未開始</span></div>
+<div id="p-form"></div></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="step" id="step-s" data-st="todo"><div class="sh"><span class="no">2</span><h3>布袋中的皮斯結算</h3><span class="st">未開始</span></div>
+<p>預言截止後，主持人打開每個人的布袋，輸入皮斯數。</p></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="step" id="step-a" data-st="todo"><div class="sh"><span class="no">3</span><h3>秘密任務結算 - 累積任務</h3><span class="st">未開始</span></div>
+<p>布袋結算後，主持人公開每個人完成的累積任務和照片。大家討論後，由主持人判定「任務完成」或「任務失敗」（照片不標準可能算失敗）。完成獎勵不發進布袋。系統會把布袋皮斯加上累積任務獎勵，並自動算好加抽扣分和任務王（主持人可手動調整），再判定誰猜中。</p>
+<div id="p-acc"></div></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="step" id="step-r" data-st="todo"><div class="sh"><span class="no">4</span><h3>結算結果</h3><span class="st">未開始</span></div>
+<div id="p-res"></div>
+<p><a class="btn" href="#award">看頒獎台</a></p></div>
+<div class="host" id="p-host" hidden></div>
+</div></section>
+</div>
+<div data-view="award" hidden>
+<section class="band"><div class="in">
+<p><a href="#sec-award" class="note">← 回規則書</a></p>
+<h2><small>跨年之前</small>頒獎台</h2>
+<div id="a-body"><div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div></div>
+<div class="two">
+<div class="card award"><h3>第一名獎勵</h3><p>九族文化村門票免費，由其他人分擔。</p></div>
+<div class="card"><h3>懲罰</h3><p><b class="pen-who">最後一名</b>去九族文化村時要穿醜衣服，衣服由其他人決定。</p></div>
+</div>
+<p class="note">第一名同分就猜拳決定；最後一名同分一起受罰。</p>
+</div></section>
+</div>
+<footer>跨年夜 魔鬼的計謀・玩家規則書</footer>
+<script src="config.js"></script>
+<script src="fb.js" defer></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VIEWS = ['mission', 'predict', 'award'];
+const TYPE = {now: '立即任務', acc: '累積任務'};
+
+function route() {
+  const h = location.hash.slice(1);
+  const v = VIEWS.includes(h) ? h : 'home';
+  $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
+  if (v !== 'home') window.scrollTo(0, 0);
+  else if (h) { const t = document.getElementById(h); if (t) t.scrollIntoView(); }
+}
+addEventListener('hashchange', route);
+route();
+
+const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false,
+  hand: [], cfg: {}, results: null, myPred: null, allPreds: {}, myPh: [], reveal: null, revealPh: {}, busy: false,
+  extraArm: false, preview: null, sums: {}, sumUnsub: {}};
+
+S.d = {};
+document.addEventListener('toggle', e => { if (e.target.id === 'h-pool') S.poolOpen = e.target.open; }, true);
+function setHTML(el, html) {
+  if (el._h === html) return;
+  const f = document.activeElement, fk = f && el.contains(f) && f.dataset.k;
+  let sel = null; try { sel = fk && f.selectionStart != null ? [f.selectionStart, f.selectionEnd] : null; } catch (e) {}
+  el.innerHTML = html; el._h = html;
+  el.querySelectorAll('[data-k]').forEach(i => { const k = i.dataset.k; if (k in S.d) i.value = S.d[k]; else if (i.dataset.def !== undefined) i.value = i.dataset.def; });
+  if (fk) { const n = el.querySelector(`[data-k="${CSS.escape(fk)}"]`); if (n) { n.focus(); if (sel) try { n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'ph-file' || !S.upTask) return;
+  const files = [...e.target.files]; const task = S.upTask; S.upTask = null;
+  if (!files.length) return;
+  const t = S.hand.find(h => h.id === task);
+  S.uploading = task; renderHand();
+  act(async () => {
+    for (const f of files) {
+      const img = await resizePhoto(f);
+      if (!img) { alertBox('有一張照片太大，已略過。'); continue; }
+      await S.db.collection('accph/' + S.me + '/items').add({task, img, round: Number((t && t.round) || 0), at: Date.now()});
+    }
+  }).finally(() => { S.uploading = false; renderHand(); });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
+const gate = msg => $$('.gate').forEach(e => { e.textContent = msg; e.hidden = !msg; });
+const nameOf = id => (S.roster[id] && S.roster[id].name) || (S.players[id] && S.players[id].name) || '未命名玩家';
+const joined = () => !!S.players[S.me] && Number(S.players[S.me].epoch || 0) === epoch();
+const round = () => Number(S.cfg.round || 0);
+const epoch = () => Number(S.cfg.epoch || 0);
+const DEFAULT_EX = [
+  ['now', '讓小青跟我擊掌'], ['now', '讓一位玩家幫我倒一杯飲料'], ['now', '讓一位玩家說出「新年快樂」四個字'],
+  ['now', '讓一位玩家跟我比讚合照'], ['now', '讓一位玩家把外套借我穿'],
+  ['acc', '拍到 5 張腳掌照片'], ['acc', '拍到 3 位不同玩家比讚的照片'], ['acc', '拍到 5 張大家在吃東西的照片'],
+  ['acc', '拍到每位玩家打哈欠的照片'], ['acc', '拍到 3 張有人在滑手機的照片']];
+function syncPreds() {
+  const fresh = d => d && Number(d.epoch || 0) === epoch();
+  S.myPred = fresh(S.myPredRaw) ? S.myPredRaw : null;
+  S.allPreds = {};
+  for (const [k, v] of Object.entries(S.allPredsRaw || {})) if (fresh(v)) S.allPreds[k] = v;
+  if (S.cfgReady && S.seenEpoch !== undefined && S.seenEpoch !== epoch()) { S.d = {}; S.preview = null; S.previewBags = null; }
+  if (S.cfgReady) S.seenEpoch = epoch();
+  const mine = S.me && S.players[S.me];
+  if (S.cfgReady && mine && Number(mine.epoch || 0) !== epoch() && !S.plCleaning) {
+    S.plCleaning = true;
+    S.db.doc('players/' + S.me).delete().catch(e => console.error(e)).finally(() => { S.plCleaning = false; });
+  }
+  if (S.cfgReady && S.me && S.myPredRaw && !fresh(S.myPredRaw) && !S.predCleaning) {
+    S.predCleaning = true;
+    S.db.doc('predictions/' + S.me).delete().catch(e => console.error(e)).finally(() => { S.predCleaning = false; });
+  }
+}
+async function syncSum() {
+  if (!S.me || !S.handReady || !S.cfgReady || S.cfg.resetting || !joined()) return;
+  const cards = S.hand.filter(t => Number(t.round || 0) === round()).map(t => ({id: t.id, type: t.type, n: t.n || 0, status: t.status || 'active'}));
+  const key = JSON.stringify([round(), epoch(), cards]);
+  if (key === S.sumKey) return;
+  S.sumKey = key;
+  try { await S.db.doc('acct/' + S.me + '/sum/s').set({round: round(), epoch: epoch(), cards, at: Date.now()}); }
+  catch (e) { console.error(e); S.sumKey = null; }
+}
+function watchSums() {
+  if (!S.owner) return;
+  for (const uid of Object.keys(S.players)) {
+    if (S.sumUnsub[uid]) continue;
+    S.sumUnsub[uid] = S.db.doc('acct/' + uid + '/sum/s').onSnapshot(s => {
+      S.sums[uid] = s.exists ? s.data() : null;
+      if (S.preview && S.previewBags) S.preview = compute(S.previewBags);
+      renderPHost();
+    }, e => console.error(e));
+  }
+}
+const PWCH = 'abcdefghjkmnpqrstuvwxyz23456789';
+const genPw = () => Array.from(crypto.getRandomValues(new Uint32Array(6)), n => PWCH[n % PWCH.length]).join('');
+function renderHostLogin() {
+  const el = $('#host-login'); if (!el) return;
+  if (!S.uid) { el.innerHTML = ''; return; }
+  if (S.owner) setHTML(el, '<button class="small ghost" id="host-out">主持人登出</button>');
+  else if (S.hostTaken === false || !S.isGoogle) setHTML(el, '<button class="small ghost" id="host-in">主持人登入（Google）</button>');
+  else setHTML(el, '這個 Google 帳號不是主持人。<button class="small ghost" id="host-out">登出</button>');
+}
+function renderRoster() {
+  renderHostLogin();
+  const el = $('#h-roster-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
+  const ids = Object.keys(S.roster).sort((a, b) => (S.roster[a].at || 0) - (S.roster[b].at || 0));
+  const cnt = {}; Object.values(S.binds).forEach(b => { if (b.pw === (S.secrets[b.pid] || {}).pw) cnt[b.pid] = (cnt[b.pid] || 0) + 1; });
+  const myb = S.me ? `你這支手機目前是 <b>${esc(nameOf(S.me))}</b>。` : '你這支手機還沒選玩家，記得在下面名單加入自己，再到秘密任務頁選自己的名字。';
+  setHTML(el, `<h3>玩家名單與密碼</h3>
+  <p class="note">只有你看得到這塊。把密碼私下傳給每位玩家，他們第一次打開時選名字、輸入密碼就會綁定手機。改密碼或按「解除綁定」，那位玩家所有手機都要重新輸入密碼。${myb}</p>
+  <div class="tw"><table><tr><th>玩家</th><th>密碼</th><th>已綁手機</th><th></th></tr>${ids.map(id => `<tr><td>${esc(S.roster[id].name)}</td><td><code>${esc((S.secrets[id] || {}).pw || '')}</code></td><td>${cnt[id] || 0}</td><td><button class="small ghost" data-r-pw="${esc(id)}">換密碼</button> <button class="small ghost" data-r-unbind="${esc(id)}">解除綁定</button> <button class="small ghost" data-r-del="${esc(id)}">${S.rDelArm === id ? '確定刪除？' : '刪除'}</button></td></tr>`).join('')}</table></div>
+  <div class="row"><input id="r-name" data-k="rname" value="${esc(S.d.rname || '')}" maxlength="12" placeholder="玩家名字" aria-label="玩家名字"><button id="r-add">新增玩家</button></div>`);
+}
+function renderFHost() {
+  const el = $('#h-factory-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
+  setHTML(el, `<h3>主持人區</h3>
+  <p class="note">只有你看得到這塊。清除後會回到原廠設定：玩家寫的任務、抽到的任務、上傳的照片、預言、結算結果和加入的玩家名單全部刪除，範例任務恢復成原本的 10 張，所有開關關閉。</p>
+  <div class="row"><button class="ghost" id="h-factory" ${S.factoryBusy ? 'disabled' : ''}>${S.factoryBusy ? '清除中…' : S.factoryArm ? '確定清除所有資料？無法復原' : '清除所有資料'}</button>${S.factoryArm && !S.factoryBusy ? '<button class="ghost" id="h-factory-no">取消</button>' : ''}</div>`);
+}
+
+const curHand = () => S.hand.filter(t => Number(t.round || 0) === round());
+async function cleanStale() {
+  if (!S.cfgReady || !S.handReady || S.cleaning || S.cfgPending) return;
+  const stale = S.hand.filter(t => Number(t.round || 0) !== round());
+  if (!stale.length) return;
+  S.cleaning = true;
+  try { for (const t of stale) await S.db.doc('data/users/' + S.me + '/' + t.id).delete(); }
+  catch (e) { console.error(e); } finally { S.cleaning = false; }
+}
+const playerIds = () => Object.keys(S.players).filter(id => Number(S.players[id].epoch || 0) === epoch()).sort((a, b) => (S.players[a].at || 0) - (S.players[b].at || 0));
+
+function fail(e) {
+  const m = e && e.code === 'permission-denied' ? '沒有權限。可能是密碼被主持人更換了，請重新整理後再輸入一次密碼。' : '儲存失敗，請稍後再試。';
+  alertBox(m);
+}
+function alertBox(m) { gate(m); }
+
+/* ---------- render ---------- */
+function renderAll() {
+  renderJoin(); renderWrite(); renderDraw(); renderHand(); renderMHost(); renderAcc();
+  renderPredForm(); renderResults(); renderPHost(); renderAward(); renderFHost(); renderRoster();
+}
+
+function renderJoin() {
+  const boxes = $$('.joinbox');
+  if (S.me) {
+    boxes.forEach(b => b.hidden = true);
+    if (S.cfgReady && S.playersReady && !joined() && !S.joining) {
+      S.joining = true;
+      S.db.doc('players/' + S.me).set({name: nameOf(S.me), epoch: epoch(), at: Date.now()})
+        .catch(e => console.error(e)).finally(() => { S.joining = false; });
+    }
+    return;
+  }
+  if (!S.uid) { boxes.forEach(b => b.hidden = true); return; }
+  const ids = Object.keys(S.roster).sort((a, b) => (S.roster[a].at || 0) - (S.roster[b].at || 0));
+  let h = '<h3>我是誰？</h3>';
+  if (!ids.length) h += '<p class="note">主持人還沒建立玩家名單。</p>';
+  else {
+    h += '<p>點你的名字，輸入主持人給你的密碼。這支手機之後打開就會自動登入。</p><div class="row">' +
+      ids.map(id => `<button class="small${S.who === id ? '' : ' ghost'}" data-who="${esc(id)}">${esc(S.roster[id].name)}</button>`).join('') + '</div>';
+    if (S.who && S.roster[S.who]) h += `<div class="row"><input class="who-pw" data-k="whopw" value="${esc(S.d.whopw || '')}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="${esc(S.roster[S.who].name)} 的密碼" aria-label="密碼"><button class="who-bind" ${S.binding ? 'disabled' : ''}>${S.binding ? '確認中…' : '進入'}</button></div>`;
+  }
+  if (S.whoMsg) h += `<p class="red">${esc(S.whoMsg)}</p>`;
+  h += '<p class="note">提示：請用 Safari 打開，再按「分享 → 加入主畫面」，之後從主畫面圖示進入。從 LINE 裡直接打開會被當成另一支手機。</p>';
+  boxes.forEach(b => { b.hidden = false; setHTML(b, h); });
+}
+
+function renderWrite() {
+  const el = $('#m-write'); if (!S.me) { el.innerHTML = ''; return; }
+  const mine = S.pool.filter(p => !p.ex && p.author === S.me);
+  const list = mine.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span><span class="tx">${esc(p.text)}</span>
+    ${S.cfg.writeOpen && !p.taken ? `<div class="row"><button class="small ghost" data-del-w="${esc(p.id)}">刪除</button></div>` : ''}</div>`).join('');
+  let form = '';
+  if (!joined()) form = '<p class="note">先加入遊戲才能寫任務。</p>';
+  else if (!S.cfg.writeOpen) form = '<p class="note">主持人還沒開放寫任務，或已經截止。</p>';
+  else if (mine.length >= 20) form = '<p class="note">你已經寫滿 20 張了。</p>';
+  else form = `<div class="row"><select id="w-type" data-k="wtype" aria-label="任務類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select></div>
+    <textarea id="w-text" data-k="wtext" maxlength="120" placeholder="例：讓小青跟我擊掌" aria-label="任務內容"></textarea>
+    <div class="row"><button id="w-add">放進任務池（第 ${mine.length + 1} 張）</button></div>`;
+  setHTML(el, list + form);
+  const ex = S.pool.filter(p => p.ex).sort((a, b) => (a.at || 0) - (b.at || 0));
+  setHTML($('#m-ex'), ex.length ? ex.map(p => `<div class="slip ${p.type === 'acc' ? 'acc' : 'now'}"><span class="k">${TYPE[p.type] || ''}</span>${esc(p.text)}</div>`).join('') : '<p class="note">還沒有範例任務。</p>');
+}
+
+function renderSteps() {
+  const written = S.pool.some(p => !p.ex), drawn = S.pool.some(p => p.taken);
+  const st = {
+    w: S.cfg.writeOpen ? 'on' : (written || S.cfg.drawOpen || drawn) ? 'done' : 'todo',
+    d: S.cfg.drawOpen && !S.cfg.resetting ? 'on' : (drawn && !S.cfg.drawOpen) ? 'done' : 'todo',
+    h: curHand().length ? 'on' : 'todo'};
+  const L = {on: '進行中', done: '已結束', todo: '未開始'};
+  for (const [k, v] of Object.entries(st)) {
+    const e = document.getElementById('step-' + k); if (!e) continue;
+    e.dataset.st = v; const t = e.querySelector('.st'); if (t) t.textContent = L[v];
+  }
+}
+
+function renderDraw() {
+  renderSteps();
+  const el = $('#m-draw'); if (!S.me) { el.innerHTML = ''; return; }
+  const left = S.pool.filter(p => !p.taken).length;
+  const n = curHand().length;
+  let h = `<p class="note">任務池還剩 ${left} 張。</p>`;
+  if (!joined()) h += '<p class="note">先加入遊戲才能抽任務。</p>';
+  else if (!S.cfg.drawOpen) h += '<p class="note">主持人還沒開放抽任務。</p>';
+  else if (S.cfg.resetting) h += '<p class="note">主持人正在重置任務，請稍等。</p>';
+  else if (!S.poolReady) h += '<p class="note">讀取任務池中…</p>';
+  else if (!left) h += '<p class="note">任務池已經抽完了。</p>';
+  else if (n < 2) h += `<button id="d-draw">抽第 ${n + 1} 張任務</button>`;
+  else h += `<p>想要更多皮斯？可以加抽。第 3 張起沒完成的任務，結算時每張扣 <span class="pts neg">1 皮斯</span></p>
+    <button id="d-extra">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '我要加抽'}</button>${S.extraArm ? ' <button class="ghost" id="d-cancel">取消</button>' : ''}`;
+  el.innerHTML = h;
+  if (S.busy) $$('#d-draw,#d-extra').forEach(b => { b.disabled = true; b.textContent = '抽卡中…'; });
+}
+
+function photoSrc(v) { return typeof v === 'string' && v.startsWith('data:image/') ? v : ''; }
+
+function renderHand() {
+  const el = $('#m-hand'); if (!S.me) { setHTML(el, ''); return; }
+  const cur = curHand();
+  if (!cur.length) { setHTML(el, '<p class="note">你還沒有任務。</p>'); return; }
+  const hs = [...cur].sort((a, b) => a.n - b.n);
+  const done = hs.filter(t => t.status === 'done').length;
+  const minus = hs.filter(t => t.n >= 3 && t.status === 'active').length;
+  const up = t => {
+    const ph = S.myPh.filter(p => p.task === t.id);
+    return `<div class="upbox"><p class="note">上傳完成這個任務的照片，可以一次選多張。主持人公開前，其他人看不到。</p>
+    <div class="gal">${ph.map(p => `<figure><img alt="任務照片" src="${esc(photoSrc(p.img))}"><figcaption><button class="small ghost" data-del-ph="${esc(p.id)}">刪除</button></figcaption></figure>`).join('')}</div>
+    <div class="row"><button class="small" data-up="${esc(t.id)}" ${S.uploading ? 'disabled' : ''}>${S.uploading === t.id ? '上傳中…' : '上傳照片'}</button>${ph.length && S.uploading !== t.id ? `<button class="small" data-updone="${esc(t.id)}">上傳完成</button>` : ''}<span class="note">已上傳 ${ph.length} 張</span></div></div>`;
+  };
+  const slim = t => `<div class="task done slim"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
+    <div class="row"><span class="tx">${esc(t.text)}</span><button class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
+  setHTML(el, `<p>已完成 <b>${done}</b> 張${minus ? `，加抽未完成 ${minus} 張（結算扣 <span class="pts neg">${minus} 皮斯</span>）` : ''}</p>` +
+    hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''}">${t.n >= 3 ? '<span class="tag x">加抽</span>' : ''}<span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
+    ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中作廢</span>' : ''}
+    <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
+    <div class="row">${t.status === 'active'
+      ? `<button class="small" data-st="done" data-id="${esc(t.id)}">完成了</button><button class="small ghost" data-st="void" data-id="${esc(t.id)}">被猜中作廢</button>`
+      : `<button class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
+    ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`).join(''));
+}
+
+function renderAcc() {
+  const el = $('#p-acc'); if (!el) return;
+  if (!S.cfg.revealAcc || !S.reveal) { setHTML(el, '<p class="note">主持人公開後，大家完成的累積任務和照片會出現在這裡。</p>'); return; }
+  const ts = S.reveal.tasks || [];
+  const J = t => t.ok === true ? '<span class="tag judge ok">任務完成</span>' : t.ok === false ? '<span class="tag judge ng">任務失敗</span>' : '<span class="tag judge">待判定</span>';
+  setHTML(el, ts.length ? ts.map((t, i) => `<div class="task"><span class="tag acc">累積任務</span>${J(t)}<b>${esc(nameOf(t.uid))}</b>
+    <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
+    <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
+    ${S.owner ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">任務完成</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">任務失敗</button></div>` : ''}</div>`).join('')
+    : '<p class="note">這一輪沒有人完成累積任務。</p>');
+}
+
+function renderMHost() {
+  const el = $('#m-host'); el.hidden = !S.owner; if (!S.owner) return;
+  const ex = S.pool.filter(p => p.ex);
+  const written = S.pool.filter(p => !p.ex);
+  const byAuthor = {};
+  written.forEach(p => byAuthor[p.author] = (byAuthor[p.author] || 0) + 1);
+  setHTML(el, `<h3>主持人面板</h3>
+  <p class="note">只有你看得到這塊。玩家寫的任務內容不會顯示在這裡。</p>
+  <div class="row"><button id="h-write">${S.cfg.writeOpen ? '關閉寫任務' : '開放寫任務'}</button><button id="h-draw">${S.cfg.drawOpen ? '關閉抽任務' : '開放抽任務'}</button></div>
+  <div class="row"><button class="ghost" id="h-reset" ${S.resetting ? 'disabled' : ''}>${S.resetting ? '重置中…' : S.resetArm ? '確定重置？玩家寫的任務和抽到的任務都會刪除' : '重置任務'}</button>${S.resetArm && !S.resetting ? '<button class="ghost" id="h-reset-no">取消</button>' : ''}</div>
+  <details class="tg" id="h-pool" ${S.poolOpen ? 'open' : ''}><summary>任務池：範例 ${ex.length} 張、玩家寫的 ${written.length} 張，已被抽走 ${S.pool.filter(p => p.taken).length} 張</summary>
+  <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th></tr>${playerIds().map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td></tr>`).join('')}</table></div>
+  <h3>範例任務</h3>
+  ${ex.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}${esc(p.text)}
+    <div class="row"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('')}
+  <div class="row" style="margin-top:12px"><select id="ex-type" data-k="extype" aria-label="範例類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select><input id="ex-text" data-k="extext" maxlength="120" placeholder="新增範例任務" aria-label="新增範例任務"><button id="ex-add">新增</button></div></details>`);
+}
+
+function renderPredForm() {
+  const el = $('#p-form'); if (!S.me) { el.innerHTML = ''; return; }
+  if (!joined()) { el.innerHTML = '<p class="note">先加入遊戲才能預言。</p>'; return; }
+  const others = playerIds().filter(id => id !== S.me);
+  const g = (S.myPred && S.myPred.g) || {};
+  const open = !!S.cfg.predOpen && !(S.results && S.results.published);
+  if (!others.length) { el.innerHTML = '<p class="note">等其他玩家加入後才能預言。</p>'; return; }
+  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵」是幾枚（不算預言獎勵）。送出後還能修改，直到主持人截止。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
+  <div class="tw"><table><tr><th>玩家</th><th>我猜幾枚</th></tr>${others.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${open ? '' : 'disabled'} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"></td></tr>`).join('')}</table></div>
+  ${open ? '<div class="row"><button id="p-save">送出預言</button></div>' : ''}
+  ${S.myPred ? `<p class="note">已送出（${others.filter(id => g[id] !== undefined).length}/${others.length} 位）。</p>` : ''}`);
+}
+
+function resultTable(rows) {
+  return `<div class="tw"><table><tr><th>名次</th><th>玩家</th><th>布袋</th><th>累積任務</th><th>加抽扣分</th><th>任務王</th><th>調整</th><th>猜中</th><th>預言獎勵</th><th>總數</th></tr>${rows.map(r => `<tr><td>${esc(r.rank)}</td><td>${esc(nameOf(r.uid))}</td><td>${esc(r.bag)}</td><td>+${esc(r.acc || 0)}</td><td>${r.extra ? '−' + esc(r.extra) : '0'}</td><td>+${esc(r.king || 0)}</td><td>${(r.adj || 0) > 0 ? '+' : ''}${esc(r.adj || 0)}</td><td>${esc(r.hits)}</td><td>+${esc(r.bonus)}</td><td><b>${esc(r.total)}</b></td></tr>`).join('')}</table></div>`;
+}
+
+function renderPSteps() {
+  const pub = !!(S.results && S.results.published);
+  const bags = S.cfg.bags && Object.keys(S.cfg.bags).length;
+  const st = {
+    p: pub ? 'done' : S.cfg.predOpen ? 'on' : (S.myPred || bags || S.cfg.revealAcc) ? 'done' : 'todo',
+    s: (pub || S.cfg.revealAcc) ? 'done' : (!S.cfg.predOpen && (S.myPred || bags)) ? 'on' : 'todo',
+    a: pub ? 'done' : S.cfg.revealAcc ? 'on' : 'todo',
+    r: pub ? 'on' : 'todo'};
+  const L = {on: '進行中', done: '已結束', todo: '未開始'};
+  for (const [k, v] of Object.entries(st)) {
+    const e = document.getElementById('step-' + k); if (!e) continue;
+    e.dataset.st = v; const t = e.querySelector('.st'); if (t) t.textContent = L[v];
+  }
+}
+
+function renderResults() {
+  renderPSteps();
+  const el = $('#p-res');
+  el.innerHTML = S.results && S.results.published ? resultTable(S.results.rows || []) : '<p class="note">主持人公布後顯示。</p>';
+}
+
+function accBonus() {
+  const a = {};
+  if (S.reveal) (S.reveal.tasks || []).forEach(t => { if (t.ok === true) a[t.uid] = (a[t.uid] || 0) + 1; });
+  return a;
+}
+
+function missionStats(ids) {
+  const acc = accBonus(), st = {};
+  const okHid = (uid, hid) => ((S.reveal && S.reveal.tasks) || []).some(t => t.uid === uid && t.hid === hid && t.ok === true);
+  for (const uid of ids) {
+    const sm = S.sums[uid];
+    const cards = sm && Number(sm.round || 0) === round() && Number(sm.epoch || 0) === epoch() ? (sm.cards || []) : [];
+    const nowDone = cards.filter(c => c.type !== 'acc' && c.status === 'done').length;
+    const extraFail = cards.filter(c => c.n >= 3 && c.status !== 'void' && !(c.type === 'acc' ? okHid(uid, c.id) : c.status === 'done')).length;
+    st[uid] = {acc: acc[uid] || 0, done: nowDone + (acc[uid] || 0), extraFail, king: 0, reported: !!cards.length || !!(sm && Number(sm.round || 0) === round())};
+  }
+  const max = Math.max(0, ...ids.map(id => st[id].done));
+  const top = ids.filter(id => st[id].done === max);
+  if (max > 0 && top.length === 1) st[top[0]].king = 3;
+  return st;
+}
+
+function compute(bags, adj) {
+  adj = adj || S.previewAdj || S.cfg.adj || {};
+  const ids = playerIds().filter(id => bags[id] !== undefined && bags[id] !== '');
+  const st = missionStats(playerIds()), base = {};
+  ids.forEach(id => base[id] = Math.max(0, Number(bags[id]) + st[id].acc - st[id].extraFail + st[id].king + (Number(adj[id]) || 0)));
+  const rows = ids.map(uid => {
+    const g = (S.allPreds[uid] && S.allPreds[uid].g) || {};
+    let hits = 0;
+    for (const t of ids) if (t !== uid && g[t] !== undefined && g[t] !== '' && Number(g[t]) === base[t]) hits++;
+    return {uid, bag: Number(bags[uid]), acc: st[uid].acc, extra: st[uid].extraFail, king: st[uid].king, adj: Number(adj[uid]) || 0, base: base[uid], hits, bonus: hits, total: base[uid] + hits};
+  });
+  rows.sort((a, b) => b.total - a.total);
+  rows.forEach((r, i) => r.rank = i && r.total === rows[i - 1].total ? rows[i - 1].rank : i + 1);
+  return rows;
+}
+
+function renderPHost() {
+  const el = $('#p-host'); el.hidden = !S.owner; if (!S.owner) return;
+  const ids = playerIds();
+  const bags = S.cfg.bags || {};
+  const pub = S.results && S.results.published;
+  setHTML(el, `<h3>主持人面板：結算</h3>
+  <p class="note">只有你看得到這塊，也只有你能輸入結算資料。預言內容在公布前不會顯示。</p>
+  <div class="row"><button id="h-pred">${S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
+  <p>已送出預言：${ids.filter(id => S.allPreds[id]).map(id => esc(nameOf(id))).join('、') || '還沒有人'}</p>
+  <h3>布袋中的皮斯結算</h3>
+  <p class="note">預言截止後，打開每個人的布袋，輸入皮斯數。</p>
+  <div class="tw"><table><tr><th>玩家</th><th>布袋皮斯數</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="bag" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="b:${esc(id)}" data-def="${esc(bags[id] ?? '')}" aria-label="${esc(nameOf(id))} 的布袋皮斯數"></td></tr>`).join('')}</table></div>
+  <div class="row"><button id="h-calc">儲存布袋並計算</button></div>
+  <h3>秘密任務結算：累積任務</h3>
+  <p class="note">布袋結算後，按下公開，大家就能看到每個人完成的累積任務內容和照片。大家討論後，在「秘密任務結算 - 累積任務」區塊，每張任務按「任務完成」或「任務失敗」。完成的獎勵由系統直接加進結果，不用發進布袋，下面的結果會自動更新。</p>
+  ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>`; })() : ''}
+  <div class="row"><button id="h-reveal" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
+  <h3>加抽扣分、任務王與手動調整</h3>
+  <p class="note">系統依照大家抽到的任務自動計算：加抽（第 3 張起）沒完成每張扣 1；完成最多任務的唯一一人得任務王 3 皮斯。累積任務以你的判定為準。有需要可以在「調整」輸入正負數手動加減。</p>
+  ${(() => { const st = missionStats(ids), adj = S.cfg.adj || {};
+    return `<div class="tw"><table><tr><th>玩家</th><th>完成任務</th><th>加抽扣分</th><th>任務王</th><th>調整</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}${st[id].reported ? '' : ' <span class="tag">未回報</span>'}</td><td>${esc(st[id].done)}</td><td>${st[id].extraFail ? '−' + esc(st[id].extraFail) : '0'}</td><td>+${esc(st[id].king)}</td><td><input class="adj" type="number" inputmode="numeric" step="1" data-uid="${esc(id)}" data-k="j:${esc(id)}" data-def="${esc(adj[id] ?? '')}" aria-label="${esc(nameOf(id))} 的手動調整"></td></tr>`).join('')}</table></div>`; })()}
+  <div class="row"><button id="h-adj">儲存調整並計算</button></div>
+  <h3>結算結果</h3>
+  <div id="h-prev">${S.preview ? resultTable(S.preview) : ''}</div>
+  <div class="row">${S.preview ? '<button id="h-pub">公布結果</button>' : ''}${pub ? '<button class="ghost" id="h-unpub">取消公布</button>' : ''}</div>`);
+}
+
+function renderAward() {
+  const el = $('#a-body');
+  if (!(S.results && S.results.published)) { el.innerHTML = '<div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div>'; return; }
+  const rows = S.results.rows || [];
+  const at = k => rows.filter(r => r.rank === k);
+  const ranks = [...new Set(rows.map(r => r.rank))];
+  const spot = (i, cls) => { const k = ranks[i]; if (k === undefined) return `<div class="p ${cls}"></div>`;
+    const rs = at(k); return `<div class="p ${cls}"><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
+  const last = ranks[ranks.length - 1];
+  const pen = ranks.length > 1 ? at(last) : [];
+  el.innerHTML = `<div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>
+  <p>第一名：<b>${at(1).map(r => esc(nameOf(r.uid))).join('、')}</b>　懲罰：<b>${pen.map(r => esc(nameOf(r.uid))).join('、') || '無'}</b></p>
+  ${resultTable(rows)}`;
+}
+
+/* ---------- actions ---------- */
+async function act(fn) { try { await fn(); } catch (e) { console.error(e); fail(e); } }
+
+async function draw() {
+  if (S.busy) return;
+  S.busy = true; renderDraw();
+  try {
+    const mine = curHand();
+    let free = S.pool.filter(p => !p.taken);
+    if (mine.length === 1) {
+      const need = mine[0].type === 'acc' ? 'now' : 'acc';
+      if (free.some(p => p.type === need)) free = free.filter(p => p.type === need);
+    } else if (mine.length === 0) {
+      const now = free.filter(p => p.type !== 'acc'), acc = free.filter(p => p.type === 'acc');
+      if (now.length && acc.length) free = now.length < acc.length ? now : acc.length < now.length ? acc : (Math.random() < .5 ? now : acc);
+    }
+    const shuf = a => a.map(p => p.id).sort(() => Math.random() - .5);
+    const cands = [...shuf(free), ...shuf(S.pool.filter(p => !p.taken && !free.includes(p)))];
+    for (const id of cands) {
+      const ref = S.db.doc('pool/' + id);
+      if (S.cfg.resetting) break;
+      const r0 = round();
+      const l = await S.db.doc('pool/' + id + '/locks/r' + r0).acquire({holder: S.me, ttlMs: 15000});
+      if (!l.acquired) continue;
+      const snap = await ref.get();
+      if (!snap.exists || snap.data().taken) continue;
+      const d = snap.data();
+      if (S.cfg.resetting || round() !== r0) break;
+      await S.db.doc('data/users/' + S.me + '/' + id + '_r' + r0).set({text: d.text, type: d.type, n: curHand().length + 1, round: r0, status: 'active', at: Date.now()});
+      await ref.update({taken: true});
+      return;
+    }
+    if (!S.cfg.resetting) alertBox('任務池已經抽完了。');
+  } finally { S.busy = false; S.extraArm = false; renderDraw(); }
+}
+
+async function resizePhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    let max = 900, q = .72, out = '';
+    for (let k = 0; k < 6; k++) {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      out = c.toDataURL('image/jpeg', q);
+      if (out.length < 200000) return out;
+      max *= .8; q -= .08;
+    }
+    return out.length < 240000 ? out : null;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const id = t.id, ds = t.dataset;
+  if (ds.who !== undefined) { S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = $('.joinbox:not([hidden]) .who-pw'); if (i) i.focus(); }
+  else if (t.classList.contains('who-bind')) {
+    const pw = (t.parentElement.querySelector('.who-pw').value || '').trim().toLowerCase();
+    if (!pw || !S.who) return;
+    S.binding = true; S.whoMsg = ''; renderJoin();
+    S.db.doc('bind/' + S.uid).set({pid: S.who, pw, at: Date.now()})
+      .then(() => { delete S.d.whopw; location.reload(); })
+      .catch(e => { console.error(e); S.whoMsg = e && e.code === 'permission-denied' ? '密碼不對，請再試一次。' : '連線失敗，請稍後再試。'; })
+      .finally(() => { S.binding = false; renderJoin(); });
+  }
+  else if (id === 'host-in') act(async () => { await S.F.google(); location.reload(); });
+  else if (id === 'host-out') act(async () => { await S.F.logout(); location.reload(); });
+  else if (id === 'r-add' && S.owner) {
+    const name = ($('#r-name').value || '').trim(); if (!name) return;
+    const pid = 'p' + Date.now().toString(36);
+    act(async () => {
+      await S.db.doc('secrets/' + pid).set({pw: genPw()});
+      await S.db.doc('roster/' + pid).set({name, at: Date.now()});
+      delete S.d.rname; $('#r-name') && ($('#r-name').value = '');
+    });
+  }
+  else if (ds.rPw && S.owner) act(() => S.db.doc('secrets/' + ds.rPw).set({pw: genPw()}));
+  else if (ds.rUnbind && S.owner) act(async () => {
+    for (const [uid, b] of Object.entries(S.binds)) if (b.pid === ds.rUnbind) await S.db.doc('bind/' + uid).delete();
+  });
+  else if (ds.rDel && S.owner) {
+    if (S.rDelArm !== ds.rDel) { S.rDelArm = ds.rDel; renderRoster(); return; }
+    S.rDelArm = null;
+    act(async () => {
+      for (const [uid, b] of Object.entries(S.binds)) if (b.pid === ds.rDel) await S.db.doc('bind/' + uid).delete();
+      await S.db.doc('roster/' + ds.rDel).delete();
+      await S.db.doc('secrets/' + ds.rDel).delete();
+      try { await S.db.doc('players/' + ds.rDel).delete(); } catch (e) { console.warn(e); }
+    });
+  }
+  else if (id === 'w-add') {
+    const text = $('#w-text').value.trim(); if (!text) return;
+    const n = S.pool.filter(p => !p.ex && p.author === S.me).length; if (n >= 20) return;
+    t.disabled = true;
+    act(async () => { await S.db.collection('pool').add({text, type: $('#w-type').value, author: S.me, ex: false, taken: false, at: Date.now()}); delete S.d.wtext; $('#w-text') && ($('#w-text').value = ''); });
+  }
+  else if (ds.delW) act(() => S.db.doc('pool/' + ds.delW).delete());
+  else if (id === 'd-draw') act(draw);
+  else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
+  else if (id === 'h-reset') {
+    if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
+    S.resetting = true; renderMHost();
+    act(async () => {
+      await S.db.doc('config/game').set({...S.cfg, round: round() + 1, resetting: true});
+      await new Promise(r => setTimeout(r, 1500));
+      const pool = (await S.db.collection('pool').get()).docs.map(d => ({id: d.id, ...d.data()}));
+      for (const p of pool) {
+        if (!p.ex) await S.db.doc('pool/' + p.id).delete();
+        else if (p.taken) await S.db.doc('pool/' + p.id).update({taken: false});
+      }
+      for (const uid of playerIds()) for (const c of ['acct', 'accph']) {
+        for (const d of (await S.db.collection(c + '/' + uid + '/items').get()).docs) await S.db.doc(c + '/' + uid + '/items/' + d.id).delete();
+      }
+      for (const uid of playerIds()) { try { await S.db.doc('acct/' + uid + '/sum/s').delete(); } catch (e) { console.warn(e); } }
+      for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
+      await S.db.doc('config/reveal').delete();
+      const g0 = await S.db.doc('config/game').get();
+      await S.db.doc('config/game').set({...(g0.exists ? g0.data() : {}), revealAcc: false});
+    }).finally(async () => {
+      try { const g = await S.db.doc('config/game').get(); await S.db.doc('config/game').set({...(g.exists ? g.data() : {}), resetting: false}); } catch (e) { console.error(e); }
+    }).finally(() => { S.resetting = false; S.resetArm = false; renderMHost(); });
+  }
+  else if (id === 'h-reset-no') { S.resetArm = false; renderMHost(); }
+  else if (id === 'h-factory-no') { S.factoryArm = false; renderFHost(); }
+  else if (id === 'h-factory' && S.owner) {
+    if (S.factoryBusy) return;
+    if (!S.factoryArm) { S.factoryArm = true; renderFHost(); return; }
+    S.factoryBusy = true; renderFHost();
+    const r1 = round() + 1, e1 = epoch() + 1;
+    const uids = new Set(Object.keys(S.players));
+    act(async () => {
+      await S.db.doc('config/game').set({round: r1, epoch: e1, resetting: true});
+      await new Promise(r => setTimeout(r, 1500));
+      for (const id of Object.keys(S.roster)) uids.add(id);
+      for (const uid of uids) for (const c of ['acct', 'accph']) {
+        for (const d of (await S.db.collection(c + '/' + uid + '/items').get()).docs) await S.db.doc(c + '/' + uid + '/items/' + d.id).delete();
+      }
+      for (const uid of uids) { try { await S.db.doc('acct/' + uid + '/sum/s').delete(); } catch (e) { console.warn(e); } }
+      for (const d of (await S.db.collection('pool').get()).docs) await S.db.doc('pool/' + d.id).delete();
+      for (let i = 0; i < DEFAULT_EX.length; i++) {
+        const [type, text] = DEFAULT_EX[i];
+        await S.db.doc('pool/ex' + String(i + 1).padStart(2, '0')).set({text, type, author: 'host', ex: true, taken: false, at: i + 1});
+      }
+      for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
+      await S.db.doc('config/reveal').delete();
+      await S.db.doc('config/results').delete();
+      for (const d of (await S.db.collection('players').get()).docs) { try { await S.db.doc('players/' + d.id).delete(); } catch (e) { console.warn(e); } }
+    }).finally(async () => {
+      S.preview = null; S.previewBags = null; S.previewAdj = null; S.d = {};
+      try { await S.db.doc('config/game').set({round: r1, epoch: e1, resetting: false}); } catch (e) { console.error(e); }
+      S.factoryBusy = false; S.factoryArm = false; renderAll();
+    });
+  }
+  else if (id === 'd-cancel') { S.extraArm = false; renderDraw(); }
+  else if (ds.st) act(async () => {
+    await S.db.doc('data/users/' + S.me + '/' + ds.id).update({status: ds.st, upDone: false});
+    const t = S.hand.find(h => h.id === ds.id);
+    if (t && t.type === 'acc') await S.db.doc('acct/' + S.me + '/items/' + ds.id).set({text: t.text, status: ds.st, round: Number(t.round || 0), at: Date.now()});
+  });
+  else if (ds.up) {
+    if (S.uploading) return;
+    S.upTask = ds.up; const f = $('#ph-file'); f.value = ''; f.click();
+  }
+  else if (ds.updone) act(() => S.db.doc('data/users/' + S.me + '/' + ds.updone).update({upDone: true}));
+  else if (ds.upedit) act(() => S.db.doc('data/users/' + S.me + '/' + ds.upedit).update({upDone: false}));
+  else if (ds.judge !== undefined && S.owner) {
+    const [i, v] = ds.judge.split(':'), ts = ((S.reveal && S.reveal.tasks) || []).map(x => ({...x}));
+    if (!ts[+i]) return;
+    ts[+i].ok = v === '1';
+    act(() => S.db.doc('config/reveal').set({...S.reveal, tasks: ts}));
+  }
+  else if (ds.delPh) act(() => S.db.doc('accph/' + S.me + '/items/' + ds.delPh).delete());
+  else if (id === 'h-reveal') {
+    if (S.revealing) return;
+    S.revealing = true; renderPHost();
+    act(async () => {
+      if (S.cfg.revealAcc) { await S.db.doc('config/game').set({...S.cfg, revealAcc: false}); return; }
+      const r = round(), tasks = [];
+      for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
+      for (const uid of playerIds()) {
+        const ts = (await S.db.collection('acct/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}))
+          .filter(t => t.status === 'done' && Number(t.round || 0) === r);
+        if (!ts.length) continue;
+        const ps = (await S.db.collection('accph/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}));
+        for (const t of ts) {
+          const ids = [];
+          for (const ph of ps.filter(x => x.task === t.id)) { const pid = uid + '_' + ph.id; await S.db.doc('reveal_ph/' + pid).set({img: ph.img}); ids.push(pid); }
+          const old = ((S.reveal && S.reveal.tasks) || []).find(o => o.uid === uid && (o.hid === t.id || (!o.hid && o.text === t.text)));
+          tasks.push({uid, hid: t.id, text: t.text, photos: ids, ...(old && old.ok !== undefined ? {ok: old.ok} : {})});
+        }
+      }
+      await S.db.doc('config/reveal').set({tasks, at: Date.now()});
+      await S.db.doc('config/game').set({...S.cfg, revealAcc: true});
+    }).finally(() => { S.revealing = false; renderPHost(); });
+  }
+  else if (id === 'h-write') act(() => S.db.doc('config/game').set({...S.cfg, writeOpen: !S.cfg.writeOpen}));
+  else if (id === 'h-draw') act(() => S.db.doc('config/game').set({...S.cfg, drawOpen: !S.cfg.drawOpen}));
+  else if (id === 'h-pred') act(() => S.db.doc('config/game').set({...S.cfg, predOpen: !S.cfg.predOpen}));
+  else if (id === 'ex-add') {
+    const text = $('#ex-text').value.trim(); if (!text) return;
+    act(async () => { await S.db.collection('pool').add({text, type: $('#ex-type').value, author: S.me, ex: true, taken: false, at: Date.now()}); delete S.d.extext; $('#ex-text') && ($('#ex-text').value = ''); });
+  }
+  else if (ds.delEx) act(() => S.db.doc('pool/' + ds.delEx).delete());
+  else if (id === 'p-save') {
+    if (!S.cfg.predOpen || (S.results && S.results.published)) { renderPredForm(); return; }
+    const g = {};
+    $$('#p-form .pin').forEach(i => { if (i.value !== '' && Number(i.value) >= 0) g[i.dataset.uid] = Math.floor(Number(i.value)); });
+    t.disabled = true; t.textContent = '儲存中…';
+    act(() => S.db.doc('predictions/' + S.me).set({g, epoch: epoch(), at: Date.now()})).finally(() => { t.disabled = false; t.textContent = '送出預言'; });
+  }
+  else if (id === 'h-calc' || id === 'h-adj') {
+    const bags = {}, adj = {};
+    $$('#p-host .bag').forEach(i => { if (i.value !== '' && Number(i.value) >= 0) bags[i.dataset.uid] = Math.floor(Number(i.value)); });
+    $$('#p-host .adj').forEach(i => { if (i.value !== '' && Number(i.value)) adj[i.dataset.uid] = Math.trunc(Number(i.value)); });
+    S.preview = compute(bags, adj); S.previewBags = bags; S.previewAdj = adj;
+    act(() => S.db.doc('config/game').set({...S.cfg, bags, adj}));
+    document.activeElement && document.activeElement.blur();
+    renderPHost();
+  }
+  else if (id === 'h-pub') {
+    const rows = compute(S.previewBags || {}, S.previewAdj), guesses = {};
+    playerIds().forEach(u => { if (S.allPreds[u]) guesses[u] = S.allPreds[u].g || {}; });
+    act(() => S.db.doc('config/results').set({published: true, rows, guesses, at: Date.now()}));
+  }
+  else if (id === 'h-unpub') act(() => S.db.doc('config/results').set({published: false, at: Date.now()}));
+});
+
+
+/* ---------- data ---------- */
+const FB_CONFIG = window.FB_CONFIG;
+async function init() {
+  if (!window.FB) await new Promise(r => addEventListener('fb-loaded', r, {once: true}));
+  if (!FB_CONFIG || !FB_CONFIG.apiKey) { gate('網站還沒設定好資料庫。'); return; }
+  const timer = setTimeout(() => gate('連不上資料，請確認網路後重新整理。'), 15000);
+  const F = FB.start(FB_CONFIG, new URLSearchParams(location.search).get('emu'));
+  S.F = F;
+  if (new URLSearchParams(location.search).get('emu')) window.__S = S;
+  const u = await F.ready;
+  const db = F.db;
+  S.db = db; S.uid = u.uid;
+  S.isGoogle = (u.providerData || []).some(p => p.providerId === 'google.com');
+  const denied = e => e && e.code === 'permission-denied';
+  const err = e => { console.error(e); clearTimeout(timer); if (denied(e) && S.me) location.reload(); else gate('資料讀取失敗，請重新整理。'); };
+
+  // who is host
+  let host = await db.doc('meta/host').get();
+  if (!host.exists && S.isGoogle) { try { await db.doc('meta/host').set({uid: S.uid, at: Date.now()}); host = await db.doc('meta/host').get(); } catch (e) { console.error(e); } }
+  S.hostTaken = host.exists;
+  S.owner = host.exists && host.data().uid === S.uid;
+
+  // which player is this device
+  const b = await db.doc('bind/' + S.uid).get();
+  if (b.exists) {
+    try { await db.doc('config/game').get(); S.me = b.data().pid; }
+    catch (e) {
+      if (!denied(e)) throw e;
+      if (!S.owner) { try { await db.doc('bind/' + S.uid).delete(); } catch (x) {} S.whoMsg = '密碼已更換，請重新輸入。'; }
+      else { try { await db.doc('bind/' + S.uid).delete(); } catch (x) {} }
+    }
+  }
+  db.doc('bind/' + S.uid).onSnapshot(s => { if (S.me && !s.exists && !s.metadata.fromCache) location.reload(); }, e => console.warn(e));
+  db.collection('roster').onSnapshot(s => {
+    S.roster = {}; s.docs.forEach(d => S.roster[d.id] = d.data());
+    if (!S.me && !S.owner) { clearTimeout(timer); gate(''); }
+    renderAll();
+  }, err);
+  if (S.owner) {
+    db.collection('secrets').onSnapshot(s => { S.secrets = {}; s.docs.forEach(d => S.secrets[d.id] = d.data()); renderRoster(); }, err);
+    db.collection('bind').onSnapshot(s => { S.binds = {}; s.docs.forEach(d => S.binds[d.id] = d.data()); renderRoster(); }, err);
+  }
+  if (!S.me && !S.owner) { renderAll(); return; }
+
+  db.collection('players').onSnapshot(s => {
+    if (!s.metadata.fromCache) { clearTimeout(timer); gate(''); S.playersReady = true; }
+    S.players = {}; s.docs.forEach(d => S.players[d.id] = d.data()); syncPreds(); watchSums(); syncSum();
+    renderAll();
+  }, err);
+  db.doc('config/game').onSnapshot(s => { S.cfg = s.exists ? {...s.data()} : {}; S.cfgPending = !!s.metadata.hasPendingWrites; if (!s.metadata.fromCache) S.cfgReady = true; syncPreds(); renderAll(); cleanStale(); syncSum(); }, err);
+  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll(); }, err);
+  db.collection('pool').onSnapshot(s => {
+    S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
+    renderWrite(); renderDraw(); renderMHost();
+  }, err);
+  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags); renderAcc(); if (S.owner) renderPHost(); }, err);
+  db.collection('reveal_ph').onSnapshot(s => { S.revealPh = {}; s.docs.forEach(d => S.revealPh[d.id] = d.data().img); renderAcc(); }, err);
+  if (S.me) {
+    db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); cleanStale(); syncSum(); }, err);
+    db.collection('accph/' + S.me + '/items').onSnapshot(s => { S.myPh = s.docs.map(d => ({id: d.id, ...d.data()})); renderHand(); }, err);
+    db.doc('predictions/' + S.me).onSnapshot(s => { S.myPredRaw = s.exists ? s.data() : null; syncPreds(); renderPredForm(); renderPSteps(); }, err);
+  }
+  if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); }, err);
+}
+init().catch(e => { console.error(e); gate('互動功能載入失敗，請重新整理。'); });
+}
+</script>
+<script>
+(function(){var b=document.getElementById('banner');if(!b)return;
+var imgs=[].slice.call(b.querySelectorAll('img')),left=imgs.length,started=false;
+function go(){if(started)return;started=true;b.classList.add('go');}
+imgs.forEach(function(i){if(i.complete)left--;else{i.addEventListener('load',function(){if(--left<=0)go();});i.addEventListener('error',function(){if(--left<=0)go();});}});
+if(left<=0)go();setTimeout(go,5000);
+b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');});
+})();
+</script>
+</body>
+</html>

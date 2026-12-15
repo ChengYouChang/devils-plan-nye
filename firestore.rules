@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isHost() {
+      return signedIn() && exists(/databases/$(database)/documents/meta/host)
+        && get(/databases/$(database)/documents/meta/host).data.uid == request.auth.uid;
+    }
+    function myBind() { return get(/databases/$(database)/documents/bind/$(request.auth.uid)).data; }
+    function bound() {
+      return signedIn() && exists(/databases/$(database)/documents/bind/$(request.auth.uid))
+        && exists(/databases/$(database)/documents/secrets/$(myBind().pid))
+        && get(/databases/$(database)/documents/secrets/$(myBind().pid)).data.pw == myBind().pw;
+    }
+    function me(pid) { return bound() && myBind().pid == pid; }
+    function member() { return bound() || isHost(); }
+
+    // host claim: the first Google sign-in becomes host; change later only in the console
+    match /meta/host {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.resource.data.uid == request.auth.uid;
+    }
+    // player list (names only): visible to any visitor so they can pick "who am I"
+    match /roster/{pid} {
+      allow read: if signedIn();
+      allow write: if isHost();
+    }
+    // player passwords: host only
+    match /secrets/{pid} {
+      allow read, write: if isHost();
+    }
+    // device -> player binding; creating one needs the right password
+    match /bind/{uid} {
+      allow read, delete: if signedIn() && (request.auth.uid == uid || isHost());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['pid', 'pw', 'at'])
+        && request.resource.data.pid is string && request.resource.data.pw is string
+        && exists(/databases/$(database)/documents/secrets/$(request.resource.data.pid))
+        && get(/databases/$(database)/documents/secrets/$(request.resource.data.pid)).data.pw == request.resource.data.pw;
+    }
+
+    match /config/{d} {
+      allow read: if member();
+      allow write: if isHost();
+    }
+    match /players/{pid} {
+      allow read: if member();
+      allow write: if me(pid) || isHost();
+    }
+    match /pool/{id} {
+      allow read: if member();
+      allow create: if isHost() || (bound() && request.resource.data.author == myBind().pid && request.resource.data.ex == false);
+      allow update: if isHost() || (bound() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['taken']));
+      allow delete: if isHost() || (bound() && resource.data.author == myBind().pid);
+      match /locks/{r} {
+        allow read, write: if member();
+      }
+    }
+    // drawn tasks: only the player themself
+    match /data/users/{pid}/{tid} {
+      allow read, write: if me(pid);
+    }
+    // accumulated tasks and photos: the player, plus the host for the reveal
+    match /acct/{pid}/{rest=**} {
+      allow read, write: if me(pid) || isHost();
+    }
+    match /accph/{pid}/{rest=**} {
+      allow read, write: if me(pid) || isHost();
+    }
+    match /reveal_ph/{id} {
+      allow read: if member();
+      allow write: if isHost();
+    }
+    // predictions: the player and the host
+    match /predictions/{pid} {
+      allow read: if me(pid) || isHost();
+      allow write: if me(pid);
+    }
+  }
+}
