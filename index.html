@@ -190,6 +190,7 @@ body.drawer-open{overflow:hidden}
 #d-me .ph{display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--mute)}
 #d-me .nm{font-size:20px;font-weight:700}
 #d-me .st{font-size:14px;color:var(--mute);margin-top:2px}
+#d-me .bio{font-size:14px;line-height:1.45;color:#d9c8ff;margin-top:2px}
 </style>
 </head>
 <body class="locked">
@@ -622,12 +623,22 @@ function renderDraw() {
 // 玩家頭像：依主持人設定的名字對應（中英文皆可）
 const AVATAR = {'庭儀': 'tina', 'tina': 'tina', '承祐': 'jack', 'jack': 'jack', '峻賢': 'kevin', 'kevin': 'kevin',
   '小青': 'ching', 'ching': 'ching', '瑞兒': 'ariel', 'ariel': 'ariel'};
-function avatarOf(name) {
+// 每位玩家一句白爛介紹（對不到名字的用 default）
+const BIO = {
+  tina: '笑容背後藏著三套計畫，連自己都不知道哪套是真的',
+  jack: '心狠手辣的主辦人，規則自己寫，漏洞也自己留',
+  kevin: '撲克臉大師，拿到一手爛牌也能笑得像拿到同花順',
+  ching: '是個推理遊戲的佼佼者，福爾摩斯都會畏懼三分',
+  ariel: '心狠手辣的決策家，從不輕言放棄',
+  default: '神秘的第六位玩家，據說只存在於主持人的測試裡'
+};
+function playerKey(name) {
   const k = String(name || '').trim().toLowerCase();
-  const key = k in AVATAR ? k : Object.keys(AVATAR).find(a => k.includes(a));
-  const hit = key && AVATAR[key];
-  return hit ? 'img/avatar/' + hit + '.webp' : 'img/avatar/default.svg'; // 其他名字（如「測試」）用空白頭像
+  const key = Object.prototype.hasOwnProperty.call(AVATAR, k) ? k : Object.keys(AVATAR).find(a => k.includes(a));
+  return (key && AVATAR[key]) || 'default'; // 其他名字（如「測試」）用空白頭像
 }
+const avatarOf = name => { const k = playerKey(name); return k === 'default' ? 'img/avatar/default.svg' : 'img/avatar/' + k + '.webp'; };
+const bioOf = name => BIO[playerKey(name)];
 function photoSrc(v) { return typeof v === 'string' && v.startsWith('data:image/') ? v : ''; }
 
 function renderDrawerBtn() {
@@ -644,7 +655,7 @@ function renderDrawerBtn() {
       const nm = nameOf(S.me), av = avatarOf(nm), hs = curHand();
       const cnt = st => hs.filter(t => t.status === st).length;
       setHTML(me, (av ? `<img src="${av}" alt="${esc(nm)} 的頭像">` : `<div class="ph" aria-hidden="true">${esc(nm.slice(0, 1))}</div>`) +
-        `<div><div class="nm">${esc(nm)}</div><div class="st">進行中 ${cnt('active')} 張 · 已完成 ${cnt('done')} 張</div></div>`);
+        `<div><div class="nm">${esc(nm)}</div><div class="bio">${esc(bioOf(nm))}</div><div class="st">進行中 ${cnt('active')} 張 · 已完成 ${cnt('done')} 張</div></div>`);
     }
   }
   if (!S.me && !S.owner) setDrawer(false);
