@@ -170,10 +170,10 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .p2{min-height:150px}.podium .p3{min-height:115px}
 .podium .nm{font-weight:900;font-size:clamp(15px,4.5vw,22px);overflow-wrap:anywhere}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
-#load-bar{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:rgba(168,116,255,.15);transition:opacity .4s .3s}
-#load-bar i{display:block;height:100%;background:linear-gradient(90deg,#6d3fd1,#c9a6ff);box-shadow:0 0 10px rgba(201,166,255,.8);transition:width .4s ease}
-#load-bar.done{opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){#load-bar,#load-bar i{transition:none}}
+#load-bar{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(70vw,320px);height:8px;border-radius:99px;overflow:hidden;background:rgba(168,116,255,.2)}
+#load-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6d3fd1,#c9a6ff);box-shadow:0 0 10px rgba(201,166,255,.8);transition:width .4s ease}
+#load-bar.done{display:none}
+@media(prefers-reduced-motion:reduce){#load-bar i{transition:none}}
 #who-gate{position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(90% 60% at 30% 10%,#5b2aa8 0%,transparent 60%),radial-gradient(80% 60% at 80% 30%,#3a1680 0%,transparent 60%),var(--bg);padding:max(8vh,32px) max(5vw,18px) 40px}
 #who-gate .in{max-width:520px}
 #who-gate h1{text-align:center;margin-bottom:8px}
@@ -190,6 +190,8 @@ body.locked{overflow:hidden}
 .f7-ln.win b small{display:block;font-size:11px;letter-spacing:.1em}
 .f7-ln.win i{background:#f5c542;color:#1a1208;margin-top:8px}
 .f7-first{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;background:var(--red2);border:1px solid #6d3fd1;text-align:center;line-height:1.2}
+.rank.crowned{margin-top:24px}.rank.crowned div:first-child{position:relative}
+.rank .crown{position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:30px;height:23px;filter:drop-shadow(0 0 4px rgba(245,197,66,.6))}
 .f7-first .crown{width:44px;height:33px;filter:drop-shadow(0 0 6px rgba(245,197,66,.6))}.f7-first span{font:700 13px/1 "Noto Sans TC",sans-serif;padding:4px 8px;border-radius:999px;background:#6d3fd1}
 /* 計時器 */
 .tbtn{margin-top:14px}
@@ -249,10 +251,9 @@ body.drawer-open{overflow:hidden}
 </style>
 </head>
 <body class="locked">
-<div id="load-bar" role="progressbar" aria-label="載入中" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i style="width:10%"></i></div>
-<div id="who-gate" role="dialog" aria-modal="true" aria-label="我是誰"><div class="in">
+<div id="who-gate" role="dialog" aria-modal="true" aria-label="我是誰"><div id="load-bar" role="progressbar" aria-label="載入中" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i style="width:10%"></i></div><div class="in">
 <h1>魔鬼的計謀</h1>
-<div class="status gate">連線中…</div>
+<div class="status gate" hidden></div>
 <div class="card joinbox" hidden></div>
 <p class="note host-login" style="margin-top:28px;text-align:center"></p>
 </div></div>
@@ -302,7 +303,7 @@ body.drawer-open{overflow:hidden}
 <h2>主遊戲 - 三個桌遊挑戰賽</h2>
 
 <div class="card" id="scout"><div class="gh"><h3><span>1</span>Scout</h3><img src="img/game-scout.webp" alt="Scout 盒子" width="260" height="435"></div>
-<div class="rank"><div><b>第一名</b>4 枚</div><div><b>第二名</b>2 枚</div><div><b>第三名</b>2 枚</div><div><b>第四名</b>1 枚</div><div><b>第五名</b>0 枚</div></div>
+<div class="rank crowned"><div><svg class="crown" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 L2 8 L14 18 L24 2 L34 18 L46 8 L44 30 Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="1.5" fill="#d9a520"/><circle cx="24" cy="2.5" r="2.5" fill="#fff2b8"/><circle cx="2.5" cy="8" r="2.2" fill="#fff2b8"/><circle cx="45.5" cy="8" r="2.2" fill="#fff2b8"/></svg><b>第一名</b>4 枚</div><div><b>第二名</b>2 枚</div><div><b>第三名</b>2 枚</div><div><b>第四名</b>1 枚</div><div><b>第五名</b>0 枚</div></div>
 <div class="skill"><b>花 <span class="pts">1 皮斯</span></b>：在一輪中途，把自己的手牌全部翻面。</div>
 <p style="margin-top:12px;color:var(--mute);font-size:15px">平手：最後一輪得分高的人勝，還是平手就猜拳。</p>
 <a class="btn tbtn" href="#timer-scout">計時器</a>
@@ -396,7 +397,7 @@ body.drawer-open{overflow:hidden}
 </div></section>
 <section class="band ops"><div class="in">
 <h2><small>開始操作</small>我的秘密任務</h2>
-<div class="status gate">連線中…</div>
+<div class="status gate" hidden></div>
 <div class="card joinbox" hidden></div>
 <div class="step" id="step-w" data-st="todo"><div class="sh"><span class="no">1</span><h3>寫任務</h3><span class="st">未開始</span></div>
 <p>寫好的任務只有你自己看得到。</p>
@@ -425,7 +426,7 @@ body.drawer-open{overflow:hidden}
 </div></section>
 <section class="band ops"><div class="in">
 <h2><small>開始操作</small>我的預言</h2>
-<div class="status gate">連線中…</div>
+<div class="status gate" hidden></div>
 <div class="card joinbox" hidden></div>
 <div class="step" id="step-p" data-st="todo"><div class="sh"><span class="no">1</span><h3>寫下預言</h3><span class="st">未開始</span></div>
 <div id="p-form"></div></div>
