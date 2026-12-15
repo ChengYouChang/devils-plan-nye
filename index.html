@@ -1038,7 +1038,7 @@ document.addEventListener('click', e => {
       await S.db.doc('data/users/' + pid + '/' + t.id).delete();
       let warn = false;
       // renumber the rest of this round's cards 1..k so 加抽 (n >= 3) stays right
-      const rest = (S.hhTasks || []).filter(x => x.id !== t.id && Number(x.round || 0) === round()).sort((a, b) => a.n - b.n)
+      const rest = (S.hhTasks || []).filter(x => x.id !== t.id && Number(x.round || 0) === round()).sort((a, b) => (Number(a.n) || 0) - (Number(b.n) || 0))
         .map((x, i) => ({...x, n: i + 1}));
       for (const x of rest) {
         const old = (S.hhTasks || []).find(y => y.id === x.id);
