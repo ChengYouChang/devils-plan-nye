@@ -324,8 +324,8 @@ body.drawer-open{overflow:hidden}
 <div id="m-draw"></div></div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="step" id="step-h" data-st="todo"><div class="sh"><span class="no">3</span><h3>我的任務</h3><span class="st">未開始</span></div>
-<p class="note">你的任務收在右下角的「我的任務」側邊欄，隨時點開查看和更新。</p>
-<div class="row"><button class="small" data-drawer="open">打開我的任務</button></div></div>
+<p class="note">你的任務收在右下角的「我的秘密任務」側邊欄，隨時點開查看和更新。</p>
+<div class="row"><button class="small" data-drawer="open">打開我的秘密任務</button></div></div>
 <div class="host" id="m-host" hidden></div>
 
 </div></section>
@@ -1119,9 +1119,9 @@ if(left<=0)go();setTimeout(go,5000);
 b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');});
 })();
 </script>
-<button id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false">我的任務<span class="cnt">0</span></button>
+<button id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false">我的秘密任務<span class="cnt">0</span></button>
 <div id="drawer-bd" data-drawer-close></div>
-<aside id="drawer" aria-label="我的任務" aria-hidden="true">
+<aside id="drawer" aria-label="我的秘密任務" aria-hidden="true">
 <div class="dh"><h3 id="d-name">我的任務</h3><button class="small ghost" data-drawer="close" aria-label="收起">收起</button></div>
 <div class="db"><div id="d-me" hidden></div><div class="card joinbox" hidden></div><div class="row" id="d-note" style="margin-bottom:12px"><a class="btn" href="#mission" data-drawer-link>看秘密任務說明</a></div><div id="m-hand"></div>
 <input type="file" id="ph-file" accept="image/*" multiple hidden aria-label="選擇照片"></div>
