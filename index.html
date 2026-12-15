@@ -415,7 +415,7 @@ const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}
   extraArm: false, preview: null, sums: {}, sumUnsub: {}};
 
 S.d = {};
-document.addEventListener('toggle', e => { if (e.target.id === 'h-pool') S.poolOpen = e.target.open; }, true);
+document.addEventListener('toggle', e => { if (e.target.id === 'h-pool') S.poolOpen = e.target.open; if (e.target.id === 'h-hands') S.hhOpen = e.target.open; }, true);
 function setHTML(el, html) {
   if (el._h === html) return;
   const f = document.activeElement, fk = f && el.contains(f) && f.dataset.k;
@@ -690,6 +690,40 @@ function renderAcc() {
     : '<p class="note">這一輪沒有人完成累積任務。</p>');
 }
 
+const HOST_SEE_TEXT = false;
+const ST_LABEL = {active: '進行中', done: '已完成', void: '被猜中作廢'};
+function hostHandsHTML() {
+  const ids = playerIds();
+  const sel = S.hhPid && ids.includes(S.hhPid) ? S.hhPid : null;
+  if (!sel && S.hhPid) setTimeout(() => { if (S.hhPid && !playerIds().includes(S.hhPid)) watchHostHand(null); }, 0);
+  let h = `<details class="tg" id="h-hands" ${S.hhOpen ? 'open' : ''}><summary>調整玩家的秘密任務</summary>
+  <p class="note">選一位玩家，可以改任務狀態或刪除任務。${HOST_SEE_TEXT ? '' : '為了公平，這裡不顯示任務內容。'}刪除的任務會放回任務池。</p>
+  <div class="row">${ids.map(id => `<button class="small${sel === id ? '' : ' ghost'}" data-hh="${esc(id)}">${esc(nameOf(id))}</button>`).join('')}</div>`;
+  if (sel) {
+    const ts = (S.hhTasks || []).filter(t => Number(t.round || 0) === round()).sort((a, b) => a.n - b.n);
+    if (!S.hhReady) h += '<p class="note">讀取中…</p>';
+    else if (!ts.length) h += `<p class="note">${esc(nameOf(sel))} 目前沒有任務。</p>`;
+    else h += ts.map(t => `<div class="task ${['done', 'void'].includes(t.status) ? t.status : ''}">
+      <span class="tag">第 ${esc(t.n)} 張</span>${t.n >= 3 ? '<span class="tag x">加抽</span>' : ''}<span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag">${ST_LABEL[t.status] || esc(t.status)}</span>
+      ${HOST_SEE_TEXT ? `<div class="tx" style="margin-top:6px">${esc(t.text)}</div>` : ''}
+      <div class="row">${['active', 'done', 'void'].filter(st => st !== t.status).map(st => `<button class="small ghost" data-hs="${esc(t.id)}" data-hs-st="${st}">改成${ST_LABEL[st]}</button>`).join('')}
+      <button class="small ghost" data-hdel="${esc(t.id)}">${S.hdelArm === t.id ? '確定刪除？' : '刪除'}</button></div></div>`).join('');
+  }
+  return h + '</details>';
+}
+async function hostWriteSum(pid, tasks) {
+  const cards = tasks.filter(t => Number(t.round || 0) === round()).map(t => ({id: t.id, type: t.type, n: t.n || 0, status: t.status || 'active'}));
+  await S.db.doc('acct/' + pid + '/sum/s').set({round: round(), epoch: epoch(), cards, at: Date.now()});
+}
+function watchHostHand(pid) {
+  if (S.hhUnsub) { S.hhUnsub(); S.hhUnsub = null; }
+  S.hhPid = pid; S.hhTasks = []; S.hhReady = false; S.hdelArm = null;
+  if (!pid) return;
+  S.hhUnsub = S.db.collection('data/users/' + pid).onSnapshot(s => {
+    if (S.hhPid !== pid) return;
+    S.hhTasks = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.hhReady = true; renderMHost();
+  }, e => { console.error(e); alertBox(e && e.code === 'permission-denied' ? '沒有權限讀取玩家任務，請確認 Firebase 上的存取規則已更新。' : '讀取玩家任務失敗，請稍後再試。'); });
+}
 function renderMHost() {
   const el = $('#m-host'); el.hidden = !S.owner; if (!S.owner) return;
   const ex = S.pool.filter(p => p.ex);
@@ -705,7 +739,8 @@ function renderMHost() {
   <h3>範例任務</h3>
   ${ex.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}${esc(p.text)}
     <div class="row"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('')}
-  <div class="row" style="margin-top:12px"><select id="ex-type" data-k="extype" aria-label="範例類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select><input id="ex-text" data-k="extext" maxlength="120" placeholder="新增範例任務" aria-label="新增範例任務"><button id="ex-add">新增</button></div></details>`);
+  <div class="row" style="margin-top:12px"><select id="ex-type" data-k="extype" aria-label="範例類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select><input id="ex-text" data-k="extext" maxlength="120" placeholder="新增範例任務" aria-label="新增範例任務"><button id="ex-add">新增</button></div></details>
+  ${hostHandsHTML()}`);
 }
 
 function renderPredForm() {
@@ -854,7 +889,7 @@ async function draw() {
       if (!snap.exists || snap.data().taken) continue;
       const d = snap.data();
       if (S.cfg.resetting || round() !== r0) break;
-      await S.db.doc('data/users/' + S.me + '/' + id + '_r' + r0).set({text: d.text, type: d.type, n: curHand().length + 1, round: r0, status: 'active', at: Date.now()});
+      await S.db.doc('data/users/' + S.me + '/' + id + '_r' + r0).set({text: d.text, type: d.type, n: curHand().reduce((m, t) => Math.max(m, Number(t.n) || 0), 0) + 1, round: r0, status: 'active', at: Date.now()});
       await ref.update({taken: true});
       return;
     }
@@ -985,6 +1020,40 @@ document.addEventListener('click', e => {
     });
   }
   else if (id === 'd-cancel') { S.extraArm = false; renderDraw(); }
+  else if (ds.hh !== undefined && S.owner) { watchHostHand(S.hhPid === ds.hh ? null : ds.hh); renderMHost(); }
+  else if (ds.hs && S.owner && S.hhPid) {
+    const pid = S.hhPid, t = (S.hhTasks || []).find(x => x.id === ds.hs); if (!t) return;
+    act(async () => {
+      S.hdelArm = null;
+      await S.db.doc('data/users/' + pid + '/' + t.id).update({status: ds.hsSt, upDone: false});
+      if (t.type === 'acc') await S.db.doc('acct/' + pid + '/items/' + t.id).set({text: t.text, status: ds.hsSt, round: Number(t.round || 0), at: Date.now()});
+      await hostWriteSum(pid, (S.hhTasks || []).map(x => x.id === t.id ? {...x, status: ds.hsSt} : x));
+    });
+  }
+  else if (ds.hdel && S.owner && S.hhPid) {
+    if (S.hdelArm !== ds.hdel) { S.hdelArm = ds.hdel; renderMHost(); return; }
+    S.hdelArm = null;
+    const pid = S.hhPid, t = (S.hhTasks || []).find(x => x.id === ds.hdel); if (!t) return;
+    act(async () => {
+      await S.db.doc('data/users/' + pid + '/' + t.id).delete();
+      let warn = false;
+      // renumber the rest of this round's cards 1..k so 加抽 (n >= 3) stays right
+      const rest = (S.hhTasks || []).filter(x => x.id !== t.id && Number(x.round || 0) === round()).sort((a, b) => (Number(a.n) || 0) - (Number(b.n) || 0))
+        .map((x, i) => ({...x, n: i + 1}));
+      for (const x of rest) {
+        const old = (S.hhTasks || []).find(y => y.id === x.id);
+        if (old && old.n !== x.n) { try { await S.db.doc('data/users/' + pid + '/' + x.id).update({n: x.n}); } catch (e) { console.warn(e); warn = true; } }
+      }
+      try { await hostWriteSum(pid, rest); } catch (e) { console.warn(e); warn = true; }
+      if (t.type === 'acc') {
+        try { await S.db.doc('acct/' + pid + '/items/' + t.id).delete(); } catch (e) { console.warn(e); warn = true; }
+        try { for (const d of (await S.db.collection('accph/' + pid + '/items').get()).docs) if (d.data().task === t.id) await S.db.doc('accph/' + pid + '/items/' + d.id).delete(); } catch (e) { console.warn(e); warn = true; }
+      }
+      const i = t.id.lastIndexOf('_r'), ref = S.db.doc('pool/' + (i > 0 ? t.id.slice(0, i) : t.id));
+      try { if ((await ref.get()).exists) await ref.update({taken: false}); } catch (e) { console.warn(e); warn = true; }
+      if (warn) alertBox('任務已刪除，但有部分資料沒清乾淨（例如任務池沒放回）。請重新整理後再確認一次。');
+    });
+  }
   else if (ds.st) act(async () => {
     await S.db.doc('data/users/' + S.me + '/' + ds.id).update({status: ds.st, upDone: false});
     const t = S.hand.find(h => h.id === ds.id);
