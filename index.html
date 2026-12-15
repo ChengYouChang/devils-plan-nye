@@ -174,6 +174,42 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 #who-gate .in{max-width:520px}
 #who-gate h1{text-align:center;margin-bottom:8px}
 body.locked{overflow:hidden}
+/* Flip 7 跑道 */
+.f7{display:flex;align-items:stretch;gap:10px;margin:14px 0 4px}
+.f7-track{position:relative;flex:1 1 auto;height:58px;margin:30px 0 40px;border-radius:10px;background:repeating-linear-gradient(180deg,#2a2045 0 18px,#3a2d5e 18px 19px);border:1px solid var(--line)}
+.f7-start{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--mute)}
+.f7-ln{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#e9e6f0;border-radius:2px}
+.f7-ln b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;font-size:15px;white-space:nowrap;line-height:1.1;text-align:center}
+.f7-ln i{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;font:700 13px/1 "Noto Sans TC",sans-serif;font-style:normal;white-space:nowrap;padding:4px 7px;border-radius:999px;background:#6d3fd1;color:#fff}
+.f7-ln.win{width:12px;margin-left:-6px;top:-10px;bottom:-10px;border-radius:2px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/6px 6px;box-shadow:0 0 0 2px #f5c542,0 0 14px rgba(245,197,66,.7)}
+.f7-ln.win b{color:#f5c542;font-size:17px;margin-bottom:8px}
+.f7-ln.win b small{display:block;font-size:11px;letter-spacing:.1em}
+.f7-ln.win i{background:#f5c542;color:#1a1208;margin-top:8px}
+.f7-first{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;background:var(--red2);border:1px solid #6d3fd1;text-align:center;line-height:1.2}
+.f7-first b{font-size:15px}.f7-first span{font:700 13px/1 "Noto Sans TC",sans-serif;padding:4px 8px;border-radius:999px;background:#6d3fd1}
+/* 計時器 */
+.tbtn{margin-top:14px}
+body[data-v="timer"] #drawer-btn{display:none}
+.t-games,.t-phases{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.t-games button,.t-phases button{flex:1 1 0;background:transparent;border:1px solid var(--line);color:var(--ink);padding:10px 6px}
+.t-games button[aria-pressed="true"],.t-phases button[aria-pressed="true"]{background:#6d3fd1;border-color:#6d3fd1}
+.t-hint{color:var(--mute);font-size:15px;margin:10px 0 0;min-height:1.6em}
+#t-face{display:block;width:100%;margin:16px 0 12px;padding:28px 8px 22px;border-radius:20px;background:var(--bg2);border:2px solid var(--line);color:var(--ink);text-align:center;font:inherit;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#t-num{display:block;font:900 clamp(88px,32vw,168px)/1 "Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#t-sub{display:block;margin-top:10px;font-size:15px;color:var(--mute);font-weight:700}
+#t-bar{display:block;height:8px;margin:16px 6px 0;border-radius:99px;background:#2a2142;overflow:hidden}
+#t-bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left;transition:transform .2s linear}
+#t-face.warn{border-color:#f0a030}#t-face.warn #t-num{color:#ffc061}#t-face.warn #t-bar i{background:#f0a030}
+#t-face.over{border-color:#e0445a;background:#3a1020;animation:tflash .5s 4 alternate}#t-face.over #t-num{color:#ff8496}
+@keyframes tflash{to{background:#6a1830}}
+@media(prefers-reduced-motion:reduce){#t-face.over{animation:none}#t-bar i{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t-ctl{display:flex;gap:8px}.t-ctl button{flex:1 1 0}
+.t-set{display:flex;align-items:center;gap:8px;margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.t-set b{flex:1 1 auto;text-align:center;font-size:17px}
+.t-set button{flex:0 0 auto;min-width:56px}
+.t-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.t-opts button{flex:1 1 0}
 #drawer-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(168,116,255,.45)}
 #drawer-btn .cnt{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:#140b26;color:#fff;font-size:13px;line-height:22px;text-align:center}
 #drawer-bd{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -249,6 +285,7 @@ body.drawer-open{overflow:hidden}
 <div class="rank"><div><b>第一名</b>4 枚</div><div><b>第二名</b>2 枚</div><div><b>第三名</b>2 枚</div><div><b>第四名</b>1 枚</div><div><b>第五名</b>0 枚</div></div>
 <div class="skill"><b>花 <span class="pts">1 皮斯</span></b>：在一輪中途，把自己的手牌全部翻面。</div>
 <p style="margin-top:12px;color:var(--mute);font-size:15px">平手：最後一輪得分高的人勝，還是平手就猜拳。</p>
+<a class="btn tbtn" href="#timer-scout">計時器</a>
 </div>
 
 <div class="card" id="dani"><div class="gh"><h3><span>2</span>達尼的次人格</h3><img src="img/game-dany.webp" alt="達尼的次人格盒子" width="260" height="227"></div>
@@ -258,15 +295,23 @@ body.drawer-open{overflow:hidden}
 <p class="rk-t">達尼獲勝</p>
 <div class="rank dn"><div class="win"><b>達尼</b>4 枚</div><div><b>次人格</b>0 枚</div><div><b>次人格</b>0 枚</div><div><b>次人格</b>0 枚</div><div><b>次人格</b>0 枚</div></div>
 <div class="skill"><b>奪權・花 <span class="pts">1 皮斯</span></b>：推翻決定者的答案，改由你來回答。每次投票只能奪權一次。</div>
+<a class="btn tbtn" href="#timer-dani">計時器</a>
 </div>
 
 <div class="card" id="flip7"><div class="gh"><h3><span>3</span>Flip 7</h3><img src="img/game-flip7.webp" alt="Flip 7 盒子" width="260" height="379"></div>
-<ul class="rules">
-<li>總分到 150、200、250 分，各得 <span class="pts">1 皮斯</span></li>
-<li>第一名再加 <span class="pts">2 皮斯</span></li>
-</ul>
+<div class="f7" role="img" aria-label="Flip 7 得分跑道：總分到 150、200、250 分各得 1 皮斯，200 分是獲勝線；第一名再加 2 皮斯">
+<div class="f7-track">
+<span class="f7-start">0</span>
+<div class="f7-ln" style="left:30%"><b>150</b><i>+1</i></div>
+<div class="f7-ln win" style="left:58%"><b>200<small>獲勝線</small></b><i>+1</i></div>
+<div class="f7-ln" style="left:86%"><b>250</b><i>+1</i></div>
+</div>
+<div class="f7-first"><b>第一名</b><span>再 +2</span></div>
+</div>
+<p class="note" style="margin-top:6px">總分每過一條線得 <span class="pts">1 皮斯</span>。有人到 200 分，這一局打完遊戲就結束。</p>
 <div class="skill"><b>花 <span class="pts">1 皮斯</span></b>：使用一次 Flip 3 卡的效果。</div>
 <p style="margin-top:12px;color:var(--mute);font-size:15px">平手：最後一局得分高的人勝，還是平手就猜拳。</p>
+<a class="btn tbtn" href="#timer-flip7">計時器</a>
 </div>
 </div></section>
 
@@ -392,6 +437,21 @@ body.drawer-open{overflow:hidden}
 <p class="note">第一名同分就猜拳決定；最後一名同分一起受罰。</p>
 </div></section>
 </div>
+<div data-view="timer" hidden>
+<section class="band"><div class="in">
+<p><a href="#scout" class="note" id="t-back">← 回規則書</a></p>
+<h2><small>主遊戲</small>計時器</h2>
+<div class="t-games" role="group" aria-label="選遊戲"><button data-tg="scout">Scout</button><button data-tg="dani">達尼</button><button data-tg="flip7">Flip 7</button></div>
+<div class="t-phases" id="t-phases" role="group" aria-label="選階段" hidden></div>
+<p class="t-hint" id="t-hint"></p>
+<button id="t-face"><span id="t-num">30</span><span id="t-sub">點這裡開始</span><span id="t-bar"><i></i></span></button>
+<div class="t-ctl"><button id="t-go">開始</button><button class="ghost" id="t-pause" disabled>暫停</button><button class="ghost" id="t-reset">重來</button></div>
+<div class="t-set"><button class="ghost" data-tadj="-5" aria-label="少 5 秒">−5</button><b id="t-len">每一手 30 秒</b><button class="ghost" data-tadj="5" aria-label="多 5 秒">+5</button></div>
+<div class="t-opts"><button class="ghost small" id="t-sound" aria-pressed="true">聲音：開</button><button class="ghost small" id="t-def">恢復建議秒數</button></div>
+<span class="sr" id="t-live" role="status" aria-live="polite"></span>
+<p class="note" style="margin-top:14px">計時中請保持螢幕亮著。時間到會響一聲（iPhone 要關掉靜音模式才聽得到）。秒數改了會記在這支手機。</p>
+</div></section>
+</div>
 <footer>跨年夜 魔鬼的計謀・玩家規則書</footer>
 <script src="config.js"></script>
 <script src="fb.js" defer></script>
@@ -405,8 +465,9 @@ const TYPE = {now: '立即任務', acc: '累積任務'};
 
 function route() {
   const h = location.hash.slice(1);
-  const v = VIEWS.includes(h) ? h : 'home';
+  const v = VIEWS.includes(h) ? h : h.startsWith('timer-') ? 'timer' : 'home';
   $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
+  document.body.dataset.v = v;
   if (v !== 'home') window.scrollTo(0, 0);
   else if (h) { const t = document.getElementById(h); if (t) t.scrollIntoView(); }
 }
@@ -1215,6 +1276,119 @@ function go(){if(started)return;started=true;b.classList.add('go');}
 imgs.forEach(function(i){if(i.complete)left--;else{i.addEventListener('load',function(){if(--left<=0)go();});i.addEventListener('error',function(){if(--left<=0)go();});}});
 if(left<=0)go();setTimeout(go,5000);
 b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');});
+})();
+</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s);};
+var GAMES={
+  scout:{name:'Scout',card:'scout',phases:[{k:'turn',label:'每一手',sec:30,hint:'輪到的人決定：出牌、挖角，或挖角再出牌。'}]},
+  dani:{name:'達尼的次人格',card:'dani',phases:[
+    {k:'make',label:'創作',sec:60,hint:'主動人格挑記憶卡、排好順序。'},
+    {k:'talk',label:'討論',sec:90,hint:'其他人格一起討論要選哪個答案。'},
+    {k:'answer',label:'回答',sec:20,hint:'決定者說出最後答案（要奪權也在這時候）。'}]},
+  flip7:{name:'Flip 7',card:'flip7',phases:[{k:'turn',label:'每一手',sec:10,hint:'輪到的人決定：再翻一張，還是停手。'}]}
+};
+var MIN=5,MAX=600,STEP=5;
+var game='scout',phase=0,len=30,left=30,endAt=0,running=false,timer=null,lastBeep=-1,ac=null,wl=null,done=false;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var sound=store('timer:sound')!=='off';
+function ph(){return GAMES[game].phases[phase];}
+function key(){return 'timer:'+game+':'+ph().k;}
+function savedLen(){var n=parseInt(store(key()),10);return (n>=MIN&&n<=MAX)?n:ph().sec;}
+function fmt(s){s=Math.max(0,Math.ceil(s));return s>=60?Math.floor(s/60)+':'+('0'+s%60).slice(-2):String(s);}
+function audio(){
+  if(!sound)return null;
+  try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();}
+  if(ac.state!=='running'){var r=ac.resume();if(r&&r.catch)r.catch(function(){});}}catch(e){return null;}
+  return ac;
+}
+function beep(freq,dur,vol){
+  var a=audio();if(!a)return;
+  try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
+  o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.3,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+0.05);}catch(e){}
+}
+function lock(on){
+  try{
+    if(on&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){if(wl===l)wl=null;});}).catch(function(){});}
+    if(!on&&wl){var l=wl;wl=null;l.release().catch(function(){});}
+  }catch(e){}
+}
+function paint(){
+  var f=$('#t-face');if(!f)return;
+  var s=Math.max(0,Math.ceil(left));
+  $('#t-num').textContent=fmt(left);
+  $('#t-bar i').style.transform='scaleX('+(len?Math.max(0,left)/len:0)+')';
+  f.classList.toggle('warn',!done&&s<=5&&(running||left<len));
+  f.classList.toggle('over',done);
+  var multi=GAMES[game].phases.length>1,nx=multi?GAMES[game].phases[(phase+1)%GAMES[game].phases.length].label:'';
+  var nextTxt=multi?(done?'進入'+nx:'重新計時'):'下一手';
+  var subTxt=multi?nextTxt:'換下一手';
+  $('#t-sub').textContent=done?'時間到！點這裡'+subTxt:running?'點這裡'+subTxt:left<len?'暫停中':'點這裡開始';
+  $('#t-go').textContent=(running||left<len||done)?nextTxt:'開始';
+  $('#t-live').textContent=done?'時間到':'';
+  $('#t-pause').textContent=(!running&&left<len&&!done)?'繼續':'暫停';
+  $('#t-pause').disabled=!(running||(left<len&&!done));
+  $('#t-len').textContent=ph().label+' '+fmt(len)+(len>=60?'':' 秒');
+}
+function tick(){
+  if(!running)return;
+  left=(endAt-Date.now())/1000;
+  var s=Math.ceil(left);
+  if(left<=0){left=0;running=false;done=true;clearInterval(timer);timer=null;lock(false);
+    beep(880,0.6,0.45);setTimeout(function(){beep(660,0.8,0.45);},250);
+    try{if(navigator.vibrate)navigator.vibrate([300,120,300]);}catch(e){}
+  }else if(s<=5&&s!==lastBeep){lastBeep=s;beep(1200,0.08,0.2);}
+  paint();
+}
+function run(){
+  endAt=Date.now()+left*1000;running=true;done=false;lastBeep=left>5?Math.ceil(left):-1;
+  clearInterval(timer);timer=setInterval(tick,100);lock(true);paint();
+}
+function setLen(n){
+  var old=len;len=n;
+  if(running){left=Math.min(len,(endAt-Date.now())/1000);endAt=Date.now()+left*1000;}
+  else if(done||left>=old){left=len;done=false;}else left=Math.min(left,len);
+  paint();
+}
+function stop(){running=false;clearInterval(timer);timer=null;lock(false);}
+function next(){audio();stop();var G=GAMES[game];if(done&&G.phases.length>1){select(game,(phase+1)%G.phases.length);}left=len;run();}
+function reset(){stop();done=false;left=len;paint();}
+function select(g,p){
+  stop();game=g;phase=p||0;len=savedLen();left=len;done=false;
+  document.querySelectorAll('[data-tg]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tg===game);});
+  var G=GAMES[game],box=$('#t-phases');
+  box.hidden=G.phases.length<2;
+  box.innerHTML=G.phases.length<2?'':G.phases.map(function(x,i){return '<button data-tp="'+i+'" aria-pressed="'+(i===phase)+'">'+x.label+'</button>';}).join('');
+  $('#t-hint').textContent=ph().hint;
+  var back=$('#t-back');back.href='#'+G.card;back.textContent='← 回 '+G.name+' 規則';
+  paint();
+}
+function fromHash(){
+  var h=location.hash.slice(1);
+  if(h.indexOf('timer-')!==0){if(running||left<len)reset();return;}
+  var g=h.slice(6);if(!GAMES[g])g='scout';
+  if(g!==game||!document.querySelector('[data-tg][aria-pressed="true"]'))select(g,0);
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-tg],[data-tp],[data-tadj],#t-face,#t-go,#t-pause,#t-reset,#t-sound,#t-def');
+  if(!t)return;
+  if(t.dataset.tg){if(t.dataset.tg!==game)history.replaceState(null,'','#timer-'+t.dataset.tg);select(t.dataset.tg,0);return;}
+  if(t.dataset.tp){select(game,+t.dataset.tp);return;}
+  if(t.dataset.tadj){
+    var n=Math.min(MAX,Math.max(MIN,len+(+t.dataset.tadj)));store(key(),n);setLen(n);return;
+  }
+  if(t.id==='t-face'||t.id==='t-go'){next();return;}
+  if(t.id==='t-pause'){audio();if(running){left=Math.max(0,(endAt-Date.now())/1000);stop();paint();}else if(left<len&&!done)run();return;}
+  if(t.id==='t-reset'){reset();return;}
+  if(t.id==='t-sound'){sound=!sound;store('timer:sound',sound?'on':'off');t.setAttribute('aria-pressed',sound);t.textContent='聲音：'+(sound?'開':'關');if(sound)beep(1200,0.08,0.2);return;}
+  if(t.id==='t-def'){try{localStorage.removeItem(key());}catch(e){}setLen(ph().sec);return;}
+});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(running){lock(true);tick();}}});
+var sb=$('#t-sound');if(sb){sb.setAttribute('aria-pressed',sound);sb.textContent='聲音：'+(sound?'開':'關');}
+addEventListener('hashchange',fromHash);
+select('scout',0);fromHash();
 })();
 </script>
 <button id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false">我的秘密任務<span class="cnt">0</span></button>
