@@ -134,6 +134,22 @@ textarea{min-height:72px}
 .task.done{border-color:#8b5cf6;background:rgba(124,77,230,.24)}
 .task.void{opacity:.5}
 .task.void .tx{text-decoration:line-through}
+#m-hand .task{background:#fbf8ff;color:#1b1430;border:0;border-top:6px solid #6d3fd1;box-shadow:0 4px 12px rgba(0,0,0,.45);margin-top:14px}
+#m-hand .task.now{border-top-color:#e0445a}#m-hand .task.acc{border-top-color:#3b82f6}
+#m-hand .task .tx{color:#1b1430;font-weight:700}
+#m-hand .tag{border-color:#b9aed0;color:#5b5470}
+#m-hand .tag.now{border-color:#e0445a;color:#c62f45}#m-hand .tag.acc{border-color:#3b82f6;color:#2563eb}#m-hand .tag.x{border-color:#6d3fd1;color:#5a2fc0}
+#m-hand button.ghost{color:#1b1430;border-color:#b9aed0}
+#m-hand .task .note{color:#5b5470}
+#m-hand .upbox{border-top-color:#cfc6df}
+#m-hand .gal figure{background:#fff;border-color:#cfc6df}
+#m-hand .gal figcaption{color:#5b5470}
+#m-hand .task.done,#m-hand .task.void{background:#9f98ad;box-shadow:none;border-top-color:#77708a;opacity:1}
+#m-hand .task.done .tx,#m-hand .task.void .tx{color:#2e2939;font-weight:400;text-decoration:line-through}
+#m-hand .task.done .tag,#m-hand .task.void .tag{color:#2e2939;border-color:#6b6480}
+#m-hand .task.done .note,#m-hand .task.void .note{color:#2e2939}
+#m-hand .task.done .upbox,#m-hand .task.void .upbox{border-top-color:#6b6480}
+#m-hand .task.done button.ghost,#m-hand .task.void button.ghost{border-color:#6b6480}
 .tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
 .tag.x{border-color:var(--red);color:#c39dff}
 .tag.judge{color:var(--mute)}.tag.judge.ok{border-color:#4ade80;color:#86efac}.tag.judge.ng{border-color:#9ca3af;color:#d1d5db;text-decoration:line-through}
@@ -650,10 +666,10 @@ function renderHand() {
     <div class="gal">${ph.map(p => `<figure><img alt="任務照片" src="${esc(photoSrc(p.img))}"><figcaption><button class="small ghost" data-del-ph="${esc(p.id)}">刪除</button></figcaption></figure>`).join('')}</div>
     <div class="row"><button class="small" data-up="${esc(t.id)}" ${S.uploading ? 'disabled' : ''}>${S.uploading === t.id ? '上傳中…' : '上傳照片'}</button>${ph.length && S.uploading !== t.id ? `<button class="small" data-updone="${esc(t.id)}">上傳完成</button>` : ''}<span class="note">已上傳 ${ph.length} 張</span></div></div>`;
   };
-  const slim = t => `<div class="task done slim"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
+  const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
     <div class="row"><span class="tx">${esc(t.text)}</span><button class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
   setHTML(el, `<p>已完成 <b>${done}</b> 張${minus ? `，加抽未完成 ${minus} 張（結算扣 <span class="pts neg">${minus} 皮斯</span>）` : ''}</p>` +
-    hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''}">${t.n >= 3 ? '<span class="tag x">加抽</span>' : ''}<span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
+    hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}">${t.n >= 3 ? '<span class="tag x">加抽</span>' : ''}<span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
     ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中作廢</span>' : ''}
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
     <div class="row">${t.status === 'active'
