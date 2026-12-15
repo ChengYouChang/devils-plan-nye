@@ -15,11 +15,15 @@ service cloud.firestore {
     function me(pid) { return bound() && myBind().pid == pid; }
     function member() { return bound() || isHost(); }
 
-    // host claim: the first Google sign-in becomes host; change later only in the console
+    // host claim: only the organiser's Google account (matched by SHA-256 of its email) can become host
+    function hostEmail() {
+      return request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() == 'd1c18ddc496c6bc33881b99493c6e42a5e1314647b681f25422b3699a156fa31';
+    }
     match /meta/host {
       allow read: if signedIn();
-      allow create: if signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com'
-        && request.resource.data.uid == request.auth.uid;
+      allow create, update: if signedIn() && hostEmail() && request.resource.data.uid == request.auth.uid;
     }
     // player list (names only): visible to any visitor so they can pick "who am I"
     match /roster/{pid} {

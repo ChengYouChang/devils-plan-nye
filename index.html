@@ -993,7 +993,7 @@ async function init() {
 
   // who is host
   let host = await db.doc('meta/host').get();
-  if (!host.exists && S.isGoogle) { try { await db.doc('meta/host').set({uid: S.uid, at: Date.now()}); host = await db.doc('meta/host').get(); } catch (e) { console.error(e); } }
+  if (S.isGoogle && !(host.exists && host.data().uid === S.uid)) { try { await db.doc('meta/host').set({uid: S.uid, at: Date.now()}); host = await db.doc('meta/host').get(); } catch (e) { console.error(e); } }
   S.hostTaken = host.exists;
   S.owner = host.exists && host.data().uid === S.uid;
 
