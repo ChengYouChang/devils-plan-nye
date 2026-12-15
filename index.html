@@ -373,18 +373,18 @@ body.drawer-open{overflow:hidden}
 <h3 class="sub">質疑</h3>
 <p>隨時可以猜某位玩家正在執行的任務，說對大意就算質疑成功。</p>
 <ul class="rules">
-<li><b>猜中</b>：質疑者得到 <span class="pts">1 皮斯</span>，該任務作廢。</li>
-<li><b>猜錯</b>：被質疑者得到 <span class="pts">1 皮斯</span></li>
+<li><b>猜中</b>：被質疑者給質疑者 <span class="pts">1 皮斯</span>，該任務作廢。</li>
+<li><b>猜錯</b>：質疑者給被質疑者 <span class="pts">1 皮斯</span>。</li>
 </ul>
 <div class="ex">
 <div class="exc"><h4 style="color:#5fe0b0">✓ 質疑成功</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
 <div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你擊掌？</span></div>
 <div class="ln r"><span class="av j">峻</span><span class="bb">……被你猜中了。</span></div>
-<p class="res">小青得到 <span class="pts">1 皮斯</span>，峻賢這張任務作廢。</p></div>
+<p class="res">峻賢給小青 <span class="pts">1 皮斯</span>，這張任務作廢。</p></div>
 <div class="exc"><h4 style="color:#ff8a9a">✗ 質疑失敗</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
 <div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你比讚？</span></div>
 <div class="ln r"><span class="av j">峻</span><span class="bb">不是喔！</span></div>
-<p class="res">峻賢得到 <span class="pts">1 皮斯</span>，任務繼續有效。</p></div>
+<p class="res">小青給峻賢 <span class="pts">1 皮斯</span>，任務繼續有效。</p></div>
 </div>
 <h3 class="sub">加抽任務</h3>
 <ul class="rules">
@@ -786,11 +786,12 @@ function renderAcc() {
   if (!S.cfg.revealAcc || !S.reveal) { setHTML(el, '<p class="note">主持人公開後，大家完成的累積任務和照片會出現在這裡。</p>'); return; }
   const ts = S.reveal.tasks || [];
   const J = t => t.ok === true ? '<span class="tag judge ok">任務完成</span>' : t.ok === false ? '<span class="tag judge ng">任務失敗</span>' : '<span class="tag judge">待判定</span>';
-  setHTML(el, ts.length ? ts.map((t, i) => `<div class="task"><span class="tag acc">累積任務</span>${J(t)}<b>${esc(nameOf(t.uid))}</b>
+  const pend = ts.filter(t => t.ok === undefined).length;
+  setHTML(el, (S.owner && pend ? `<div class="row"><button class="judge-all">一鍵結算任務（${pend} 張待判定的都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><span class="tag acc">累積任務</span>${J(t)}<b>${esc(nameOf(t.uid))}</b>
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
     <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
     ${S.owner ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">任務完成</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">任務失敗</button></div>` : ''}</div>`).join('')
-    : '<p class="note">這一輪沒有人完成累積任務。</p>');
+    : '<p class="note">這一輪沒有人完成累積任務。</p>'));
 }
 
 const HOST_SEE_TEXT = false;
@@ -937,7 +938,7 @@ function renderPHost() {
   <div class="row"><button id="h-calc">儲存布袋並計算</button></div>
   <h3>秘密任務結算：累積任務</h3>
   <p class="note">布袋結算後，按下公開，大家就能看到每個人完成的累積任務內容和照片。大家討論後，在「秘密任務結算 - 累積任務」區塊，每張任務按「任務完成」或「任務失敗」。完成的獎勵由系統直接加進結果，不用發進布袋，下面的結果會自動更新。</p>
-  ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>`; })() : ''}
+  ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>${n ? '<div class="row"><button class="judge-all">一鍵結算任務（待判定的都算失敗）</button></div>' : ''}`; })() : ''}
   <div class="row"><button id="h-reveal" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
   <h3>未完成扣分、任務王與手動調整</h3>
   <p class="note">系統依照大家抽到的任務自動計算：沒完成的任務（含被猜中作廢）每張扣 1；完成最多任務的唯一一人得任務王 3 皮斯。累積任務以你的判定為準。有需要可以在「調整」輸入正負數手動加減。</p>
@@ -1172,6 +1173,10 @@ document.addEventListener('click', e => {
     const [i, v] = ds.judge.split(':'), ts = ((S.reveal && S.reveal.tasks) || []).map(x => ({...x}));
     if (!ts[+i]) return;
     ts[+i].ok = v === '1';
+    act(() => S.db.doc('config/reveal').set({...S.reveal, tasks: ts}));
+  }
+  else if (t.classList.contains('judge-all') && S.owner && S.reveal) {
+    const ts = (S.reveal.tasks || []).map(x => x.ok === undefined ? {...x, ok: false} : {...x});
     act(() => S.db.doc('config/reveal').set({...S.reveal, tasks: ts}));
   }
   else if (ds.delPh) act(() => S.db.doc('accph/' + S.me + '/items/' + ds.delPh).delete());
