@@ -177,6 +177,54 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .p1{min-height:200px;background:linear-gradient(180deg,#3b1f72,var(--bg2))}
 .podium .p2{min-height:150px}.podium .p3{min-height:115px}
 .podium .nm{font-weight:900;font-size:clamp(15px,4.5vw,22px);overflow-wrap:anywhere}
+.podium .avs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:-44px 0 4px}
+.podium .pav{width:clamp(44px,15vw,72px);height:clamp(44px,15vw,72px);border-radius:50%;object-fit:cover;border:3px solid #6d3fd1;background:var(--bg2)}
+.podium .p1 .pav{border-color:#f5c542;box-shadow:0 0 14px rgba(245,197,66,.6)}
+.podium .avs.many{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.podium .avs.many .pav{width:clamp(30px,9vw,48px);height:clamp(30px,9vw,48px)}
+.podium .p{margin-top:48px;position:relative}
+.podium .crw{position:absolute;left:50%;top:-78px;transform:translateX(-50%) rotate(-8deg);font-size:34px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,197,66,.7))}
+.podium .p1{margin-top:78px}
+.wl{display:grid;gap:10px;margin:0 0 18px}
+.wl>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.wl .wl1{border-color:#f5c542}.wl .wl2{border-color:#e0445a}
+.wl .lb{font-weight:700;color:var(--mute);min-width:5.5em}
+.wl .who{display:inline-flex;align-items:center;gap:8px}
+.wl .wav{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.rcs{display:grid;gap:8px;margin:10px 0}
+.rc{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.rc.top{border-color:#f5c542}
+.rc .r{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;color:var(--red);min-width:1.2em;text-align:center}
+.rc .av{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.rc .n{font-size:17px;overflow-wrap:anywhere}
+.rc .t{font-weight:900;font-size:24px;white-space:nowrap}.rc .t small{font-size:13px;font-weight:700;color:var(--mute)}
+.rc .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.rc .ch{display:inline-flex;gap:4px;align-items:baseline;padding:2px 8px;border-radius:999px;background:#211a36;font-size:13px;font-weight:700;white-space:nowrap}
+.rc .ch i{font-style:normal;font-weight:400;color:var(--mute)}
+.rc .ch.pos{color:#7ee0b4}.rc .ch.neg{color:#ff8a9a}
+#a-mem h2{margin-top:36px}
+.mems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mem{display:block;width:100%;padding:0;border-radius:14px;overflow:hidden;background:#fbf8ff;color:#1a1424;text-align:left;border:0;border-top:5px solid #3b82f6;font:inherit;min-height:0}
+.mem .ph{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#d9d2e8}
+.mem .ph.none{display:flex;align-items:center;justify-content:center;color:#6b6480;font-size:13px}
+.mem .mt{display:flex;align-items:center;gap:6px;padding:8px 8px 2px;font-weight:700;font-size:14px}
+.mem .mt img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.mem .mx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 8px 10px;padding:0;max-height:calc(2*1.4em);font-size:13px;line-height:1.4;color:#3a3348}
+#mem-card{position:fixed;inset:0;z-index:85;background:#05030a;display:flex;align-items:center;justify-content:center}
+#mem-card .mc{position:relative;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:1.6vh;padding:4vh 5% 3vh;background:radial-gradient(80% 50% at 20% 5%,#5b2aa8 0%,transparent 60%),radial-gradient(70% 45% at 90% 95%,#3a1680 0%,transparent 60%),#0a0812;overflow:hidden}
+#mem-card .mc>.ttl{width:52%;height:auto}
+#mem-card .who{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:clamp(18px,2.8vh,26px)}
+#mem-card .who img{width:clamp(40px,6vh,60px);height:clamp(40px,6vh,60px);border-radius:50%;object-fit:cover;border:3px solid #a874ff}
+#mem-card .slip2{width:100%;background:#fbf8ff;color:#1a1424;border-top:6px solid #3b82f6;border-radius:10px;padding:1.4vh 14px;text-align:center}
+#mem-card .slip2 .k{display:block;font-size:clamp(11px,1.5vh,14px);font-weight:700;color:#2563eb;margin-bottom:2px}
+#mem-card .slip2 .x{font-weight:900;font-size:clamp(16px,2.6vh,24px);line-height:1.35;word-break:break-word}
+#mem-card .phs{flex:1 1 auto;min-height:0;width:100%;display:grid;gap:6px;border-radius:12px;overflow:hidden}
+#mem-card .phs.n1{grid-template:1fr/1fr}#mem-card .phs.n2{grid-template:1fr 1fr/1fr}#mem-card .phs.n3,#mem-card .phs.n4{grid-template:1fr 1fr/1fr 1fr}
+#mem-card .phs.n3 img:first-child{grid-row:1/3}
+#mem-card .phs img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;background:#1c1828}
+#mem-card .phs .more{position:relative}
+#mem-card .ft{color:#bdb5d2;font-size:clamp(11px,1.5vh,13px);letter-spacing:.15em}
+#mem-card .x-close{position:absolute;top:10px;right:10px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:34px}
+#confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
 #show-card{position:fixed;inset:0;z-index:80;background:#0a0812;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #show-card .show-in{width:min(94vw,1000px);max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:3vh 5vw;background:#fbf8ff;color:#1a1424;border-radius:16px;border-top:12px solid #e0445a;text-align:center;overflow:auto}
@@ -496,6 +544,7 @@ body.drawer-open{overflow:hidden}
 <div class="card"><h3>懲罰</h3><p><b class="pen-who">最後一名</b>去九族文化村時要穿醜衣服，衣服由其他人決定。</p></div>
 </div>
 <p class="note">第一名同分就猜拳決定；最後一名同分一起受罰。</p>
+<div id="a-mem"></div>
 </div></section>
 </div>
 <div data-view="timer" hidden>
@@ -529,8 +578,12 @@ function route() {
   const v = VIEWS.includes(h) ? h : h.startsWith('timer-') ? 'timer' : 'home';
   $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
   document.body.dataset.v = v;
+  closeMem();
+  const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
   if (v !== 'home') window.scrollTo(0, 0);
   else if (h) { const t = document.getElementById(h); if (t) t.scrollIntoView(); }
+  if (v === 'award') setTimeout(() => { try { celebrate(); } catch (e) { console.warn(e); } }, 0);
+  else { const cf = document.getElementById('confetti'); if (cf) cf.remove(); }
 }
 addEventListener('hashchange', route);
 route();
@@ -563,7 +616,7 @@ document.addEventListener('change', e => {
     }
   }).finally(() => { S.uploading = false; renderHand(); });
 });
-document.addEventListener('keydown', e => { if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
+document.addEventListener('keydown', e => { if (!$('#mem-card').hidden) { if (e.key === 'Escape') closeMem(); else if (e.key === 'Tab') { e.preventDefault(); const b = $('#mem-close'); if (b) b.focus({preventScroll: true}); } return; } if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
@@ -825,6 +878,7 @@ function renderHand() {
 }
 
 function renderAcc() {
+  renderMem();
   const el = $('#p-acc'); if (!el) return;
   if (!S.cfg.revealAcc || !S.reveal) { setHTML(el, '<p class="note">主持人公開後，大家完成的累積任務和照片會出現在這裡。</p>'); return; }
   const ts = S.reveal.tasks || [];
@@ -929,8 +983,13 @@ function renderPredForm() {
   ${S.myPred ? `<p class="note">已送出（${others.filter(id => g[id] !== undefined).length}/${others.length} 位）。</p>` : ''}`);
 }
 
+function avImg(uid, cls) { const nm = nameOf(uid); return `<img class="${cls}" src="${esc(avatarOf(nm))}" alt="" width="64" height="64" loading="lazy">`; }
 function resultTable(rows) {
-  return `<div class="tw"><table><tr><th>名次</th><th>玩家</th><th>布袋</th><th>累積任務</th><th>未完成扣分</th><th>任務王</th><th>調整</th><th>猜中</th><th>預言獎勵</th><th>總數</th></tr>${rows.map(r => `<tr><td>${esc(r.rank)}</td><td>${esc(nameOf(r.uid))}</td><td>${esc(r.bag)}</td><td>+${esc(r.acc || 0)}</td><td>${r.extra ? '−' + esc(r.extra) : '0'}</td><td>+${esc(r.king || 0)}</td><td>${(r.adj || 0) > 0 ? '+' : ''}${esc(r.adj || 0)}</td><td>${esc(r.hits)}</td><td>+${esc(r.bonus)}</td><td><b>${esc(r.total)}</b></td></tr>`).join('')}</table></div>`;
+  const sg = n => { n = Number(n) || 0; return n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0'; };
+  const chip = (k, v, neg) => `<span class="ch${neg ? ' neg' : Number(v) ? ' pos' : ''}"><i>${k}</i>${v}</span>`;
+  return `<div class="rcs">${rows.map(r => `<div class="rc${r.rank === 1 ? ' top' : ''}">
+    <span class="r">${esc(r.rank)}</span>${avImg(r.uid, 'av')}<b class="n">${esc(nameOf(r.uid))}</b><span class="t">${esc(r.total)}<small> 枚</small></span>
+    <div class="chips">${chip('布袋', esc(r.bag))}${chip('累積任務', sg(r.acc))}${r.extra ? chip('未完成', '−' + esc(r.extra), true) : chip('未完成', '0')}${chip('任務王', sg(r.king))}${r.adj ? chip('調整', sg(r.adj), r.adj < 0) : ''}${chip('預言猜中', esc(r.hits))}${chip('預言獎勵', sg(r.bonus))}</div></div>`).join('')}</div>`;
 }
 
 function renderPSteps() {
@@ -1019,18 +1078,69 @@ function renderPHost() {
   <div class="row">${S.preview ? '<button id="h-pub">公布結果</button>' : ''}${pub ? '<button class="ghost" id="h-unpub">取消公布</button>' : ''}</div>`);
 }
 
+function celebrate() {
+  if (!(S.results && S.results.published)) return;
+  S.confettiDone = true;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const old = document.getElementById('confetti'); if (old) old.remove();
+  const c = document.createElement('canvas'); c.id = 'confetti'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr; const x = c.getContext('2d'); x.scale(dpr, dpr);
+  const cols = ['#f5c542', '#a874ff', '#ff8496', '#7ee0b4', '#ffffff', '#5b9bff'];
+  const ps = Array.from({length: 140}, () => ({x: Math.random() * W, y: -20 - Math.random() * H * .6, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+    vx: -1.5 + Math.random() * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28, vr: -.2 + Math.random() * .4, c: cols[Math.floor(Math.random() * cols.length)]}));
+  const t0 = performance.now();
+  const step = now => {
+    if (!c.isConnected) return;
+    const t = now - t0; x.clearRect(0, 0, W, H); x.globalAlpha = t > 3200 ? Math.max(0, 1 - (t - 3200) / 800) : 1;
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .03; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    if (t < 4000) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
+function memTasks() {
+  if (!(S.cfg.revealAcc && S.results && S.results.published && S.reveal)) return [];
+  return (S.reveal.tasks || []).filter(t => t.ok === true);
+}
+function renderMem() {
+  const el = $('#a-mem'); if (!el) return;
+  const ts = memTasks();
+  if (!ts.length) { closeMem(); setHTML(el, ''); return; }
+  setHTML(el, `<h2><small>跨年回憶</small>完成的累積任務</h2><p class="note">點一下小卡放大，截圖就能分享到限動。</p>
+  <div class="mems">${ts.map((t, i) => { const ph = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean)[0];
+    return `<button class="mem" data-mem="${i}" aria-label="${esc(nameOf(t.uid))}：${esc(t.text)}">${ph ? `<img class="ph" src="${esc(ph)}" alt="">` : '<span class="ph none">沒有照片</span>'}
+      <span class="mt">${avImg(t.uid, '')}${esc(nameOf(t.uid))}</span><span class="mx">${esc(t.text)}</span></button>`; }).join('')}</div>`);
+}
+function openMem(i) {
+  const t = memTasks()[i]; if (!t) return;
+  const phs = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean);
+  const shown = phs.slice(0, 4), n = shown.length;
+  const o = $('#mem-card');
+  o.innerHTML = `<div class="mc"><img class="ttl" src="img/title.webp" alt="魔鬼的計謀 跨年夜" width="948" height="632">
+    <div class="who">${avImg(t.uid, '')}<span>${esc(nameOf(t.uid))}</span></div>
+    <div class="slip2"><span class="k">累積任務・完成</span><div class="x">${esc(t.text)}</div></div>
+    ${n ? `<div class="phs n${n}">${shown.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : '<div class="phs"></div>'}
+    <div class="ft">2026 跨年夜・魔鬼的計謀</div>
+    <button class="x-close" id="mem-close" aria-label="關閉">✕</button></div>`;
+  S.memFrom = document.activeElement;
+  o.hidden = false; document.body.classList.add('show-open');
+  const b = $('#mem-close'); if (b) b.focus({preventScroll: true});
+}
+function closeMem() { const o = $('#mem-card'); if (!o || o.hidden) return; o.hidden = true; o.innerHTML = ''; document.body.classList.remove('show-open'); const f = S.memFrom; S.memFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
 function renderAward() {
   const el = $('#a-body');
+  renderMem();
   if (!(S.results && S.results.published)) { el.innerHTML = '<div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div>'; return; }
   const rows = S.results.rows || [];
   const at = k => rows.filter(r => r.rank === k);
   const ranks = [...new Set(rows.map(r => r.rank))];
   const spot = (i, cls) => { const k = ranks[i]; if (k === undefined) return `<div class="p ${cls}"></div>`;
-    const rs = at(k); return `<div class="p ${cls}"><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
+    const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
   const last = ranks[ranks.length - 1];
   const pen = ranks.length > 1 ? at(last) : [];
   el.innerHTML = `<div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>
-  <p>第一名：<b>${at(1).map(r => esc(nameOf(r.uid))).join('、')}</b>　懲罰：<b>${pen.map(r => esc(nameOf(r.uid))).join('、') || '無'}</b></p>
+  <div class="wl"><div class="wl1"><span class="lb">👑 第一名</span>${at(1).map(r => `<span class="who">${avImg(r.uid, 'wav')}<b>${esc(nameOf(r.uid))}</b></span>`).join('')}</div>
+  <div class="wl2"><span class="lb">😈 懲罰</span>${pen.length ? pen.map(r => `<span class="who">${avImg(r.uid, 'wav')}<b>${esc(nameOf(r.uid))}</b></span>`).join('') : '<b>無</b>'}</div></div>
   ${resultTable(rows)}`;
 }
 
@@ -1232,6 +1342,8 @@ document.addEventListener('click', e => {
     const t = S.hand.find(h => h.id === ds.id);
     if (t && t.type === 'acc') await S.db.doc('acct/' + S.me + '/items/' + ds.id).set({text: t.text, status: ds.st, round: Number(t.round || 0), at: Date.now()});
   });
+  else if (ds.mem !== undefined) openMem(+ds.mem);
+  else if (id === 'mem-close') closeMem();
   else if (ds.show) { const tk = curHand().find(h => h.id === ds.show); if (tk) showCard(tk); }
   else if (id === 'show-close') hideCard();
   else if (ds.up) {
@@ -1383,7 +1495,9 @@ async function init() {
     renderAll();
   }, err);
   db.doc('config/game').onSnapshot(s => { S.cfg = s.exists ? {...s.data()} : {}; S.cfgPending = !!s.metadata.hasPendingWrites; if (!s.metadata.fromCache) S.cfgReady = true; syncPreds(); renderAll(); cleanStale(); syncSum(); }, err);
-  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll(); }, err);
+  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll();
+    if (!S.confettiDone && S.results && S.results.published && document.body.dataset.v === 'award') { S.confettiDone = true; try { celebrate(); } catch (e) { console.warn(e); } }
+  }, err);
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
     renderWrite(); renderDraw(); renderMHost();
@@ -1521,6 +1635,7 @@ addEventListener('hashchange',fromHash);
 select('scout',0);fromHash();
 })();
 </script>
+<div id="mem-card" role="dialog" aria-modal="true" aria-label="回憶小卡" hidden></div>
 <div id="show-card" role="dialog" aria-modal="true" aria-label="任務放大" hidden><div class="show-in"></div></div>
 <button id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false">我的秘密任務<span class="cnt">0</span></button>
 <div id="drawer-bd" data-drawer-close></div>
