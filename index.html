@@ -195,7 +195,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .ground .tear{position:absolute;left:22%;top:52%;font-size:12px;line-height:1;animation:tear 1.6s ease-in infinite}
 .ground .tear.b{left:auto;right:22%;animation-delay:.8s}
 @keyframes tear{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
-.ground .gn{display:block;font-weight:900;font-size:14px;overflow-wrap:anywhere}
+.ground .gn{display:block;font-weight:900;font-size:14px;word-break:break-word;overflow-wrap:anywhere}
 .ground .gl{display:block;font-size:12px;font-weight:700;color:#ff8a9a}
 .rv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .rv-head h3{margin:0}
@@ -1030,8 +1030,8 @@ function resultChart(rows) {
   return `<div class="chart${an ? ' anim' : ''}"><div class="lg">${lg}</div>${rows.map(r => {
     const ps = pos(r), sum = ps.reduce((a, b) => a + b, 0), n = Math.min(neg(r), sum - Math.max(0, Number(r.bonus) || 0));
     const segs = K.map(([k, nm], i) => ps[i] ? `<span class="c-${k}" style="width:${pct(ps[i])}" title="${nm} ${ps[i]}">${ps[i] / max >= .07 ? ps[i] : ''}</span>` : '').join('');
-    const bon = Math.max(0, Number(r.bonus) || 0);
-    const cut = n > 0 ? `<span class="cut" style="left:${pct(sum - bon - n)};width:${pct(n)}" title="扣掉 ${n}">${n / max >= .07 ? '−' + n : ''}</span>` : '';
+    const bon = ps[4];
+    const cut = n > 0 ? `<span class="cut" style="left:${pct(sum - bon - n)};width:${pct(n)}" title="扣分 ${neg(r)}">${n / max >= .07 ? '−' + n : ''}</span>` : '';
     return `<div class="br"><span class="bn">${avImg(r.uid, '')}<b>${esc(nameOf(r.uid))}</b></span><div class="bar" role="img" aria-label="${esc(nameOf(r.uid))} 共 ${esc(r.total)} 枚">${segs}${cut}</div><b class="bt">${esc(r.total)}<small> 枚</small></b></div>`;
   }).join('')}</div>`;
 }
@@ -1184,11 +1184,11 @@ function renderAward() {
   const rows = S.results.rows || [];
   const at = k => rows.filter(r => r.rank === k);
   const ranks = [...new Set(rows.map(r => r.rank))];
-  const spot = (i, cls) => { const k = ranks[i]; if (k === undefined) return `<div class="p ${cls}"></div>`;
-    const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
   const last = ranks[ranks.length - 1];
+  const spot = (i, cls) => { const k = ranks[i]; if (k === undefined || (ranks.length > 1 && k === last)) return `<div class="p ${cls}"></div>`;
+    const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
   const pen = ranks.length > 1 ? at(last) : [];
-  const ground = pen.length ? `<div class="ground" aria-label="懲罰：${pen.map(r => esc(nameOf(r.uid))).join('、')}">${pen.map(r => `<div class="gw">${avImg(r.uid, 'cav')}<span class="tear" aria-hidden="true">💧</span><span class="tear b" aria-hidden="true">💧</span><span class="sob" aria-hidden="true">😭</span></div><span class="gn">${esc(nameOf(r.uid))}</span>`).join('')}<span class="gl">懲罰</span></div>` : '';
+  const ground = pen.length ? `<div class="ground" role="group" aria-label="懲罰：${pen.map(r => esc(nameOf(r.uid))).join('、')}">${pen.map(r => `<div class="gw">${avImg(r.uid, 'cav')}<span class="tear" aria-hidden="true">💧</span><span class="tear b" aria-hidden="true">💧</span><span class="sob" aria-hidden="true">😭</span></div><span class="gn">${esc(nameOf(r.uid))}</span>`).join('')}<span class="gl">懲罰</span></div>` : '';
   el.innerHTML = `<div class="stage"><div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>${ground}</div>
   <div class="rv-head"><h3>結算明細</h3><button class="small ghost" id="res-view">${S.resChart ? '看明細' : '看長條圖'}</button></div>
   ${S.resChart ? resultChart(rows) : resultTable(rows)}`;
