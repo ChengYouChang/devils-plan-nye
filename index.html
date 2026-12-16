@@ -131,6 +131,14 @@ textarea{min-height:72px}
 .bb{background:#241b3a;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.45}
 .ln.r .bb{background:#3b2a63}
 .res{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-weight:700;font-size:15px}
+.calc{margin-top:16px}
+.calc .cr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.calc .cr b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc .cr .up{color:#86efac}.calc .cr .dn{color:#ff8a9a}
+.calc .cr.tot{border-bottom:0;border-top:2px solid var(--red);margin-top:4px;padding-top:10px;font-weight:700}
+.calc .cr.tot b{font-size:22px;color:#c39dff}
+.av.t{background:#c2410c}
+.hit{margin:-4px 0 10px 42px;font-size:14px;font-weight:700}.hit.ok{color:#5fe0b0}.hit.ng{color:#ff8a9a}
 .status{border:1px dashed var(--red);padding:12px 14px;color:var(--mute);margin:12px 0}
 .task{border:1px solid var(--line);padding:12px;margin-top:10px;background:var(--bg)}
 .task.done{border-color:#8b5cf6;background:rgba(124,77,230,.24)}
@@ -420,11 +428,23 @@ body.drawer-open{overflow:hidden}
 <p><a href="#sec-end" class="note">← 回規則書</a></p>
 <h2>預言與結算</h2>
 <ol class="steps">
-<li><b>預言</b>：每位玩家預言其他玩家的總<span class="pts">皮斯</span>數：布袋<span class="pts">皮斯</span> + <span style="color:#7fb0ff;font-weight:700">累積任務</span>獎勵 − 未完成扣分 + 任務王。</li>
+<li><b>預言</b>：每位玩家預言其他玩家的總<span class="pts">皮斯</span>數：布袋<span class="pts">皮斯</span> + <span style="color:#7fb0ff;font-weight:700">累積任務</span>獎勵 − 未完成扣分 + 任務王（不算預言獎勵）。</li>
 <li><b>打開布袋</b>：每人公開自己的<span class="pts">皮斯</span>數。</li>
 <li><b>結算秘密任務</b>：累積任務、未完成扣分、任務王。</li>
-<li><b>預言獎勵</b>：每猜中一人得 <span class="pts">1 皮斯</span>。</li>
+<li><b>預言獎勵</b>：每猜中一人得 <span class="pts">1 皮斯</span>，數字要完全一樣才算猜中。</li>
 </ol>
+<div class="exc calc" role="group" aria-label="預言算例">
+<h4 style="color:#c39dff">算例：預言峻賢的皮斯數</h4>
+<div class="cr"><span>布袋<span class="pts">皮斯</span></span><b>7</b></div>
+<div class="cr"><span><span style="color:#7fb0ff;font-weight:700">累積任務</span>獎勵（1 張判定完成）</span><b class="up">+1</b></div>
+<div class="cr"><span>未完成扣分（2 張沒完成或被猜中）</span><b class="dn">−2</b></div>
+<div class="cr"><span>任務王（不是峻賢）</span><b>+0</b></div>
+<div class="cr tot"><span>要猜的數字</span><b>6</b></div>
+<div class="ln"><span class="av q">青</span><span class="bb">我猜峻賢 <b>6</b> 枚</span></div>
+<p class="hit ok">✓ 完全一樣，小青得 <span class="pts">1 皮斯</span></p>
+<div class="ln"><span class="av t">庭</span><span class="bb">我猜峻賢 <b>7</b> 枚</span></div>
+<p class="hit ng">✗ 差 1 也不算，要完全一樣才算猜中</p>
+</div>
 </div></section>
 <section class="band ops"><div class="in">
 <h2><small>開始操作</small>我的預言</h2>
@@ -854,7 +874,7 @@ function renderPredForm() {
   const g = (S.myPred && S.myPred.g) || {};
   const open = !!S.cfg.predOpen && !(S.results && S.results.published);
   if (!others.length) { el.innerHTML = '<p class="note">等其他玩家加入後才能預言。</p>'; return; }
-  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵」是幾枚（不算預言獎勵）。送出後還能修改，直到主持人截止。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
+  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後還能修改，直到主持人截止。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
   <div class="tw"><table><tr><th>玩家</th><th>我猜幾枚</th></tr>${others.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${open ? '' : 'disabled'} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"></td></tr>`).join('')}</table></div>
   ${open ? '<div class="row"><button id="p-save">送出預言</button></div>' : ''}
   ${S.myPred ? `<p class="note">已送出（${others.filter(id => g[id] !== undefined).length}/${others.length} 位）。</p>` : ''}`);
