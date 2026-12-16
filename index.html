@@ -178,6 +178,18 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .p2{min-height:150px}.podium .p3{min-height:115px}
 .podium .nm{font-weight:900;font-size:clamp(15px,4.5vw,22px);overflow-wrap:anywhere}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
+#show-card{position:fixed;inset:0;z-index:80;background:#0a0812;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#show-card .show-in{width:min(94vw,1000px);max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:3vh 5vw;background:#fbf8ff;color:#1a1424;border-radius:16px;border-top:12px solid #e0445a;text-align:center;overflow:auto}
+#show-card .show-in>:first-child{margin-top:auto}#show-card .show-in>:last-child{margin-bottom:auto}
+@media(orientation:portrait){#show-card .show-in{flex:none;width:88vh;width:88dvh;max-width:none;height:88vw;max-height:none;transform:rotate(90deg)}}
+#show-card .show-k{margin:0;font-weight:700;color:#c62f45;font-size:clamp(16px,3.2vmin,28px)}
+#show-card .show-tx{margin:0;font-weight:900;line-height:1.3;font-size:clamp(32px,11vmin,96px);word-break:break-word}
+#show-card .show-tx.m{font-size:clamp(26px,8vmin,72px)}#show-card .show-tx.l{font-size:clamp(20px,5.6vmin,52px)}
+#show-card .show-sub{margin:0;color:#5b5470;font-size:clamp(14px,3vmin,24px)}
+#show-card #show-close{color:#1a1424;border-color:#b9b0cc}
+body.show-open{overflow:hidden}
+body.show-open #drawer-btn{display:none}
+.warn-box{border:1px solid #f0a030;margin:10px 0}
 #load-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(80vw,420px);display:flex;flex-direction:column;align-items:center;gap:22px}
 #load-box img{width:100%;height:auto}
 #load-bar{width:min(70vw,320px);height:8px;border-radius:99px;overflow:hidden;background:rgba(168,116,255,.2)}
@@ -550,7 +562,7 @@ document.addEventListener('change', e => {
     }
   }).finally(() => { S.uploading = false; renderHand(); });
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
@@ -728,6 +740,7 @@ function renderDraw() {
   else if (n < 2) h += `<button id="d-draw">抽第 ${n + 1} 張任務</button>`;
   else h += `<p>想要更多皮斯？可以加抽。沒完成的任務，結算時每張扣 <span class="pts neg">1 皮斯</span></p>
     <button id="d-extra">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '我要加抽'}</button>${S.extraArm ? ' <button class="ghost" id="d-cancel">取消</button>' : ''}`;
+  if (n) h += '<div class="row" style="margin-top:10px"><button class="ghost" data-drawer="open">查看我的任務</button></div>';
   el.innerHTML = h;
   if (S.busy) $$('#d-draw,#d-extra').forEach(b => { b.disabled = true; b.textContent = '抽卡中…'; });
 }
@@ -772,6 +785,15 @@ function renderDrawerBtn() {
   }
   if (!S.me && !S.owner) setDrawer(false);
 }
+function showCard(t) {
+  const o = $('#show-card');
+  S.showFrom = document.activeElement;
+  setHTML(o.querySelector('.show-in'), `<p class="show-k">${esc(nameOf(S.me))} 的立即任務</p><p class="show-tx${t.text.length > 60 ? ' l' : t.text.length > 24 ? ' m' : ''}">${esc(t.text)}</p><p class="show-sub">我完成了！大家檢查一下 👀</p><button class="ghost small" id="show-close">關閉</button>`);
+  o.hidden = false; document.body.classList.add('show-open');
+  const b = $('#show-close'); if (b) b.focus({preventScroll: true});
+  o.querySelector('.show-in').scrollTop = 0;
+}
+function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; document.body.classList.remove('show-open'); const f = S.showFrom; S.showFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
 function setDrawer(open) {
   document.body.classList.toggle('drawer-open', open);
   const b = $('#drawer-btn'); if (b) b.setAttribute('aria-expanded', open);
@@ -795,7 +817,7 @@ function renderHand() {
     hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
     ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中作廢</span>' : ''}
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
-    <div class="row">${t.status === 'active'
+    <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button class="small show-btn" data-show="${esc(t.id)}">放大給大家看</button>` : ''}${t.status === 'active'
       ? `<button class="small" data-st="done" data-id="${esc(t.id)}">完成了</button><button class="small ghost" data-st="void" data-id="${esc(t.id)}">被猜中作廢</button>`
       : `<button class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
     ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`).join(''));
@@ -848,6 +870,28 @@ function watchHostHand(pid) {
     S.hhTasks = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.hhReady = true; renderMHost();
   }, e => { console.error(e); alertBox(e && e.code === 'permission-denied' ? '沒有權限讀取玩家任務，請確認 Firebase 上的存取規則已更新。' : '讀取玩家任務失敗，請稍後再試。'); });
 }
+function poolPeekHTML(written) {
+  if (!S.poolPeek) {
+    return S.poolPeekArm
+      ? `<div class="card warn-box"><p><b>確定要看玩家寫的任務嗎？</b></p><p class="note">看了就會知道大家寫了什麼，可能影響你玩秘密任務的體驗。</p><div class="row"><button id="pp-yes">確定要看</button><button class="ghost" id="pp-no">取消</button></div></div>`
+      : '<div class="row"><button class="ghost" id="pp-open">看詳細任務清單（可刪改）</button></div>';
+  }
+  if (S.poolEdit && !written.some(p => p.id === S.poolEdit)) S.poolEdit = null;
+  if (S.poolDelArm && !written.some(p => p.id === S.poolDelArm)) S.poolDelArm = null;
+  const ids = playerIds(), extra = [...new Set(written.map(p => p.author))].filter(a => !ids.includes(a));
+  const card = p => {
+    const k = TYPE[p.type] ? p.type : 'now';
+    if (S.poolEdit === p.id) return `<div class="task ${k}"><div class="row"><select data-k="pt:${esc(p.id)}" data-def="${esc(k)}" aria-label="任務類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select></div>
+      <textarea data-k="px:${esc(p.id)}" data-def="${esc(p.text)}" maxlength="120" aria-label="任務內容"></textarea>
+      <div class="row"><button class="small" data-pe-save="${esc(p.id)}">儲存</button><button class="small ghost" data-pe-cancel="${esc(p.id)}">取消</button></div></div>`;
+    return `<div class="task ${k}"><span class="tag ${k}">${TYPE[k]}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}<div class="tx" style="margin-top:6px">${esc(p.text)}</div>
+      <div class="row"><button class="small ghost" data-pe-edit="${esc(p.id)}">修改</button><button class="small ghost" data-pe-del="${esc(p.id)}">${S.poolDelArm === p.id ? '確定刪除？' : '刪除'}</button></div></div>`;
+  };
+  const group = id => { const ps = written.filter(p => p.author === id).sort((a, b) => (a.at || 0) - (b.at || 0)); return `<h4 style="margin:14px 0 6px">${esc(nameOf(id))}（${ps.length} 張）</h4>${ps.length ? ps.map(card).join('') : '<p class="note">還沒寫任務。</p>'}`; };
+  return `<div class="card warn-box"><div class="row"><b style="flex:1 1 auto">玩家寫的任務清單</b><button class="small ghost" id="pp-close">收起清單</button></div>
+    <p class="note">已被抽走的任務，在這裡修改或刪除不會影響玩家手上那張。</p>
+    ${[...ids, ...extra].map(group).join('')}</div>`;
+}
 function renderMHost() {
   const el = $('#m-host'); el.hidden = !S.owner; if (!S.owner) return;
   const ex = S.pool.filter(p => p.ex);
@@ -855,11 +899,12 @@ function renderMHost() {
   const byAuthor = {};
   written.forEach(p => byAuthor[p.author] = (byAuthor[p.author] || 0) + 1);
   setHTML(el, `<h3>主持人面板</h3>
-  <p class="note">只有你看得到這塊。玩家寫的任務內容不會顯示在這裡。</p>
+  <p class="note">只有你看得到這塊。玩家寫的任務內容預設不顯示。</p>
   <div class="row"><button id="h-write">${S.cfg.writeOpen ? '關閉寫任務' : '開放寫任務'}</button><button id="h-draw">${S.cfg.drawOpen ? '關閉抽任務' : '開放抽任務'}</button></div>
   <div class="row"><button class="ghost" id="h-reset" ${S.resetting ? 'disabled' : ''}>${S.resetting ? '重置中…' : S.resetArm ? '確定重置？玩家寫的任務和抽到的任務都會刪除' : '重置任務'}</button>${S.resetArm && !S.resetting ? '<button class="ghost" id="h-reset-no">取消</button>' : ''}</div>
   <details class="tg" id="h-pool" ${S.poolOpen ? 'open' : ''}><summary>任務池：範例 ${ex.length} 張、玩家寫的 ${written.length} 張，已被抽走 ${S.pool.filter(p => p.taken).length} 張</summary>
   <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th></tr>${playerIds().map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td></tr>`).join('')}</table></div>
+  ${poolPeekHTML(written)}
   <h3>範例任務</h3>
   ${ex.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}${esc(p.text)}
     <div class="row"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('')}
@@ -1183,6 +1228,8 @@ document.addEventListener('click', e => {
     const t = S.hand.find(h => h.id === ds.id);
     if (t && t.type === 'acc') await S.db.doc('acct/' + S.me + '/items/' + ds.id).set({text: t.text, status: ds.st, round: Number(t.round || 0), at: Date.now()});
   });
+  else if (ds.show) { const tk = curHand().find(h => h.id === ds.show); if (tk) showCard(tk); }
+  else if (id === 'show-close') hideCard();
   else if (ds.up) {
     if (S.uploading) return;
     S.upTask = ds.up; const f = $('#ph-file'); f.value = ''; f.click();
@@ -1229,6 +1276,23 @@ document.addEventListener('click', e => {
   else if (id === 'ex-add') {
     const text = $('#ex-text').value.trim(); if (!text) return;
     act(async () => { await S.db.collection('pool').add({text, type: $('#ex-type').value, author: S.me, ex: true, taken: false, at: Date.now()}); delete S.d.extext; $('#ex-text') && ($('#ex-text').value = ''); });
+  }
+  else if (id === 'pp-open') { S.poolPeekArm = true; renderMHost(); }
+  else if (id === 'pp-no') { S.poolPeekArm = false; renderMHost(); }
+  else if (id === 'pp-yes') { S.poolPeekArm = false; S.poolPeek = true; renderMHost(); }
+  else if (id === 'pp-close') { S.poolPeek = false; S.poolEdit = null; S.poolDelArm = null; renderMHost(); }
+  else if (ds.peEdit && S.owner) { S.poolEdit = ds.peEdit; S.poolDelArm = null; delete S.d['px:' + ds.peEdit]; delete S.d['pt:' + ds.peEdit]; renderMHost(); }
+  else if (ds.peCancel) { S.poolEdit = null; renderMHost(); }
+  else if (ds.peSave && S.owner) {
+    const pid = ds.peSave, box = t.closest('.task');
+    const text = (box.querySelector('textarea').value || '').trim(), type = box.querySelector('select').value === 'acc' ? 'acc' : 'now';
+    if (!text) { alertBox('任務內容不能空白。'); return; }
+    act(async () => { await S.db.doc('pool/' + pid).update({text, type}); S.poolEdit = null; delete S.d['px:' + pid]; delete S.d['pt:' + pid]; renderMHost(); });
+  }
+  else if (ds.peDel && S.owner) {
+    if (S.poolDelArm !== ds.peDel) { S.poolDelArm = ds.peDel; renderMHost(); return; }
+    const pid = ds.peDel; S.poolDelArm = null;
+    act(() => S.db.doc('pool/' + pid).delete());
   }
   else if (ds.delEx) act(() => S.db.doc('pool/' + ds.delEx).delete());
   else if (id === 'p-save') {
@@ -1448,6 +1512,7 @@ addEventListener('hashchange',fromHash);
 select('scout',0);fromHash();
 })();
 </script>
+<div id="show-card" role="dialog" aria-modal="true" aria-label="任務放大" hidden><div class="show-in"></div></div>
 <button id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false">我的秘密任務<span class="cnt">0</span></button>
 <div id="drawer-bd" data-drawer-close></div>
 <aside id="drawer" aria-label="我的秘密任務" aria-hidden="true">
