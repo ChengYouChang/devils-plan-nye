@@ -186,12 +186,36 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .p{margin-top:48px;position:relative}
 .podium .crw{position:absolute;left:50%;top:-78px;transform:translateX(-50%) rotate(-8deg);font-size:34px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,197,66,.7))}
 .podium .p1{margin-top:78px}
-.wl{display:grid;gap:10px;margin:0 0 18px}
-.wl>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
-.wl .wl1{border-color:#f5c542}.wl .wl2{border-color:#e0445a}
-.wl .lb{font-weight:700;color:var(--mute);min-width:5.5em}
-.wl .who{display:inline-flex;align-items:center;gap:8px}
-.wl .wav{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px;margin:24px 0 18px;border-bottom:3px solid #3a2f55}
+.stage .podium{margin:0}
+.ground{width:clamp(66px,19vw,100px);text-align:center;padding-bottom:6px}
+.ground .gw{position:relative;display:inline-block;margin:2px 0}
+.ground .cav{width:clamp(40px,12vw,56px);height:clamp(40px,12vw,56px);border-radius:50%;object-fit:cover;border:3px solid #e0445a;filter:grayscale(.45) brightness(.85);background:var(--bg2)}
+.ground .sob{position:absolute;right:-8px;bottom:-4px;font-size:clamp(20px,6vw,28px);line-height:1}
+.ground .tear{position:absolute;left:22%;top:52%;font-size:12px;line-height:1;animation:tear 1.6s ease-in infinite}
+.ground .tear.b{left:auto;right:22%;animation-delay:.8s}
+@keyframes tear{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
+.ground .gn{display:block;font-weight:900;font-size:14px;word-break:break-word;overflow-wrap:anywhere}
+.ground .gl{display:block;font-size:12px;font-weight:700;color:#ff8a9a}
+.rv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.rv-head h3{margin:0}
+.chart{display:grid;gap:10px;margin:10px 0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute)}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.br{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;align-items:center;gap:8px}
+.br .bn{display:flex;align-items:center;gap:6px;min-width:0;font-weight:700;font-size:14px}
+.br .bn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .bn img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.br .bar{position:relative;display:flex;height:28px;border-radius:8px;overflow:hidden;background:#211a36;transform-origin:left}
+.chart.anim .bar{animation:grow .7s ease-out}
+.br .bar span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#140b26;overflow:hidden;white-space:nowrap}
+.br .bar .cut{position:absolute;top:0;bottom:0;color:#fff;background:repeating-linear-gradient(135deg,rgba(224,68,90,.85) 0 5px,rgba(224,68,90,.45) 5px 10px)}
+.br .bt{font-weight:900;font-size:18px;white-space:nowrap;min-width:2.6em;text-align:right}
+.br .bt small{font-size:11px;color:var(--mute);font-weight:700}
+.c-bag{background:#a874ff}.c-acc{background:#5b9bff}.c-king{background:#f5c542}.c-adj{background:#c9c3d9}.c-bonus{background:#7ee0b4}.c-cut{background:repeating-linear-gradient(135deg,#e0445a 0 3px,#7a2433 3px 6px)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.chart.anim .bar{animation:none}.ground .tear{animation:none;opacity:0}}
 .rcs{display:grid;gap:8px;margin:10px 0}
 .rc{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
 .rc.top{border-color:#f5c542}
@@ -994,6 +1018,24 @@ function resultTable(rows) {
     <div class="chips">${chip('布袋', esc(r.bag))}${chip('累積任務', sg(r.acc))}${r.extra ? chip('未完成', '−' + esc(r.extra), true) : chip('未完成', '0')}${chip('任務王', sg(r.king))}${r.adj ? chip('調整', sg(r.adj), r.adj < 0) : ''}${chip('預言猜中', esc(r.hits))}${chip('預言獎勵', sg(r.bonus))}</div></div>`).join('')}</div>`;
 }
 
+function resultChart(rows) {
+  const K = [['bag', '布袋'], ['acc', '累積任務'], ['king', '任務王'], ['adj', '調整'], ['bonus', '預言獎勵']];
+  const pos = r => K.map(([k]) => Math.max(0, Number(r[k]) || 0));
+  const neg = r => (Number(r.extra) || 0) + Math.max(0, -(Number(r.adj) || 0));
+  const max = Math.max(1, ...rows.map(r => pos(r).reduce((a, b) => a + b, 0)));
+  const pct = v => (v / max * 100).toFixed(2) + '%';
+  const hasAdj = rows.some(r => Number(r.adj)), hasCut = rows.some(r => neg(r) > 0);
+  const lg = K.filter(([k]) => k !== 'adj' || hasAdj).map(([k, n]) => `<span><i class="c-${k}"></i>${n}</span>`).join('') + (hasCut ? '<span><i class="c-cut"></i>扣分</span>' : '');
+  const an = S.resAnim; S.resAnim = false;
+  return `<div class="chart${an ? ' anim' : ''}"><div class="lg">${lg}</div>${rows.map(r => {
+    const ps = pos(r), sum = ps.reduce((a, b) => a + b, 0), n = Math.min(neg(r), sum - Math.max(0, Number(r.bonus) || 0));
+    const segs = K.map(([k, nm], i) => ps[i] ? `<span class="c-${k}" style="width:${pct(ps[i])}" title="${nm} ${ps[i]}">${ps[i] / max >= .07 ? ps[i] : ''}</span>` : '').join('');
+    const bon = ps[4];
+    const cut = n > 0 ? `<span class="cut" style="left:${pct(sum - bon - n)};width:${pct(n)}" title="扣分 ${neg(r)}">${n / max >= .07 ? '−' + n : ''}</span>` : '';
+    return `<div class="br"><span class="bn">${avImg(r.uid, '')}<b>${esc(nameOf(r.uid))}</b></span><div class="bar" role="img" aria-label="${esc(nameOf(r.uid))} 共 ${esc(r.total)} 枚">${segs}${cut}</div><b class="bt">${esc(r.total)}<small> 枚</small></b></div>`;
+  }).join('')}</div>`;
+}
+
 function renderPSteps() {
   const pub = !!(S.results && S.results.published);
   const bags = S.cfg.bags && Object.keys(S.cfg.bags).length;
@@ -1142,14 +1184,14 @@ function renderAward() {
   const rows = S.results.rows || [];
   const at = k => rows.filter(r => r.rank === k);
   const ranks = [...new Set(rows.map(r => r.rank))];
-  const spot = (i, cls) => { const k = ranks[i]; if (k === undefined) return `<div class="p ${cls}"></div>`;
-    const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
   const last = ranks[ranks.length - 1];
+  const spot = (i, cls) => { const k = ranks[i]; if (k === undefined || (ranks.length > 1 && k === last)) return `<div class="p ${cls}"></div>`;
+    const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
   const pen = ranks.length > 1 ? at(last) : [];
-  el.innerHTML = `<div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>
-  <div class="wl"><div class="wl1"><span class="lb">👑 第一名</span>${at(1).map(r => `<span class="who">${avImg(r.uid, 'wav')}<b>${esc(nameOf(r.uid))}</b></span>`).join('')}</div>
-  <div class="wl2"><span class="lb">😈 懲罰</span>${pen.length ? pen.map(r => `<span class="who">${avImg(r.uid, 'wav')}<b>${esc(nameOf(r.uid))}</b></span>`).join('') : '<b>無</b>'}</div></div>
-  ${resultTable(rows)}`;
+  const ground = pen.length ? `<div class="ground" role="group" aria-label="懲罰：${pen.map(r => esc(nameOf(r.uid))).join('、')}">${pen.map(r => `<div class="gw">${avImg(r.uid, 'cav')}<span class="tear" aria-hidden="true">💧</span><span class="tear b" aria-hidden="true">💧</span><span class="sob" aria-hidden="true">😭</span></div><span class="gn">${esc(nameOf(r.uid))}</span>`).join('')}<span class="gl">懲罰</span></div>` : '';
+  el.innerHTML = `<div class="stage"><div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>${ground}</div>
+  <div class="rv-head"><h3>結算明細</h3><button class="small ghost" id="res-view">${S.resChart ? '看明細' : '看長條圖'}</button></div>
+  ${S.resChart ? resultChart(rows) : resultTable(rows)}`;
 }
 
 /* ---------- actions ---------- */
@@ -1450,6 +1492,7 @@ document.addEventListener('click', e => {
     if (!S.unpubArm) { S.unpubArm = true; renderPHost(); return; }
     S.unpubArm = false; act(() => S.db.doc('config/results').set({published: false, at: Date.now()}));
   }
+  else if (id === 'res-view') { S.resChart = !S.resChart; S.resAnim = S.resChart; renderAward(); const b = $('#res-view'); if (b) b.focus({preventScroll: true}); }
   else if (id === 'h-unpub-no') { S.unpubArm = false; renderPHost(); }
 });
 
