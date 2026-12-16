@@ -84,6 +84,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 18px 40px
 .step{border:2px solid var(--line);border-radius:14px;padding:16px;background:#170e2b;margin-top:16px}
 .step+.arrow+.step{margin-top:0}
 .step[data-st=todo],.step[data-st=done]{opacity:.45;filter:grayscale(.85)}
+.step.closed>:not(.sh){display:none}
+.res-done{text-align:center;padding:6px 0 2px}.res-done p{margin:0 0 12px;font-size:17px;font-weight:700}
 .step[data-st=on]{border-color:#a874ff;box-shadow:0 0 0 3px rgba(168,116,255,.25),0 0 26px rgba(168,116,255,.35)}
 .sh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .sh h3{margin:0;flex:1;font-family:"Noto Serif TC",serif;font-size:24px}
@@ -522,8 +524,7 @@ body.drawer-open{overflow:hidden}
 <div id="p-acc"></div></div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="step" id="step-r" data-st="todo"><div class="sh"><span class="no">4</span><h3>結算結果</h3><span class="st">未開始</span></div>
-<div id="p-res"></div>
-<p><a class="btn" href="#award">看頒獎台</a></p></div>
+<div id="p-res"></div></div>
 <div class="host" id="p-host" hidden></div>
 </div></section>
 </div>
@@ -664,7 +665,7 @@ function watchSums() {
     if (S.sumUnsub[uid]) continue;
     S.sumUnsub[uid] = S.db.doc('acct/' + uid + '/sum/s').onSnapshot(s => {
       S.sums[uid] = s.exists ? s.data() : null;
-      if (S.preview && S.previewBags) S.preview = compute(S.previewBags);
+      if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj);
       renderPHost();
     }, e => console.error(e));
   }
@@ -884,10 +885,11 @@ function renderAcc() {
   const ts = S.reveal.tasks || [];
   const J = t => t.ok === true ? '<span class="tag judge ok">任務完成</span>' : t.ok === false ? '<span class="tag judge ng">任務失敗</span>' : '<span class="tag judge">待判定</span>';
   const pend = ts.filter(t => t.ok === undefined).length;
-  setHTML(el, (S.owner && pend ? `<div class="row"><button class="judge-all">一鍵結算任務（${pend} 張待判定的都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><span class="tag acc">累積任務</span>${J(t)}<b>${esc(nameOf(t.uid))}</b>
+  const canJudge = S.owner && !(S.results && S.results.published);
+  setHTML(el, (canJudge && pend ? `<div class="row"><button class="judge-all">一鍵結算任務（${pend} 張待判定的都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><span class="tag acc">累積任務</span>${J(t)}<b>${esc(nameOf(t.uid))}</b>
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
     <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
-    ${S.owner ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">任務完成</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">任務失敗</button></div>` : ''}</div>`).join('')
+    ${canJudge ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">任務完成</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">任務失敗</button></div>` : ''}</div>`).join('')
     : '<p class="note">這一輪沒有人完成累積任務。</p>'));
 }
 
@@ -1003,14 +1005,16 @@ function renderPSteps() {
   const L = {on: '進行中', done: '已結束', todo: '未開始'};
   for (const [k, v] of Object.entries(st)) {
     const e = document.getElementById('step-' + k); if (!e) continue;
-    e.dataset.st = v; const t = e.querySelector('.st'); if (t) t.textContent = L[v];
+    e.dataset.st = v; e.classList.toggle('closed', pub && k !== 'r'); const t = e.querySelector('.st'); if (t) t.textContent = L[v];
   }
 }
 
 function renderResults() {
   renderPSteps();
   const el = $('#p-res');
-  el.innerHTML = S.results && S.results.published ? resultTable(S.results.rows || []) : '<p class="note">主持人公布後顯示。</p>';
+  el.innerHTML = S.results && S.results.published
+    ? '<div class="res-done"><p>結算完成，請到頒獎頁面觀看結果</p><a class="btn" href="#award">前往頒獎台</a></div>'
+    : '<p class="note">主持人公布後顯示。</p>';
 }
 
 function accBonus() {
@@ -1056,6 +1060,10 @@ function renderPHost() {
   const ids = playerIds();
   const bags = S.cfg.bags || {};
   const pub = S.results && S.results.published;
+  if (pub) { setHTML(el, `<h3>主持人面板：結算</h3>
+  <p>結果已公布，預言與結算都已鎖定。要修改資料，請先取消公布。</p>
+  <div class="row"><button class="ghost" id="h-unpub">${S.unpubArm ? '確定取消公布？頒獎台會清空' : '取消公布'}</button>${S.unpubArm ? '<button class="ghost" id="h-unpub-no">不要</button>' : ''}</div>
+  <p class="note">取消公布後，要再按一次「儲存布袋並計算」才能重新公布。</p>`); return; }
   setHTML(el, `<h3>主持人面板：結算</h3>
   <p class="note">只有你看得到這塊，也只有你能輸入結算資料。預言內容在公布前不會顯示。</p>
   <div class="row"><button id="h-pred">${S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
@@ -1075,7 +1083,7 @@ function renderPHost() {
   <div class="row"><button id="h-adj">儲存調整並計算</button></div>
   <h3>結算結果</h3>
   <div id="h-prev">${S.preview ? resultTable(S.preview) : ''}</div>
-  <div class="row">${S.preview ? '<button id="h-pub">公布結果</button>' : ''}${pub ? '<button class="ghost" id="h-unpub">取消公布</button>' : ''}</div>`);
+  <div class="row">${S.preview ? '<button id="h-pub">公布結果</button>' : ''}</div>`);
 }
 
 function celebrate() {
@@ -1352,6 +1360,7 @@ document.addEventListener('click', e => {
   }
   else if (ds.updone) act(() => S.db.doc('data/users/' + S.me + '/' + ds.updone).update({upDone: true}));
   else if (ds.upedit) act(() => S.db.doc('data/users/' + S.me + '/' + ds.upedit).update({upDone: false}));
+  else if (S.results && S.results.published && (ds.judge !== undefined || t.classList.contains('judge-all') || ['h-reveal', 'h-pred', 'h-calc', 'h-adj', 'h-pub', 'p-save', 'p-edit'].includes(id))) { /* 結果已公布：全部鎖定 */ }
   else if (ds.judge !== undefined && S.owner) {
     const [i, v] = ds.judge.split(':'), ts = ((S.reveal && S.reveal.tasks) || []).map(x => ({...x}));
     if (!ts[+i]) return;
@@ -1437,7 +1446,11 @@ document.addEventListener('click', e => {
     playerIds().forEach(u => { if (S.allPreds[u]) guesses[u] = S.allPreds[u].g || {}; });
     act(() => S.db.doc('config/results').set({published: true, rows, guesses, at: Date.now()}));
   }
-  else if (id === 'h-unpub') act(() => S.db.doc('config/results').set({published: false, at: Date.now()}));
+  else if (id === 'h-unpub') {
+    if (!S.unpubArm) { S.unpubArm = true; renderPHost(); return; }
+    S.unpubArm = false; act(() => S.db.doc('config/results').set({published: false, at: Date.now()}));
+  }
+  else if (id === 'h-unpub-no') { S.unpubArm = false; renderPHost(); }
 });
 
 
@@ -1502,7 +1515,7 @@ async function init() {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
     renderWrite(); renderDraw(); renderMHost();
   }, err);
-  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags); renderAcc(); if (S.owner) renderPHost(); }, err);
+  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); if (S.owner) renderPHost(); }, err);
   db.collection('reveal_ph').onSnapshot(s => { S.revealPh = {}; s.docs.forEach(d => S.revealPh[d.id] = d.data().img); renderAcc(); }, err);
   if (S.me) {
     db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); cleanStale(); syncSum(); }, err);
