@@ -180,6 +180,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .avs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:-44px 0 4px}
 .podium .pav{width:clamp(44px,15vw,72px);height:clamp(44px,15vw,72px);border-radius:50%;object-fit:cover;border:3px solid #6d3fd1;background:var(--bg2)}
 .podium .p1 .pav{border-color:#f5c542;box-shadow:0 0 14px rgba(245,197,66,.6)}
+.podium .avs.many{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.podium .avs.many .pav{width:clamp(30px,9vw,48px);height:clamp(30px,9vw,48px)}
 .podium .p{margin-top:48px;position:relative}
 .podium .crw{position:absolute;left:50%;top:-78px;transform:translateX(-50%) rotate(-8deg);font-size:34px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,197,66,.7))}
 .podium .p1{margin-top:78px}
@@ -207,7 +208,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .mem .ph.none{display:flex;align-items:center;justify-content:center;color:#6b6480;font-size:13px}
 .mem .mt{display:flex;align-items:center;gap:6px;padding:8px 8px 2px;font-weight:700;font-size:14px}
 .mem .mt img{width:24px;height:24px;border-radius:50%;object-fit:cover}
-.mem .mx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 8px 10px;font-size:13px;line-height:1.4;color:#3a3348}
+.mem .mx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 8px 10px;padding:0;max-height:calc(2*1.4em);font-size:13px;line-height:1.4;color:#3a3348}
 #mem-card{position:fixed;inset:0;z-index:85;background:#05030a;display:flex;align-items:center;justify-content:center}
 #mem-card .mc{position:relative;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:1.6vh;padding:4vh 5% 3vh;background:radial-gradient(80% 50% at 20% 5%,#5b2aa8 0%,transparent 60%),radial-gradient(70% 45% at 90% 95%,#3a1680 0%,transparent 60%),#0a0812;overflow:hidden}
 #mem-card .mc>.ttl{width:52%;height:auto}
@@ -577,9 +578,12 @@ function route() {
   const v = VIEWS.includes(h) ? h : h.startsWith('timer-') ? 'timer' : 'home';
   $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
   document.body.dataset.v = v;
+  closeMem();
+  const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
   if (v !== 'home') window.scrollTo(0, 0);
-  if (v === 'award') setTimeout(() => { try { celebrate(); } catch (e) { console.warn(e); } }, 0);
   else if (h) { const t = document.getElementById(h); if (t) t.scrollIntoView(); }
+  if (v === 'award') setTimeout(() => { try { celebrate(); } catch (e) { console.warn(e); } }, 0);
+  else { const cf = document.getElementById('confetti'); if (cf) cf.remove(); }
 }
 addEventListener('hashchange', route);
 route();
@@ -1076,6 +1080,7 @@ function renderPHost() {
 
 function celebrate() {
   if (!(S.results && S.results.published)) return;
+  S.confettiDone = true;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const old = document.getElementById('confetti'); if (old) old.remove();
   const c = document.createElement('canvas'); c.id = 'confetti'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
@@ -1094,13 +1099,13 @@ function celebrate() {
   requestAnimationFrame(step);
 }
 function memTasks() {
-  if (!(S.results && S.results.published && S.reveal)) return [];
+  if (!(S.cfg.revealAcc && S.results && S.results.published && S.reveal)) return [];
   return (S.reveal.tasks || []).filter(t => t.ok === true);
 }
 function renderMem() {
   const el = $('#a-mem'); if (!el) return;
   const ts = memTasks();
-  if (!ts.length) { setHTML(el, ''); return; }
+  if (!ts.length) { closeMem(); setHTML(el, ''); return; }
   setHTML(el, `<h2><small>跨年回憶</small>完成的累積任務</h2><p class="note">點一下小卡放大，截圖就能分享到限動。</p>
   <div class="mems">${ts.map((t, i) => { const ph = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean)[0];
     return `<button class="mem" data-mem="${i}" aria-label="${esc(nameOf(t.uid))}：${esc(t.text)}">${ph ? `<img class="ph" src="${esc(ph)}" alt="">` : '<span class="ph none">沒有照片</span>'}
@@ -1130,7 +1135,7 @@ function renderAward() {
   const at = k => rows.filter(r => r.rank === k);
   const ranks = [...new Set(rows.map(r => r.rank))];
   const spot = (i, cls) => { const k = ranks[i]; if (k === undefined) return `<div class="p ${cls}"></div>`;
-    const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
+    const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div>${esc(rs[0].total)} 枚</div></div>`; };
   const last = ranks[ranks.length - 1];
   const pen = ranks.length > 1 ? at(last) : [];
   el.innerHTML = `<div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>
@@ -1490,7 +1495,9 @@ async function init() {
     renderAll();
   }, err);
   db.doc('config/game').onSnapshot(s => { S.cfg = s.exists ? {...s.data()} : {}; S.cfgPending = !!s.metadata.hasPendingWrites; if (!s.metadata.fromCache) S.cfgReady = true; syncPreds(); renderAll(); cleanStale(); syncSum(); }, err);
-  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll(); }, err);
+  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll();
+    if (!S.confettiDone && S.results && S.results.published && document.body.dataset.v === 'award') { S.confettiDone = true; try { celebrate(); } catch (e) { console.warn(e); } }
+  }, err);
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
     renderWrite(); renderDraw(); renderMHost();
