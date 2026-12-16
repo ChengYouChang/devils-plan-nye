@@ -348,6 +348,7 @@ body.drawer-open{overflow:hidden}
 .players img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--red);box-shadow:0 0 22px rgba(168,116,255,.6)}
 .players h3{margin:2px 0 6px;font-size:22px}.players h3 small{font-size:14px;color:var(--mute);font-weight:400}
 .players p{margin:0 0 4px}
+.players .pl>div{flex:1;min-width:0}.players .pl.editing{flex-direction:column;align-items:stretch}.players .pl.editing img{width:72px;height:72px;align-self:center}.players .pl-ed label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}.players .pl-ed textarea{min-height:60px}
 .players .pl-t{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:#e7dbff;padding:2px 10px;border-radius:999px;background:var(--red2);border:1px solid var(--red)}
 #d-me .bio{font-size:14px;line-height:1.45;color:#d9c8ff;margin-top:2px}
 </style>
@@ -451,7 +452,7 @@ body.drawer-open{overflow:hidden}
 <p class="note">第一名同分就猜拳決定；最後一名同分一起受罰。</p>
 <a class="btn" href="#award">看頒獎台</a>
 </div></section>
-<section class="band"><div class="in"><div class="host" id="h-roster-box" hidden></div><div class="host" id="h-factory-box" hidden></div><p class="note host-login" style="margin-top:28px;text-align:center"></p></div></section>
+<section class="band"><div class="in"><div class="host" id="h-roster-box" hidden></div><div class="host" id="h-intro-box" hidden></div><div class="host" id="h-factory-box" hidden></div><p class="note host-login" style="margin-top:28px;text-align:center"></p></div></section>
 </div>
 <div data-view="mission" hidden>
 <section class="band alt"><div class="in">
@@ -561,7 +562,8 @@ body.drawer-open{overflow:hidden}
 <section class="band"><div class="in">
 <p><a href="#pice" class="note">← 回規則書</a></p>
 <h2><small>今晚的五位玩家</small>人物介紹</h2>
-<ul class="players"><li class="pl"><img src="img/avatar/jack.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">球員兼裁判</p><h3>承祐 <small>YoBro</small></h3><p>心狠手辣的主持人，一邊主持一邊偷偷收割皮斯。</p><p class="note">嘴上說公平公正，眼神早已鎖定你的布袋。最危險的敵人，就是手握麥克風的那個。</p></div></li><li class="pl"><img src="img/avatar/tina.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">儀號人物</p><h3>庭儀 <small>Tina</small></h3><p>儀臉無辜，心裡藏著三套計畫，哪儀套是真的連她自己都不知道。</p><p class="note">別懷儀，跟她對上眼的那儀刻，你的皮斯就注定留下儀憾。</p></div></li><li class="pl"><img src="img/avatar/ariel.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">微笑刺客</p><h3>瑞兒 <small>Ariel</small></h3><p>笑得人畜無害毫無殺氣，回過神來皮斯已經不見蹤跡。</p><p class="note">單身不是沒魅力，只是忙著打敗你。</p></div></li><li class="pl"><img src="img/avatar/kevin.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">名偵探</p><h3>峻賢 <small>Kevin</small></h3><p>推理遊戲的佼佼者，福爾摩斯都會畏懼三分。</p><p class="note">你還沒開口，秘密任務就已經被看穿！質疑一出手，皮斯到手。</p></div></li><li class="pl"><img src="img/avatar/ching.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">唬牌大師</p><h3>小青 <small>Ching</small></h3><p>手上是爛牌還是同花順，看那張臉永遠猜不出來。</p><p class="note">就算抽不到 Vaundy 的票，抽走你的皮斯絕對毫不手軟。</p></div></li></ul>
+<p class="note" id="intro-hint" hidden></p>
+<ul class="players"><li class="pl" data-card="jack"><img src="img/avatar/jack.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">球員兼裁判</p><h3>承祐 <small>YoBro</small></h3><p>心狠手辣的主持人，一邊主持一邊偷偷收割皮斯。</p><p class="note">嘴上說公平公正，眼神早已鎖定你的布袋。最危險的敵人，就是手握麥克風的那個。</p></div></li><li class="pl" data-card="tina"><img src="img/avatar/tina.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">儀號人物</p><h3>庭儀 <small>Tina</small></h3><p>儀臉無辜，心裡藏著三套計畫，哪儀套是真的連她自己都不知道。</p><p class="note">別懷儀，跟她對上眼的那儀刻，你的皮斯就注定留下儀憾。</p></div></li><li class="pl" data-card="ariel"><img src="img/avatar/ariel.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">微笑刺客</p><h3>瑞兒 <small>Ariel</small></h3><p>笑得人畜無害毫無殺氣，回過神來皮斯已經不見蹤跡。</p><p class="note">單身不是沒魅力，只是忙著打敗你。</p></div></li><li class="pl" data-card="kevin"><img src="img/avatar/kevin.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">名偵探</p><h3>峻賢 <small>Kevin</small></h3><p>推理遊戲的佼佼者，福爾摩斯都會畏懼三分。</p><p class="note">你還沒開口，秘密任務就已經被看穿！質疑一出手，皮斯到手。</p></div></li><li class="pl" data-card="ching"><img src="img/avatar/ching.webp" alt="" width="256" height="256" loading="lazy"><div><p class="pl-t">唬牌大師</p><h3>小青 <small>Ching</small></h3><p>手上是爛牌還是同花順，看那張臉永遠猜不出來。</p><p class="note">就算抽不到 Vaundy 的票，抽走你的皮斯絕對毫不手軟。</p></div></li></ul>
 </div></section>
 </div>
 <div data-view="award" hidden>
@@ -619,7 +621,7 @@ addEventListener('hashchange', route);
 route();
 
 const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false,
-  hand: [], cfg: {}, results: null, myPred: null, allPreds: {}, myPh: [], reveal: null, revealPh: {}, busy: false,
+  hand: [], cfg: {}, intro: {}, results: null, myPred: null, allPreds: {}, myPh: [], reveal: null, revealPh: {}, busy: false,
   extraArm: false, preview: null, sums: {}, sumUnsub: {}};
 
 S.d = {};
@@ -648,6 +650,17 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => { if (!$('#mem-card').hidden) { if (e.key === 'Escape') closeMem(); else if (e.key === 'Tab') { e.preventDefault(); const b = $('#mem-close'); if (b) b.focus({preventScroll: true}); } return; } if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.ic; if (!k || !S.owner) return;
+  const v = e.target.value, cur = introMap()[k];
+  act(async () => {
+    for (const id of rosterIds()) {
+      const r = S.roster[id];
+      if (id === v) { if (r.card !== k) await S.db.doc('roster/' + id).update({card: k}); }
+      else if (r.card === k || id === cur) await S.db.doc('roster/' + id).update({card: '-'});
+    }
+  }).finally(() => { const b = $('#h-intro-box'); if (b) b._h = null; renderIntro(); });
+});
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 const prog = n => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) return; const i = b.firstElementChild; if (parseFloat(i.style.width) >= n) return; i.style.width = n + '%'; b.setAttribute('aria-valuenow', n); if (n >= 100) { b.classList.add('done'); b.setAttribute('aria-hidden', 'true'); $('#load-box').hidden = true; $('#who-gate .in').hidden = false; } };
@@ -727,6 +740,70 @@ function renderFHost() {
   <div class="row"><button class="ghost" id="h-factory" ${S.factoryBusy ? 'disabled' : ''}>${S.factoryBusy ? '清除中…' : S.factoryArm ? '確定清除所有資料？無法復原' : '清除所有資料'}</button>${S.factoryArm && !S.factoryBusy ? '<button class="ghost" id="h-factory-no">取消</button>' : ''}</div>`);
 }
 
+/* ---------- player intros ---------- */
+const CARDS = $$('.players .pl[data-card]').map(li => {
+  const h = li.querySelector('h3');
+  return {key: li.dataset.card, box: li.querySelector(':scope > div'), name: h.firstChild.textContent.trim(), en: h.querySelector('small').textContent.trim(),
+    t: li.querySelector('.pl-t').textContent, a: li.querySelector('h3 + p').textContent, b: li.querySelector('p.note').textContent, h: h.outerHTML};
+});
+const INTRO_MAX = {t: 12, a: 80, b: 120};
+const rosterIds = () => Object.keys(S.roster).sort((a, b) => (S.roster[a].at || 0) - (S.roster[b].at || 0));
+const normName = x => String(x || '').replace(/\s+/g, '').toLowerCase();
+function introMap() {
+  const ids = rosterIds(), m = {}, keys = CARDS.map(c => c.key);
+  for (const id of ids) { const c = S.roster[id].card; if (keys.includes(c) && !m[c]) m[c] = id; }
+  const used = new Set(Object.values(m));
+  for (const c of CARDS) {
+    if (m[c.key]) continue;
+    const al = [c.name, c.en, c.key].map(normName);
+    const id = ids.find(i => !used.has(i) && !S.roster[i].card && al.includes(normName(S.roster[i].name)));
+    if (id) { m[c.key] = id; used.add(id); }
+  }
+  return m;
+}
+function introOf(c, pid) {
+  const d = (pid && S.intro[pid]) || {};
+  return {t: d.t || c.t, a: d.a || c.a, b: typeof d.b === 'string' ? d.b : c.b, custom: !!(pid && S.intro[pid])};
+}
+function renderIntro() {
+  if (!CARDS.length) return;
+  const m = introMap(), open = !!S.cfg.introOpen;
+  const mine = S.me && Object.values(m).includes(S.me);
+  const hint = $('#intro-hint');
+  if (hint) {
+    const msg = !open || S.owner ? '' : !S.me ? '' : mine ? '主持人開放編輯中：在你自己的卡片按「編輯」，就能改稱號和介紹。' : '主持人開放編輯中，但找不到你的介紹卡，請找主持人。';
+    hint.textContent = msg; hint.hidden = !msg;
+  }
+  for (const c of CARDS) {
+    const pid = m[c.key], v = introOf(c, pid);
+    const can = !!pid && S.introReady && (S.owner || (open && pid === S.me));
+    let h;
+    if (can && S.introEdit === c.key) {
+      const busy = S.introBusy === c.key;
+      h = `<div class="pl-ed"><label for="it-${c.key}">稱號</label><input id="it-${c.key}" data-k="it:${c.key}" data-def="${esc(v.t)}" maxlength="${INTRO_MAX.t}">
+      ${c.h}<label for="ia-${c.key}">介紹</label><textarea id="ia-${c.key}" data-k="ia:${c.key}" data-def="${esc(v.a)}" maxlength="${INTRO_MAX.a}"></textarea>
+      <label for="ib-${c.key}">補充（可留空）</label><textarea id="ib-${c.key}" data-k="ib:${c.key}" data-def="${esc(v.b)}" maxlength="${INTRO_MAX.b}"></textarea>
+      <div class="row"><button class="small" data-intro-save="${c.key}" ${busy ? 'disabled' : ''}>${busy ? '儲存中…' : '儲存'}</button><button class="small ghost" data-intro-cancel="${c.key}">取消</button>${v.custom ? `<button class="small ghost" data-intro-reset="${c.key}" ${busy ? 'disabled' : ''}>恢復原本的介紹</button>` : ''}</div></div>`;
+    } else {
+      h = `<p class="pl-t">${esc(v.t)}</p>${c.h}<p>${esc(v.a)}</p>${v.b ? `<p class="note">${esc(v.b)}</p>` : ''}` +
+        (can ? `<div class="row"><button class="small ghost" data-intro-edit="${c.key}">編輯${pid === S.me ? '我的介紹' : ''}</button></div>` : '');
+    }
+    c.box.parentElement.classList.toggle('editing', can && S.introEdit === c.key);
+    setHTML(c.box, h);
+  }
+  renderIntroHost(m);
+}
+function renderIntroHost(m) {
+  const el = $('#h-intro-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
+  m = m || introMap();
+  const ids = rosterIds(), open = !!S.cfg.introOpen;
+  setHTML(el, `<h3>人物介紹</h3>
+  <p class="note">只有你看得到這塊。開放後，每位玩家可以在「人物介紹」頁改自己的稱號和介紹；關閉後就不能改。你隨時都能改任何人的。</p>
+  <div class="row"><button id="h-intro">${open ? '關閉玩家編輯介紹' : '開放玩家編輯介紹'}</button><a class="note" href="#players">去人物介紹頁 →</a></div>
+  <p class="note">每張介紹卡由哪位玩家編輯（名字相同會自動對上）：</p>
+  <div class="tw"><table><tr><th>介紹卡</th><th>玩家</th></tr>${CARDS.map(c => `<tr><td>${esc(c.name)} ${esc(c.en)}</td><td><select data-ic="${c.key}" aria-label="${esc(c.name)} 的介紹卡由誰編輯"><option value="">（沒有人）</option>${ids.map(id => `<option value="${esc(id)}"${m[c.key] === id ? ' selected' : ''}>${esc(S.roster[id].name)}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`);
+}
+
 const curHand = () => S.hand.filter(t => Number(t.round || 0) === round());
 async function cleanStale() {
   if (!S.cfgReady || !S.handReady || S.cleaning || S.cfgPending) return;
@@ -747,7 +824,7 @@ function alertBox(m) { gate(m); }
 /* ---------- render ---------- */
 function renderAll() {
   renderJoin(); renderWrite(); renderDraw(); renderHand(); renderMHost(); renderAcc();
-  renderPredForm(); renderResults(); renderPHost(); renderAward(); renderFHost(); renderRoster();
+  renderPredForm(); renderResults(); renderPHost(); renderAward(); renderFHost(); renderRoster(); renderIntro();
 }
 
 function renderJoin() {
@@ -1294,8 +1371,29 @@ document.addEventListener('click', e => {
       await S.db.doc('roster/' + ds.rDel).delete();
       await S.db.doc('secrets/' + ds.rDel).delete();
       try { await S.db.doc('players/' + ds.rDel).delete(); } catch (e) { console.warn(e); }
+      try { await S.db.doc('intro/' + ds.rDel).delete(); } catch (e) { console.warn(e); }
     });
   }
+  else if (ds.introEdit) { const k = ds.introEdit; S.introEdit = k; for (const f of ['it', 'ia', 'ib']) delete S.d[f + ':' + k]; renderIntro(); const i = $('#it-' + k); if (i) i.focus(); }
+  else if (ds.introCancel) { S.introEdit = null; renderIntro(); }
+  else if (ds.introSave || ds.introReset) {
+    const k = ds.introSave || ds.introReset, pid = introMap()[k];
+    if (!pid || S.introBusy) return;
+    let doc = null;
+    if (ds.introSave) {
+      const box = t.closest('.pl-ed'), val = f => (box.querySelector(`[data-k="${f}:${k}"]`).value || '').trim();
+      doc = {t: val('it'), a: val('ia'), b: val('ib'), at: Date.now()};
+      if (!doc.t || !doc.a) { alertBox('稱號和介紹不能空白。'); return; }
+      if (doc.t.length > INTRO_MAX.t || doc.a.length > INTRO_MAX.a || doc.b.length > INTRO_MAX.b) { alertBox('字數太多了，請刪短一點。'); return; }
+    }
+    S.introBusy = k; renderIntro();
+    const ref = S.db.doc('intro/' + pid);
+    (doc ? ref.set(doc) : ref.delete())
+      .then(() => { S.introEdit = null; for (const f of ['it', 'ia', 'ib']) delete S.d[f + ':' + k]; })
+      .catch(e => { console.error(e); if (e && e.code === 'permission-denied' && !S.owner) alertBox('主持人已經關閉編輯，沒有存到。'); else fail(e); })
+      .finally(() => { S.introBusy = null; renderIntro(); });
+  }
+  else if (id === 'h-intro' && S.owner) act(() => S.db.doc('config/game').set({...S.cfg, introOpen: !S.cfg.introOpen}));
   else if (id === 'w-add') {
     const text = $('#w-text').value.trim(); if (!text) return;
     const n = S.pool.filter(p => !p.ex && p.author === S.me).length; if (n >= 20) return;
@@ -1561,6 +1659,7 @@ async function init() {
   db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll();
     if (!S.confettiDone && S.results && S.results.published && document.body.dataset.v === 'award') { S.confettiDone = true; try { celebrate(); } catch (e) { console.warn(e); } }
   }, err);
+  db.collection('intro').onSnapshot(s => { S.intro = {}; s.docs.forEach(d => S.intro[d.id] = d.data()); S.introReady = true; renderIntro(); }, e => console.warn(e));
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
     renderWrite(); renderDraw(); renderMHost();
