@@ -179,10 +179,12 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .podium .nm{font-weight:900;font-size:clamp(15px,4.5vw,22px);overflow-wrap:anywhere}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
 #show-card{position:fixed;inset:0;z-index:80;background:#0a0812;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#show-card .show-in{width:min(94vw,1000px);max-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6vh 5vw;background:#fbf8ff;color:#1a1424;border-radius:16px;border-top:12px solid #e0445a;text-align:center;overflow:auto}
-@media(orientation:portrait){#show-card .show-in{flex:none;width:92vh;max-width:none;height:88vw;max-height:none;transform:rotate(90deg)}}
+#show-card .show-in{width:min(94vw,1000px);max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:3vh 5vw;background:#fbf8ff;color:#1a1424;border-radius:16px;border-top:12px solid #e0445a;text-align:center;overflow:auto}
+#show-card .show-in>:first-child{margin-top:auto}#show-card .show-in>:last-child{margin-bottom:auto}
+@media(orientation:portrait){#show-card .show-in{flex:none;width:88vh;width:88dvh;max-width:none;height:88vw;max-height:none;transform:rotate(90deg)}}
 #show-card .show-k{margin:0;font-weight:700;color:#c62f45;font-size:clamp(16px,3.2vmin,28px)}
 #show-card .show-tx{margin:0;font-weight:900;line-height:1.3;font-size:clamp(32px,11vmin,96px);word-break:break-word}
+#show-card .show-tx.m{font-size:clamp(26px,8vmin,72px)}#show-card .show-tx.l{font-size:clamp(20px,5.6vmin,52px)}
 #show-card .show-sub{margin:0;color:#5b5470;font-size:clamp(14px,3vmin,24px)}
 #show-card #show-close{color:#1a1424;border-color:#b9b0cc}
 body.show-open{overflow:hidden}
@@ -560,7 +562,7 @@ document.addEventListener('change', e => {
     }
   }).finally(() => { S.uploading = false; renderHand(); });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) S.d[k] = e.target.value; });
@@ -785,11 +787,13 @@ function renderDrawerBtn() {
 }
 function showCard(t) {
   const o = $('#show-card');
-  setHTML(o.querySelector('.show-in'), `<p class="show-k">${esc(nameOf(S.me))} 的立即任務</p><p class="show-tx">${esc(t.text)}</p><p class="show-sub">我完成了！大家檢查一下 👀</p><button class="ghost small" id="show-close">關閉</button>`);
+  S.showFrom = document.activeElement;
+  setHTML(o.querySelector('.show-in'), `<p class="show-k">${esc(nameOf(S.me))} 的立即任務</p><p class="show-tx${t.text.length > 60 ? ' l' : t.text.length > 24 ? ' m' : ''}">${esc(t.text)}</p><p class="show-sub">我完成了！大家檢查一下 👀</p><button class="ghost small" id="show-close">關閉</button>`);
   o.hidden = false; document.body.classList.add('show-open');
-  const b = $('#show-close'); if (b) b.focus();
+  const b = $('#show-close'); if (b) b.focus({preventScroll: true});
+  o.querySelector('.show-in').scrollTop = 0;
 }
-function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; document.body.classList.remove('show-open'); }
+function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; document.body.classList.remove('show-open'); const f = S.showFrom; S.showFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
 function setDrawer(open) {
   document.body.classList.toggle('drawer-open', open);
   const b = $('#drawer-btn'); if (b) b.setAttribute('aria-expanded', open);
@@ -872,6 +876,8 @@ function poolPeekHTML(written) {
       ? `<div class="card warn-box"><p><b>確定要看玩家寫的任務嗎？</b></p><p class="note">看了就會知道大家寫了什麼，可能影響你玩秘密任務的體驗。</p><div class="row"><button id="pp-yes">確定要看</button><button class="ghost" id="pp-no">取消</button></div></div>`
       : '<div class="row"><button class="ghost" id="pp-open">看詳細任務清單（可刪改）</button></div>';
   }
+  if (S.poolEdit && !written.some(p => p.id === S.poolEdit)) S.poolEdit = null;
+  if (S.poolDelArm && !written.some(p => p.id === S.poolDelArm)) S.poolDelArm = null;
   const ids = playerIds(), extra = [...new Set(written.map(p => p.author))].filter(a => !ids.includes(a));
   const card = p => {
     const k = TYPE[p.type] ? p.type : 'now';
