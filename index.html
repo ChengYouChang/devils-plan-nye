@@ -871,14 +871,14 @@ function watchHostHand(pid) {
   }, e => { console.error(e); alertBox(e && e.code === 'permission-denied' ? '沒有權限讀取玩家任務，請確認 Firebase 上的存取規則已更新。' : '讀取玩家任務失敗，請稍後再試。'); });
 }
 function poolPeekHTML(written) {
+  const pid = S.poolPeek || S.poolPeekArm;
+  if (!pid) return '';
+  const who = esc(nameOf(pid));
   if (!S.poolPeek) {
-    return S.poolPeekArm
-      ? `<div class="card warn-box"><p><b>確定要看玩家寫的任務嗎？</b></p><p class="note">看了就會知道大家寫了什麼，可能影響你玩秘密任務的體驗。</p><div class="row"><button id="pp-yes">確定要看</button><button class="ghost" id="pp-no">取消</button></div></div>`
-      : '<div class="row"><button class="ghost" id="pp-open">看詳細任務清單（可刪改）</button></div>';
+    return `<div class="card warn-box"><p><b>確定要看${who}寫的任務嗎？</b></p><p class="note">看了就會知道這位玩家寫了什麼，可能影響你玩秘密任務的體驗。</p><div class="row"><button id="pp-yes">確定要看</button><button class="ghost" id="pp-no">取消</button></div></div>`;
   }
   if (S.poolEdit && !written.some(p => p.id === S.poolEdit)) S.poolEdit = null;
   if (S.poolDelArm && !written.some(p => p.id === S.poolDelArm)) S.poolDelArm = null;
-  const ids = playerIds(), extra = [...new Set(written.map(p => p.author))].filter(a => !ids.includes(a));
   const card = p => {
     const k = TYPE[p.type] ? p.type : 'now';
     if (S.poolEdit === p.id) return `<div class="task ${k}"><div class="row"><select data-k="pt:${esc(p.id)}" data-def="${esc(k)}" aria-label="任務類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select></div>
@@ -887,10 +887,10 @@ function poolPeekHTML(written) {
     return `<div class="task ${k}"><span class="tag ${k}">${TYPE[k]}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}<div class="tx" style="margin-top:6px">${esc(p.text)}</div>
       <div class="row"><button class="small ghost" data-pe-edit="${esc(p.id)}">修改</button><button class="small ghost" data-pe-del="${esc(p.id)}">${S.poolDelArm === p.id ? '確定刪除？' : '刪除'}</button></div></div>`;
   };
-  const group = id => { const ps = written.filter(p => p.author === id).sort((a, b) => (a.at || 0) - (b.at || 0)); return `<h4 style="margin:14px 0 6px">${esc(nameOf(id))}（${ps.length} 張）</h4>${ps.length ? ps.map(card).join('') : '<p class="note">還沒寫任務。</p>'}`; };
-  return `<div class="card warn-box"><div class="row"><b style="flex:1 1 auto">玩家寫的任務清單</b><button class="small ghost" id="pp-close">收起清單</button></div>
+  const ps = written.filter(p => p.author === pid).sort((a, b) => (a.at || 0) - (b.at || 0));
+  return `<div class="card warn-box"><div class="row"><b style="flex:1 1 auto">${who}寫的任務（${ps.length} 張）</b><button class="small ghost" id="pp-close">收起</button></div>
     <p class="note">已被抽走的任務，在這裡修改或刪除不會影響玩家手上那張。</p>
-    ${[...ids, ...extra].map(group).join('')}</div>`;
+    ${ps.length ? ps.map(card).join('') : '<p class="note">還沒寫任務。</p>'}</div>`;
 }
 function renderMHost() {
   const el = $('#m-host'); el.hidden = !S.owner; if (!S.owner) return;
@@ -903,7 +903,7 @@ function renderMHost() {
   <div class="row"><button id="h-write">${S.cfg.writeOpen ? '關閉寫任務' : '開放寫任務'}</button><button id="h-draw">${S.cfg.drawOpen ? '關閉抽任務' : '開放抽任務'}</button></div>
   <div class="row"><button class="ghost" id="h-reset" ${S.resetting ? 'disabled' : ''}>${S.resetting ? '重置中…' : S.resetArm ? '確定重置？玩家寫的任務和抽到的任務都會刪除' : '重置任務'}</button>${S.resetArm && !S.resetting ? '<button class="ghost" id="h-reset-no">取消</button>' : ''}</div>
   <details class="tg" id="h-pool" ${S.poolOpen ? 'open' : ''}><summary>任務池：範例 ${ex.length} 張、玩家寫的 ${written.length} 張，已被抽走 ${S.pool.filter(p => p.taken).length} 張</summary>
-  <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th></tr>${playerIds().map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td></tr>`).join('')}</table></div>
+  <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th><th>細節</th></tr>${[...playerIds(), ...Object.keys(byAuthor).filter(a => !playerIds().includes(a))].map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td><td>${byAuthor[id] ? `<button class="small ghost" style="white-space:nowrap" data-pp="${esc(id)}">${S.poolPeek === id ? '收起' : '看任務'}</button>` : ''}</td></tr>`).join('')}</table></div>
   ${poolPeekHTML(written)}
   <h3>範例任務</h3>
   ${ex.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}${esc(p.text)}
@@ -1277,10 +1277,10 @@ document.addEventListener('click', e => {
     const text = $('#ex-text').value.trim(); if (!text) return;
     act(async () => { await S.db.collection('pool').add({text, type: $('#ex-type').value, author: S.me, ex: true, taken: false, at: Date.now()}); delete S.d.extext; $('#ex-text') && ($('#ex-text').value = ''); });
   }
-  else if (id === 'pp-open') { S.poolPeekArm = true; renderMHost(); }
-  else if (id === 'pp-no') { S.poolPeekArm = false; renderMHost(); }
-  else if (id === 'pp-yes') { S.poolPeekArm = false; S.poolPeek = true; renderMHost(); }
-  else if (id === 'pp-close') { S.poolPeek = false; S.poolEdit = null; S.poolDelArm = null; renderMHost(); }
+  else if (ds.pp && S.owner) { const on = S.poolPeek === ds.pp; S.poolPeek = null; S.poolEdit = null; S.poolDelArm = null; S.poolPeekArm = on ? null : ds.pp; renderMHost(); }
+  else if (id === 'pp-no') { S.poolPeekArm = null; renderMHost(); }
+  else if (id === 'pp-yes') { S.poolPeek = S.poolPeekArm; S.poolPeekArm = null; renderMHost(); }
+  else if (id === 'pp-close') { S.poolPeek = null; S.poolEdit = null; S.poolDelArm = null; renderMHost(); }
   else if (ds.peEdit && S.owner) { S.poolEdit = ds.peEdit; S.poolDelArm = null; delete S.d['px:' + ds.peEdit]; delete S.d['pt:' + ds.peEdit]; renderMHost(); }
   else if (ds.peCancel) { S.poolEdit = null; renderMHost(); }
   else if (ds.peSave && S.owner) {
