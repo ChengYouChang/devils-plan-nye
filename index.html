@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 18px 40px
 .ops .task,.ops .card,.ops .gal figure{background:#170e2b}
 h3.sub{font-family:"Noto Serif TC",serif;font-size:clamp(24px,6vw,30px);margin-top:40px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.slip{background:#efe9f8;color:#1b1430;padding:14px 10px 12px;font-size:14px;line-height:1.45;box-shadow:0 4px 10px rgba(0,0,0,.4);position:relative;min-height:110px}
+.slip{overflow-wrap:anywhere;word-break:break-word;background:#efe9f8;color:#1b1430;padding:14px 10px 12px;font-size:14px;line-height:1.45;box-shadow:0 4px 10px rgba(0,0,0,.4);position:relative;min-height:110px}
 .slip:nth-child(odd){transform:rotate(-1deg)}.slip:nth-child(even){transform:rotate(.8deg)}
 .slip.now{border-top:6px solid #e0445a}.slip.acc{border-top:6px solid #3b82f6}
 .slip.now .k{color:#c62f45}.slip.acc .k{color:#2563eb}
@@ -466,7 +466,7 @@ body.drawer-open{overflow:hidden}
 <div class="card" style="border-top:4px solid #3b82f6"><h3 style="color:#7fb0ff">累積任務</h3><p>最終結算時一起算，完成得 <span class="pts">1 皮斯</span></p><p class="red">例：拍到 5 張腳掌照片</p></div>
 </div>
 <h3>範例任務</h3>
-<div class="slips" id="m-ex"><p class="note">讀取中…</p></div>
+<div id="m-ex"><p class="note">讀取中…</p></div>
 <h3 class="sub">質疑</h3>
 <p>隨時可以猜某位玩家正在執行的任務，說對大意就算質疑成功。</p>
 <ul class="rules">
@@ -791,7 +791,8 @@ function renderWrite() {
     <div class="row"><button id="w-add">放進任務池（第 ${mine.length + 1} 張）</button></div>`;
   setHTML(el, list + form);
   const ex = S.pool.filter(p => p.ex).sort((a, b) => (a.at || 0) - (b.at || 0));
-  setHTML($('#m-ex'), ex.length ? ex.map(p => `<div class="slip ${p.type === 'acc' ? 'acc' : 'now'}"><span class="k">${TYPE[p.type] || ''}</span>${esc(p.text)}</div>`).join('') : '<p class="note">還沒有範例任務。</p>');
+  setHTML($('#m-ex'), ex.length ? [['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
+    return xs.length ? `<h4 class="ex-h ${k}">${nm}</h4><div class="slips">${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}</span>${esc(p.text)}</div>`).join('')}</div>` : ''; }).join('') : '<p class="note">還沒有範例任務。</p>');
 }
 
 function renderSteps() {
