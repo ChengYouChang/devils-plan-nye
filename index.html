@@ -103,7 +103,10 @@ h3.sub{font-family:"Noto Serif TC",serif;font-size:clamp(24px,6vw,30px);margin-t
 .slip.now .k{color:#c62f45}.slip.acc .k{color:#2563eb}
 .tag.now{border-color:#f0566c;color:#ff8496}.tag.acc{border-color:#5b9bff;color:#9cc3ff}
 .slip .sx{margin-top:8px;text-align:right}.slip .sx button{color:#1b1430;border-color:rgba(27,20,48,.35)}
-.ex-h{margin:14px 0 2px;font-size:15px}.ex-h.now{color:#ff8496}.ex-h.acc{color:#7fb0ff}
+.ex-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:10px}
+.ex-col{display:grid;gap:10px;align-content:start}
+.ex-col .slip{min-height:0}
+.ex-h{margin:0;font-size:15px}.ex-h.now{color:#ff8496}.ex-h.acc{color:#7fb0ff}
 .slip .k{display:block;font-size:12px;font-weight:700;color:#6d3fd1;margin-bottom:4px}
 @media(max-width:380px){.slip{font-size:13px;padding:10px 6px}}
 
@@ -791,8 +794,8 @@ function renderWrite() {
     <div class="row"><button id="w-add">放進任務池（第 ${mine.length + 1} 張）</button></div>`;
   setHTML(el, list + form);
   const ex = S.pool.filter(p => p.ex).sort((a, b) => (a.at || 0) - (b.at || 0));
-  setHTML($('#m-ex'), ex.length ? [['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
-    return xs.length ? `<h4 class="ex-h ${k}">${nm}</h4><div class="slips">${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}</span>${esc(p.text)}</div>`).join('')}</div>` : ''; }).join('') : '<p class="note">還沒有範例任務。</p>');
+  setHTML($('#m-ex'), ex.length ? `<div class="ex-cols">${[['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
+    return `<div class="ex-col"><h4 class="ex-h ${k}">${nm}</h4>${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}</span>${esc(p.text)}</div>`).join('') || '<p class="note">沒有這類範例。</p>'}</div>`; }).join('')}</div>` : '<p class="note">還沒有範例任務。</p>');
 }
 
 function renderSteps() {
@@ -990,9 +993,9 @@ function renderMHost() {
   <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th><th>細節</th></tr>${[...playerIds(), ...Object.keys(byAuthor).filter(a => !playerIds().includes(a))].map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td><td>${byAuthor[id] ? `<button class="small ghost" style="white-space:nowrap" data-pp="${esc(id)}">${S.poolPeek === id ? '收起' : '看任務'}</button>` : ''}</td></tr>`).join('')}</table></div>
   ${poolPeekHTML(written)}
   <h3>範例任務</h3>
-  ${[['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
-    return `<h4 class="ex-h ${k}">${nm}（${xs.length} 張）</h4>${xs.length ? `<div class="slips">${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}${p.taken ? '・已被抽走' : ''}</span>${esc(p.text)}
-      <div class="sx"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('')}</div>` : '<p class="note">沒有這類範例。</p>'}`; }).join('')}
+  <div class="ex-cols">${[['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
+    return `<div class="ex-col"><h4 class="ex-h ${k}">${nm}（${xs.length} 張）</h4>${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}${p.taken ? '・已被抽走' : ''}</span>${esc(p.text)}
+      <div class="sx"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('') || '<p class="note">沒有這類範例。</p>'}</div>`; }).join('')}</div>
   <div class="row" style="margin-top:12px"><select id="ex-type" data-k="extype" aria-label="範例類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select><input id="ex-text" data-k="extext" maxlength="120" placeholder="新增範例任務" aria-label="新增範例任務"><button id="ex-add">新增</button></div></details>
   ${hostHandsHTML()}`);
 }
