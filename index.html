@@ -903,7 +903,7 @@ function renderMHost() {
   <div class="row"><button id="h-write">${S.cfg.writeOpen ? '關閉寫任務' : '開放寫任務'}</button><button id="h-draw">${S.cfg.drawOpen ? '關閉抽任務' : '開放抽任務'}</button></div>
   <div class="row"><button class="ghost" id="h-reset" ${S.resetting ? 'disabled' : ''}>${S.resetting ? '重置中…' : S.resetArm ? '確定重置？玩家寫的任務和抽到的任務都會刪除' : '重置任務'}</button>${S.resetArm && !S.resetting ? '<button class="ghost" id="h-reset-no">取消</button>' : ''}</div>
   <details class="tg" id="h-pool" ${S.poolOpen ? 'open' : ''}><summary>任務池：範例 ${ex.length} 張、玩家寫的 ${written.length} 張，已被抽走 ${S.pool.filter(p => p.taken).length} 張</summary>
-  <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th><th>細節</th></tr>${[...playerIds(), ...Object.keys(byAuthor).filter(a => !playerIds().includes(a))].map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td><td>${byAuthor[id] ? `<button class="small ghost" data-pp="${esc(id)}">${S.poolPeek === id ? '收起' : '看任務'}</button>` : ''}</td></tr>`).join('')}</table></div>
+  <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th><th>細節</th></tr>${[...playerIds(), ...Object.keys(byAuthor).filter(a => !playerIds().includes(a))].map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td><td>${byAuthor[id] ? `<button class="small ghost" style="white-space:nowrap" data-pp="${esc(id)}">${S.poolPeek === id ? '收起' : '看任務'}</button>` : ''}</td></tr>`).join('')}</table></div>
   ${poolPeekHTML(written)}
   <h3>範例任務</h3>
   ${ex.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}${esc(p.text)}
