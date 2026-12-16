@@ -665,7 +665,7 @@ function watchSums() {
     if (S.sumUnsub[uid]) continue;
     S.sumUnsub[uid] = S.db.doc('acct/' + uid + '/sum/s').onSnapshot(s => {
       S.sums[uid] = s.exists ? s.data() : null;
-      if (S.preview && S.previewBags) S.preview = compute(S.previewBags);
+      if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj);
       renderPHost();
     }, e => console.error(e));
   }
@@ -1062,7 +1062,8 @@ function renderPHost() {
   const pub = S.results && S.results.published;
   if (pub) { setHTML(el, `<h3>主持人面板：結算</h3>
   <p>結果已公布，預言與結算都已鎖定。要修改資料，請先取消公布。</p>
-  <div class="row"><button class="ghost" id="h-unpub">取消公布</button></div>`); return; }
+  <div class="row"><button class="ghost" id="h-unpub">${S.unpubArm ? '確定取消公布？頒獎台會清空' : '取消公布'}</button>${S.unpubArm ? '<button class="ghost" id="h-unpub-no">不要</button>' : ''}</div>
+  <p class="note">取消公布後，要再按一次「儲存布袋並計算」才能重新公布。</p>`); return; }
   setHTML(el, `<h3>主持人面板：結算</h3>
   <p class="note">只有你看得到這塊，也只有你能輸入結算資料。預言內容在公布前不會顯示。</p>
   <div class="row"><button id="h-pred">${S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
@@ -1082,7 +1083,7 @@ function renderPHost() {
   <div class="row"><button id="h-adj">儲存調整並計算</button></div>
   <h3>結算結果</h3>
   <div id="h-prev">${S.preview ? resultTable(S.preview) : ''}</div>
-  <div class="row">${S.preview ? '<button id="h-pub">公布結果</button>' : ''}${pub ? '<button class="ghost" id="h-unpub">取消公布</button>' : ''}</div>`);
+  <div class="row">${S.preview ? '<button id="h-pub">公布結果</button>' : ''}</div>`);
 }
 
 function celebrate() {
@@ -1445,7 +1446,11 @@ document.addEventListener('click', e => {
     playerIds().forEach(u => { if (S.allPreds[u]) guesses[u] = S.allPreds[u].g || {}; });
     act(() => S.db.doc('config/results').set({published: true, rows, guesses, at: Date.now()}));
   }
-  else if (id === 'h-unpub') act(() => S.db.doc('config/results').set({published: false, at: Date.now()}));
+  else if (id === 'h-unpub') {
+    if (!S.unpubArm) { S.unpubArm = true; renderPHost(); return; }
+    S.unpubArm = false; act(() => S.db.doc('config/results').set({published: false, at: Date.now()}));
+  }
+  else if (id === 'h-unpub-no') { S.unpubArm = false; renderPHost(); }
 });
 
 
@@ -1510,7 +1515,7 @@ async function init() {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
     renderWrite(); renderDraw(); renderMHost();
   }, err);
-  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags); renderAcc(); if (S.owner) renderPHost(); }, err);
+  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); if (S.owner) renderPHost(); }, err);
   db.collection('reveal_ph').onSnapshot(s => { S.revealPh = {}; s.docs.forEach(d => S.revealPh[d.id] = d.data().img); renderAcc(); }, err);
   if (S.me) {
     db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); cleanStale(); syncSum(); }, err);
