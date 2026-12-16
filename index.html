@@ -102,6 +102,8 @@ h3.sub{font-family:"Noto Serif TC",serif;font-size:clamp(24px,6vw,30px);margin-t
 .slip.now{border-top:6px solid #e0445a}.slip.acc{border-top:6px solid #3b82f6}
 .slip.now .k{color:#c62f45}.slip.acc .k{color:#2563eb}
 .tag.now{border-color:#f0566c;color:#ff8496}.tag.acc{border-color:#5b9bff;color:#9cc3ff}
+.slip .sx{margin-top:8px;text-align:right}.slip .sx button{color:#1b1430;border-color:rgba(27,20,48,.35)}
+.ex-h{margin:14px 0 2px;font-size:15px}.ex-h.now{color:#ff8496}.ex-h.acc{color:#7fb0ff}
 .slip .k{display:block;font-size:12px;font-weight:700;color:#6d3fd1;margin-bottom:4px}
 @media(max-width:380px){.slip{font-size:13px;padding:10px 6px}}
 
@@ -987,8 +989,9 @@ function renderMHost() {
   <div class="tw"><table><tr><th>玩家</th><th>已寫張數</th><th>細節</th></tr>${[...playerIds(), ...Object.keys(byAuthor).filter(a => !playerIds().includes(a))].map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td><td>${byAuthor[id] ? `<button class="small ghost" style="white-space:nowrap" data-pp="${esc(id)}">${S.poolPeek === id ? '收起' : '看任務'}</button>` : ''}</td></tr>`).join('')}</table></div>
   ${poolPeekHTML(written)}
   <h3>範例任務</h3>
-  ${ex.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span>${p.taken ? '<span class="tag">已被抽走</span>' : ''}${esc(p.text)}
-    <div class="row"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('')}
+  ${[['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
+    return `<h4 class="ex-h ${k}">${nm}（${xs.length} 張）</h4>${xs.length ? `<div class="slips">${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}${p.taken ? '・已被抽走' : ''}</span>${esc(p.text)}
+      <div class="sx"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('')}</div>` : '<p class="note">沒有這類範例。</p>'}`; }).join('')}
   <div class="row" style="margin-top:12px"><select id="ex-type" data-k="extype" aria-label="範例類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select><input id="ex-text" data-k="extext" maxlength="120" placeholder="新增範例任務" aria-label="新增範例任務"><button id="ex-add">新增</button></div></details>
   ${hostHandsHTML()}`);
 }
