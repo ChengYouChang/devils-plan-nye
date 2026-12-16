@@ -190,6 +190,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 body.show-open{overflow:hidden}
 body.show-open #drawer-btn{display:none}
 .warn-box{border:1px solid #f0a030;margin:10px 0}
+#p-form .pin:disabled{background:#1c1828;color:#9f98ad;-webkit-text-fill-color:#9f98ad;border-color:#2e2742;opacity:1}
 #load-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(80vw,420px);display:flex;flex-direction:column;align-items:center;gap:22px}
 #load-box img{width:100%;height:auto}
 #load-bar{width:min(70vw,320px);height:8px;border-radius:99px;overflow:hidden;background:rgba(168,116,255,.2)}
@@ -912,16 +913,19 @@ function renderMHost() {
   ${hostHandsHTML()}`);
 }
 
+function clearPredDrafts() { Object.keys(S.d).forEach(k => { if (k.startsWith('g:')) delete S.d[k]; }); }
 function renderPredForm() {
   const el = $('#p-form'); if (!S.me) { el.innerHTML = ''; return; }
   if (!joined()) { el.innerHTML = '<p class="note">先加入遊戲才能預言。</p>'; return; }
   const others = playerIds().filter(id => id !== S.me);
   const g = (S.myPred && S.myPred.g) || {};
   const open = !!S.cfg.predOpen && !(S.results && S.results.published);
+  if (!open && S.predEdit) { S.predEdit = false; clearPredDrafts(); }
+  const locked = !!S.myPred && !S.predEdit;
   if (!others.length) { el.innerHTML = '<p class="note">等其他玩家加入後才能預言。</p>'; return; }
-  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後還能修改，直到主持人截止。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
-  <div class="tw"><table><tr><th>玩家</th><th>我猜幾枚</th></tr>${others.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${open ? '' : 'disabled'} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"></td></tr>`).join('')}</table></div>
-  ${open ? '<div class="row"><button id="p-save">送出預言</button></div>' : ''}
+  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後想改，按「修改」重新填，直到主持人截止。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
+  <div class="tw"><table><tr><th>玩家</th><th>我猜幾枚</th></tr>${others.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${open && !locked ? '' : 'disabled'} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"></td></tr>`).join('')}</table></div>
+  ${open ? `<div class="row"><button id="p-save" ${locked || S.predSaving ? 'disabled' : ''}>${S.predSaving ? '儲存中…' : '送出預言'}</button>${locked ? '<button class="ghost" id="p-edit">修改</button>' : S.myPred ? '<button class="ghost" id="p-cancel">取消修改</button>' : ''}</div>` : ''}
   ${S.myPred ? `<p class="note">已送出（${others.filter(id => g[id] !== undefined).length}/${others.length} 位）。</p>` : ''}`);
 }
 
@@ -1299,8 +1303,13 @@ document.addEventListener('click', e => {
     if (!S.cfg.predOpen || (S.results && S.results.published)) { renderPredForm(); return; }
     const g = {};
     $$('#p-form .pin').forEach(i => { if (i.value !== '' && Number(i.value) >= 0) g[i.dataset.uid] = Math.floor(Number(i.value)); });
-    t.disabled = true; t.textContent = '儲存中…';
-    act(() => S.db.doc('predictions/' + S.me).set({g, epoch: epoch(), at: Date.now()})).finally(() => { t.disabled = false; t.textContent = '送出預言'; });
+    if (S.predSaving) return;
+    S.predSaving = true; renderPredForm();
+    act(async () => { await S.db.doc('predictions/' + S.me).set({g, epoch: epoch(), at: Date.now()}); S.predEdit = false; clearPredDrafts(); }).finally(() => { S.predSaving = false; renderPredForm(); const b = $('#p-edit'); if (b && !S.predEdit) b.focus(); });
+  }
+  else if (id === 'p-edit' || id === 'p-cancel') {
+    S.predEdit = id === 'p-edit'; clearPredDrafts(); renderPredForm();
+    const f = S.predEdit ? $('#p-form .pin') : $('#p-edit'); if (f) f.focus();
   }
   else if (id === 'h-calc' || id === 'h-adj') {
     const bags = {}, adj = {};
