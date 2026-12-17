@@ -76,6 +76,22 @@ service cloud.firestore {
       allow read: if member();
       allow write: if isHost();
     }
+    // player intros (title + two lines): the host any time; a player only their own, while the host has editing open
+    function introOpen() {
+      return exists(/databases/$(database)/documents/config/game)
+        && get(/databases/$(database)/documents/config/game).data.get('introOpen', false) == true;
+    }
+    function canIntro(pid) { return isHost() || (me(pid) && introOpen()); }
+    match /intro/{pid} {
+      allow read: if member();
+      allow delete: if canIntro(pid);
+      allow create, update: if canIntro(pid)
+        && request.resource.data.keys().hasOnly(['t', 'a', 'b', 'at'])
+        && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 12
+        && request.resource.data.a is string && request.resource.data.a.size() > 0 && request.resource.data.a.size() <= 80
+        && request.resource.data.b is string && request.resource.data.b.size() <= 120
+        && request.resource.data.at is number;
+    }
     // predictions: the player and the host
     match /predictions/{pid} {
       allow read: if me(pid) || isHost();
