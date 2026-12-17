@@ -650,7 +650,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => { if (!$('#mem-card').hidden) { if (e.key === 'Escape') closeMem(); else if (e.key === 'Tab') { e.preventDefault(); const b = $('#mem-close'); if (b) b.focus({preventScroll: true}); } return; } if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.id === 'r-name') { e.preventDefault(); const b = $('#r-add'); if (b && !b.disabled) b.click(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !e.repeat && e.target.id === 'r-name') { e.preventDefault(); const b = $('#r-add'); if (b && !b.disabled) b.click(); } });
 document.addEventListener('change', e => {
   const k = e.target.dataset && e.target.dataset.ic; if (!k || !S.owner) return;
   const v = e.target.value, cur = introMap()[k];
@@ -872,7 +872,6 @@ function renderWrite() {
     <div class="row"><button id="w-add">放進任務池（第 ${mine.length + 1} 張）</button></div>`;
   setHTML(el, list + form);
   const ex = S.pool.filter(p => p.ex).sort((a, b) => (a.at || 0) - (b.at || 0));
-  const exN = $('#m-ex-n'); if (exN) exN.textContent = ex.length ? ` ${ex.length} 個` : '一些';
   setHTML($('#m-ex'), ex.length ? `<div class="ex-cols">${[['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
     return `<div class="ex-col"><h4 class="ex-h ${k}">${nm}</h4>${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}</span>${esc(p.text)}</div>`).join('') || '<p class="note">沒有這類範例。</p>'}</div>`; }).join('')}</div>` : '<p class="note">還沒有範例任務。</p>');
 }
@@ -1080,6 +1079,7 @@ function renderMHost() {
 }
 
 function clearPredDrafts() { Object.keys(S.d).forEach(k => { if (k.startsWith('g:')) delete S.d[k]; }); }
+function predClosed() { return !!(S.results && S.results.published) || (!S.cfg.predOpen && !!(S.myPred || (S.cfg.bags && Object.keys(S.cfg.bags).length) || S.cfg.revealAcc)); }
 function renderPredForm() {
   const el = $('#p-form'); if (!S.me) { el.innerHTML = ''; return; }
   if (!joined()) { el.innerHTML = '<p class="note">先加入遊戲才能預言。</p>'; return; }
@@ -1089,7 +1089,7 @@ function renderPredForm() {
   if (!open && S.predEdit) { S.predEdit = false; clearPredDrafts(); }
   const locked = !!S.myPred && !S.predEdit;
   if (!others.length) { el.innerHTML = '<p class="note">等其他玩家加入後才能預言。</p>'; return; }
-  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後想改，按「修改」重新填，直到主持人截止。' : ((S.results && S.results.published) || S.myPred || (S.cfg.bags && Object.keys(S.cfg.bags).length) || S.cfg.revealAcc) ? '預言已經截止，不能再填或修改了。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
+  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後想改，按「修改」重新填，直到主持人截止。' : predClosed() ? '預言已經截止，不能再填或修改了。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
   <div class="tw"><table><tr><th>玩家</th><th>我猜幾枚</th></tr>${others.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${open && !locked ? '' : 'disabled'} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"></td></tr>`).join('')}</table></div>
   ${open ? `<div class="row"><button id="p-save" ${locked || S.predSaving ? 'disabled' : ''}>${S.predSaving ? '儲存中…' : '送出預言'}</button>${locked ? '<button class="ghost" id="p-edit">修改</button>' : S.myPred ? '<button class="ghost" id="p-cancel">取消修改</button>' : ''}</div>` : ''}
   ${S.myPred ? `<p class="note">已送出（${others.filter(id => g[id] !== undefined).length}/${others.length} 位）。</p>` : ''}`);
@@ -1126,7 +1126,7 @@ function renderPSteps() {
   const pub = !!(S.results && S.results.published);
   const bags = S.cfg.bags && Object.keys(S.cfg.bags).length;
   const st = {
-    p: pub ? 'done' : S.cfg.predOpen ? 'on' : (S.myPred || bags || S.cfg.revealAcc) ? 'done' : 'todo',
+    p: S.cfg.predOpen && !pub ? 'on' : predClosed() ? 'done' : 'todo',
     s: (pub || S.cfg.revealAcc) ? 'done' : (!S.cfg.predOpen && (S.myPred || bags)) ? 'on' : 'todo',
     a: pub ? 'done' : S.cfg.revealAcc ? 'on' : 'todo',
     r: pub ? 'on' : 'todo'};
@@ -1353,13 +1353,14 @@ document.addEventListener('click', e => {
   else if (ds.host === 'in') act(async () => { await S.F.google(); location.reload(); });
   else if (ds.host === 'out') act(async () => { await S.F.logout(); location.reload(); });
   else if (id === 'r-add' && S.owner) {
-    const name = ($('#r-name').value || '').trim(); if (!name) return;
+    const name = ($('#r-name').value || '').trim(); if (!name || S.rAdding) return;
     const pid = 'p' + Date.now().toString(36);
+    S.rAdding = true;
     act(async () => {
       await S.db.doc('secrets/' + pid).set({pw: genPw()});
       await S.db.doc('roster/' + pid).set({name, at: Date.now()});
       delete S.d.rname; $('#r-name') && ($('#r-name').value = '');
-    });
+    }).finally(() => { S.rAdding = false; });
   }
   else if (ds.rPw && S.owner) act(() => S.db.doc('secrets/' + ds.rPw).set({pw: genPw()}));
   else if (ds.rUnbind && S.owner) act(async () => {
@@ -1674,6 +1675,7 @@ async function init() {
   db.collection('intro').onSnapshot(s => { S.intro = {}; s.docs.forEach(d => S.intro[d.id] = d.data()); S.introReady = true; renderIntro(); }, e => console.warn(e));
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
+    const exN = $('#m-ex-n'), exC = S.pool.filter(p => p.ex).length; if (exN) exN.textContent = exC ? ` ${exC} 個` : '一些';
     renderWrite(); renderDraw(); renderMHost();
   }, err);
   db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); if (S.owner) renderPHost(); }, err);
