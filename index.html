@@ -460,7 +460,7 @@ body.drawer-open{overflow:hidden}
 <h2>秘密任務</h2>
 <p style="font:700 16px/1.5 'Noto Sans TC',sans-serif;color:var(--red)">偷偷完成自己的任務，同時揭穿別人的任務。</p>
 <ol class="steps">
-<li>任務池中有 10 個公開的範例任務，請玩家閱讀。範例任務也在任務池裡，可能被抽到。</li>
+<li>任務池中有<span id="m-ex-n">一些</span>公開的範例任務，請玩家閱讀。範例任務也在任務池裡，可能被抽到。</li>
 <li>每位玩家發揮創意，寫任務加入任務池中。</li>
 <li>所有玩家寫完後，每位玩家抽取 2 張。</li>
 <li>完成任務就能拿 <span class="pts">1 皮斯</span>；沒完成的任務，結算時每張扣 <span class="pts neg">1 皮斯</span>。</li>
@@ -650,6 +650,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => { if (!$('#mem-card').hidden) { if (e.key === 'Escape') closeMem(); else if (e.key === 'Tab') { e.preventDefault(); const b = $('#mem-close'); if (b) b.focus({preventScroll: true}); } return; } if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !e.repeat && e.target.id === 'r-name') { e.preventDefault(); const b = $('#r-add'); if (b && !b.disabled) b.click(); } });
 document.addEventListener('change', e => {
   const k = e.target.dataset && e.target.dataset.ic; if (!k || !S.owner) return;
   const v = e.target.value, cur = introMap()[k];
@@ -736,7 +737,7 @@ function renderRoster() {
 function renderFHost() {
   const el = $('#h-factory-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
   setHTML(el, `<h3>主持人區</h3>
-  <p class="note">只有你看得到這塊。清除後會回到原廠設定：玩家寫的任務、抽到的任務、上傳的照片、預言、結算結果和加入的玩家名單全部刪除，範例任務恢復成原本的 10 張，所有開關關閉。玩家名單和人物介紹會保留。</p>
+  <p class="note">只有你看得到這塊。清除後會回到原廠設定：玩家寫的任務、抽到的任務、上傳的照片、預言、結算結果和加入的玩家名單全部刪除，範例任務恢復成原本的 ${DEFAULT_EX.length} 張，所有開關關閉。玩家名單和人物介紹會保留。</p>
   <div class="row"><button class="ghost" id="h-factory" ${S.factoryBusy ? 'disabled' : ''}>${S.factoryBusy ? '清除中…' : S.factoryArm ? '確定清除所有資料？無法復原' : '清除所有資料'}</button>${S.factoryArm && !S.factoryBusy ? '<button class="ghost" id="h-factory-no">取消</button>' : ''}</div>`);
 }
 
@@ -861,7 +862,7 @@ function renderWrite() {
   const el = $('#m-write'); if (!S.me) { el.innerHTML = ''; return; }
   const mine = S.pool.filter(p => !p.ex && p.author === S.me);
   const list = mine.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span><span class="tx">${esc(p.text)}</span>
-    ${S.cfg.writeOpen && !p.taken ? `<div class="row"><button class="small ghost" data-del-w="${esc(p.id)}">刪除</button></div>` : ''}</div>`).join('');
+    ${S.cfg.writeOpen && !p.taken ? `<div class="row"><button class="small ghost" data-del-w="${esc(p.id)}">${S.delWArm === p.id ? '確定刪除？' : '刪除'}</button></div>` : ''}</div>`).join('');
   let form = '';
   if (!joined()) form = '<p class="note">先加入遊戲才能寫任務。</p>';
   else if (!S.cfg.writeOpen) form = '<p class="note">主持人還沒開放寫任務，或已經截止。</p>';
@@ -901,7 +902,7 @@ function renderDraw() {
   else if (!left) h += '<p class="note">任務池已經抽完了。</p>';
   else if (n < 2) h += `<button id="d-draw">抽第 ${n + 1} 張任務</button>`;
   else h += `<p>想要更多皮斯？可以加抽。沒完成的任務，結算時每張扣 <span class="pts neg">1 皮斯</span></p>
-    <button id="d-extra">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '我要加抽'}</button>${S.extraArm ? ' <button class="ghost" id="d-cancel">取消</button>' : ''}`;
+    <button id="d-extra">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '我要加抽'}</button>${S.extraArm && !S.busy ? ' <button class="ghost" id="d-cancel">取消</button>' : ''}`;
   if (n) h += '<div class="row" style="margin-top:10px"><button class="ghost" data-drawer="open">查看我的任務</button></div>';
   el.innerHTML = h;
   if (S.busy) $$('#d-draw,#d-extra').forEach(b => { b.disabled = true; b.textContent = '抽卡中…'; });
@@ -970,7 +971,7 @@ function renderHand() {
   const up = t => {
     const ph = S.myPh.filter(p => p.task === t.id);
     return `<div class="upbox"><p class="note">上傳完成這個任務的照片，可以一次選多張。主持人公開前，其他人看不到。</p>
-    <div class="gal">${ph.map(p => `<figure><img alt="任務照片" src="${esc(photoSrc(p.img))}"><figcaption><button class="small ghost" data-del-ph="${esc(p.id)}">刪除</button></figcaption></figure>`).join('')}</div>
+    <div class="gal">${ph.map(p => `<figure><img alt="任務照片" src="${esc(photoSrc(p.img))}"><figcaption><button class="small ghost" data-del-ph="${esc(p.id)}">${S.delPhArm === p.id ? '確定刪除？' : '刪除'}</button></figcaption></figure>`).join('')}</div>
     <div class="row"><button class="small" data-up="${esc(t.id)}" ${S.uploading ? 'disabled' : ''}>${S.uploading === t.id ? '上傳中…' : '上傳照片'}</button>${ph.length && S.uploading !== t.id ? `<button class="small" data-updone="${esc(t.id)}">上傳完成</button>` : ''}<span class="note">已上傳 ${ph.length} 張</span></div></div>`;
   };
   const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
@@ -1072,12 +1073,13 @@ function renderMHost() {
   <h3>範例任務</h3>
   <div class="ex-cols">${[['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
     return `<div class="ex-col"><h4 class="ex-h ${k}">${nm}（${xs.length} 張）</h4>${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}${p.taken ? '・已被抽走' : ''}</span>${esc(p.text)}
-      <div class="sx"><button class="small ghost" data-del-ex="${esc(p.id)}">刪除</button></div></div>`).join('') || '<p class="note">沒有這類範例。</p>'}</div>`; }).join('')}</div>
+      <div class="sx"><button class="small ghost" data-del-ex="${esc(p.id)}">${S.delExArm === p.id ? '確定刪除？' : '刪除'}</button></div></div>`).join('') || '<p class="note">沒有這類範例。</p>'}</div>`; }).join('')}</div>
   <div class="row" style="margin-top:12px"><select id="ex-type" data-k="extype" aria-label="範例類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select><input id="ex-text" data-k="extext" maxlength="120" placeholder="新增範例任務" aria-label="新增範例任務"><button id="ex-add">新增</button></div></details>
   ${hostHandsHTML()}`);
 }
 
 function clearPredDrafts() { Object.keys(S.d).forEach(k => { if (k.startsWith('g:')) delete S.d[k]; }); }
+function predClosed() { return !!(S.results && S.results.published) || (!S.cfg.predOpen && !!(S.myPred || (S.cfg.bags && Object.keys(S.cfg.bags).length) || S.cfg.revealAcc)); }
 function renderPredForm() {
   const el = $('#p-form'); if (!S.me) { el.innerHTML = ''; return; }
   if (!joined()) { el.innerHTML = '<p class="note">先加入遊戲才能預言。</p>'; return; }
@@ -1087,7 +1089,7 @@ function renderPredForm() {
   if (!open && S.predEdit) { S.predEdit = false; clearPredDrafts(); }
   const locked = !!S.myPred && !S.predEdit;
   if (!others.length) { el.innerHTML = '<p class="note">等其他玩家加入後才能預言。</p>'; return; }
-  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後想改，按「修改」重新填，直到主持人截止。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
+  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後想改，按「修改」重新填，直到主持人截止。' : predClosed() ? '預言已經截止，不能再填或修改了。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
   <div class="tw"><table><tr><th>玩家</th><th>我猜幾枚</th></tr>${others.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${open && !locked ? '' : 'disabled'} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"></td></tr>`).join('')}</table></div>
   ${open ? `<div class="row"><button id="p-save" ${locked || S.predSaving ? 'disabled' : ''}>${S.predSaving ? '儲存中…' : '送出預言'}</button>${locked ? '<button class="ghost" id="p-edit">修改</button>' : S.myPred ? '<button class="ghost" id="p-cancel">取消修改</button>' : ''}</div>` : ''}
   ${S.myPred ? `<p class="note">已送出（${others.filter(id => g[id] !== undefined).length}/${others.length} 位）。</p>` : ''}`);
@@ -1124,7 +1126,7 @@ function renderPSteps() {
   const pub = !!(S.results && S.results.published);
   const bags = S.cfg.bags && Object.keys(S.cfg.bags).length;
   const st = {
-    p: pub ? 'done' : S.cfg.predOpen ? 'on' : (S.myPred || bags || S.cfg.revealAcc) ? 'done' : 'todo',
+    p: S.cfg.predOpen && !pub ? 'on' : predClosed() ? 'done' : 'todo',
     s: (pub || S.cfg.revealAcc) ? 'done' : (!S.cfg.predOpen && (S.myPred || bags)) ? 'on' : 'todo',
     a: pub ? 'done' : S.cfg.revealAcc ? 'on' : 'todo',
     r: pub ? 'on' : 'todo'};
@@ -1189,7 +1191,7 @@ function renderPHost() {
   if (pub) { setHTML(el, `<h3>主持人面板：結算</h3>
   <p>結果已公布，預言與結算都已鎖定。要修改資料，請先取消公布。</p>
   <div class="row"><button class="ghost" id="h-unpub">${S.unpubArm ? '確定取消公布？頒獎台會清空' : '取消公布'}</button>${S.unpubArm ? '<button class="ghost" id="h-unpub-no">不要</button>' : ''}</div>
-  <p class="note">取消公布後，要再按一次「儲存布袋並計算」才能重新公布。</p>`); return; }
+  <p class="note">取消公布後可以修改資料。改好後按「儲存布袋並計算」看最新結果，再按「公布結果」。</p>`); return; }
   setHTML(el, `<h3>主持人面板：結算</h3>
   <p class="note">只有你看得到這塊，也只有你能輸入結算資料。預言內容在公布前不會顯示。</p>
   <div class="row"><button id="h-pred">${S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
@@ -1351,13 +1353,14 @@ document.addEventListener('click', e => {
   else if (ds.host === 'in') act(async () => { await S.F.google(); location.reload(); });
   else if (ds.host === 'out') act(async () => { await S.F.logout(); location.reload(); });
   else if (id === 'r-add' && S.owner) {
-    const name = ($('#r-name').value || '').trim(); if (!name) return;
+    const name = ($('#r-name').value || '').trim(); if (!name || S.rAdding) return;
     const pid = 'p' + Date.now().toString(36);
+    S.rAdding = true;
     act(async () => {
       await S.db.doc('secrets/' + pid).set({pw: genPw()});
       await S.db.doc('roster/' + pid).set({name, at: Date.now()});
       delete S.d.rname; $('#r-name') && ($('#r-name').value = '');
-    });
+    }).finally(() => { S.rAdding = false; });
   }
   else if (ds.rPw && S.owner) act(() => S.db.doc('secrets/' + ds.rPw).set({pw: genPw()}));
   else if (ds.rUnbind && S.owner) act(async () => {
@@ -1401,7 +1404,10 @@ document.addEventListener('click', e => {
     t.disabled = true;
     act(async () => { await S.db.collection('pool').add({text, type: $('#w-type').value, author: S.me, ex: false, taken: false, at: Date.now()}); delete S.d.wtext; $('#w-text') && ($('#w-text').value = ''); });
   }
-  else if (ds.delW) act(() => S.db.doc('pool/' + ds.delW).delete());
+  else if (ds.delW) {
+    if (S.delWArm !== ds.delW) { S.delWArm = ds.delW; renderWrite(); return; }
+    S.delWArm = null; act(() => S.db.doc('pool/' + ds.delW).delete());
+  }
   else if (id === 'd-draw') act(draw);
   else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
   else if (id === 'h-reset') {
@@ -1519,7 +1525,10 @@ document.addEventListener('click', e => {
     const ts = (S.reveal.tasks || []).map(x => x.ok === undefined ? {...x, ok: false} : {...x});
     act(() => S.db.doc('config/reveal').set({...S.reveal, tasks: ts}));
   }
-  else if (ds.delPh) act(() => S.db.doc('accph/' + S.me + '/items/' + ds.delPh).delete());
+  else if (ds.delPh) {
+    if (S.delPhArm !== ds.delPh) { S.delPhArm = ds.delPh; renderHand(); return; }
+    S.delPhArm = null; act(() => S.db.doc('accph/' + S.me + '/items/' + ds.delPh).delete());
+  }
   else if (id === 'h-reveal') {
     if (S.revealing) return;
     S.revealing = true; renderPHost();
@@ -1567,7 +1576,10 @@ document.addEventListener('click', e => {
     const pid = ds.peDel; S.poolDelArm = null;
     act(() => S.db.doc('pool/' + pid).delete());
   }
-  else if (ds.delEx) act(() => S.db.doc('pool/' + ds.delEx).delete());
+  else if (ds.delEx && S.owner) {
+    if (S.delExArm !== ds.delEx) { S.delExArm = ds.delEx; renderMHost(); return; }
+    S.delExArm = null; act(() => S.db.doc('pool/' + ds.delEx).delete());
+  }
   else if (id === 'p-save') {
     if (!S.cfg.predOpen || (S.results && S.results.published)) { renderPredForm(); return; }
     const g = {};
@@ -1663,6 +1675,7 @@ async function init() {
   db.collection('intro').onSnapshot(s => { S.intro = {}; s.docs.forEach(d => S.intro[d.id] = d.data()); S.introReady = true; renderIntro(); }, e => console.warn(e));
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
+    const exN = $('#m-ex-n'), exC = S.pool.filter(p => p.ex).length; if (exN) exN.textContent = exC ? ` ${exC} 個` : '一些';
     renderWrite(); renderDraw(); renderMHost();
   }, err);
   db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); if (S.owner) renderPHost(); }, err);
