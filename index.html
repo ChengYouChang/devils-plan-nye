@@ -241,20 +241,26 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .mem .mt img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .mem .mx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 8px 10px;padding:0;max-height:calc(2*1.4em);font-size:13px;line-height:1.4;color:#3a3348}
 #mem-card{position:fixed;inset:0;z-index:85;background:#05030a;display:flex;align-items:center;justify-content:center}
-#mem-card .mc{position:relative;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:1.6vh;padding:4vh 5% 3vh;background:radial-gradient(80% 50% at 20% 5%,#5b2aa8 0%,transparent 60%),radial-gradient(70% 45% at 90% 95%,#3a1680 0%,transparent 60%),#0a0812;overflow:hidden}
-#mem-card .mc>.ttl{width:52%;height:auto}
-#mem-card .who{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:clamp(18px,2.8vh,26px)}
-#mem-card .who img{width:clamp(40px,6vh,60px);height:clamp(40px,6vh,60px);border-radius:50%;object-fit:cover;border:3px solid #a874ff}
-#mem-card .slip2{width:100%;background:#fbf8ff;color:#1a1424;border-top:6px solid #3b82f6;border-radius:10px;padding:1.4vh 14px;text-align:center}
-#mem-card .slip2 .k{display:block;font-size:clamp(11px,1.5vh,14px);font-weight:700;color:#2563eb;margin-bottom:2px}
-#mem-card .slip2 .x{font-weight:900;font-size:clamp(16px,2.6vh,24px);line-height:1.35;word-break:break-word}
-#mem-card .phs{flex:1 1 auto;min-height:0;width:100%;display:grid;gap:6px;border-radius:12px;overflow:hidden}
-#mem-card .phs.n1{grid-template:1fr/1fr}#mem-card .phs.n2{grid-template:1fr 1fr/1fr}#mem-card .phs.n3,#mem-card .phs.n4{grid-template:1fr 1fr/1fr 1fr}
-#mem-card .phs.n3 img:first-child{grid-row:1/3}
-#mem-card .phs img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;background:#1c1828}
-#mem-card .phs .more{position:relative}
-#mem-card .ft{color:#bdb5d2;font-size:clamp(11px,1.5vh,13px);letter-spacing:.15em}
-#mem-card .x-close{position:absolute;top:10px;right:10px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:34px}
+#mem-card .mc{position:relative;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100%;display:flex;flex-direction:column;background:#fbf8ff;color:#1a1424;border-top:10px solid #3b82f6;overflow:hidden}
+#mem-card .mc.l1{background:#efe6ff}
+#mem-card .hd{flex:none;display:flex;flex-direction:column;align-items:center;gap:.7vh;padding:3.2vh 50px 2vh;text-align:center}
+#mem-card .mc.l0 .hd{align-items:flex-start;text-align:left;padding-left:6%}
+#mem-card .hd .k{font-size:clamp(11px,1.7vh,14px);font-weight:700;color:#2563eb;letter-spacing:.1em}
+#mem-card .hd .x{font-weight:900;font-size:clamp(18px,3.2vh,28px);line-height:1.3;word-break:break-word}
+#mem-card .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(13px,2vh,16px);color:#3d3550}
+#mem-card .who img{width:clamp(24px,3.6vh,32px);height:clamp(24px,3.6vh,32px);border-radius:50%;object-fit:cover}
+#mem-card .phs{position:relative;flex:1 1 auto;min-height:0;margin:0 6%}
+#mem-card .mc.l2 .phs{margin:0}
+#mem-card .tile{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:8px;background:#d9d2e8}
+#mem-card .mc.l1 .tile{overflow:visible;border-radius:3px;background:#fff;padding:var(--pp) var(--pp) var(--pb);box-shadow:0 6px 16px rgba(40,20,80,.28)}
+#mem-card .mc.l2 .tile{border-radius:3px}
+#mem-card .tile img{display:block;width:100%;height:100%;object-fit:cover}
+#mem-card .phs:not(#mem-phs){display:flex}
+#mem-card .none{margin:auto;color:#6b6480}
+#mem-card .ft{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;height:clamp(52px,9vh,80px);padding:0 4%}
+#mem-card .ft .ttl{height:80%;width:auto;max-width:30%;object-fit:contain}
+#mem-card .mem-lay{min-height:40px;padding:0 16px;border-radius:999px;background:rgba(26,20,36,.08);color:#3d3550;border:1px solid rgba(26,20,36,.15);font-size:13px;font-weight:700}
+#mem-card .x-close{position:absolute;top:10px;right:10px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(26,20,36,.08);color:#1a1424;border:0;font-size:18px;line-height:34px}
 #confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
 #show-card{position:fixed;inset:0;z-index:80;background:#0a0812;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -648,7 +654,7 @@ document.addEventListener('change', e => {
     }
   }).finally(() => { S.uploading = false; renderHand(); });
 });
-document.addEventListener('keydown', e => { if (!$('#mem-card').hidden) { if (e.key === 'Escape') closeMem(); else if (e.key === 'Tab') { e.preventDefault(); const b = $('#mem-close'); if (b) b.focus({preventScroll: true}); } return; } if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
+document.addEventListener('keydown', e => { if (!$('#mem-card').hidden) { if (e.key === 'Escape') closeMem(); else if (e.key === 'Tab') { e.preventDefault(); const bs = [$('#mem-close'), $('#mem-lay')].filter(Boolean), k = bs.indexOf(document.activeElement); if (bs.length) bs[(k + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus({preventScroll: true}); } return; } if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; } if (e.key !== 'Escape') return; if (!$('#show-card').hidden) hideCard(); else setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !e.repeat && e.target.id === 'r-name') { e.preventDefault(); const b = $('#r-add'); if (b && !b.disabled) b.click(); } });
 document.addEventListener('change', e => {
@@ -1247,19 +1253,95 @@ function renderMem() {
     return `<button class="mem" data-mem="${i}" aria-label="${esc(nameOf(t.uid))}：${esc(t.text)}">${ph ? `<img class="ph" src="${esc(ph)}" alt="">` : '<span class="ph none">沒有照片</span>'}
       <span class="mt">${avImg(t.uid, '')}${esc(nameOf(t.uid))}</span><span class="mx">${esc(t.text)}</span></button>`; }).join('')}</div>`);
 }
+const MEM_LAYS = ['整齊排列', '拍立得', '滿版拼貼'];
+function layJustified(rs, W, H, g) {
+  let best = null;
+  for (const c of memComps(rs.length)) {
+    let i = 0; const rows = c.map(m => { const rr = rs.slice(i, i + m); i += m; return rr; });
+    const hs = rows.map(rr => (W - g * (rr.length - 1)) / rr.reduce((a, r) => a + r, 0));
+    const s = Math.min(1, (H - g * (rows.length - 1)) / hs.reduce((a, b) => a + b, 0));
+    const as = rows.flatMap((rr, k) => rr.map(r => hs[k] * s * hs[k] * s * r));
+    const score = as.reduce((a, b) => a + b, 0) * Math.pow(Math.min(...as) / Math.max(...as), 0.25);
+    if (!best || score > best.score) best = {rows, hs, s, score};
+  }
+  const {rows, hs, s} = best, out = [];
+  let y = (H - hs.reduce((a, b) => a + b * s, 0) - g * (rows.length - 1)) / 2;
+  rows.forEach((rr, k) => { const h = hs[k] * s; let x = (W - rr.reduce((a, r) => a + r * h, 0) - g * (rr.length - 1)) / 2;
+    rr.forEach(r => { out.push({x, y, w: r * h, h, rot: 0}); x += r * h + g; }); y += h + g; });
+  return out;
+}
+function memComps(k) { return k === 0 ? [[]] : [1, 2, 3].filter(x => x <= k).flatMap(x => memComps(k - x).map(c => [x, ...c])); }
+function layPolaroid(rs, W, H) {
+  const rots = [-5, 4, -3, 5, -4], dx = [-.02, .025, 0, -.025, .02];
+  let best = null;
+  for (const plan of memComps(rs.length)) {
+    const rowH = H / plan.length, p = Math.min(W * .022, rowH * .03), pb = Math.min(W * .12, rowH * .18), out = [];
+    let i = 0;
+    plan.forEach((m, ri) => { const cw = W / m;
+      for (let c = 0; c < m; c++, i++) { const maxW = cw * .9 - 2 * p, maxH = rowH * .94 - p - pb;
+        let w = maxW, h = w / rs[i]; if (h > maxH) { h = maxH; w = h * rs[i]; }
+        w = Math.max(1, w); h = Math.max(1, h);
+        const fw = w + 2 * p, fh = h + p + pb; out.push({x: c * cw + (cw - fw) / 2 + dx[i] * cw, y: ri * rowH + (rowH - fh) / 2, w: fw, h: fh, rot: rots[i], a: w * h}); } });
+    const as = out.map(o => o.a), score = Math.min(...as) * Math.pow(as.reduce((x, y) => x + y, 0) / as.length / Math.min(...as), .3);
+    if (!best || score > best.score) best = {out, p, pb, score};
+  }
+  return best;
+}
+function layFillRows(rs, W, H, g) {
+  const perms = a => a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(q => [x, ...q]));
+  let best = null;
+  for (const ord of perms(rs.map((_, i) => i))) for (const c of memComps(rs.length)) {
+    let j = 0; const rows = c.map(m => { const rr = ord.slice(j, j + m); j += m; return rr; });
+    const hs = rows.map(rr => (W - g * (rr.length - 1)) / rr.reduce((a, i) => a + rs[i], 0));
+    const f = Math.min(1.2, Math.max(1 / 1.2, (H - g * (rows.length - 1)) / hs.reduce((a, b) => a + b, 0)));
+    const s = Math.min(1, (H - g * (rows.length - 1)) / hs.reduce((a, b) => a + b * f, 0));
+    const as = rows.flatMap((rr, k) => rr.map(i => rs[i] * hs[k] * s * hs[k] * f * s));
+    const score = as.reduce((a, b) => a + b, 0) / (W * H) * Math.pow(Math.min(...as) / Math.max(...as), .2) / Math.max(1.12, f, 1 / f);
+    if (!best || score > best.score) best = {rows, hs, f, s, score};
+  }
+  const {rows, hs, f, s} = best, out = new Array(rs.length);
+  let y = (H - hs.reduce((a, b) => a + b * f * s, 0) - g * (rows.length - 1)) / 2;
+  rows.forEach((rr, k) => { const h = hs[k] * f * s; let x = (W - rr.reduce((a, i) => a + rs[i] * hs[k] * s, 0) - g * (rr.length - 1)) / 2;
+    rr.forEach(i => { const w = rs[i] * hs[k] * s; out[i] = {x, y, w, h, rot: 0}; x += w + g; }); y += h + g; });
+  return {out, score: best.score};
+}
+function layFill(rs, W, H, g) {
+  const a = layFillRows(rs, W, H, g), b = layFillRows(rs.map(r => 1 / r), H, W, g);
+  return a.score >= b.score ? a.out : b.out.map(o => ({x: o.y, y: o.x, w: o.h, h: o.w, rot: 0}));
+}
+function memLay() { let v = 0; try { v = Number(localStorage.getItem('memLay')); } catch (e) {} return Number.isInteger(v) && v >= 0 && v < MEM_LAYS.length ? v : 0; }
+function layMem() {
+  const o = $('#mem-card'), box = $('#mem-phs'); if (!o || o.hidden || !box) return;
+  const tiles = [...box.children], W = box.clientWidth, H = box.clientHeight; if (!tiles.length || !W || !H) return;
+  const rs = tiles.map(d => { const im = d.firstElementChild; return im && im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1; });
+  const lay = memLay(); let L;
+  if (lay === 1) { const r = layPolaroid(rs, W, H); L = r.out; box.style.setProperty('--pp', r.p + 'px'); box.style.setProperty('--pb', r.pb + 'px'); }
+  else L = lay === 2 ? layFill(rs, W, H, Math.max(3, W * .011)) : layJustified(rs, W, H, Math.max(6, W * .025));
+  tiles.forEach((d, i) => { const b = L[i]; d.style.left = b.x + 'px'; d.style.top = b.y + 'px'; d.style.width = b.w + 'px'; d.style.height = b.h + 'px'; d.style.transform = b.rot ? `rotate(${b.rot}deg)` : ''; });
+}
+function setMemLay(v) {
+  try { localStorage.setItem('memLay', String(v)); } catch (e) {}
+  const mc = $('#mem-card .mc'), b = $('#mem-lay'); if (!mc) return;
+  mc.className = 'mc l' + v;
+  if (b) b.setAttribute('aria-label', `換版型，目前是${MEM_LAYS[v]}`);
+  layMem();
+}
 function openMem(i) {
   const t = memTasks()[i]; if (!t) return;
-  const phs = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean);
-  const shown = phs.slice(0, 4), n = shown.length;
+  const shown = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean).slice(0, 5), lay = memLay();
   const o = $('#mem-card');
-  o.innerHTML = `<div class="mc"><img class="ttl" src="img/title.webp" alt="魔鬼的計謀 跨年夜" width="948" height="632">
-    <div class="who">${avImg(t.uid, '')}<span>${esc(nameOf(t.uid))}</span></div>
-    <div class="slip2"><span class="k">累積任務・完成</span><div class="x">${esc(t.text)}</div></div>
-    ${n ? `<div class="phs n${n}">${shown.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : '<div class="phs"></div>'}
-    <div class="ft">2026 跨年夜・魔鬼的計謀</div>
+  o.innerHTML = `<div class="mc l${lay}">
+    <div class="hd"><span class="k">累積任務・完成</span><div class="x">${esc(t.text)}</div>
+      <div class="who">${avImg(t.uid, '')}<span>${esc(nameOf(t.uid))}</span></div></div>
+    ${shown.length ? `<div class="phs" id="mem-phs">${shown.map(src => `<div class="tile"><img src="${esc(src)}" alt=""></div>`).join('')}</div>` : '<div class="phs"><p class="none">沒有照片</p></div>'}
+    <div class="ft"><button class="mem-lay" id="mem-lay" aria-label="換版型，目前是${MEM_LAYS[lay]}">⇄ 換版型</button><img class="ttl" src="img/title.webp" alt="魔鬼的計謀 跨年夜" width="948" height="632"></div>
     <button class="x-close" id="mem-close" aria-label="關閉">✕</button></div>`;
   S.memFrom = document.activeElement;
   o.hidden = false; document.body.classList.add('show-open');
+  o.querySelectorAll('.tile img').forEach(im => { if (!im.complete) { im.addEventListener('load', layMem); im.addEventListener('error', layMem); } });
+  const box = $('#mem-phs');
+  if (box && window.ResizeObserver) new ResizeObserver(() => layMem()).observe(box); else if (box && !S.memRz) { S.memRz = true; window.addEventListener('resize', layMem); }
+  layMem();
   const b = $('#mem-close'); if (b) b.focus({preventScroll: true});
 }
 function closeMem() { const o = $('#mem-card'); if (!o || o.hidden) return; o.hidden = true; o.innerHTML = ''; document.body.classList.remove('show-open'); const f = S.memFrom; S.memFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
@@ -1506,6 +1588,7 @@ document.addEventListener('click', e => {
   });
   else if (ds.mem !== undefined) openMem(+ds.mem);
   else if (id === 'mem-close') closeMem();
+  else if (id === 'mem-lay') setMemLay((memLay() + 1) % MEM_LAYS.length);
   else if (ds.show) { const tk = curHand().find(h => h.id === ds.show); if (tk) showCard(tk); }
   else if (id === 'show-close') hideCard();
   else if (ds.up) {
