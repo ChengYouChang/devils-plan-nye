@@ -520,7 +520,7 @@ body.drawer-open{overflow:hidden}
 <div class="exc"><h4 style="color:#5fe0b0">✓ 質疑成功</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
 <div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你擊掌？</span></div>
 <div class="ln r"><span class="av j">峻</span><span class="bb">……被你猜中了。</span></div>
-<p class="res">峻賢給小青 <span class="pts">1 皮斯</span>，這張任務算任務失敗，結算時再扣 <span class="pts neg">1 皮斯</span>。</p></div>
+<p class="res">峻賢給小青 <span class="pts">1 皮斯</span>，這張任務算「任務失敗」，結算時再扣 <span class="pts neg">1 皮斯</span>。</p></div>
 <div class="exc"><h4 style="color:#ff8a9a">✗ 質疑失敗</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
 <div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你比讚？</span></div>
 <div class="ln r"><span class="av j">峻</span><span class="bb">不是喔！</span></div>
@@ -598,7 +598,7 @@ body.drawer-open{overflow:hidden}
 <p>預言截止後，主持人打開每個人的布袋，輸入皮斯數。</p></div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="step" id="step-a" data-st="todo"><div class="sh"><span class="no">3</span><h3>秘密任務結算 - 累積任務</h3><span class="st">未開始</span></div>
-<p>布袋結算後，主持人公開每個人完成的累積任務和照片。大家討論後，由主持人判定「任務完成」或「任務失敗」（照片不標準可能算失敗）。完成獎勵不發進布袋。系統會把布袋皮斯加上累積任務獎勵，並自動算好未完成扣分和任務王（主持人可手動調整），再判定誰猜中。</p>
+<p>布袋結算後，主持人公開每個人完成的累積任務和照片。大家討論後，由主持人判定「任務成功」或「任務失敗」（照片不標準可能算失敗）。完成獎勵不發進布袋。系統會把布袋皮斯加上累積任務獎勵，並自動算好未完成扣分和任務王（主持人可手動調整），再判定誰預言猜中。</p>
 <div id="p-acc"></div></div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="step" id="step-r" data-st="todo"><div class="sh"><span class="no">4</span><h3>結算結果</h3><span class="st">未開始</span></div>
@@ -1038,13 +1038,13 @@ function renderAcc() {
   const el = $('#p-acc'); if (!el) return;
   if (!S.cfg.revealAcc || !S.reveal) { setHTML(el, '<p class="note">主持人公開後，大家完成的累積任務和照片會出現在這裡。</p>'); return; }
   const ts = S.reveal.tasks || [];
-  const J = t => t.ok === true ? '<span class="tag judge ok">任務完成</span>' : t.ok === false ? '<span class="tag judge ng">任務失敗</span>' : '<span class="tag judge">待判定</span>';
+  const J = t => t.ok === true ? '<span class="tag judge ok">任務成功</span>' : t.ok === false ? '<span class="tag judge ng">任務失敗</span>' : '<span class="tag judge">待判定</span>';
   const pend = ts.filter(t => t.ok === undefined).length;
   const canJudge = S.owner && !(S.results && S.results.published);
   setHTML(el, (canJudge && pend ? `<div class="row"><button class="judge-all">一鍵結算任務（${pend} 張待判定的都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><span class="tag acc">累積任務</span>${J(t)}<b>${esc(nameOf(t.uid))}</b>
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
     <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
-    ${canJudge ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">任務完成</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">任務失敗</button></div>` : ''}</div>`).join('')
+    ${canJudge ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">任務成功</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">任務失敗</button></div>` : ''}</div>`).join('')
     : '<p class="note">這一輪沒有人完成累積任務。</p>'));
 }
 
@@ -1248,11 +1248,11 @@ function renderPHost() {
   <div class="tw"><table><tr><th>玩家</th><th>布袋皮斯數</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="bag" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="b:${esc(id)}" data-def="${esc(bags[id] ?? '')}" aria-label="${esc(nameOf(id))} 的布袋皮斯數"></td></tr>`).join('')}</table></div>
   <div class="row"><button id="h-calc">儲存布袋並計算</button></div>
   <h3>秘密任務結算：累積任務</h3>
-  <p class="note">布袋結算後，按下公開，大家就能看到每個人完成的累積任務內容和照片。大家討論後，在「秘密任務結算 - 累積任務」區塊，每張任務按「任務完成」或「任務失敗」。完成的獎勵由系統直接加進結果，不用發進布袋，下面的結果會自動更新。</p>
+  <p class="note">布袋結算後，按下公開，大家就能看到每個人完成的累積任務內容和照片。大家討論後，在「秘密任務結算 - 累積任務」區塊，每張任務按「任務成功」或「任務失敗」。完成的獎勵由系統直接加進結果，不用發進布袋，下面的結果會自動更新。</p>
   ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>${n ? '<div class="row"><button class="judge-all">一鍵結算任務（待判定的都算失敗）</button></div>' : ''}`; })() : ''}
   <div class="row"><button id="h-reveal" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
   <h3>未完成扣分、任務王與手動調整</h3>
-  <p class="note">系統依照大家抽到的任務自動計算：沒完成或任務失敗的任務（含被猜中）每張扣 1；完成最多任務的唯一一人得任務王 3 皮斯。累積任務以你的判定為準。有需要可以在「調整」輸入正負數手動加減。</p>
+  <p class="note">系統依照大家抽到的任務自動計算：沒完成或失敗的任務（含被猜中）每張扣 1；完成最多任務的唯一一人得任務王 3 皮斯。累積任務以你的判定為準。有需要可以在「調整」輸入正負數手動加減。</p>
   ${(() => { const st = missionStats(ids), adj = S.cfg.adj || {};
     return `<div class="tw"><table><tr><th>玩家</th><th>完成任務</th><th>未完成扣分</th><th>任務王</th><th>調整</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}${st[id].reported ? '' : ' <span class="tag">未回報</span>'}</td><td>${esc(st[id].done)}</td><td>${st[id].extraFail ? '−' + esc(st[id].extraFail) : '0'}</td><td>+${esc(st[id].king)}</td><td><input class="adj" type="number" inputmode="numeric" step="1" data-uid="${esc(id)}" data-k="j:${esc(id)}" data-def="${esc(adj[id] ?? '')}" aria-label="${esc(nameOf(id))} 的手動調整"></td></tr>`).join('')}</table></div>`; })()}
   <div class="row"><button id="h-adj">儲存調整並計算</button></div>
