@@ -514,13 +514,14 @@ body.drawer-open{overflow:hidden}
 <p>隨時可以猜某位玩家正在執行的任務，說對大意就算質疑成功。</p>
 <ul class="rules">
 <li><b>猜中</b>：被質疑者給質疑者 <span class="pts">1 皮斯</span>，該任務作廢。</li>
+<li>被質疑成功，該任務就算是失敗，結算時扣 <span class="pts neg">1 皮斯</span>。</li>
 <li><b>猜錯</b>：質疑者給被質疑者 <span class="pts">1 皮斯</span>。</li>
 </ul>
 <div class="ex">
 <div class="exc"><h4 style="color:#5fe0b0">✓ 質疑成功</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
 <div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你擊掌？</span></div>
 <div class="ln r"><span class="av j">峻</span><span class="bb">……被你猜中了。</span></div>
-<p class="res">峻賢給小青 <span class="pts">1 皮斯</span>，這張任務作廢。</p></div>
+<p class="res">峻賢給小青 <span class="pts">1 皮斯</span>，這張任務作廢，結算時再扣 <span class="pts neg">1 皮斯</span>。</p></div>
 <div class="exc"><h4 style="color:#ff8a9a">✗ 質疑失敗</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
 <div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你比讚？</span></div>
 <div class="ln r"><span class="av j">峻</span><span class="bb">不是喔！</span></div>
@@ -1300,7 +1301,7 @@ function renderMem() {
   const el = $('#a-mem'); if (!el) return;
   const ts = memTasks();
   if (!ts.length) { closeMem(); setHTML(el, ''); return; }
-  setHTML(el, `<h2><small>跨年回憶</small>累積任務小卡</h2><p class="note">成功和失敗的任務都在這裡。點一下小卡放大，截圖就能分享到限動。</p>
+  setHTML(el, `<h2><small>跨年回憶</small>累積任務小卡</h2>
   <div class="mems">${ts.map((t, i) => { const ph = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean)[0];
     return `<button class="mem${t.ok ? '' : ' ng'}" data-mem="${i}" aria-label="${esc(nameOf(t.uid))}：${esc(t.text)}（${t.ok ? '任務成功' : '任務失敗'}）">${ph ? `<img class="ph" src="${esc(ph)}" alt="">` : '<span class="ph none">沒有照片</span>'}<span class="mini">${stampSvg(t.ok)}</span>
       <span class="mt">${avImg(t.uid, '')}${esc(nameOf(t.uid))}</span><span class="mx">${esc(t.text)}</span></button>`; }).join('')}</div>`);
