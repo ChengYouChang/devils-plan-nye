@@ -1260,12 +1260,14 @@ function memTasks() {
   const ts = S.reveal.tasks || [];
   return [...ts.filter(t => t.ok === true), ...ts.filter(t => t.ok === false)];
 }
+let stampN = 0;
 function stampSvg(ok) {
   if (ok) return `<svg class="stamp ok" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="92" stroke-width="9"/><circle cx="100" cy="100" r="77" stroke-width="3"/></g>
-    <g fill="currentColor"><text x="100" y="66" text-anchor="middle" font-size="20" letter-spacing="6">★★★</text><text x="100" y="118" text-anchor="middle" font-size="44" letter-spacing="1">任務成功</text><text x="100" y="152" text-anchor="middle" font-size="15" letter-spacing="3">MISSION CLEAR</text></g></svg>`;
-  return `<svg class="stamp ng" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="st-wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>
-    <g filter="url(#st-wob)"><g fill="none" stroke="currentColor"><path d="M100 9 C152 7 193 46 191 101 C189 153 150 192 98 190 C46 188 8 150 10 98 C12 48 50 11 100 9Z" stroke-width="7"/><path d="M101 25 C143 26 176 58 175 100 C174 142 141 176 99 174 C58 172 25 141 26 99 C27 58 60 24 101 25Z" stroke-width="2.5" stroke-dasharray="14 5 22 4"/></g>
-    <g fill="currentColor"><text x="54" y="112" font-size="40" rotate="-7 5 -3 9"><tspan>任</tspan><tspan dy="4">務</tspan><tspan dy="-2">失</tspan><tspan dy="6">敗</tspan></text><text x="100" y="150" text-anchor="middle" font-size="16" letter-spacing="2">嗚…再努力</text>
+    <g fill="currentColor"><text x="100" y="66" text-anchor="middle" font-size="17" letter-spacing="5">★★★</text><text x="100" y="114" text-anchor="middle" font-size="34">任務成功</text><text x="100" y="146" text-anchor="middle" font-size="11" letter-spacing="1.5">MISSION CLEAR</text></g></svg>`;
+  const wid = 'st-wob' + (++stampN);
+  return `<svg class="stamp ng" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="${wid}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>
+    <g filter="url(#${wid})"><g fill="none" stroke="currentColor"><path d="M100 9 C152 7 193 46 191 101 C189 153 150 192 98 190 C46 188 8 150 10 98 C12 48 50 11 100 9Z" stroke-width="7"/><path d="M101 25 C143 26 176 58 175 100 C174 142 141 176 99 174 C58 172 25 141 26 99 C27 58 60 24 101 25Z" stroke-width="2.5" stroke-dasharray="14 5 22 4"/></g>
+    <g fill="currentColor"><text x="100" y="112" text-anchor="middle" font-size="32" rotate="-7 5 -3 9"><tspan>任</tspan><tspan dy="4">務</tspan><tspan dy="-2">失</tspan><tspan dy="6">敗</tspan></text><text x="100" y="150" text-anchor="middle" font-size="16" letter-spacing="2">嗚…再努力</text>
     <path d="M150 52 C150 52 141 65 141 71 A9 9 0 0 0 159 71 C159 65 150 52 150 52Z"/></g></g></svg>`;
 }
 function renderMem() {
