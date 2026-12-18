@@ -784,10 +784,11 @@ const joined = () => !!S.players[S.me] && Number(S.players[S.me].epoch || 0) ===
 const round = () => Number(S.cfg.round || 0);
 const epoch = () => Number(S.cfg.epoch || 0);
 const DEFAULT_EX = [
-  ['now', '讓小青跟我擊掌'], ['now', '讓一位玩家幫我倒一杯飲料'], ['now', '讓一位玩家說出「新年快樂」四個字'],
-  ['now', '讓一位玩家跟我比讚合照'], ['now', '讓一位玩家把外套借我穿'],
-  ['acc', '拍到 5 張腳掌照片'], ['acc', '拍到 3 位不同玩家比讚的照片'], ['acc', '拍到 5 張大家在吃東西的照片'],
-  ['acc', '拍到每位玩家打哈欠的照片'], ['acc', '拍到 3 張有人在滑手機的照片']];
+  ['now', '讓一位玩家說出 "好啦讓你先去洗澡"'], ['now', '讓某位玩家跟你擊掌'], ['now', '假裝忘記一個人名，讓其他玩家幫你回答出來'],
+  ['now', '讓某位玩家遞衛生紙給你'], ['now', '讓一位玩家抱怨他的運氣很差'], ['now', '讓某位玩家喝你杯子裡的飲料'],
+  ['now', '讓某位玩家餵你吃一口食物'],
+  ['acc', '拍到 3 張不同玩家的腳掌'], ['acc', '拍到某位玩家打哈欠的照片'], ['acc', '拍到某位玩家翻白眼的照片'],
+  ['acc', '拍到 3 位玩家皺眉的照片'], ['acc', '拍一張自拍照，畫面裡有所有玩家']];
 function syncPreds() {
   const fresh = d => d && Number(d.epoch || 0) === epoch();
   S.myPred = fresh(S.myPredRaw) ? S.myPredRaw : null;
