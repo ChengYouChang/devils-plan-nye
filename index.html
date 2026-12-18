@@ -502,7 +502,7 @@ body.drawer-open{overflow:hidden}
 <p><a href="#sec-mission" class="note">← 回規則書</a></p>
 <h2>秘密任務</h2>
 <p style="font:700 16px/1.5 'Noto Sans TC',sans-serif;color:var(--red)">偷偷完成自己的任務，同時揭穿別人的任務。</p>
-<svg id="m-flow" class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" font-family="Noto Sans TC, WenQuanYi Zen Hei, sans-serif" role="img" aria-label="秘密任務流程：1 玩家寫兩張任務，2 寫完後將任務丟進任務池，池裡原有範例任務，3 每人隨機抽兩個任務或更多，4 完成任務拿獎勵">
+<svg id="m-flow" class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" font-family="Noto Sans TC, WenQuanYi Zen Hei, sans-serif" role="img" aria-label="秘密任務流程：1 玩家寫兩張任務，2 寫完後將任務丟進任務池，3 每人隨機抽兩個任務或更多，4 完成任務拿獎勵">
 <defs>
 <path id="fl-ar" d="M0 -9H30V-21L54 0L30 21V9H0Z" fill="#a874ff"/>
 <g id="fl-tile"><rect width="240" height="220" rx="16" fill="#0a0812" stroke="#40345e" stroke-width="2"/></g>
@@ -530,8 +530,7 @@ body.drawer-open{overflow:hidden}
 <ellipse cx="120" cy="110" rx="82" ry="16" fill="#3b1f72" stroke="#a874ff" stroke-width="3"/>
 <text x="120" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#bdb5d2">任務池</text>
 <circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">2</text>
-<text x="120" y="187" text-anchor="middle" font-size="19" font-weight="700" fill="#f5f2fb">寫完後將任務丟進任務池</text>
-<text id="m-ex-fig" x="120" y="209" text-anchor="middle" font-size="16" fill="#bdb5d2">（池裡原有範例任務）</text>
+<text x="120" y="198" text-anchor="middle" font-size="19" font-weight="700" fill="#f5f2fb">寫完後將任務丟進任務池</text>
 </g>
 
 <g transform="translate(340 300)">
@@ -575,6 +574,44 @@ body.drawer-open{overflow:hidden}
 <div class="card" style="border-top:4px solid #3b82f6"><h3 style="color:#7fb0ff">累積任務</h3><p>最終結算時一起算，完成得 <span class="pts">1 皮斯</span></p><p class="red">例：拍到 5 張腳掌照片</p></div>
 </div>
 <div id="m-ex"><p class="note">讀取中…</p></div>
+<h3 class="sub">完成任務</h3>
+<svg class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Noto Sans TC, WenQuanYi Zen Hei, sans-serif" role="img" aria-label="完成任務：把任務紙條舉起來給大家看，宣告我完成任務了">
+<defs>
+<g id="dn-p"><path d="M-30 58Q-30 22 0 22Q30 22 30 58Z"/><circle cx="0" cy="0" r="17"/></g>
+</defs>
+<rect x="20" y="10" width="560" height="280" rx="16" fill="#0a0812" stroke="#40345e" stroke-width="2"/>
+
+<g fill="#5a4f78">
+<use href="#dn-p" transform="translate(96 210)"/>
+<use href="#dn-p" transform="translate(166 226) scale(.9)"/>
+<use href="#dn-p" transform="translate(434 226) scale(.9)"/>
+<use href="#dn-p" transform="translate(504 210)"/>
+</g>
+<g fill="#f5c542" font-weight="900" font-size="26" text-anchor="middle">
+<text x="96" y="176">!</text><text x="166" y="196">!</text><text x="434" y="196">!</text><text x="504" y="176">!</text>
+</g>
+
+<path d="M246 268Q246 196 300 196Q354 196 354 268Z" fill="#bdb5d2"/>
+<circle cx="300" cy="164" r="26" fill="#bdb5d2"/>
+<path d="M336 208Q358 180 360 140" fill="none" stroke="#bdb5d2" stroke-width="16" stroke-linecap="round"/>
+
+<g transform="rotate(8 372 96)">
+<rect x="334" y="44" width="78" height="100" rx="5" fill="#efe9f8"/>
+<rect x="334" y="44" width="78" height="9" fill="#e0445a"/>
+<rect x="346" y="64" width="54" height="6" rx="3" fill="#c9c4d6"/>
+<rect x="346" y="76" width="38" height="6" rx="3" fill="#c9c4d6"/>
+<circle cx="373" cy="114" r="20" fill="none" stroke="#e0445a" stroke-width="4"/>
+<path d="M363 114l7 7 13-15" fill="none" stroke="#e0445a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="360" cy="140" r="11" fill="#bdb5d2"/>
+<path d="M424 52l6-12M434 68l13-4M428 86l12 5" stroke="#f5c542" stroke-width="4" stroke-linecap="round"/>
+
+<rect x="70" y="40" width="210" height="58" rx="29" fill="#6d3fd1"/>
+<path d="M232 94l30 26-8-28z" fill="#6d3fd1"/>
+<text x="175" y="78" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">我完成任務了！</text>
+</svg>
+<p>立即任務達成後，請立刻給大家看。</p>
+<p>累積任務會在遊戲的最後統一公布結果。</p>
 <h3 class="sub">質疑</h3>
 <p>隨時可以猜某位玩家正在執行的任務，說對大意就算質疑成功。</p>
 <ul class="rules">
@@ -583,12 +620,60 @@ body.drawer-open{overflow:hidden}
 </ul>
 <div class="ex">
 <div class="exc"><h4 style="color:#5fe0b0">✓ 質疑成功</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
-<div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你擊掌？</span></div>
-<div class="ln r"><span class="av j">峻</span><span class="bb">……被你猜中了。</span></div>
+<svg class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="Noto Sans TC, WenQuanYi Zen Hei, sans-serif" role="img" aria-label="質疑範例：小青問峻賢「你的任務是不是要我跟你擊掌？」，峻賢回答「……被你猜中了。」" style="margin:8px auto 0">
+<rect x="44" y="34" width="372" height="58" rx="29" fill="#6d3fd1"/>
+<path d="M104 88l-6 34 30-32z" fill="#6d3fd1"/>
+<text x="230" y="71" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">你的任務是不是要我跟你擊掌？</text>
+
+<rect x="330" y="112" width="226" height="54" rx="27" fill="#2a1656" stroke="#a874ff" stroke-width="3"/>
+<path d="M482 163l16 14 2-14z" fill="#2a1656"/>
+<path d="M482 165l16 12 2-12" fill="none" stroke="#a874ff" stroke-width="3" stroke-linejoin="round"/>
+<text x="443" y="147" text-anchor="middle" font-size="20" font-weight="700" fill="#f5f2fb">……被你猜中了。</text>
+
+<path d="M80 288Q80 222 128 222Q176 222 176 288Z" fill="#bdb5d2"/>
+<circle cx="128" cy="192" r="24" fill="#bdb5d2"/>
+<path d="M168 238Q196 226 222 214" fill="none" stroke="#bdb5d2" stroke-width="14" stroke-linecap="round"/>
+<text x="128" y="303" text-anchor="middle" font-size="15" font-weight="700" fill="#bdb5d2">小青</text>
+
+<path d="M424 288Q424 222 472 222Q520 222 520 288Z" fill="#bdb5d2"/>
+<circle cx="472" cy="192" r="24" fill="#bdb5d2"/>
+<g transform="rotate(-10 386 236)">
+<rect x="358" y="200" width="54" height="70" rx="4" fill="#efe9f8"/>
+<rect x="358" y="200" width="54" height="8" fill="#e0445a"/>
+<text x="385" y="254" text-anchor="middle" font-size="34" font-weight="900" fill="#e0445a">?</text>
+</g>
+<path d="M432 240Q414 244 404 246" fill="none" stroke="#bdb5d2" stroke-width="14" stroke-linecap="round"/>
+<circle cx="402" cy="246" r="9" fill="#bdb5d2"/>
+<text x="472" y="303" text-anchor="middle" font-size="15" font-weight="700" fill="#bdb5d2">峻賢</text>
+</svg>
 <p class="res">峻賢給小青 <span class="pts">1 皮斯</span>，這張任務算「任務失敗」，結算時再扣 <span class="pts neg">1 皮斯</span>。</p></div>
 <div class="exc"><h4 style="color:#ff8a9a">✗ 質疑失敗</h4><p class="who">峻賢的任務：讓小青跟我擊掌</p>
-<div class="ln"><span class="av q">青</span><span class="bb">你的任務是不是要我跟你比讚？</span></div>
-<div class="ln r"><span class="av j">峻</span><span class="bb">不是喔！</span></div>
+<svg class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="Noto Sans TC, WenQuanYi Zen Hei, sans-serif" role="img" aria-label="質疑範例：小青問峻賢「你的任務是不是要我跟你比讚？」，峻賢回答「不是喔！」" style="margin:8px auto 0">
+<rect x="44" y="34" width="372" height="58" rx="29" fill="#6d3fd1"/>
+<path d="M104 88l-6 34 30-32z" fill="#6d3fd1"/>
+<text x="230" y="71" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">你的任務是不是要我跟你比讚？</text>
+
+<rect x="370" y="112" width="146" height="54" rx="27" fill="#2a1656" stroke="#a874ff" stroke-width="3"/>
+<path d="M482 163l16 14 2-14z" fill="#2a1656"/>
+<path d="M482 165l16 12 2-12" fill="none" stroke="#a874ff" stroke-width="3" stroke-linejoin="round"/>
+<text x="443" y="147" text-anchor="middle" font-size="20" font-weight="700" fill="#f5f2fb">不是喔！</text>
+
+<path d="M80 288Q80 222 128 222Q176 222 176 288Z" fill="#bdb5d2"/>
+<circle cx="128" cy="192" r="24" fill="#bdb5d2"/>
+<path d="M168 238Q196 226 222 214" fill="none" stroke="#bdb5d2" stroke-width="14" stroke-linecap="round"/>
+<text x="128" y="303" text-anchor="middle" font-size="15" font-weight="700" fill="#bdb5d2">小青</text>
+
+<path d="M424 288Q424 222 472 222Q520 222 520 288Z" fill="#bdb5d2"/>
+<circle cx="472" cy="192" r="24" fill="#bdb5d2"/>
+<g transform="rotate(-10 386 236)">
+<rect x="358" y="200" width="54" height="70" rx="4" fill="#efe9f8"/>
+<rect x="358" y="200" width="54" height="8" fill="#e0445a"/>
+<text x="385" y="254" text-anchor="middle" font-size="34" font-weight="900" fill="#e0445a">?</text>
+</g>
+<path d="M432 240Q414 244 404 246" fill="none" stroke="#bdb5d2" stroke-width="14" stroke-linecap="round"/>
+<circle cx="402" cy="246" r="9" fill="#bdb5d2"/>
+<text x="472" y="303" text-anchor="middle" font-size="15" font-weight="700" fill="#bdb5d2">峻賢</text>
+</svg>
 <p class="res">小青給峻賢 <span class="pts">1 皮斯</span>，任務繼續有效。</p></div>
 </div>
 <h3 class="sub">加抽任務</h3>
@@ -1872,9 +1957,6 @@ async function init() {
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolReady = !s.metadata.fromCache;
     const exN = $('#m-ex-n'), exC = S.pool.filter(p => p.ex).length; if (exN) exN.textContent = exC ? ` ${exC} 個` : '一些';
-    const exF = $('#m-ex-fig'), fig = $('#m-flow'), exT = exC ? `池裡原有 ${exC} 張範例任務` : '池裡原有範例任務';
-    if (exF) exF.textContent = `（${exT}）`;
-    if (fig) fig.setAttribute('aria-label', `秘密任務流程：1 玩家寫兩張任務，2 寫完後將任務丟進任務池，${exT}，3 每人隨機抽兩個任務或更多，4 完成任務拿獎勵`);
     renderWrite(); renderDraw(); renderMHost(); renderFHost();
   }, err);
   db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); if (S.owner) renderPHost(); }, err);
