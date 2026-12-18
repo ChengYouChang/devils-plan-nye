@@ -138,6 +138,25 @@ textarea{min-height:72px}
 .bb{background:#241b3a;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.45}
 .ln.r .bb{background:#3b2a63}
 .res{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-weight:700;font-size:15px}
+.fx{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fx h4{margin:0 0 8px;font-size:16px;color:#c39dff}
+.fx-r{display:grid;grid-template-columns:26px 42px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.fx-r:last-child{border-bottom:0}
+.fx-op{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;line-height:1}
+.fx-op:empty{visibility:hidden}
+.fx-ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center}
+.fx-ic svg{width:28px;height:28px}
+.fx-t b{display:block;font-size:16px;line-height:1.3}
+.fx-t span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.fx-v{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fx-r.bag .fx-ic{background:rgba(168,116,255,.18);color:#c39dff}
+.fx-r.acc .fx-op{background:rgba(134,239,172,.15);color:#86efac}.fx-r.acc .fx-ic{background:rgba(59,130,246,.2);color:#7fb0ff}.fx-r.acc .fx-v{color:#86efac}
+.fx-r.miss .fx-op{background:rgba(255,138,154,.15);color:#ff8a9a}.fx-r.miss .fx-ic{background:rgba(255,138,154,.15);color:#ff8a9a}.fx-r.miss .fx-v{color:#ff8a9a}
+.fx-r.king .fx-op{background:rgba(134,239,172,.15);color:#86efac}.fx-r.king .fx-ic{background:rgba(245,197,66,.16)}.fx-r.king .fx-v{color:#f5c542}
+.fx-r.king{border-bottom:0}
+.fx-r.tot{border-top:2px solid var(--red);border-bottom:0;margin-top:4px;padding-top:12px}
+.fx-r.tot .fx-op{background:var(--red2);color:#fff}.fx-r.tot .fx-ic{background:rgba(109,63,209,.25)}.fx-r.tot b{color:#c39dff}.fx-r.tot .fx-v{font-size:22px}
+.d-warn{margin-top:16px;padding:10px 12px;border:1px dashed #ff8a9a;border-radius:10px;color:#ff8a9a;font-weight:700}
 .calc{margin-top:16px}
 .calc .cr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .calc .cr b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -490,7 +509,6 @@ body.drawer-open{overflow:hidden}
 <div class="card" style="border-top:4px solid #e0445a"><h3 style="color:#ff6b80">立即任務</h3><p>完成後馬上向大家宣告，領 <span class="pts">1 皮斯</span></p><p class="red">例：讓小青跟我擊掌</p></div>
 <div class="card" style="border-top:4px solid #3b82f6"><h3 style="color:#7fb0ff">累積任務</h3><p>最終結算時一起算，完成得 <span class="pts">1 皮斯</span></p><p class="red">例：拍到 5 張腳掌照片</p></div>
 </div>
-<h3>範例任務</h3>
 <div id="m-ex"><p class="note">讀取中…</p></div>
 <h3 class="sub">質疑</h3>
 <p>隨時可以猜某位玩家正在執行的任務，說對大意就算質疑成功。</p>
@@ -542,11 +560,20 @@ body.drawer-open{overflow:hidden}
 <p><a href="#sec-end" class="note">← 回規則書</a></p>
 <h2>預言與結算</h2>
 <ol class="steps">
-<li><b>預言</b>：每位玩家預言其他玩家的總<span class="pts">皮斯</span>數：布袋<span class="pts">皮斯</span> + <span style="color:#7fb0ff;font-weight:700">累積任務</span>獎勵 − 未完成扣分 + 任務王（不算預言獎勵）。</li>
+<li>最終結算前，會先進行預言，猜測各玩家最後可能拿到幾枚<span class="pts">皮斯</span>。</li>
+<li><b>預言</b>：每位玩家寫下其他玩家的總<span class="pts">皮斯</span>數，算法看下面的圖（不算預言獎勵）。</li>
 <li><b>打開布袋</b>：每人公開自己的<span class="pts">皮斯</span>數。</li>
-<li><b>結算秘密任務</b>：累積任務、未完成扣分、任務王。</li>
+<li><b>結算秘密任務</b>：公布大家的累積秘密任務，成功失敗判定，未完成扣分，任務王結算。</li>
 <li><b>預言獎勵</b>：每猜中一人得 <span class="pts">1 皮斯</span>，數字要完全一樣才算猜中。</li>
 </ol>
+<div class="fx" role="group" aria-label="總皮斯數算法：布袋皮斯，加累積任務獎勵，減未完成扣分，加任務王，等於總皮斯數">
+<h4>總<span class="pts">皮斯</span>數怎麼算？</h4>
+<div class="fx-r bag"><span class="fx-op"></span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5h7L14 7.2c3.6 1.6 6 4.9 6 8.6A3.7 3.7 0 0 1 16.3 19.5H7.7A3.7 3.7 0 0 1 4 15.8c0-3.7 2.4-7 6-8.6z" fill="currentColor"/><path d="M9.5 7.5h5" stroke="#0a0812" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="13.6" r="2.6" fill="none" stroke="#0a0812" stroke-width="1.6"/></svg></span><span class="fx-t"><b>布袋皮斯</b><span>打開布袋數一數</span></span><b class="fx-v">?</b></div>
+<div class="fx-r acc"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.3l2.6 2.6 4.6-5.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fx-t"><b>累積任務獎勵</b><span>判定成功的累積任務</span></span><b class="fx-v">每張 +1</b></div>
+<div class="fx-r miss"><span class="fx-op">−</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><span class="fx-t"><b>任務未完成扣分</b><span>沒完成、判定失敗或被猜中作廢</span></span><b class="fx-v">每張 −1</b></div>
+<div class="fx-r king"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 L2 8 L14 18 L24 2 L34 18 L46 8 L44 30 Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="1.5" fill="#d9a520"/></svg></span><span class="fx-t"><b>任務王</b><span>完成最多任務的人（只有一人時才有）</span></span><b class="fx-v">+3</b></div>
+<div class="fx-r tot"><span class="fx-op">=</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#6d3fd1" stroke="#c39dff" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">皮</text></svg></span><span class="fx-t"><b>總皮斯數</b><span>這就是你要猜的數字（最低 0 枚）</span></span><b class="fx-v">?</b></div>
+</div>
 <div class="exc calc" role="group" aria-label="預言算例">
 <h4 style="color:#c39dff">算例：預言峻賢的皮斯數</h4>
 <div class="cr"><span>布袋<span class="pts">皮斯</span></span><b>7</b></div>
@@ -997,14 +1024,13 @@ function renderHand() {
   };
   const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
     <div class="row"><span class="tx">${esc(t.text)}</span><button class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
-  setHTML(el, `<p>任務若未完成扣 <span class="pts neg">1 皮斯</span></p>` +
-    hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
+  setHTML(el, hs.map(t => t.type === 'acc' && t.status === 'done' && t.upDone ? slim(t) : `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
     ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中作廢</span>' : ''}
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
     <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button class="small show-btn" data-show="${esc(t.id)}">放大給大家看</button>` : ''}${t.status === 'active'
       ? `<button class="small" data-st="done" data-id="${esc(t.id)}">完成了</button><button class="small ghost" data-st="void" data-id="${esc(t.id)}">被猜中作廢</button>`
       : `<button class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
-    ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`).join(''));
+    ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`).join('') + '<p class="d-warn">提醒：任務若未完成扣 <span class="pts neg">1 皮斯</span>！</p>');
 }
 
 function renderAcc() {
