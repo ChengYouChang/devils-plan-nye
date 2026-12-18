@@ -153,6 +153,7 @@ textarea{min-height:72px}
 .fx-r.acc .fx-op{background:rgba(134,239,172,.15);color:#86efac}.fx-r.acc .fx-ic{background:rgba(59,130,246,.2);color:#7fb0ff}.fx-r.acc .fx-v{color:#86efac}
 .fx-r.miss .fx-op{background:rgba(255,138,154,.15);color:#ff8a9a}.fx-r.miss .fx-ic{background:rgba(255,138,154,.15);color:#ff8a9a}.fx-r.miss .fx-v{color:#ff8a9a}
 .fx-r.king .fx-op{background:rgba(134,239,172,.15);color:#86efac}.fx-r.king .fx-ic{background:rgba(245,197,66,.16)}.fx-r.king .fx-v{color:#f5c542}
+.fx-r.king{border-bottom:0}
 .fx-r.tot{border-top:2px solid var(--red);border-bottom:0;margin-top:4px;padding-top:12px}
 .fx-r.tot .fx-op{background:var(--red2);color:#fff}.fx-r.tot .fx-ic{background:rgba(109,63,209,.25)}.fx-r.tot b{color:#c39dff}.fx-r.tot .fx-v{font-size:22px}
 .d-warn{margin-top:16px;padding:10px 12px;border:1px dashed #ff8a9a;border-radius:10px;color:#ff8a9a;font-weight:700}
@@ -571,7 +572,7 @@ body.drawer-open{overflow:hidden}
 <div class="fx-r acc"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.3l2.6 2.6 4.6-5.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fx-t"><b>累積任務獎勵</b><span>判定成功的累積任務</span></span><b class="fx-v">每張 +1</b></div>
 <div class="fx-r miss"><span class="fx-op">−</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><span class="fx-t"><b>任務未完成扣分</b><span>沒完成、判定失敗或被猜中作廢</span></span><b class="fx-v">每張 −1</b></div>
 <div class="fx-r king"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 L2 8 L14 18 L24 2 L34 18 L46 8 L44 30 Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="1.5" fill="#d9a520"/></svg></span><span class="fx-t"><b>任務王</b><span>完成最多任務的人（只有一人時才有）</span></span><b class="fx-v">+3</b></div>
-<div class="fx-r tot"><span class="fx-op">=</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#6d3fd1" stroke="#c39dff" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">皮</text></svg></span><span class="fx-t"><b>總皮斯數</b><span>這就是你要猜的數字</span></span><b class="fx-v">?</b></div>
+<div class="fx-r tot"><span class="fx-op">=</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#6d3fd1" stroke="#c39dff" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">皮</text></svg></span><span class="fx-t"><b>總皮斯數</b><span>這就是你要猜的數字（最低 0 枚）</span></span><b class="fx-v">?</b></div>
 </div>
 <div class="exc calc" role="group" aria-label="預言算例">
 <h4 style="color:#c39dff">算例：預言峻賢的皮斯數</h4>
