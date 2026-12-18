@@ -261,6 +261,21 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 #mem-card .ft .ttl{height:80%;width:auto;max-width:30%;object-fit:contain}
 #mem-card .mem-lay{min-height:40px;padding:0 16px;border-radius:999px;background:rgba(26,20,36,.08);color:#3d3550;border:1px solid rgba(26,20,36,.15);font-size:13px;font-weight:700}
 #mem-card .x-close{position:absolute;top:10px;right:10px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(26,20,36,.08);color:#1a1424;border:0;font-size:18px;line-height:34px}
+.mem{position:relative}
+.mem.ng{border-top-color:#8aa4d6;background:#eef1f8}
+.mem .mini{position:absolute;top:6px;right:6px;width:46px;height:46px;pointer-events:none}
+.mem .mini{transform:rotate(-12deg)}.mem.ng .mini{transform:rotate(10deg);opacity:.9}
+#mem-card .mc.ng{border-top-color:#8aa4d6}
+#mem-card .mc.ng .hd .k{color:#5b7bb8}
+.stamp{display:block;width:100%;height:auto;overflow:visible}
+.stamp text{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:900}
+.stamp.ok{color:#e5243b}.stamp.ng{color:#2f5fd0}
+#mem-card .st-w{position:absolute;z-index:3;right:5%;bottom:calc(clamp(52px,9vh,80px) + 1.5vh);width:min(40%,210px);pointer-events:none;mix-blend-mode:multiply}
+#mem-card .st-w.ok{transform:rotate(-14deg);animation:stamp-ok .55s cubic-bezier(.2,1.6,.4,1) both}
+#mem-card .st-w.ng{right:7%;transform:rotate(11deg);opacity:.9;animation:stamp-ng 1.3s ease-out both}
+@keyframes stamp-ok{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes stamp-ng{0%{opacity:0;transform:translateY(-12px) rotate(4deg) scale(1.4)}35%{opacity:.9;transform:translateY(0) rotate(13deg) scale(1)}45%{transform:translateX(-3px) rotate(9deg)}55%{transform:translateX(3px) rotate(12deg)}65%{transform:translateX(-2px) rotate(10deg)}75%{transform:translateX(2px) rotate(12deg)}100%{opacity:.9;transform:rotate(11deg)}}
+@media(prefers-reduced-motion:reduce){#mem-card .st-w{animation:none!important}}
 #confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 .podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(26px,8vw,40px);color:var(--red)}
 #show-card{position:fixed;inset:0;z-index:80;background:#0a0812;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -367,7 +382,7 @@ body.drawer-open{overflow:hidden}
 <p class="note host-login" style="margin-top:28px;text-align:center"></p>
 </div></div>
 <nav><div class="scroll">
-<a href="#top">主頁面</a><a href="#pice">皮斯</a><a href="#mission">秘密任務</a><a href="#scout">Scout</a><a href="#dani">達尼的次人格</a><a href="#flip7">Flip 7</a><a href="#predict">預言與結算</a><a href="#award">頒獎</a>
+<a href="#top">主頁面</a><a href="#mission">秘密任務</a><a href="#predict">預言與結算</a><a href="#award">頒獎</a>
 </div></nav>
 <div data-view="home">
 <header class="band hero" id="top"><div class="in">
@@ -1242,15 +1257,24 @@ function celebrate() {
 }
 function memTasks() {
   if (!(S.cfg.revealAcc && S.results && S.results.published && S.reveal)) return [];
-  return (S.reveal.tasks || []).filter(t => t.ok === true);
+  const ts = S.reveal.tasks || [];
+  return [...ts.filter(t => t.ok === true), ...ts.filter(t => t.ok === false)];
+}
+function stampSvg(ok) {
+  if (ok) return `<svg class="stamp ok" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="92" stroke-width="9"/><circle cx="100" cy="100" r="77" stroke-width="3"/></g>
+    <g fill="currentColor"><text x="100" y="66" text-anchor="middle" font-size="20" letter-spacing="6">★★★</text><text x="100" y="118" text-anchor="middle" font-size="44" letter-spacing="1">任務成功</text><text x="100" y="152" text-anchor="middle" font-size="15" letter-spacing="3">MISSION CLEAR</text></g></svg>`;
+  return `<svg class="stamp ng" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="st-wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>
+    <g filter="url(#st-wob)"><g fill="none" stroke="currentColor"><path d="M100 9 C152 7 193 46 191 101 C189 153 150 192 98 190 C46 188 8 150 10 98 C12 48 50 11 100 9Z" stroke-width="7"/><path d="M101 25 C143 26 176 58 175 100 C174 142 141 176 99 174 C58 172 25 141 26 99 C27 58 60 24 101 25Z" stroke-width="2.5" stroke-dasharray="14 5 22 4"/></g>
+    <g fill="currentColor"><text x="54" y="112" font-size="40" rotate="-7 5 -3 9"><tspan>任</tspan><tspan dy="4">務</tspan><tspan dy="-2">失</tspan><tspan dy="6">敗</tspan></text><text x="100" y="150" text-anchor="middle" font-size="16" letter-spacing="2">嗚…再努力</text>
+    <path d="M150 52 C150 52 141 65 141 71 A9 9 0 0 0 159 71 C159 65 150 52 150 52Z"/></g></g></svg>`;
 }
 function renderMem() {
   const el = $('#a-mem'); if (!el) return;
   const ts = memTasks();
   if (!ts.length) { closeMem(); setHTML(el, ''); return; }
-  setHTML(el, `<h2><small>跨年回憶</small>完成的累積任務</h2><p class="note">點一下小卡放大，截圖就能分享到限動。</p>
+  setHTML(el, `<h2><small>跨年回憶</small>累積任務小卡</h2><p class="note">成功和失敗的任務都在這裡。點一下小卡放大，截圖就能分享到限動。</p>
   <div class="mems">${ts.map((t, i) => { const ph = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean)[0];
-    return `<button class="mem" data-mem="${i}" aria-label="${esc(nameOf(t.uid))}：${esc(t.text)}">${ph ? `<img class="ph" src="${esc(ph)}" alt="">` : '<span class="ph none">沒有照片</span>'}
+    return `<button class="mem${t.ok ? '' : ' ng'}" data-mem="${i}" aria-label="${esc(nameOf(t.uid))}：${esc(t.text)}（${t.ok ? '任務成功' : '任務失敗'}）">${ph ? `<img class="ph" src="${esc(ph)}" alt="">` : '<span class="ph none">沒有照片</span>'}<span class="mini">${stampSvg(t.ok)}</span>
       <span class="mt">${avImg(t.uid, '')}${esc(nameOf(t.uid))}</span><span class="mx">${esc(t.text)}</span></button>`; }).join('')}</div>`);
 }
 const MEM_LAYS = ['整齊排列', '拍立得', '滿版拼貼'];
@@ -1330,11 +1354,12 @@ function openMem(i) {
   const t = memTasks()[i]; if (!t) return;
   const shown = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean).slice(0, 5), lay = memLay();
   const o = $('#mem-card');
-  o.innerHTML = `<div class="mc l${lay}">
-    <div class="hd"><span class="k">累積任務・完成</span><div class="x">${esc(t.text)}</div>
+  o.innerHTML = `<div class="mc l${lay}${t.ok ? '' : ' ng'}">
+    <div class="hd"><span class="k">累積任務・${t.ok ? '成功' : '失敗'}</span><div class="x">${esc(t.text)}</div>
       <div class="who">${avImg(t.uid, '')}<span>${esc(nameOf(t.uid))}</span></div></div>
     ${shown.length ? `<div class="phs" id="mem-phs">${shown.map(src => `<div class="tile"><img src="${esc(src)}" alt=""></div>`).join('')}</div>` : '<div class="phs"><p class="none">沒有照片</p></div>'}
     <div class="ft"><button class="mem-lay" id="mem-lay" aria-label="換版型，目前是${MEM_LAYS[lay]}">⇄ 換版型</button><img class="ttl" src="img/title.webp" alt="魔鬼的計謀 跨年夜" width="948" height="632"></div>
+    <div class="st-w ${t.ok ? 'ok' : 'ng'}" role="img" aria-label="${t.ok ? '任務成功' : '任務失敗'}">${stampSvg(t.ok)}</div>
     <button class="x-close" id="mem-close" aria-label="關閉">✕</button></div>`;
   S.memFrom = document.activeElement;
   o.hidden = false; document.body.classList.add('show-open');
