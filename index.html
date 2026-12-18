@@ -333,6 +333,7 @@ body.locked{overflow:hidden}
 .f7-ln.win b small{display:block;font-size:11px;letter-spacing:.1em}
 .f7-ln.win i{background:#f5c542;color:#1a1208;margin-top:8px}
 .f7-first{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;background:var(--red2);border:1px solid #6d3fd1;text-align:center;line-height:1.2}
+.pc-row{display:flex;justify-content:center;gap:1px;margin-top:5px;height:22px}.pc-row img{height:22px;width:auto}
 .rank.crowned{margin-top:24px}.rank.crowned div:first-child{position:relative}
 .rank .crown{position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:30px;height:23px;filter:drop-shadow(0 0 4px rgba(245,197,66,.6))}
 .f7-first .crown{width:44px;height:33px;filter:drop-shadow(0 0 6px rgba(245,197,66,.6))}.f7-first span{font:700 13px/1 "Noto Sans TC",sans-serif;padding:4px 8px;border-radius:999px;background:#6d3fd1}
@@ -447,7 +448,7 @@ body.drawer-open{overflow:hidden}
 <h2>主遊戲 - 三個桌遊挑戰賽</h2>
 
 <div class="card" id="scout"><div class="gh"><h3><span>1</span>Scout</h3><img src="img/game-scout.webp" alt="Scout 盒子" width="260" height="435"></div>
-<div class="rank crowned"><div><svg class="crown" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 L2 8 L14 18 L24 2 L34 18 L46 8 L44 30 Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="1.5" fill="#d9a520"/><circle cx="24" cy="2.5" r="2.5" fill="#fff2b8"/><circle cx="2.5" cy="8" r="2.2" fill="#fff2b8"/><circle cx="45.5" cy="8" r="2.2" fill="#fff2b8"/></svg><b>第一名</b>4 枚</div><div><b>第二名</b>2 枚</div><div><b>第三名</b>2 枚</div><div><b>第四名</b>1 枚</div><div><b>第五名</b>0 枚</div></div>
+<div class="rank crowned"><div><svg class="crown" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 L2 8 L14 18 L24 2 L34 18 L46 8 L44 30 Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="1.5" fill="#d9a520"/><circle cx="24" cy="2.5" r="2.5" fill="#fff2b8"/><circle cx="2.5" cy="8" r="2.2" fill="#fff2b8"/><circle cx="45.5" cy="8" r="2.2" fill="#fff2b8"/></svg><b>第一名</b><span class="pc-row" role="img" aria-label="4 枚皮斯"><img src="img/piece.webp" alt="" width="48" height="101"><img src="img/piece.webp" alt="" width="48" height="101"><img src="img/piece.webp" alt="" width="48" height="101"><img src="img/piece.webp" alt="" width="48" height="101"></span></div><div><b>第二名</b><span class="pc-row" role="img" aria-label="2 枚皮斯"><img src="img/piece.webp" alt="" width="48" height="101"><img src="img/piece.webp" alt="" width="48" height="101"></span></div><div><b>第三名</b><span class="pc-row" role="img" aria-label="2 枚皮斯"><img src="img/piece.webp" alt="" width="48" height="101"><img src="img/piece.webp" alt="" width="48" height="101"></span></div><div><b>第四名</b><span class="pc-row" role="img" aria-label="1 枚皮斯"><img src="img/piece.webp" alt="" width="48" height="101"></span></div><div><b>第五名</b>0 枚</div></div>
 <div class="skill"><b>花 <span class="pts">1 皮斯</span></b>：在一輪中途，把自己的手牌全部翻面。</div>
 <p style="margin-top:12px;color:var(--mute);font-size:15px">平手：最後一輪得分高的人勝，還是平手就猜拳。</p>
 <a class="btn tbtn" href="#timer-scout">計時器</a>
