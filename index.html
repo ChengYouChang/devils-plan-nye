@@ -95,6 +95,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 18px 40px
 .arrow{width:0;height:0;margin:10px auto;border-left:16px solid transparent;border-right:16px solid transparent;border-top:20px solid #6d3fd1}
 .ops{background:#241640;border-top:3px solid #6d3fd1}
 .ops .task,.ops .card,.ops .gal figure{background:#170e2b}
+.flow-fig{display:block;width:100%;max-width:560px;height:auto;margin:18px auto 24px}
 h3.sub{font-family:"Noto Serif TC",serif;font-size:clamp(24px,6vw,30px);margin-top:40px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .slip{overflow-wrap:anywhere;word-break:break-word;background:#efe9f8;color:#1b1430;padding:14px 10px 12px;font-size:14px;line-height:1.45;box-shadow:0 4px 10px rgba(0,0,0,.4);position:relative;min-height:110px}
@@ -499,6 +500,68 @@ body.drawer-open{overflow:hidden}
 <p><a href="#sec-mission" class="note">← 回規則書</a></p>
 <h2>秘密任務</h2>
 <p style="font:700 16px/1.5 'Noto Sans TC',sans-serif;color:var(--red)">偷偷完成自己的任務，同時揭穿別人的任務。</p>
+<svg class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" font-family="Noto Sans TC, WenQuanYi Zen Hei, sans-serif" role="img" aria-label="秘密任務流程：1 玩家寫兩張任務，2 寫完後將任務丟進任務池，池裡原有 10 張範例任務，3 每人隨機抽兩個任務或更多，4 完成任務拿獎勵">
+<defs>
+<path id="fl-ar" d="M0 -9H30V-21L54 0L30 21V9H0Z" fill="#a874ff"/>
+<g id="fl-tile"><rect width="240" height="220" rx="16" fill="#0a0812" stroke="#40345e" stroke-width="2"/></g>
+</defs>
+
+<g transform="translate(20 20)">
+<use href="#fl-tile"/>
+<path d="M22 160Q22 120 60 120Q98 120 98 160Z" fill="#bdb5d2"/>
+<circle cx="60" cy="92" r="22" fill="#bdb5d2"/>
+<g transform="rotate(-8 128 86)"><rect x="104" y="48" width="50" height="66" rx="4" fill="#efe9f8"/><rect x="104" y="48" width="50" height="7" fill="#e0445a"/>
+<rect x="112" y="66" width="34" height="5" rx="2.5" fill="#8a8399"/><rect x="112" y="77" width="26" height="5" rx="2.5" fill="#8a8399"/><rect x="112" y="88" width="30" height="5" rx="2.5" fill="#8a8399"/></g>
+<g transform="rotate(7 186 84)"><rect x="162" y="46" width="50" height="66" rx="4" fill="#efe9f8"/><rect x="162" y="46" width="50" height="7" fill="#3b82f6"/>
+<rect x="170" y="64" width="34" height="5" rx="2.5" fill="#8a8399"/><rect x="170" y="75" width="18" height="5" rx="2.5" fill="#8a8399"/></g>
+<g transform="rotate(38 196 96)"><rect x="190" y="52" width="11" height="52" rx="2" fill="#a874ff"/><rect x="190" y="52" width="11" height="9" rx="2" fill="#6d3fd1"/><path d="M190 104h11l-5.5 11z" fill="#f5c542"/></g>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">1</text>
+<text x="120" y="198" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">玩家寫兩張任務</text>
+</g>
+
+<g transform="translate(340 20)">
+<use href="#fl-tile"/>
+<g transform="rotate(-18 82 52)"><rect x="64" y="28" width="36" height="46" rx="3" fill="#efe9f8"/><rect x="64" y="28" width="36" height="6" fill="#e0445a"/></g>
+<g transform="rotate(12 124 40)"><rect x="106" y="16" width="36" height="46" rx="3" fill="#efe9f8"/><rect x="106" y="16" width="36" height="6" fill="#3b82f6"/></g>
+<g transform="rotate(26 168 66)"><rect x="150" y="42" width="36" height="46" rx="3" fill="#efe9f8"/><rect x="150" y="42" width="36" height="6" fill="#e0445a"/></g>
+<path d="M38 110Q46 156 120 158Q194 156 202 110Z" fill="#2a1656" stroke="#a874ff" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="120" cy="110" rx="82" ry="16" fill="#3b1f72" stroke="#a874ff" stroke-width="3"/>
+<text x="120" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#bdb5d2">任務池</text>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">2</text>
+<text x="120" y="187" text-anchor="middle" font-size="19" font-weight="700" fill="#f5f2fb">寫完後將任務丟進任務池</text>
+<text x="120" y="209" text-anchor="middle" font-size="16" fill="#bdb5d2">（池裡原有 10 張範例任務）</text>
+</g>
+
+<g transform="translate(340 300)">
+<use href="#fl-tile"/>
+<path d="M58 124Q64 150 120 152Q176 150 182 124Z" fill="#2a1656" stroke="#a874ff" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="120" cy="124" rx="62" ry="12" fill="#3b1f72" stroke="#a874ff" stroke-width="3"/>
+<g transform="rotate(-12 92 64)"><rect x="70" y="34" width="44" height="58" rx="4" fill="#efe9f8"/><rect x="70" y="34" width="44" height="7" fill="#e0445a"/></g>
+<g transform="rotate(10 142 60)"><rect x="120" y="30" width="44" height="58" rx="4" fill="#efe9f8"/><rect x="120" y="30" width="44" height="7" fill="#3b82f6"/></g>
+<rect x="180" y="44" width="36" height="48" rx="4" fill="none" stroke="#a874ff" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="198" y="78" text-anchor="middle" font-size="26" font-weight="900" fill="#a874ff">+</text>
+<path d="M92 108V98M142 106V94" stroke="#a874ff" stroke-width="3" stroke-linecap="round"/>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">3</text>
+<text x="120" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">每人隨機抽兩個任務</text>
+<text x="120" y="209" text-anchor="middle" font-size="16" fill="#bdb5d2">（或更多）</text>
+</g>
+
+<g transform="translate(20 300)">
+<use href="#fl-tile"/>
+<g transform="rotate(-5 104 84)"><rect x="62" y="28" width="84" height="110" rx="4" fill="#efe9f8"/><rect x="62" y="28" width="84" height="9" fill="#e0445a"/>
+<rect x="74" y="50" width="60" height="6" rx="3" fill="#c9c4d6"/><rect x="74" y="62" width="44" height="6" rx="3" fill="#c9c4d6"/>
+<circle cx="104" cy="104" r="24" fill="none" stroke="#e0445a" stroke-width="4"/>
+<path d="M92 104l9 9 16-18" fill="none" stroke="#e0445a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M182 44l8.8 17.8 19.7 2.9-14.3 13.9 3.4 19.6L182 89l-17.6 9.2 3.4-19.6-14.3-13.9 19.7-2.9z" fill="#f5c542" stroke="#fff2b8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="208" cy="40" r="3.5" fill="#fff2b8"/><circle cx="160" cy="118" r="3" fill="#fff2b8"/><circle cx="214" cy="112" r="2.5" fill="#fff2b8"/>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">4</text>
+<text x="120" y="198" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">完成任務拿獎勵</text>
+</g>
+
+<use href="#fl-ar" transform="translate(273 130)"/>
+<use href="#fl-ar" transform="translate(460 245) rotate(90)"/>
+<use href="#fl-ar" transform="translate(327 410) rotate(180)"/>
+</svg>
 <ol class="steps">
 <li>任務池中有<span id="m-ex-n">一些</span>公開的範例任務，請玩家閱讀。範例任務也在任務池裡，可能被抽到。</li>
 <li>每位玩家發揮創意，寫任務加入任務池中。</li>
