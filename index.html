@@ -395,6 +395,107 @@ body.drawer-open{overflow:hidden}
 .players .pl>div{flex:1;min-width:0}.players .pl.editing{flex-direction:column;align-items:stretch}.players .pl.editing img{width:72px;height:72px;align-self:center}.players .pl-ed label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}.players .pl-ed textarea{min-height:60px}
 .players .pl-t{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:#e7dbff;padding:2px 10px;border-radius:999px;background:var(--red2);border:1px solid var(--red)}
 #d-me .bio{font-size:14px;line-height:1.45;color:#d9c8ff;margin-top:2px}
+/* 操作步驟對齊流程圖圖示 */
+.sh-ic{position:relative;width:48px;height:48px;border-radius:12px;background:#0a0812;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;overflow:visible}
+.sh-ic svg{width:38px;height:38px;display:block}
+.sh-ic .bn{position:absolute;left:-7px;top:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#6d3fd1;color:#fff;font:900 12px/22px "Noto Sans TC",sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.step[data-st=on] .sh-ic{border-color:#a874ff;box-shadow:0 0 14px rgba(168,116,255,.45)}
+.step[data-st=on] .sh-ic svg{animation:ic-bob 2.2s ease-in-out infinite}
+.step[data-st=done] .st{border-color:rgba(95,224,176,.5);color:#7ee0b4}
+.step[data-st=on] .st{display:inline-flex;align-items:center;gap:5px}
+.step[data-st=on] .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#140b26;animation:st-pulse 1.4s ease-in-out infinite}
+@keyframes ic-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes st-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+/* 秘密任務操作視覺化 */
+.w-prog{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#0f0a1d;border:1px solid var(--line);margin-bottom:10px}
+.w-slots{display:flex;gap:6px;flex:none}
+.w-slot{width:26px;height:34px;border-radius:5px;border:2px dashed #5a4f78;display:grid;place-items:center;font-size:13px;font-weight:900;color:#6f648c;background:rgba(168,116,255,.04)}
+.w-slot.ok{border:0;background:#efe9f8;color:#1b1430;border-top:5px solid #e0445a;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.w-slot.ok.acc{border-top-color:#3b82f6}
+.w-prog .wt{flex:1;font-size:14px;font-weight:700;color:var(--ink)}
+.w-prog .wt small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.w-prog .wk{font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:rgba(95,224,176,.16);color:#7ee0b4;white-space:nowrap}
+.type-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.tp-btn{display:flex;align-items:center;gap:8px;padding:10px 10px;border-radius:10px;background:#0f0a1d;border:1.5px solid var(--line);color:var(--ink);text-align:left;min-height:48px}
+.tp-btn .ti{font-size:20px;line-height:1;flex:none}
+.tp-btn .tt{display:flex;flex-direction:column;line-height:1.25}
+.tp-btn .tt b{font-size:14px}
+.tp-btn .tt small{font-size:11px;font-weight:400;color:var(--mute)}
+.tp-btn.now.on{border-color:#e0445a;background:rgba(224,68,90,.16);box-shadow:0 0 0 1px rgba(224,68,90,.4)}
+.tp-btn.now.on .tt b{color:#ff8496}
+.tp-btn.acc.on{border-color:#3b82f6;background:rgba(59,130,246,.16);box-shadow:0 0 0 1px rgba(59,130,246,.4)}
+.tp-btn.acc.on .tt b{color:#8cb8ff}
+.draw-vis{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#0f0a1d;border:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap}
+.pool-b{display:flex;align-items:center;gap:8px}
+.pool-b svg{width:38px;height:32px;flex:none}
+.pool-b b{font-size:20px;line-height:1;color:#c39dff;font-variant-numeric:tabular-nums}
+.pool-b small{display:block;font-size:12px;color:var(--mute)}
+.h-slots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.h-slot{width:30px;height:40px;border-radius:5px;border:2px dashed #5a4f78;display:grid;place-items:center;font-size:14px;font-weight:900;color:#6f648c}
+.h-slot.got{border:0;background:#efe9f8;color:#1b1430;border-top:5px solid #e0445a;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.h-slot.got.acc{border-top-color:#3b82f6}
+.h-slot.got.done{opacity:.65}
+.h-slot.plus{border-color:#a874ff;color:#a874ff;background:rgba(168,116,255,.08)}
+.draw-vis.drawing .h-slot{animation:card-hop .6s ease-in-out infinite alternate}
+@keyframes card-hop{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.hand-sum{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.hs-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#0f0a1d;border:1px solid var(--line);color:var(--ink)}
+.hs-pill.act{border-color:#a874ff;color:#d9c8ff}
+.hs-pill.ok{border-color:rgba(95,224,176,.5);color:#7ee0b4}
+.hs-pill.ng{border-color:rgba(255,138,154,.5);color:#ff8a9a}
+.open-hand{display:inline-flex;align-items:center;gap:8px}
+.open-hand img{height:20px;width:auto}
+/* 預言算例動態圖示條 */
+.calc-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.calc-hd img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
+.calc-hd h4{margin:0;color:#c39dff;font-size:16px}
+.eq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.eq-box{position:relative;background:#161126;border:1px solid var(--line);border-radius:10px;padding:8px 4px 7px;text-align:center;animation:eq-glow 4.8s ease-in-out infinite}
+.eq-box:nth-child(2){animation-delay:.7s}.eq-box:nth-child(3){animation-delay:1.4s}.eq-box:nth-child(4){animation-delay:2.1s}
+.eq-box .ei{display:block;font-size:18px;line-height:1.1;margin-bottom:2px}
+.eq-box .el{display:block;font-size:11px;color:var(--mute);line-height:1.2}
+.eq-box .ev{display:block;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px}
+.eq-box.up .ev{color:#86efac}.eq-box.dn .ev{color:#ff8a9a}.eq-box.dim .ev{color:var(--mute)}
+.eq-res{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(109,63,209,.28),rgba(168,116,255,.16));border:1.5px solid var(--red);margin-bottom:12px;animation:eq-res-glow 4.8s ease-in-out 2.8s infinite}
+.eq-res img{height:26px;width:auto}
+.eq-res span{font-size:14px;color:var(--mute);font-weight:700}
+.eq-res b{font-size:24px;color:#fff;font-variant-numeric:tabular-nums}
+@keyframes eq-glow{0%,18%,100%{border-color:var(--line);transform:none}8%{border-color:#a874ff;transform:translateY(-2px);box-shadow:0 0 12px rgba(168,116,255,.35)}}
+@keyframes eq-res-glow{0%,22%,100%{box-shadow:none}10%{box-shadow:0 0 16px rgba(168,116,255,.55)}}
+.calc .ln img.av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.calc .hit img{height:16px;width:auto;vertical-align:-3px;margin-left:3px}
+/* 預言操作卡片＆步進器 */
+.f-strip{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:8px 10px;border-radius:10px;background:#0f0a1d;border:1px solid var(--line);margin-bottom:10px;font-size:13px;font-weight:700;color:var(--mute)}
+.f-strip .fp{display:inline-flex;align-items:center;gap:3px;color:var(--ink)}
+.f-strip .fp.ok{color:#86efac}.f-strip .fp.ng{color:#ff8a9a}.f-strip .fp.gd{color:#f5c542}
+.f-strip .ftgt{margin-left:auto;color:#c39dff;display:inline-flex;align-items:center;gap:4px}
+.f-strip .ftgt img{height:16px;width:auto}
+.p-cards{display:grid;gap:8px;margin:10px 0}
+.p-card{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#0f0a1d;border:1px solid var(--line)}
+.p-card.locked{opacity:.82}
+.p-card .pav{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #524378;background:var(--bg2)}
+.p-card .pn{flex:1;min-width:0;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:5px;flex:none}
+.stepper .st-btn{width:36px;height:36px;min-height:36px;padding:0;border-radius:9px;background:#24193f;border:1px solid var(--line);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center}
+.stepper .st-btn:active:not(:disabled){background:#6d3fd1}
+.stepper .pin{width:54px;padding:6px 4px;text-align:center;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums;border-radius:9px}
+.stepper .pc-mini{height:22px;width:auto;flex:none}
+.lock-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(168,116,255,.16);border:1px solid var(--red);color:#d9c8ff;font-size:13px;font-weight:700;margin-top:6px}
+.rule-pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.rp{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#0f0a1d;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink)}
+.rp.ok{border-color:rgba(95,224,176,.45);color:#86efac}
+.rp.ng{border-color:rgba(255,138,154,.45);color:#ff8a9a}
+.rp.gd{border-color:rgba(245,197,66,.45);color:#f5c542}
+.wait-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#0f0a1d;border:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.step[data-st=on] .wait-bar{border-color:var(--red);color:var(--ink)}
+.wait-bar .wi{font-size:22px;line-height:1;flex:none}
+.step[data-st=on] .wait-bar .wi{animation:ic-bob 1.5s ease-in-out infinite}
+.acc-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acc-av{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line);flex:none}
+.res-done .rd-ic{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;font-size:32px}
+.res-done .rd-ic img{height:34px;width:auto}
+@media(max-width:380px){.eq-grid{gap:4px}.eq-box{padding:6px 2px}.eq-box .ev{font-size:15px}.stepper .st-btn{width:32px;height:32px;min-height:32px}.stepper .pin{width:46px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.step[data-st=on] .sh-ic svg,.step[data-st=on] .st::before,.draw-vis.drawing .h-slot,.eq-box,.eq-res,.step[data-st=on] .wait-bar .wi{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -693,16 +794,15 @@ body.drawer-open{overflow:hidden}
 <h2><small>開始操作</small>我的秘密任務</h2>
 <div class="status gate" hidden></div>
 <div class="card joinbox" hidden></div>
-<div class="step" id="step-w" data-st="todo"><div class="sh"><span class="no">1</span><h3>寫任務</h3><span class="st">未開始</span></div>
-<p>寫好的任務只有你自己看得到。</p>
+<div class="step" id="step-w" data-st="todo"><div class="sh"><span class="sh-ic" aria-hidden="true"><span class="bn">1·2</span><svg viewBox="0 0 48 48"><g transform="rotate(-8 17 17)"><rect x="9" y="7" width="14" height="19" rx="2" fill="#efe9f8"/><rect x="9" y="7" width="14" height="3" fill="#e0445a"/></g><g transform="rotate(10 31 15)"><rect x="24" y="6" width="14" height="19" rx="2" fill="#efe9f8"/><rect x="24" y="6" width="14" height="3" fill="#3b82f6"/></g><path d="M8 31Q10 42 24 42Q38 42 40 31Z" fill="#2a1656" stroke="#a874ff" stroke-width="2"/><ellipse cx="24" cy="31" rx="16" ry="3.5" fill="#3b1f72" stroke="#a874ff" stroke-width="2"/></svg></span><h3>寫任務・丟進池</h3><span class="st">未開始</span></div>
 <div id="m-write"></div></div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="step" id="step-d" data-st="todo"><div class="sh"><span class="no">2</span><h3>抽任務</h3><span class="st">未開始</span></div>
+<div class="step" id="step-d" data-st="todo"><div class="sh"><span class="sh-ic" aria-hidden="true"><span class="bn">3</span><svg viewBox="0 0 48 48"><path d="M10 33Q12 42 24 42Q36 42 38 33Z" fill="#2a1656" stroke="#a874ff" stroke-width="2"/><ellipse cx="24" cy="33" rx="14" ry="3" fill="#3b1f72" stroke="#a874ff" stroke-width="2"/><g transform="rotate(-12 17 17)"><rect x="11" y="8" width="13" height="18" rx="2" fill="#efe9f8"/><rect x="11" y="8" width="13" height="3" fill="#e0445a"/></g><g transform="rotate(10 30 16)"><rect x="23" y="7" width="13" height="18" rx="2" fill="#efe9f8"/><rect x="23" y="7" width="13" height="3" fill="#3b82f6"/></g><path d="M17 30V26M30 29V25" stroke="#a874ff" stroke-width="2" stroke-linecap="round"/></svg></span><h3>抽任務</h3><span class="st">未開始</span></div>
 <div id="m-draw"></div></div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="step" id="step-h" data-st="todo"><div class="sh"><span class="no">3</span><h3>我的任務</h3><span class="st">未開始</span></div>
-<p class="note">你的任務收在右下角的「我的秘密任務」側邊欄，隨時點開查看和更新。</p>
-<div class="row"><button class="small" data-drawer="open">打開我的秘密任務</button></div></div>
+<div class="step" id="step-h" data-st="todo"><div class="sh"><span class="sh-ic" aria-hidden="true"><span class="bn">4</span><svg viewBox="0 0 48 48"><g transform="rotate(-6 19 24)"><rect x="8" y="9" width="22" height="30" rx="2.5" fill="#efe9f8"/><rect x="8" y="9" width="22" height="3.5" fill="#e0445a"/><circle cx="19" cy="27" r="6.5" fill="none" stroke="#e0445a" stroke-width="2"/><path d="M15.5 27l2.5 2.5 4.5-5" fill="none" stroke="#e0445a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><image href="img/piece.webp" x="31" y="10" width="13" height="27"/></svg></span><h3>完成任務拿皮斯</h3><span class="st">未開始</span></div>
+<div id="m-hand-sum" class="hand-sum"></div>
+<div class="row"><button class="small open-hand" data-drawer="open"><img src="img/piece.webp" alt="">打開我的秘密任務</button></div></div>
 <div class="host" id="m-host" hidden></div>
 
 </div></section>
@@ -711,49 +811,109 @@ body.drawer-open{overflow:hidden}
 <section class="band alt"><div class="in">
 <p><a href="#sec-end" class="note">← 回規則書</a></p>
 <h2>預言與結算</h2>
-<ol class="steps">
-<li>最終結算前，會先進行預言，猜測各玩家最後可能拿到幾枚<span class="pts">皮斯</span>。</li>
-<li><b>預言</b>：每位玩家寫下其他玩家的總<span class="pts">皮斯</span>數，算法看下面的圖（不算預言獎勵）。</li>
-<li><b>打開布袋</b>：每人公開自己的<span class="pts">皮斯</span>數。</li>
-<li><b>結算秘密任務</b>：公布大家的累積秘密任務，成功失敗判定，未完成扣分，任務王結算。</li>
-<li><b>預言獎勵</b>：每猜中一人得 <span class="pts">1 皮斯</span>，數字要完全一樣才算猜中。</li>
-</ol>
+<svg id="p-flow" class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" font-family="Noto Sans TC, WenQuanYi Zen Hei, sans-serif" role="img" aria-label="預言與結算流程：1 寫下預言，猜每人總皮斯數；2 打開布袋，公開袋中皮斯；3 結算秘密任務，累積成功加1、未完成扣1、任務王加3；4 揭曉預言獎勵，完全猜中一人得1皮斯">
+<defs>
+<path id="pf-ar" d="M0 -9H30V-21L54 0L30 21V9H0Z" fill="#a874ff"/>
+<g id="pf-tile"><rect width="240" height="220" rx="16" fill="#0a0812" stroke="#40345e" stroke-width="2"/></g>
+</defs>
+
+<g transform="translate(20 20)">
+<use href="#pf-tile"/>
+<path d="M26 158Q26 118 64 118Q102 118 102 158Z" fill="#bdb5d2"/>
+<circle cx="64" cy="90" r="22" fill="#bdb5d2"/>
+<rect x="114" y="42" width="104" height="72" rx="16" fill="#2a1656" stroke="#a874ff" stroke-width="3"/>
+<path d="M126 114l-14 14 26-14z" fill="#2a1656" stroke="#a874ff" stroke-width="2.5" stroke-linejoin="round"/>
+<image href="img/piece.webp" x="128" y="52" width="24" height="50"/>
+<text x="182" y="92" text-anchor="middle" font-size="38" font-weight="900" fill="#f5c542">?</text>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">1</text>
+<text x="120" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">寫下預言</text>
+<text x="120" y="209" text-anchor="middle" font-size="15" fill="#bdb5d2">猜其他人總皮斯數</text>
+</g>
+
+<g transform="translate(340 20)">
+<use href="#pf-tile"/>
+<path d="M84 54h72L144 82c26 12 44 36 44 62a26 26 0 0 1-26 26H78a26 26 0 0 1-26-26c0-26 18-50 44-62z" fill="#2a1656" stroke="#a874ff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M92 84h56" stroke="#c39dff" stroke-width="4" stroke-linecap="round"/>
+<image href="img/piece.webp" x="80" y="94" width="26" height="54"/>
+<image href="img/piece.webp" x="107" y="90" width="26" height="54"/>
+<image href="img/piece.webp" x="134" y="94" width="26" height="54"/>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">2</text>
+<text x="120" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">打開布袋</text>
+<text x="120" y="209" text-anchor="middle" font-size="15" fill="#bdb5d2">公開袋中皮斯數</text>
+</g>
+
+<g transform="translate(340 300)">
+<use href="#pf-tile"/>
+<rect x="40" y="42" width="66" height="86" rx="6" fill="#efe9f8"/><rect x="40" y="42" width="66" height="8" fill="#3b82f6"/>
+<circle cx="73" cy="86" r="16" fill="none" stroke="#16a34a" stroke-width="3.5"/><path d="M65 86l6 6 11-12" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="150" text-anchor="middle" font-size="17" font-weight="900" fill="#86efac">+1</text>
+<rect x="118" y="48" width="54" height="72" rx="6" fill="#2a1656" stroke="#ff8a9a" stroke-width="2.5"/>
+<path d="M134 73l22 22M156 73l-22 22" stroke="#ff8a9a" stroke-width="4" stroke-linecap="round"/>
+<text x="145" y="150" text-anchor="middle" font-size="17" font-weight="900" fill="#ff8a9a">−1</text>
+<path d="M180 108L178 86L190 96L200 80L210 96L222 86L220 108Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="200" y="150" text-anchor="middle" font-size="17" font-weight="900" fill="#f5c542">+3</text>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">3</text>
+<text x="120" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">結算秘密任務</text>
+<text x="120" y="209" text-anchor="middle" font-size="15" fill="#bdb5d2">累積任務・扣分・任務王</text>
+</g>
+
+<g transform="translate(20 300)">
+<use href="#pf-tile"/>
+<circle cx="94" cy="94" r="42" fill="none" stroke="#a874ff" stroke-width="4"/>
+<circle cx="94" cy="94" r="25" fill="none" stroke="#c39dff" stroke-width="4"/>
+<circle cx="94" cy="94" r="9" fill="#5fe0b0"/>
+<path d="M126 62L98 90" stroke="#f5c542" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M118 58l12-2-2 12z" fill="#f5c542"/>
+<image href="img/piece.webp" x="158" y="42" width="36" height="76"/>
+<text x="176" y="144" text-anchor="middle" font-size="20" font-weight="900" fill="#86efac">+1 / 人</text>
+<circle cx="204" cy="46" r="3.5" fill="#fff2b8"/><circle cx="152" cy="118" r="3" fill="#fff2b8"/>
+<circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">4</text>
+<text x="120" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">預言獎勵</text>
+<text x="120" y="209" text-anchor="middle" font-size="15" fill="#bdb5d2">數字完全一樣就得 1 皮斯</text>
+</g>
+
+<use href="#pf-ar" transform="translate(273 130)"/>
+<use href="#pf-ar" transform="translate(460 245) rotate(90)"/>
+<use href="#pf-ar" transform="translate(327 410) rotate(180)"/>
+</svg>
 <div class="fx" role="group" aria-label="總皮斯數算法：布袋皮斯，加累積任務獎勵，減未完成扣分，加任務王，等於總皮斯數">
-<h4>總<span class="pts">皮斯</span>數怎麼算？</h4>
-<div class="fx-r bag"><span class="fx-op"></span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5h7L14 7.2c3.6 1.6 6 4.9 6 8.6A3.7 3.7 0 0 1 16.3 19.5H7.7A3.7 3.7 0 0 1 4 15.8c0-3.7 2.4-7 6-8.6z" fill="currentColor"/><path d="M9.5 7.5h5" stroke="#0a0812" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="13.6" r="2.6" fill="none" stroke="#0a0812" stroke-width="1.6"/></svg></span><span class="fx-t"><b>布袋皮斯</b><span>打開布袋數一數</span></span><b class="fx-v">?</b></div>
-<div class="fx-r acc"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.3l2.6 2.6 4.6-5.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fx-t"><b>累積任務獎勵</b><span>判定成功的累積任務</span></span><b class="fx-v">每張 +1</b></div>
-<div class="fx-r miss"><span class="fx-op">−</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><span class="fx-t"><b>任務未完成扣分</b><span>沒完成，或任務失敗（含被猜中）</span></span><b class="fx-v">每張 −1</b></div>
-<div class="fx-r king"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 L2 8 L14 18 L24 2 L34 18 L46 8 L44 30 Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="1.5" fill="#d9a520"/></svg></span><span class="fx-t"><b>任務王</b><span>完成最多任務的人（只有一人時才有）</span></span><b class="fx-v">+3</b></div>
-<div class="fx-r tot"><span class="fx-op">=</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#6d3fd1" stroke="#c39dff" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">皮</text></svg></span><span class="fx-t"><b>總皮斯數</b><span>這就是你要猜的數字（最低 0 枚）</span></span><b class="fx-v">?</b></div>
+<h4>總<span class="pts">皮斯</span>數怎麼算？（不算預言獎勵）</h4>
+<div class="fx-r bag"><span class="fx-op"></span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5h7L14 7.2c3.6 1.6 6 4.9 6 8.6A3.7 3.7 0 0 1 16.3 19.5H7.7A3.7 3.7 0 0 1 4 15.8c0-3.7 2.4-7 6-8.6z" fill="currentColor"/><path d="M9.5 7.5h5" stroke="#0a0812" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="13.6" r="2.6" fill="none" stroke="#0a0812" stroke-width="1.6"/></svg></span><span class="fx-t"><b>布袋皮斯</b><span>已含主遊戲、立即任務、質疑</span></span><b class="fx-v">?</b></div>
+<div class="fx-r acc"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.3l2.6 2.6 4.6-5.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fx-t"><b>累積任務</b><span>判定成功</span></span><b class="fx-v">每張 +1</b></div>
+<div class="fx-r miss"><span class="fx-op">−</span><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><span class="fx-t"><b>未完成／失敗</b><span>含被猜中</span></span><b class="fx-v">每張 −1</b></div>
+<div class="fx-r king"><span class="fx-op">+</span><span class="fx-ic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 L2 8 L14 18 L24 2 L34 18 L46 8 L44 30 Z" fill="#f5c542" stroke="#fff2b8" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="1.5" fill="#d9a520"/></svg></span><span class="fx-t"><b>任務王</b><span>完成最多（唯一一人）</span></span><b class="fx-v">+3</b></div>
+<div class="fx-r tot"><span class="fx-op">=</span><span class="fx-ic"><img src="img/piece.webp" alt="" style="height:28px;width:auto"></span><span class="fx-t"><b>要猜的數字</b><span>最低 0 枚（結算再加預言獎勵）</span></span><b class="fx-v">?</b></div>
 </div>
-<div class="exc calc" role="group" aria-label="預言算例">
-<h4 style="color:#c39dff">算例：預言峻賢的皮斯數</h4>
-<div class="cr"><span>布袋<span class="pts">皮斯</span></span><b>7</b></div>
-<div class="cr"><span><span style="color:#7fb0ff;font-weight:700">累積任務</span>獎勵（1 張判定完成）</span><b class="up">+1</b></div>
-<div class="cr"><span>未完成扣分（2 張沒完成或任務失敗）</span><b class="dn">−2</b></div>
-<div class="cr"><span>任務王（不是峻賢）</span><b>+0</b></div>
-<div class="cr tot"><span>要猜的數字</span><b>6</b></div>
-<div class="ln"><span class="av q">青</span><span class="bb">我猜峻賢 <b>6</b> 枚</span></div>
-<p class="hit ok">✓ 完全一樣，小青得 <span class="pts">1 皮斯</span></p>
-<div class="ln"><span class="av t">庭</span><span class="bb">我猜峻賢 <b>7</b> 枚</span></div>
-<p class="hit ng">✗ 差 1 也不算，要完全一樣才算猜中</p>
+<div class="exc calc" role="group" aria-label="預言算例：峻賢布袋7枚，累積任務加1，未完成扣2，任務王加0，合計6枚。小青猜6枚猜中得1皮斯，庭儀猜7枚沒中">
+<div class="calc-hd"><img src="img/avatar/kevin.webp" alt=""><h4>算例：猜峻賢最後幾枚？</h4></div>
+<div class="eq-grid">
+<div class="eq-box"><span class="ei">👜</span><span class="el">布袋</span><b class="ev">7</b></div>
+<div class="eq-box up"><span class="ei">📸</span><span class="el">累積 1</span><b class="ev">+1</b></div>
+<div class="eq-box dn"><span class="ei">✗</span><span class="el">失敗 2</span><b class="ev">−2</b></div>
+<div class="eq-box dim"><span class="ei">👑</span><span class="el">任務王</span><b class="ev">+0</b></div>
+</div>
+<div class="eq-res"><span>= 要猜的數字</span><img src="img/piece.webp" alt=""><b>6 枚</b></div>
+<div class="ln"><img class="av" src="img/avatar/ching.webp" alt="小青"><span class="bb">我猜峻賢 <b>6</b> 枚</span></div>
+<p class="hit ok">✓ 完全命中！小青 +1 <img src="img/piece.webp" alt="皮斯"></p>
+<div class="ln"><img class="av" src="img/avatar/tina.webp" alt="庭儀"><span class="bb">我猜峻賢 <b>7</b> 枚</span></div>
+<p class="hit ng">✗ 差 1 不算（要完全一樣）</p>
 </div>
 </div></section>
 <section class="band ops"><div class="in">
 <h2><small>開始操作</small>我的預言</h2>
 <div class="status gate" hidden></div>
 <div class="card joinbox" hidden></div>
-<div class="step" id="step-p" data-st="todo"><div class="sh"><span class="no">1</span><h3>寫下預言</h3><span class="st">未開始</span></div>
+<div class="step" id="step-p" data-st="todo"><div class="sh"><span class="sh-ic" aria-hidden="true"><span class="bn">1</span><svg viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="24" rx="8" fill="#2a1656" stroke="#a874ff" stroke-width="2"/><path d="M16 32l-4 7 10-7z" fill="#2a1656" stroke="#a874ff" stroke-width="2" stroke-linejoin="round"/><image href="img/piece.webp" x="12" y="11" width="10" height="19"/><text x="31" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="#f5c542">?</text></svg></span><h3>寫下預言</h3><span class="st">未開始</span></div>
 <div id="p-form"></div></div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="step" id="step-s" data-st="todo"><div class="sh"><span class="no">2</span><h3>布袋中的皮斯結算</h3><span class="st">未開始</span></div>
-<p>預言截止後，主持人打開每個人的布袋，輸入皮斯數。</p></div>
+<div class="step" id="step-s" data-st="todo"><div class="sh"><span class="sh-ic" aria-hidden="true"><span class="bn">2</span><svg viewBox="0 0 48 48"><path d="M16 10h16l-3 7c6 3 10 9 10 15a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6c0-6 4-12 10-15z" fill="#2a1656" stroke="#a874ff" stroke-width="2"/><path d="M18 17h12" stroke="#c39dff" stroke-width="2" stroke-linecap="round"/><image href="img/piece.webp" x="19" y="20" width="10" height="16"/></svg></span><h3>打開布袋</h3><span class="st">未開始</span></div>
+<div class="wait-bar"><span class="wi" aria-hidden="true">👜</span><span>預言截止後，打開布袋由主持人輸入皮斯數</span></div></div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="step" id="step-a" data-st="todo"><div class="sh"><span class="no">3</span><h3>秘密任務結算 - 累積任務</h3><span class="st">未開始</span></div>
-<p>布袋結算後，主持人公開每個人完成的累積任務和照片。大家討論後，由主持人判定「任務成功」或「任務失敗」（照片不標準可能算失敗）。完成獎勵不發進布袋。系統會把布袋皮斯加上累積任務獎勵，並自動算好未完成扣分和任務王（主持人可手動調整），再判定誰預言猜中。</p>
+<div class="step" id="step-a" data-st="todo"><div class="sh"><span class="sh-ic" aria-hidden="true"><span class="bn">3</span><svg viewBox="0 0 48 48"><rect x="7" y="9" width="18" height="24" rx="2.5" fill="#efe9f8"/><rect x="7" y="9" width="18" height="3.5" fill="#3b82f6"/><path d="M12 22l3 3 6-7" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 31L28 19L34 24L38 16L42 24L47 19L46 31Z" fill="#f5c542"/></svg></span><h3>結算秘密任務</h3><span class="st">未開始</span></div>
+<div class="rule-pills"><span class="rp">📸 公開照片討論</span><span class="rp ok">✓ 成功 +1</span><span class="rp ng">✗ 失敗 −1</span><span class="rp gd">👑 任務王 +3</span></div>
 <div id="p-acc"></div></div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="step" id="step-r" data-st="todo"><div class="sh"><span class="no">4</span><h3>結算結果</h3><span class="st">未開始</span></div>
+<div class="step" id="step-r" data-st="todo"><div class="sh"><span class="sh-ic" aria-hidden="true"><span class="bn">4</span><svg viewBox="0 0 48 48"><circle cx="20" cy="24" r="13" fill="none" stroke="#a874ff" stroke-width="2.5"/><circle cx="20" cy="24" r="7" fill="none" stroke="#c39dff" stroke-width="2"/><circle cx="20" cy="24" r="2.5" fill="#5fe0b0"/><image href="img/piece.webp" x="33" y="10" width="11" height="24"/></svg></span><h3>結算結果</h3><span class="st">未開始</span></div>
 <div id="p-res"></div></div>
 <div class="host" id="p-host" hidden></div>
 </div></section>
@@ -1056,16 +1216,26 @@ function renderJoin() {
 function renderWrite() {
   const el = $('#m-write'); if (!S.me) { el.innerHTML = ''; return; }
   const mine = S.pool.filter(p => !p.ex && p.author === S.me);
+  const slots = [0, 1].map(i => {
+    const p = mine[i];
+    return p ? `<span class="w-slot ok${p.type === 'acc' ? ' acc' : ''}" aria-hidden="true">✓</span>` : `<span class="w-slot" aria-hidden="true">${i + 1}</span>`;
+  }).join('');
+  const progBar = `<div class="w-prog"><div class="w-slots">${slots}</div><div class="wt">${mine.length < 2 ? `已投入 ${mine.length} / 2 張` : `已投入 ${mine.length} 張`}<small>🔒 只有你自己看得到</small></div>${mine.length >= 2 ? '<span class="wk">✓ 已達 2 張</span>' : ''}</div>`;
   const list = mine.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span><span class="tx">${esc(p.text)}</span>
     ${S.cfg.writeOpen && !p.taken ? `<div class="row"><button class="small ghost" data-del-w="${esc(p.id)}">${S.delWArm === p.id ? '確定刪除？' : '刪除'}</button></div>` : ''}</div>`).join('');
+  const curT = S.d.wtype === 'acc' ? 'acc' : 'now';
   let form = '';
   if (!joined()) form = '<p class="note">先加入遊戲才能寫任務。</p>';
-  else if (!S.cfg.writeOpen) form = '<p class="note">主持人還沒開放寫任務，或已經截止。</p>';
+  else if (!S.cfg.writeOpen) form = '<p class="note">⏳ 等待主持人開放寫任務（或已截止）。</p>';
   else if (mine.length >= 20) form = '<p class="note">你已經寫滿 20 張了。</p>';
-  else form = `<div class="row"><select id="w-type" data-k="wtype" aria-label="任務類型"><option value="now">立即任務</option><option value="acc">累積任務</option></select></div>
-    <textarea id="w-text" data-k="wtext" maxlength="120" placeholder="例：讓小青跟我擊掌" aria-label="任務內容"></textarea>
-    <div class="row"><button id="w-add">放進任務池（第 ${mine.length + 1} 張）</button></div>`;
-  setHTML(el, list + form);
+  else form = `<input type="hidden" id="w-type" data-k="wtype" data-def="${curT}">
+    <div class="type-pick" role="group" aria-label="任務類型">
+      <button type="button" class="tp-btn now${curT === 'now' ? ' on' : ''}" data-wtype="now" aria-pressed="${curT === 'now'}"><span class="ti" aria-hidden="true">⚡</span><span class="tt"><b>立即任務</b><small>完成馬上宣告</small></span></button>
+      <button type="button" class="tp-btn acc${curT === 'acc' ? ' on' : ''}" data-wtype="acc" aria-pressed="${curT === 'acc'}"><span class="ti" aria-hidden="true">📸</span><span class="tt"><b>累積任務</b><small>最後拍照結算</small></span></button>
+    </div>
+    <textarea id="w-text" data-k="wtext" maxlength="120" placeholder="${curT === 'acc' ? '例：拍到 5 張腳掌照片' : '例：讓小青跟我擊掌'}" aria-label="任務內容"></textarea>
+    <div class="row"><button id="w-add">丟進任務池（第 ${mine.length + 1} 張）</button></div>`;
+  setHTML(el, progBar + list + form);
   const ex = S.pool.filter(p => p.ex).sort((a, b) => (a.at || 0) - (b.at || 0));
   setHTML($('#m-ex'), ex.length ? `<div class="ex-cols">${[['now', '立即任務'], ['acc', '累積任務']].map(([k, nm]) => { const xs = ex.filter(p => (p.type === 'acc' ? 'acc' : 'now') === k);
     return `<div class="ex-col"><h4 class="ex-h ${k}">${nm}</h4>${xs.map(p => `<div class="slip ${k}"><span class="k">${nm}</span>${esc(p.text)}</div>`).join('') || '<p class="note">沒有這類範例。</p>'}</div>`; }).join('')}</div>` : '<p class="note">還沒有範例任務。</p>');
@@ -1077,7 +1247,7 @@ function renderSteps() {
     w: S.cfg.writeOpen ? 'on' : (written || S.cfg.drawOpen || drawn) ? 'done' : 'todo',
     d: S.cfg.drawOpen && !S.cfg.resetting ? 'on' : (drawn && !S.cfg.drawOpen) ? 'done' : 'todo',
     h: curHand().length ? 'on' : 'todo'};
-  const L = {on: '進行中', done: '已結束', todo: '未開始'};
+  const L = {on: '進行中', done: '✓ 已結束', todo: '未開始'};
   for (const [k, v] of Object.entries(st)) {
     const e = document.getElementById('step-' + k); if (!e) continue;
     e.dataset.st = v; const t = e.querySelector('.st'); if (t) t.textContent = L[v];
@@ -1088,16 +1258,24 @@ function renderDraw() {
   renderSteps();
   const el = $('#m-draw'); if (!S.me) { el.innerHTML = ''; return; }
   const left = S.pool.filter(p => !p.taken).length;
-  const n = curHand().length;
-  let h = `<p class="note">任務池還剩 ${left} 張。</p>`;
+  const hand = curHand().sort((a, b) => a.n - b.n);
+  const n = hand.length;
+  const slotCount = Math.max(2, n);
+  const slots = Array.from({length: slotCount}, (_, i) => {
+    const t = hand[i];
+    return t ? `<span class="h-slot got${t.type === 'acc' ? ' acc' : ''}${t.status !== 'active' ? ' done' : ''}" title="第 ${i + 1} 張">${t.status === 'done' ? '✓' : t.status === 'void' ? '✗' : '🕵️'}</span>`
+      : `<span class="h-slot" aria-hidden="true">${i + 1}</span>`;
+  }).join('') + (n >= 2 && left && S.cfg.drawOpen ? '<span class="h-slot plus" aria-hidden="true">+</span>' : '');
+  const poolSvg = '<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M4 12Q6 30 20 30Q34 30 36 12Z" fill="#2a1656" stroke="#a874ff" stroke-width="2.2"/><ellipse cx="20" cy="12" rx="16" ry="4" fill="#3b1f72" stroke="#a874ff" stroke-width="2.2"/></svg>';
+  let h = `<div class="draw-vis${S.busy ? ' drawing' : ''}"><div class="pool-b">${poolSvg}<div><b>${left}</b><small>任務池剩餘</small></div></div><div class="h-slots" aria-label="目前已抽 ${n} 張">${slots}</div></div>`;
   if (!joined()) h += '<p class="note">先加入遊戲才能抽任務。</p>';
-  else if (!S.cfg.drawOpen) h += '<p class="note">主持人還沒開放抽任務。</p>';
-  else if (S.cfg.resetting) h += '<p class="note">主持人正在重置任務，請稍等。</p>';
+  else if (!S.cfg.drawOpen) h += '<p class="note">⏳ 等待主持人開放抽任務。</p>';
+  else if (S.cfg.resetting) h += '<p class="note">⏳ 主持人正在重置任務，請稍等。</p>';
   else if (!S.poolReady) h += '<p class="note">讀取任務池中…</p>';
   else if (!left) h += '<p class="note">任務池已經抽完了。</p>';
-  else if (n < 2) h += `<button id="d-draw">抽第 ${n + 1} 張任務</button>`;
-  else h += `<p>想要更多皮斯？可以加抽。沒完成的任務，結算時每張扣 <span class="pts neg">1 皮斯</span></p>
-    <button id="d-extra">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '我要加抽'}</button>${S.extraArm && !S.busy ? ' <button class="ghost" id="d-cancel">取消</button>' : ''}`;
+  else if (n < 2) h += `<button id="d-draw">🎲 抽第 ${n + 1} 張任務</button>`;
+  else h += `<p class="note">想多拿皮斯可加抽（未完成每張扣 <span class="pts neg">1 皮斯</span>）</p>
+    <button id="d-extra">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '➕ 我要加抽'}</button>${S.extraArm && !S.busy ? ' <button class="ghost" id="d-cancel">取消</button>' : ''}`;
   if (n) h += '<div class="row" style="margin-top:10px"><button class="ghost" data-drawer="open">查看我的任務</button></div>';
   el.innerHTML = h;
   if (S.busy) $$('#d-draw,#d-extra').forEach(b => { b.disabled = true; b.textContent = '抽卡中…'; });
@@ -1159,8 +1337,24 @@ function setDrawer(open) {
 }
 function renderHand() {
   renderDrawerBtn();
-  const el = $('#m-hand'); if (!S.me) { setHTML(el, ''); return; }
+  const sumEl = $('#m-hand-sum');
+  const el = $('#m-hand');
+  if (!S.me) {
+    if (sumEl) setHTML(sumEl, '');
+    setHTML(el, '');
+    return;
+  }
   const cur = curHand();
+  if (sumEl) {
+    if (!cur.length) {
+      setHTML(sumEl, '<span class="hs-pill">🕵️ 抽完任務後會收在右下角</span>');
+    } else {
+      const act = cur.filter(t => t.status === 'active').length;
+      const done = cur.filter(t => t.status === 'done').length;
+      const vd = cur.filter(t => t.status === 'void').length;
+      setHTML(sumEl, `<span class="hs-pill act">🕵️ 進行中 ${act}</span><span class="hs-pill ok">✓ 已完成 ${done}</span>${vd ? `<span class="hs-pill ng">✗ 被猜中 ${vd}</span>` : ''}`);
+    }
+  }
   if (!cur.length) { setHTML(el, '<p class="note">你還沒有任務。</p>'); return; }
   const hs = [...cur].sort((a, b) => a.n - b.n);
   const up = t => {
@@ -1183,15 +1377,15 @@ function renderHand() {
 function renderAcc() {
   renderMem();
   const el = $('#p-acc'); if (!el) return;
-  if (!S.cfg.revealAcc || !S.reveal) { setHTML(el, '<p class="note">主持人公開後，大家完成的累積任務和照片會出現在這裡。</p>'); return; }
+  if (!S.cfg.revealAcc || !S.reveal) { setHTML(el, '<div class="wait-bar"><span class="wi" aria-hidden="true">📸</span><span>等待主持人公開累積任務與照片</span></div>'); return; }
   const ts = S.reveal.tasks || [];
-  const J = t => t.ok === true ? '<span class="tag judge ok">任務成功</span>' : t.ok === false ? '<span class="tag judge ng">任務失敗</span>' : '<span class="tag judge">待判定</span>';
+  const J = t => t.ok === true ? '<span class="tag judge ok">✓ 成功 +1</span>' : t.ok === false ? '<span class="tag judge ng">✗ 失敗 −1</span>' : '<span class="tag judge">⏳ 待判定</span>';
   const pend = ts.filter(t => t.ok === undefined).length;
   const canJudge = S.owner && !(S.results && S.results.published);
-  setHTML(el, (canJudge && pend ? `<div class="row"><button class="judge-all">一鍵結算任務（${pend} 張待判定的都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><span class="tag acc">累積任務</span>${J(t)}<b>${esc(nameOf(t.uid))}</b>
+  setHTML(el, (canJudge && pend ? `<div class="row"><button class="judge-all">一鍵結算任務（${pend} 張待判定的都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><div class="acc-hd">${avImg(t.uid, 'acc-av')}<b>${esc(nameOf(t.uid))}</b><span class="tag acc">累積</span>${J(t)}</div>
     <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
     <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
-    ${canJudge ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">任務成功</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">任務失敗</button></div>` : ''}</div>`).join('')
+    ${canJudge ? `<div class="row"><button class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">✓ 任務成功</button><button class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">✗ 任務失敗</button></div>` : ''}</div>`).join('')
     : '<p class="note">這一輪沒有人完成累積任務。</p>'));
 }
 
@@ -1282,11 +1476,17 @@ function renderPredForm() {
   const open = !!S.cfg.predOpen && !(S.results && S.results.published);
   if (!open && S.predEdit) { S.predEdit = false; clearPredDrafts(); }
   const locked = !!S.myPred && !S.predEdit;
+  const dis = !(open && !locked);
   if (!others.length) { el.innerHTML = '<p class="note">等其他玩家加入後才能預言。</p>'; return; }
-  setHTML(el, `<p class="note">${open ? '猜猜看每個人的「布袋皮斯 + 累積任務獎勵 − 未完成扣分 + 任務王」是幾枚（不算預言獎勵），數字要完全一樣才算猜中。送出後想改，按「修改」重新填，直到主持人截止。' : predClosed() ? '預言已經截止，不能再填或修改了。' : '主持人開放後才能填寫，截止後就不能改了。'}</p>
-  <div class="tw"><table><tr><th>玩家</th><th>我猜幾枚</th></tr>${others.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${open && !locked ? '' : 'disabled'} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"></td></tr>`).join('')}</table></div>
-  ${open ? `<div class="row"><button id="p-save" ${locked || S.predSaving ? 'disabled' : ''}>${S.predSaving ? '儲存中…' : '送出預言'}</button>${locked ? '<button class="ghost" id="p-edit">修改</button>' : S.myPred ? '<button class="ghost" id="p-cancel">取消修改</button>' : ''}</div>` : ''}
-  ${S.myPred ? `<p class="note">已送出（${others.filter(id => g[id] !== undefined).length}/${others.length} 位）。</p>` : ''}`);
+  const strip = `<div class="f-strip" aria-label="布袋加累積成功減未完成加任務王，完全猜中加1皮斯"><span class="fp">👜布袋</span>+<span class="fp ok">📸累積</span>−<span class="fp ng">✗未完成</span>+<span class="fp gd">👑任務王</span><span class="ftgt">🎯 完全命中 +1 <img src="img/piece.webp" alt="皮斯"></span></div>`;
+  const stMsg = open ? '' : predClosed()
+    ? '<p class="note">🔒 預言已截止，無法修改。</p>'
+    : '<div class="wait-bar"><span class="wi" aria-hidden="true">🔮</span><span>等待主持人開放預言</span></div>';
+  const cards = `<div class="p-cards">${others.map(id => `<div class="p-card${dis ? ' locked' : ''}">${avImg(id, 'pav')}<span class="pn">${esc(nameOf(id))}</span><div class="stepper"><button type="button" class="st-btn" data-pstep="-1" data-uid="${esc(id)}" ${dis ? 'disabled' : ''} aria-label="減少 ${esc(nameOf(id))} 的猜測">−</button><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="g:${esc(id)}" data-def="${esc(g[id] ?? '')}" ${dis ? 'disabled' : ''} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"><button type="button" class="st-btn" data-pstep="1" data-uid="${esc(id)}" ${dis ? 'disabled' : ''} aria-label="增加 ${esc(nameOf(id))} 的猜測">+</button><img class="pc-mini" src="img/piece.webp" alt=""></div></div>`).join('')}</div>`;
+  const doneCnt = others.filter(id => g[id] !== undefined).length;
+  setHTML(el, strip + stMsg + cards +
+    (open ? `<div class="row"><button id="p-save" ${locked || S.predSaving ? 'disabled' : ''}>${S.predSaving ? '儲存中…' : '🔮 送出預言'}</button>${locked ? '<button class="ghost" id="p-edit">修改</button>' : S.myPred ? '<button class="ghost" id="p-cancel">取消修改</button>' : ''}</div>` : '') +
+    (S.myPred ? `<span class="lock-pill">${locked ? '🔒' : '✏️'} 已送出 ${doneCnt}/${others.length} 位</span>` : ''));
 }
 
 function avImg(uid, cls) { const nm = nameOf(uid); return `<img class="${cls}" src="${esc(avatarOf(nm))}" alt="" width="64" height="64" loading="lazy">`; }
@@ -1324,7 +1524,7 @@ function renderPSteps() {
     s: (pub || S.cfg.revealAcc) ? 'done' : (!S.cfg.predOpen && (S.myPred || bags)) ? 'on' : 'todo',
     a: pub ? 'done' : S.cfg.revealAcc ? 'on' : 'todo',
     r: pub ? 'on' : 'todo'};
-  const L = {on: '進行中', done: '已結束', todo: '未開始'};
+  const L = {on: '進行中', done: '✓ 已結束', todo: '未開始'};
   for (const [k, v] of Object.entries(st)) {
     const e = document.getElementById('step-' + k); if (!e) continue;
     e.dataset.st = v; e.classList.toggle('closed', pub && k !== 'r'); const t = e.querySelector('.st'); if (t) t.textContent = L[v];
@@ -1335,8 +1535,8 @@ function renderResults() {
   renderPSteps();
   const el = $('#p-res');
   el.innerHTML = S.results && S.results.published
-    ? '<div class="res-done"><p>結算完成，請到頒獎頁面觀看結果</p><a class="btn" href="#award">前往頒獎台</a></div>'
-    : '<p class="note">主持人公布後顯示。</p>';
+    ? '<div class="res-done"><div class="rd-ic" aria-hidden="true">🏆<img src="img/piece.webp" alt=""></div><p>結算完成！去頒獎台看最終名次</p><a class="btn" href="#award">前往頒獎台</a></div>'
+    : '<div class="wait-bar"><span class="wi" aria-hidden="true">🏆</span><span>等待主持人公布最終結果</span></div>';
 }
 
 function accBonus() {
@@ -1680,6 +1880,21 @@ document.addEventListener('click', e => {
       .finally(() => { S.introBusy = null; renderIntro(); });
   }
   else if (id === 'h-intro' && S.owner) act(() => S.db.doc('config/game').set({...S.cfg, introOpen: !S.cfg.introOpen}));
+  else if (ds.wtype) {
+    const v = ds.wtype === 'acc' ? 'acc' : 'now';
+    S.d.wtype = v;
+    const h = $('#w-type'); if (h) h.value = v;
+    $$('#m-write .tp-btn').forEach(b => { const on = b.dataset.wtype === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const tx = $('#w-text'); if (tx) tx.placeholder = v === 'acc' ? '例：拍到 5 張腳掌照片' : '例：讓小青跟我擊掌';
+  }
+  else if (ds.pstep) {
+    const inp = t.parentElement && t.parentElement.querySelector('.pin');
+    if (!inp || inp.disabled) return;
+    const base = inp.value === '' ? 0 : Math.floor(Number(inp.value) || 0);
+    const next = Math.max(0, base + Number(ds.pstep));
+    inp.value = String(next);
+    if (inp.dataset.k) S.d[inp.dataset.k] = inp.value;
+  }
   else if (id === 'w-add') {
     const text = $('#w-text').value.trim(); if (!text) return;
     const n = S.pool.filter(p => !p.ex && p.author === S.me).length; if (n >= 20) return;
