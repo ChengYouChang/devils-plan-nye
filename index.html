@@ -8,10 +8,11 @@
 <title>跨年夜 魔鬼的計謀</title>
 <link rel="icon" type="image/webp" href="img/piece.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
+  --font:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Heiti TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
   --bg:#07050e;--bg2:#120d22;--bg3:#1b1333;--surface:rgba(24,17,45,.88);
   --ink:#f6f3fc;--mute:#b3a8cc;--dim:#7d719c;
   --red:#a874ff;--red2:#3b1f72;--pri:#7342df;--pri2:#8c5cf5;
@@ -27,7 +28,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,-apple-system,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+code{font-family:var(--font);font-weight:700;letter-spacing:.04em}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -35,10 +37,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC"
 .shell{max-width:560px;margin:0 auto;padding:0 16px}
 [data-view]{padding-bottom:calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 body[data-v="timer"] [data-view="timer"]{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-h1,h2{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.15;margin:0}
-h1{font-size:clamp(32px,9vw,48px);letter-spacing:.04em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(24px,6.5vw,32px);letter-spacing:.02em}
-h2 small{display:block;font:700 12px/1.4 "Noto Sans TC",sans-serif;letter-spacing:.12em;color:var(--gold);margin-bottom:4px;text-transform:uppercase}
+h1,h2{font-family:var(--font);font-weight:900;line-height:1.18;margin:0}
+h1{font-size:clamp(32px,9vw,48px);letter-spacing:.03em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(22px,6vw,28px);letter-spacing:.01em}
 h3{font-size:18px;margin:0 0 6px;line-height:1.3}
 p{margin:0 0 10px}
 b{color:#fff}
@@ -49,14 +50,14 @@ b{color:#fff}
 .pts.gold{background:var(--gold-soft);border-color:rgba(245,197,66,.55);color:var(--gold)}
 
 /* Buttons & Inputs */
-.btn,button{font:700 15px/1.2 "Noto Sans TC",sans-serif;background:linear-gradient(135deg,#7d49f0,#5a28c7);color:#fff;border:1px solid rgba(203,174,255,.28);border-radius:12px;padding:12px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .14s ease,filter .14s ease,background .18s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,button{font:700 15px/1.2 var(--font);background:linear-gradient(135deg,#7d49f0,#5a28c7);color:#fff;border:1px solid rgba(203,174,255,.28);border-radius:12px;padding:12px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .14s ease,filter .14s ease,background .18s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn:active,button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.42;cursor:default}
 button.ghost,.btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--ink)}
 button.gold-btn,.btn.gold-btn{background:linear-gradient(135deg,#f8d15c,#d19617);color:#1a1102;border-color:#fff0b3}
 button.small,.btn.small{padding:7px 12px;min-height:36px;font-size:13px;border-radius:10px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-input,select,textarea{font:16px "Noto Sans TC",sans-serif;background:#090613;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;width:100%}
+input,select,textarea{font:16px var(--font);background:#090613;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;width:100%}
 textarea{min-height:76px;resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .row>*{flex:1 1 130px}
@@ -65,7 +66,7 @@ textarea{min-height:76px;resize:vertical}
 /* Surfaces & Cards */
 .sec{padding:22px 0}
 .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
-.sec-hd h2{font-size:21px;font-family:"Noto Serif TC",serif}
+.sec-hd h2{font-size:21px;font-family:var(--font)}
 .sec-sub{font-size:12px;color:var(--mute);font-weight:700}
 .card{border:1px solid var(--line);background:linear-gradient(160deg,rgba(28,19,52,.92),rgba(13,9,26,.96));border-radius:var(--rad);padding:16px;margin-top:14px}
 .status{border:1px dashed var(--line2);background:rgba(168,116,255,.06);border-radius:14px;padding:14px;color:var(--mute);margin:12px 0;font-size:14px;text-align:center}
@@ -101,13 +102,13 @@ body.show-open{overflow:hidden}
 .tb-mid{display:flex;flex-direction:column;align-items:center;margin-top:-22px}
 #drawer-btn{position:relative;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff4be,#f0b829 58%,#9e6909);border:2px solid #fff3c2;box-shadow:0 6px 22px rgba(245,197,66,.48),0 0 0 4px rgba(11,7,22,.9);display:grid;place-items:center}
 #drawer-btn img{width:17px;height:auto;filter:drop-shadow(0 2px 3px rgba(35,20,0,.55))}
-#drawer-btn .cnt{position:absolute;top:-3px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e8455d;color:#fff;border:2px solid #0b0716;font:900 11px/17px "Noto Sans TC",sans-serif;text-align:center}
+#drawer-btn .cnt{position:absolute;top:-3px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e8455d;color:#fff;border:2px solid #0b0716;font:900 11px/17px var(--font);text-align:center}
 #drawer-btn .ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(245,197,66,.55);pointer-events:none;opacity:0}
 #drawer-btn.has-act .ring{animation:fabRing 2.4s cubic-bezier(.2,.7,.2,1) infinite}
 .tb-mid-lbl{font-size:11px;font-weight:900;color:var(--gold);margin-top:3px;line-height:1}
 @keyframes fabRing{0%{transform:scale(.95);opacity:.75}75%{transform:scale(1.24);opacity:0}100%{opacity:0}}
 
-/* ---------- LOBBY HERO & LIVE STAGE ---------- */
+/* ---------- LOBBY HERO ---------- */
 .hero{position:relative;background:radial-gradient(90% 58% at 30% 8%,#53229e 0%,transparent 62%),radial-gradient(80% 55% at 82% 26%,#32126f 0%,transparent 60%),var(--bg);padding-bottom:14px}
 .banner{position:relative;width:min(100vw,540px);margin:0 auto;aspect-ratio:1/1;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,#000 76%,transparent 100%)}
 .banner img{position:absolute;display:block;height:auto;opacity:0;pointer-events:none;user-select:none}
@@ -128,20 +129,10 @@ body.show-open{overflow:hidden}
 .hero-sub img{height:17px;width:auto}
 .story-cta{flex:none;padding:7px 12px;min-height:36px;border-radius:999px;font-size:12px;font-weight:900;background:linear-gradient(135deg,rgba(245,197,66,.22),rgba(168,116,255,.26));border:1px solid rgba(245,197,66,.55);color:#fff2bd;box-shadow:0 4px 16px rgba(245,197,66,.18)}
 
-/* Live Stage Pulse Card */
-#live-stage{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 15px;border-radius:16px;text-align:left;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(115,66,223,.38),rgba(28,16,58,.92));border:1px solid rgba(186,150,255,.45);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-#live-stage.live-now{background:linear-gradient(135deg,rgba(232,69,93,.28),rgba(86,32,166,.82));border-color:rgba(255,138,154,.6)}
-#live-stage.live-gold{background:linear-gradient(135deg,rgba(245,197,66,.26),rgba(78,34,148,.85));border-color:rgba(245,197,66,.65)}
-.ls-l{min-width:0;flex:1}
-.ls-k{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--gold);margin-bottom:2px}
-.ls-k i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pulseDot 1.5s infinite}
-.ls-t{font-size:15px;font-weight:900;line-height:1.3;color:#fff}
-.ls-go{flex:none;font-size:13px;font-weight:900;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.14);white-space:nowrap}
-
 /* Compact 4-Phase Journey Strip */
-.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
 .j-pill{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:12px;font-weight:700;text-align:center}
-.j-pill span{font-family:"Noto Serif TC",serif;font-size:11px;color:var(--gold);letter-spacing:.05em}
+.j-pill span{font-family:var(--font);font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.05em}
 
 /* ---------- 2x2 ANIMATED PIECE BENTO ---------- */
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -167,7 +158,7 @@ body.show-open{overflow:hidden}
 
 /* Tile 3: Floor at 0 */
 .b-floor{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.b-zero{display:inline-flex;align-items:center;gap:4px;font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--gold);animation:floorBounce 2.1s cubic-bezier(.3,.7,.4,1) infinite}
+.b-zero{display:inline-flex;align-items:center;gap:4px;font-family:var(--font);font-size:22px;font-weight:900;color:var(--gold);animation:floorBounce 2.1s cubic-bezier(.3,.7,.4,1) infinite}
 .b-shield{width:76px;height:4px;border-radius:99px;background:linear-gradient(90deg,transparent,#a874ff,#f5c542,#a874ff,transparent);box-shadow:0 0 10px rgba(168,116,255,.7)}
 @keyframes floorBounce{0%,100%{transform:translateY(-9px)}45%{transform:translateY(5px) scaleY(.86)}60%{transform:translateY(-2px) scaleY(1.05)}}
 
@@ -192,8 +183,7 @@ body.show-open{overflow:hidden}
 .gc-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .gc-box{height:86px;width:auto;max-width:96px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;box-shadow:0 8px 20px rgba(0,0,0,.55);flex:none}
 .gc-info{flex:1;min-width:0}
-.gc-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--gold);margin-bottom:2px}
-.gc-info h3{font-family:"Noto Serif TC",serif;font-size:21px;margin:0}
+.gc-info h3{font-family:var(--font);font-weight:900;font-size:21px;margin:0}
 .gc-tbtn{flex:none;padding:8px 12px;min-height:38px;border-radius:11px;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 
 /* Scout Stepped Podium */
@@ -217,7 +207,7 @@ body.show-open{overflow:hidden}
 
 /* Scout Hand Flip Mini-Anim */
 .sc-hand{display:flex;gap:3px;animation:handFlip 3.4s cubic-bezier(.4,0,.2,1) infinite}
-.sc-mini{width:17px;height:28px;border-radius:3px;background:#fff7e6;color:#1b112c;font:900 9px/1 sans-serif;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2px 0;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sc-mini{width:17px;height:28px;border-radius:3px;background:#fff7e6;color:#1b112c;font:900 9px/1 var(--font);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2px 0;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .sc-mini i{font-style:normal;transform:rotate(180deg);color:#d9531e}
 @keyframes handFlip{0%,34%{transform:rotate(0deg)}48%,84%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
 
@@ -264,7 +254,7 @@ body.show-open{overflow:hidden}
 .f7-fan i{width:11px;height:16px;border-radius:2px;background:linear-gradient(180deg,#fff,#bae6fd);display:block;animation:fanGlow 2.8s ease-in-out infinite}
 .f7-fan i:nth-child(2){animation-delay:.12s}.f7-fan i:nth-child(3){animation-delay:.24s}.f7-fan i:nth-child(4){animation-delay:.36s}.f7-fan i:nth-child(5){animation-delay:.48s}.f7-fan i:nth-child(6){animation-delay:.6s}.f7-fan i:nth-child(7){animation-delay:.72s;background:var(--gold)}
 @keyframes fanGlow{0%,100%{transform:translateY(0);opacity:.65}30%{transform:translateY(-3px);opacity:1}}
-.f7-3{display:flex;gap:2px;font:900 13px/1 sans-serif;color:#7dd3fc;animation:zapGlow 2s ease-in-out infinite}
+.f7-3{display:flex;gap:2px;font:900 13px/1 var(--font);color:#7dd3fc;animation:zapGlow 2s ease-in-out infinite}
 .g-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
 .g-dots i{width:7px;height:7px;border-radius:99px;background:rgba(168,116,255,.28);transition:width .2s,background .2s}
 .g-dots i.on{width:22px;background:var(--gold)}
@@ -282,7 +272,7 @@ body.show-open{overflow:hidden}
 .vs-card.win{background:linear-gradient(155deg,rgba(245,197,66,.22),rgba(36,18,74,.92));border:1px solid rgba(245,197,66,.55)}
 .vs-card.lose{background:linear-gradient(155deg,rgba(232,69,93,.18),rgba(24,11,36,.94));border:1px solid rgba(232,69,93,.45)}
 .vs-ic{font-size:26px;line-height:1;margin-bottom:6px;display:block}
-.vs-card h3{font-family:"Noto Serif TC",serif;font-size:16px;margin:0 0 4px}
+.vs-card h3{font-family:var(--font);font-size:16px;margin:0 0 4px}
 .vs-card.win h3{color:var(--gold)}
 .vs-card.lose h3{color:#ff94a4}
 .vs-card p{font-size:13px;margin:0;color:var(--ink);line-height:1.45}
@@ -309,9 +299,9 @@ body.show-open{overflow:hidden}
 .step.closed>:not(.sh){display:none}
 .sh{display:flex;align-items:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sh-ic{position:relative;width:42px;height:42px;border-radius:12px;background:#0a0616;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;font-size:20px}
-.sh-ic .bn{position:absolute;left:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--pri);color:#fff;font:900 11px/20px "Noto Sans TC",sans-serif;text-align:center}
+.sh-ic .bn{position:absolute;left:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--pri);color:#fff;font:900 11px/20px var(--font);text-align:center}
 .step[data-st="on"] .sh-ic{border-color:var(--red);box-shadow:0 0 12px rgba(168,116,255,.45)}
-.sh h3{margin:0;flex:1;font-family:"Noto Serif TC",serif;font-size:19px}
+.sh h3{margin:0;flex:1;font-family:var(--font);font-size:19px}
 .sh .st{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);flex:none;display:inline-flex;align-items:center;gap:5px}
 .step[data-st="on"] .st{background:var(--red);border-color:var(--red);color:#140b26}
 .step[data-st="on"] .st::before{content:"";width:6px;height:6px;border-radius:50%;background:#140b26;animation:pulseDot 1.4s infinite}
@@ -393,7 +383,7 @@ body.drawer-open #drawer-bd{opacity:1;pointer-events:auto}
 body.drawer-open{overflow:hidden}
 .dr-grip{width:40px;height:4px;border-radius:99px;background:rgba(200,180,255,.3);margin:10px auto 2px;flex:none}
 #drawer .dh{display:flex;align-items:center;gap:8px;padding:10px 16px 12px;border-bottom:1px solid var(--line)}
-#drawer .dh h3{margin:0;flex:1;font-size:18px;font-family:"Noto Serif TC",serif}
+#drawer .dh h3{margin:0;flex:1;font-size:18px;font-family:var(--font)}
 #drawer .db{overflow-y:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));flex:1}
 #d-me{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,6,22,.7)}
 #d-me img,#d-me .ph{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold);background:var(--bg)}
@@ -457,7 +447,7 @@ body.drawer-open{overflow:hidden}
 .st-card{border-radius:16px;padding:14px;background:rgba(12,7,26,.88);border:1px solid var(--line2)}
 .st-flow{display:grid;gap:8px}
 .st-frow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.st-fnum{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font:900 14px/30px "Noto Serif TC",serif;text-align:center;flex:none}
+.st-fnum{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font:900 14px/30px var(--font);text-align:center;flex:none}
 .st-frow b{display:block;font-size:15px}
 .st-frow small{font-size:12px;color:var(--mute)}
 
@@ -564,8 +554,8 @@ body.drawer-open{overflow:hidden}
 .players .pl-art{width:min(58vw,210px);height:auto;max-height:230px;object-fit:contain;margin-bottom:-18px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));pointer-events:none}
 .players .pl>div{position:relative;z-index:2;width:100%;background:rgba(10,7,20,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:15px;padding:14px}
 .players .pl-t{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--gold);padding:3px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid rgba(245,197,66,.45);margin-bottom:6px}
-.players h3{font-family:"Noto Serif TC",serif;font-size:23px;margin:0 0 6px}
-.players h3 small{font:700 13px/1 "Noto Sans TC",sans-serif;color:var(--mute);margin-left:5px}
+.players h3{font-family:var(--font);font-size:23px;margin:0 0 6px}
+.players h3 small{font:700 13px/1 var(--font);color:var(--mute);margin-left:5px}
 .players p{margin:0 0 6px;font-size:14px}
 .players .pl.editing>div{text-align:left}
 .players .pl-ed label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
@@ -582,7 +572,7 @@ body.drawer-open{overflow:hidden}
 .podium .p1 .pav{border-color:var(--gold);box-shadow:0 0 18px rgba(245,197,66,.65)}
 .podium .avs.many .pav{width:clamp(30px,9vw,46px);height:clamp(30px,9vw,46px)}
 .podium .crw{position:absolute;left:50%;top:-78px;transform:translateX(-50%) rotate(-8deg);font-size:34px;line-height:1;filter:drop-shadow(0 0 10px rgba(245,197,66,.8))}
-.podium .rk{font-family:"Noto Serif TC",serif;font-size:clamp(24px,7vw,36px);color:var(--gold)}
+.podium .rk{font-family:var(--font);font-size:clamp(24px,7vw,36px);color:var(--gold)}
 .podium .nm{font-weight:900;font-size:clamp(14px,4.2vw,20px);overflow-wrap:anywhere}
 .ground{width:clamp(64px,18vw,94px);text-align:center;padding-bottom:6px;transition:opacity .45s,transform .45s}
 .ground .gw{position:relative;display:inline-block;margin:2px 0}
@@ -617,7 +607,7 @@ body.drawer-open{overflow:hidden}
 .rcs{display:grid;gap:8px;margin:10px 0}
 .rc{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
 .rc.top{border-color:var(--gold)}
-.rc .r{font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;color:var(--gold);min-width:1.2em;text-align:center}
+.rc .r{font-family:var(--font);font-weight:900;font-size:21px;color:var(--gold);min-width:1.2em;text-align:center}
 .rc .av{width:38px;height:38px;border-radius:50%;object-fit:cover}
 .rc .n{font-size:16px;overflow-wrap:anywhere}
 .rc .t{font-weight:900;font-size:22px;white-space:nowrap}.rc .t small{font-size:12px;font-weight:700;color:var(--mute)}
@@ -660,7 +650,7 @@ body.drawer-open{overflow:hidden}
 #mem-card .mem-lay{min-height:40px;padding:0 16px;border-radius:999px;background:rgba(26,20,36,.08);color:#3d3550;border:1px solid rgba(26,20,36,.15);font-size:13px;font-weight:700}
 #mem-card .x-close{position:absolute;top:10px;right:10px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(26,20,36,.08);color:#1a1424;border:0;font-size:18px;line-height:34px}
 .stamp{display:block;width:100%;height:auto;overflow:visible}
-.stamp text{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:900}
+.stamp text{font-family:var(--font);font-weight:900}
 .stamp.ok{color:#e5243b}.stamp.ng{color:#2f5fd0}
 #mem-card .st-w{position:absolute;z-index:3;right:5%;bottom:calc(clamp(52px,9vh,80px) + 1.5vh);width:min(40%,210px);pointer-events:none;mix-blend-mode:multiply}
 #mem-card .st-w.ok{transform:rotate(-14deg);animation:stamp-ok .55s cubic-bezier(.2,1.6,.4,1) both}
@@ -690,7 +680,7 @@ body.drawer-open{overflow:hidden}
 #t-ring-bg{fill:none;stroke:rgba(168,116,255,.15);stroke-width:8}
 #t-ring{fill:none;stroke:var(--red);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .18s linear,stroke .2s}
 .t-center{position:relative;z-index:2;text-align:center}
-#t-num{display:block;font:900 clamp(72px,22vw,116px)/1 "Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#t-num{display:block;font:900 clamp(72px,22vw,116px)/1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 #t-sub{display:block;margin-top:8px;font-size:14px;color:var(--mute);font-weight:700}
 #t-face.warn{border-color:#f0a030;box-shadow:0 0 36px rgba(240,160,48,.35)}
 #t-face.warn #t-num{color:#ffc96b}#t-face.warn #t-ring{stroke:#f0a030}
@@ -732,7 +722,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
   .sb-ctrl{padding:6px 6px;font-size:11px}.sb-ctrl button{width:24px;height:24px;min-height:24px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.ls-k i,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
   .dr-card,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
@@ -780,15 +770,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
         </div>
       </div>
 
-      <!-- Dynamic Live Phase Banner (synced with Firebase) -->
-      <a id="live-stage" href="#mission">
-        <div class="ls-l">
-          <div class="ls-k"><i></i><span id="ls-badge">今晚流程</span></div>
-          <div class="ls-t" id="ls-title">秘密任務 → 三主遊戲 → 預言 → 頒獎</div>
-        </div>
-        <span class="ls-go" id="ls-cta">看圖解</span>
-      </a>
-
       <!-- 4-Step Quick Journey -->
       <div class="journey" aria-label="今晚四階段流程">
         <a class="j-pill" href="#mission"><span>01</span>秘密任務</a>
@@ -800,11 +781,25 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
   </header>
 
   <main class="shell">
+    <!-- Module A: 5-Player Cast Dock (placed before Piece Rules) -->
+    <section class="sec" id="sec-cast">
+      <div class="sec-hd">
+        <h2>今晚的五位玩家</h2>
+        <a class="sec-sub" href="#players" style="color:var(--gold);text-decoration:none">全部檔案 ›</a>
+      </div>
+      <div class="cast-dock" id="cast-dock">
+        <a class="cd-item" href="#players" data-focus-card="jack"><img src="img/avatar/jack.webp" alt="承祐" width="128" height="128"><b>承祐</b><span data-dock-t="jack">球員兼裁判</span></a>
+        <a class="cd-item" href="#players" data-focus-card="tina"><img src="img/avatar/tina.webp" alt="庭儀" width="128" height="128"><b>庭儀</b><span data-dock-t="tina">儀號人物</span></a>
+        <a class="cd-item" href="#players" data-focus-card="ariel"><img src="img/avatar/ariel.webp" alt="瑞兒" width="128" height="128"><b>瑞兒</b><span data-dock-t="ariel">微笑刺客</span></a>
+        <a class="cd-item" href="#players" data-focus-card="kevin"><img src="img/avatar/kevin.webp" alt="峻賢" width="128" height="128"><b>峻賢</b><span data-dock-t="kevin">名偵探</span></a>
+        <a class="cd-item" href="#players" data-focus-card="ching"><img src="img/avatar/ching.webp" alt="小青" width="128" height="128"><b>小青</b><span data-dock-t="ching">唬牌大師</span></a>
+      </div>
+    </section>
+
     <!-- Module B: 2x2 Animated Piece Rules Bento -->
     <section class="sec" id="pice">
       <div class="sec-hd">
-        <h2><small>PIECE RULES</small>皮斯生存法則</h2>
-        <span class="sec-sub">4 格動畫秒懂</span>
+        <h2>皮斯生存法則</h2>
       </div>
       <div class="bento" role="list">
         <div class="b-tile" role="listitem">
@@ -860,7 +855,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
     <!-- Module C: Swipeable 3-Game Carousel -->
     <section class="sec" id="games-deck">
       <div class="sec-hd">
-        <h2><small>MAIN MATCHES</small>三個主遊戲</h2>
+        <h2>三個主遊戲</h2>
         <div class="g-pills" role="tablist" aria-label="切換主遊戲">
           <button type="button" class="g-pill on" data-gjump="0" role="tab" aria-selected="true">Scout</button>
           <button type="button" class="g-pill" data-gjump="1" role="tab" aria-selected="false">達尼</button>
@@ -874,7 +869,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
           <div class="gc-top">
             <img class="gc-box" src="img/game-scout.webp" alt="Scout 桌遊盒" width="260" height="435">
             <div class="gc-info">
-              <span class="gc-tag">GAME 01 • 排名拿皮斯</span>
               <h3>Scout</h3>
             </div>
             <a class="btn gc-tbtn" href="#timer-scout">⏱ 計時</a>
@@ -922,7 +916,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
           <div class="gc-top">
             <img class="gc-box" src="img/game-dany.webp" alt="達尼的次人格桌遊盒" width="260" height="227">
             <div class="gc-info">
-              <span class="gc-tag">GAME 02 • 陣營對決</span>
               <h3>達尼的次人格</h3>
             </div>
             <a class="btn gc-tbtn" href="#timer-dani">⏱ 計時</a>
@@ -957,7 +950,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
           <div class="gc-top">
             <img class="gc-box" src="img/game-flip7.webp" alt="Flip 7 桌遊盒" width="260" height="379">
             <div class="gc-info">
-              <span class="gc-tag">GAME 03 • 衝線奪分</span>
               <h3>Flip 7</h3>
             </div>
           </div>
@@ -994,25 +986,10 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
       <div class="g-dots" id="g-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </section>
 
-    <!-- Module D: 5-Player Cast Dock -->
-    <section class="sec" id="sec-cast">
-      <div class="sec-hd">
-        <h2><small>THE PLAYERS</small>今晚的五位玩家</h2>
-        <a class="sec-sub" href="#players" style="color:var(--gold);text-decoration:none">全部檔案 ›</a>
-      </div>
-      <div class="cast-dock" id="cast-dock">
-        <a class="cd-item" href="#players" data-focus-card="jack"><img src="img/avatar/jack.webp" alt="承祐" width="128" height="128"><b>承祐</b><span data-dock-t="jack">球員兼裁判</span></a>
-        <a class="cd-item" href="#players" data-focus-card="tina"><img src="img/avatar/tina.webp" alt="庭儀" width="128" height="128"><b>庭儀</b><span data-dock-t="tina">儀號人物</span></a>
-        <a class="cd-item" href="#players" data-focus-card="ariel"><img src="img/avatar/ariel.webp" alt="瑞兒" width="128" height="128"><b>瑞兒</b><span data-dock-t="ariel">微笑刺客</span></a>
-        <a class="cd-item" href="#players" data-focus-card="kevin"><img src="img/avatar/kevin.webp" alt="峻賢" width="128" height="128"><b>峻賢</b><span data-dock-t="kevin">名偵探</span></a>
-        <a class="cd-item" href="#players" data-focus-card="ching"><img src="img/avatar/ching.webp" alt="小青" width="128" height="128"><b>小青</b><span data-dock-t="ching">唬牌大師</span></a>
-      </div>
-    </section>
-
-    <!-- Module E: Prize vs Penalty -->
+    <!-- Module D: Prize vs Penalty -->
     <section class="sec" id="sec-award">
       <div class="sec-hd">
-        <h2><small>BEFORE MIDNIGHT</small>最終獎懲</h2>
+        <h2>最終獎懲</h2>
         <a class="sec-sub" href="#award" style="color:var(--gold);text-decoration:none">去頒獎台 ›</a>
       </div>
       <div class="vs-grid">
@@ -1044,9 +1021,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
 <div data-view="mission" hidden>
   <div class="shell">
     <div class="v-head">
-      <div>
-        <h2><small>SECRET MISSION</small>秘密任務</h2>
-      </div>
+      <h2>秘密任務</h2>
       <div class="v-head-actions">
         <button type="button" class="host-jump" data-scroll-to="m-host" hidden>👑 控台</button>
         <button type="button" class="pill-btn" data-story="1">🎬 規則圖解</button>
@@ -1113,9 +1088,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
 <div data-view="predict" hidden>
   <div class="shell">
     <div class="v-head">
-      <div>
-        <h2><small>FINAL JUDGMENT</small>預言與結算</h2>
-      </div>
+      <h2>預言與結算</h2>
       <div class="v-head-actions">
         <button type="button" class="host-jump" data-scroll-to="p-host" hidden>👑 控台</button>
         <button type="button" class="pill-btn" data-story="4">🧮 公式沙盒</button>
@@ -1191,9 +1164,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
 <div data-view="players" hidden>
   <div class="shell">
     <div class="v-head">
-      <div>
-        <h2><small>CAST PROFILES</small>人物介紹</h2>
-      </div>
+      <h2>人物介紹</h2>
       <a class="btn ghost small" href="#top">← 回大廳</a>
     </div>
     <p class="note" id="intro-hint" hidden></p>
@@ -1220,9 +1191,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
 <div data-view="award" hidden>
   <div class="shell">
     <div class="v-head">
-      <div>
-        <h2><small>GRAND FINALE</small>頒獎台</h2>
-      </div>
+      <h2>頒獎台</h2>
       <button type="button" class="pill-btn" id="award-replay" hidden>🎬 倒數揭榜</button>
     </div>
 
@@ -1242,9 +1211,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
 <div data-view="timer" hidden>
   <div class="shell">
     <div class="v-head">
-      <div>
-        <h2><small>MATCH TIMER</small>主遊戲計時器</h2>
-      </div>
+      <h2>主遊戲計時器</h2>
       <a href="#scout" class="btn ghost small" id="t-back">← 回遊戲</a>
     </div>
 
@@ -1359,7 +1326,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
   <div class="dr-scene">
     <div class="dr-card" id="dr-card" role="button" tabindex="0" aria-label="點擊翻開剛抽到的秘密任務">
       <div class="dr-face dr-front">
-        <span style="font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--gold)">SECRET MISSION</span>
+        <span style="font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--gold)">秘密任務</span>
         <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
           <div class="dr-crest"><img src="img/piece.webp" alt=""></div>
           <b style="font-size:18px">已從任務池抽出一張！</b>
@@ -1491,12 +1458,12 @@ function renderStory() {
   const bars = $('#st-bars');
   if (bars) bars.innerHTML = Array.from({length: total}, (_, i) => `<span class="st-bar"><i style="width:${i <= idx ? '100%' : '0%'}"></i></span>`).join('');
   const kickers = [
-    'STORY 1 / 6 • 今晚怎麼玩',
-    'STORY 2 / 6 • 秘密任務雙類型',
-    'STORY 3 / 6 • 互動質疑劇場',
-    'STORY 4 / 6 • 加抽與任務王',
-    'STORY 5 / 6 • 預言公式互動沙盒',
-    'STORY 6 / 6 • 最終獎懲'
+    '1 / 6 • 今晚怎麼玩',
+    '2 / 6 • 秘密任務雙類型',
+    '3 / 6 • 互動質疑劇場',
+    '4 / 6 • 加抽與任務王',
+    '5 / 6 • 預言公式互動沙盒',
+    '6 / 6 • 最終獎懲'
   ];
   $('#st-kicker').textContent = kickers[idx];
   $('#st-prev').disabled = idx === 0;
@@ -1845,9 +1812,8 @@ function renderFHost() {
   <div class="row"><button type="button" class="ghost" id="h-factory" ${S.factoryBusy ? 'disabled' : ''}>${S.factoryBusy ? '清除中…' : S.factoryArm ? '確定清除所有資料？無法復原' : '清除所有資料'}</button>${S.factoryArm && !S.factoryBusy ? '<button type="button" class="ghost" id="h-factory-no">取消</button>' : ''}</div>`);
 }
 
-/* ---------- Live Stage Banner & Tab Indicators ---------- */
-function renderLiveStage() {
-  const box = $('#live-stage'), badge = $('#ls-badge'), title = $('#ls-title'), cta = $('#ls-cta');
+/* ---------- Bottom Tab Indicators ---------- */
+function renderTabDots() {
   const tM = $('.tb-a[data-tab="mission"]'), tP = $('.tb-a[data-tab="predict"]'), tA = $('.tb-a[data-tab="award"]');
   const pub = !!(S.results && S.results.published);
   const mLive = !pub && (!!S.cfg.writeOpen || (!!S.cfg.drawOpen && !S.cfg.resetting));
@@ -1855,28 +1821,6 @@ function renderLiveStage() {
   if (tM) tM.classList.toggle('live', mLive);
   if (tP) tP.classList.toggle('live', pLive);
   if (tA) tA.classList.toggle('live-gold', pub);
-  if (!box) return;
-  box.className = '';
-  box.removeAttribute('data-story');
-  if (pub) {
-    box.className = 'live-gold'; box.href = '#award';
-    badge.textContent = 'LIVE • 結果揭曉'; title.textContent = '最終結算已公布！去頒獎台看名次'; cta.textContent = '看頒獎 →';
-  } else if (S.cfg.revealAcc) {
-    box.className = 'live-now'; box.href = '#predict';
-    badge.textContent = 'LIVE • 結算進行中'; title.textContent = '累積任務與照片已公開！大家一起判定'; cta.textContent = '去判定 →';
-  } else if (S.cfg.predOpen) {
-    box.className = 'live-now'; box.href = '#predict';
-    badge.textContent = 'LIVE • 最後的審判'; title.textContent = '皮斯預言開放中！快來猜大家幾枚'; cta.textContent = '寫預言 →';
-  } else if (S.cfg.drawOpen && !S.cfg.resetting) {
-    box.className = 'live-now'; box.href = '#mission';
-    badge.textContent = 'LIVE • 秘密任務'; title.textContent = '主持人已開放抽任務！快來翻牌開包'; cta.textContent = '去抽牌 →';
-  } else if (S.cfg.writeOpen) {
-    box.className = 'live-now'; box.href = '#mission';
-    badge.textContent = 'LIVE • 秘密任務'; title.textContent = '主持人已開放寫任務！快寫 2 張丟進池'; cta.textContent = '去寫任務 →';
-  } else {
-    box.href = '#top'; box.setAttribute('data-story', '0');
-    badge.textContent = '新手快速導覽'; title.textContent = '第一次玩？30 秒互動圖解搞懂全部規則'; cta.textContent = '🎬 開始 →';
-  }
 }
 
 /* ---------- Player Intros ---------- */
@@ -1963,7 +1907,7 @@ function alertBox(m) { gate(m); }
 
 /* ---------- Master Render ---------- */
 function renderAll() {
-  renderLiveStage();
+  renderTabDots();
   renderJoin(); renderWrite(); renderDraw(); renderHand(); renderMHost(); renderAcc();
   renderPredForm(); renderResults(); renderPHost(); renderAward(); renderFHost(); renderRoster(); renderIntro();
 }
@@ -2491,7 +2435,7 @@ function renderMem() {
   const el = $('#a-mem'); if (!el) return;
   const ts = memTasks();
   if (!ts.length) { closeMem(); setHTML(el, ''); return; }
-  setHTML(el, `<h2><small>NYE MEMORIES</small>累積任務回憶小卡</h2>
+  setHTML(el, `<h2>累積任務回憶小卡</h2>
   <div class="mems">${ts.map((t, i) => { const ph = (t.photos || []).map(id => photoSrc(S.revealPh[id])).filter(Boolean)[0];
     return `<button type="button" class="mem${t.ok ? '' : ' ng'}" data-mem="${i}" aria-label="${esc(nameOf(t.uid))}：${esc(t.text)}（${t.ok ? '任務成功' : '任務失敗'}）">${ph ? `<img class="ph" src="${esc(ph)}" alt="">` : '<span class="ph none">沒有照片</span>'}<span class="mini">${stampSvg(t.ok)}</span>
       <span class="mt">${avImg(t.uid, '')}${esc(nameOf(t.uid))}</span><span class="mx">${esc(t.text)}</span></button>`; }).join('')}</div>`);
