@@ -1391,6 +1391,11 @@ const UI = {
   focusCast: null, awardTimers: [],
   storyFrom: null, drFrom: null
 };
+/* ---------- Core Firebase Application State (100% Compatible) ---------- */
+const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false,
+  hand: [], cfg: {}, intro: {}, results: null, myPred: null, allPreds: {}, myPh: [], reveal: null, revealPh: {}, busy: false,
+  extraArm: false, preview: null, sums: {}, sumUnsub: {}, d: {}};
+
 function syncShowOpen() {
   const any = ['#story-modal', '#draw-reveal', '#mem-card', '#show-card'].some(s => { const e = $(s); return e && !e.hidden; });
   document.body.classList.toggle('show-open', any);
@@ -1658,9 +1663,9 @@ function closeStory() {
 function openDrawReveal(task) {
   const m = $('#draw-reveal'), card = $('#dr-card'), back = $('#dr-back');
   if (!m || !card || !back) return;
-  UI.drFrom = document.activeElement;
   closeStory();
   setDrawer(false);
+  UI.drFrom = document.activeElement;
   const isAcc = task.type === 'acc';
   const len = String(task.text || '').length;
   const sz = len > 80 ? ' l' : len > 40 ? ' m' : '';
@@ -1685,12 +1690,6 @@ function closeDrawReveal() {
   if (f && f.isConnected) f.focus({preventScroll: true});
 }
 
-/* ---------- Core Firebase Application State (100% Compatible) ---------- */
-const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false,
-  hand: [], cfg: {}, intro: {}, results: null, myPred: null, allPreds: {}, myPh: [], reveal: null, revealPh: {}, busy: false,
-  extraArm: false, preview: null, sums: {}, sumUnsub: {}};
-
-S.d = {};
 document.addEventListener('toggle', e => { if (e.target.id === 'h-pool') S.poolOpen = e.target.open; if (e.target.id === 'h-hands') S.hhOpen = e.target.open; }, true);
 function setHTML(el, html) {
   if (el._h === html) return;
