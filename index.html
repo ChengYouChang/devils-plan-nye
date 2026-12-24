@@ -27,7 +27,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,-apple-system,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -182,7 +182,7 @@ body.show-open{overflow:hidden}
 .g-pill{padding:6px 11px;min-height:32px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mute)}
 .g-pill.on{background:var(--pri);border-color:rgba(205,175,255,.5);color:#fff;box-shadow:0 0 14px rgba(115,66,223,.45)}
 
-.g-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
+.g-track{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
 .g-track::-webkit-scrollbar{display:none}
 .g-card{flex:0 0 100%;scroll-snap-align:center;border-radius:20px;padding:16px;border:1px solid var(--line2);position:relative;overflow:hidden}
 .g-card.g-scout{background:radial-gradient(90% 60% at 90% 0%,rgba(249,115,22,.22),transparent 60%),linear-gradient(160deg,#1c1234,#0d081c);border-color:rgba(249,115,22,.4)}
@@ -208,7 +208,7 @@ body.show-open{overflow:hidden}
 
 /* Animated Skill Box inside Game Card */
 .g-skill{margin-top:12px;border-radius:14px;background:rgba(6,4,14,.62);border:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:12px}
-.g-skill-anim{width:54px;height:50px;border-radius:11px;background:rgba(168,116,255,.12);border:1px solid rgba(168,116,255,.28);display:grid;place-items:center;flex:none;overflow:hidden;cursor:pointer}
+.g-skill-anim{width:54px;height:50px;border-radius:11px;background:rgba(168,116,255,.12);border:1px solid rgba(168,116,255,.28);display:grid;place-items:center;flex:none;overflow:hidden}
 .g-skill-tx{flex:1;min-width:0}
 .g-skill-tx .sk-hd{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:900;color:var(--gold)}
 .g-skill-tx .sk-hd img{height:15px;width:auto}
@@ -424,18 +424,19 @@ body.drawer-open{overflow:hidden}
 .d-warn{margin-top:14px;padding:10px 12px;border:1px dashed rgba(232,69,93,.6);border-radius:12px;color:#ff94a4;font-size:13px;font-weight:700;text-align:center}
 
 /* ---------- 3D DRAW REVEAL MODAL ---------- */
-#draw-reveal{position:fixed;inset:0;z-index:88;background:rgba(5,3,12,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.dr-scene{perspective:1000px;width:min(82vw,300px);height:360px}
-.dr-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.22,1,.36,1);cursor:pointer}
+#draw-reveal{position:fixed;inset:0;z-index:88;background:rgba(5,3,12,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}
+.dr-scene{perspective:1000px;-webkit-perspective:1000px;width:min(82vw,300px);height:min(360px,62vh);height:min(360px,62dvh);min-height:240px;flex:none}
+.dr-card{position:relative;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.22,1,.36,1);cursor:pointer}
 .dr-card.flipped{transform:rotateY(180deg)}
-.dr-face{position:absolute;inset:0;border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.dr-front{background:radial-gradient(circle at 50% 35%,rgba(125,73,240,.5),transparent 65%),linear-gradient(155deg,#2a145c,#0f0722);border:2px solid rgba(245,197,66,.65);box-shadow:0 16px 48px rgba(109,63,209,.5)}
-.dr-crest{width:80px;height:80px;border-radius:50%;background:rgba(245,197,66,.12);border:2px solid rgba(245,197,66,.55);display:grid;place-items:center;animation:zapGlow 2.2s ease-in-out infinite}
-.dr-crest img{height:44px;width:auto}
-.dr-back{transform:rotateY(180deg);background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);box-shadow:0 16px 48px rgba(0,0,0,.6)}
+.dr-face{position:absolute;inset:0;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.dr-front{transform:rotateY(0deg) translateZ(1px);background:radial-gradient(circle at 50% 35%,rgba(125,73,240,.5),transparent 65%),linear-gradient(155deg,#2a145c,#0f0722);border:2px solid rgba(245,197,66,.65);box-shadow:0 16px 48px rgba(109,63,209,.5)}
+.dr-crest{width:76px;height:76px;border-radius:50%;background:rgba(245,197,66,.12);border:2px solid rgba(245,197,66,.55);display:grid;place-items:center;animation:zapGlow 2.2s ease-in-out infinite}
+.dr-crest img{height:42px;width:auto}
+.dr-back{transform:rotateY(180deg) translateZ(1px);background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);box-shadow:0 16px 48px rgba(0,0,0,.6)}
 .dr-back.acc{border-top-color:var(--acc)}
-.dr-back .dr-tx{font-size:21px;font-weight:900;line-height:1.4;word-break:break-word}
-.dr-actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dr-back .dr-tx{font-size:21px;font-weight:900;line-height:1.4;word-break:break-word;overflow-y:auto;max-height:100%;padding:2px 0}
+.dr-back .dr-tx.m{font-size:17px}.dr-back .dr-tx.l{font-size:15px;line-height:1.45}
+.dr-actions{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex:none}
 
 /* ---------- IG STORY RULE THEATER MODAL ---------- */
 #story-modal{position:fixed;inset:0;z-index:90;background:#070410;display:flex;align-items:center;justify-content:center}
@@ -509,9 +510,11 @@ body.drawer-open{overflow:hidden}
 .sb-b.bag{background:#a874ff}.sb-b.acc{background:#60a5fa}.sb-b.king{background:var(--gold)}
 .sb-b.cut{background:rgba(232,69,93,.22);border:1px solid rgba(232,69,93,.7);color:#ff94a4;text-decoration:line-through;opacity:.6}
 .sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.sb-ctrl{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px;font-weight:700}
-.sb-ctrl .mini-s{display:flex;align-items:center;gap:6px}
-.sb-ctrl button{width:28px;height:28px;min-height:28px;padding:0;border-radius:7px;font-size:15px}
+.sb-ctrl{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px 8px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px;font-weight:700}
+.sb-ctrl>span:first-child{white-space:nowrap}
+.sb-ctrl.on{border-color:var(--gold);background:var(--gold-soft)}
+.sb-ctrl .mini-s{display:flex;align-items:center;gap:5px;flex:none}
+.sb-ctrl button{width:26px;height:26px;min-height:26px;padding:0;border-radius:7px;font-size:15px}
 .sb-dart{margin-top:8px;padding:10px 12px;border-radius:13px;border:1px solid var(--line2);transition:background .2s,border-color .2s}
 .sb-dart.hit{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.55)}
 .sb-dart.miss{background:rgba(232,69,93,.12);border-color:rgba(232,69,93,.45)}
@@ -711,13 +714,19 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .host .adj,.host .bag{width:70px;min-width:64px;padding:7px 6px;text-align:center}
 .tw{overflow-x:auto}
 footer{text-align:center;color:var(--dim);font-size:12px;padding:18px 16px calc(var(--tab-h) + 26px + env(safe-area-inset-bottom))}
-body[data-v="timer"] footer{padding-bottom:28px}
+body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+
+/* Global Alert / Error Toast (visible on every view and above drawers) */
+#gate-toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:94;width:min(calc(100vw - 24px),500px);display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;border-radius:14px;background:rgba(44,16,38,.96);border:1.5px solid rgba(232,69,93,.72);color:#ffe4e9;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#gate-toast-msg{flex:1;line-height:1.4}
+#gate-toast-x{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:14px;flex:none}
 
 @media(max-width:380px){
   .bento{gap:8px}.b-tile{padding:12px 8px 10px}
   .vs-grid{gap:8px}.vs-card{padding:12px 10px}
   .stepper .st-btn{width:34px;height:34px;min-height:34px}.stepper .pin{width:46px;font-size:16px}
   .p-pips{padding-left:0}
+  .sb-ctrl{padding:6px 6px;font-size:11px}.sb-ctrl button{width:24px;height:24px;min-height:24px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
   .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.ls-k i,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
@@ -727,6 +736,9 @@ body[data-v="timer"] footer{padding-bottom:28px}
 </style>
 </head>
 <body class="locked">
+
+<!-- GLOBAL ALERT TOAST -->
+<div id="gate-toast" role="alert" hidden><span id="gate-toast-msg"></span><button type="button" id="gate-toast-x" aria-label="關閉訊息">✕</button></div>
 
 <!-- WHO-AM-I GATE -->
 <div id="who-gate" role="dialog" aria-modal="true" aria-label="我是誰">
@@ -1375,16 +1387,28 @@ const UI = {
   sb: {bag: 7, acc: 1, fail: 2, king: 0, guess: 6},
   peekShield: false, peekOne: {},
   gameIdx: 0, danyMode: 'sub',
-  manualStep: {},
-  focusCast: null
+  manualStep: {}, phaseKey: null,
+  focusCast: null, awardTimers: [],
+  storyFrom: null, drFrom: null
 };
+function syncShowOpen() {
+  const any = ['#story-modal', '#draw-reveal', '#mem-card', '#show-card'].some(s => { const e = $(s); return e && !e.hidden; });
+  document.body.classList.toggle('show-open', any);
+}
+function clearAwardTimers() {
+  UI.awardTimers.forEach(clearTimeout);
+  UI.awardTimers = [];
+}
 
 /* ---------- Router ---------- */
 function scrollToGame(idx, smooth) {
   const tr = $('#g-track'); if (!tr) return;
   UI.gameIdx = idx;
-  const card = tr.querySelector(`[data-gidx="${idx}"]`);
-  if (card) tr.scrollTo({left: card.offsetLeft, behavior: smooth ? 'smooth' : 'auto'});
+  const card = tr.querySelector(`[data-gidx="${idx}"]`), first = tr.firstElementChild;
+  if (card) {
+    const left = idx === 0 || !first ? 0 : Math.max(0, card.offsetLeft - first.offsetLeft);
+    tr.scrollTo({left, behavior: smooth ? 'smooth' : 'auto'});
+  }
   syncGamePills(idx);
 }
 function syncGamePills(idx) {
@@ -1399,10 +1423,12 @@ function route() {
   document.body.dataset.v = v;
   const activeTab = v === 'players' || v === 'timer' ? 'home' : v;
   $$('.tb-a').forEach(a => a.classList.toggle('on', a.dataset.tab === activeTab));
+  setDrawer(false);
   closeMem();
   closeStory();
   closeDrawReveal();
   const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
+  if (v !== 'award') clearAwardTimers();
   if (v !== 'home') {
     window.scrollTo(0, 0);
     if (v === 'players' && UI.focusCast) {
@@ -1430,8 +1456,9 @@ route();
     if (raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
-      const w = tr.clientWidth || 1;
-      const idx = Math.max(0, Math.min(2, Math.round(tr.scrollLeft / w)));
+      const first = tr.firstElementChild;
+      const step = (first ? first.offsetWidth + 12 : tr.clientWidth) || 1;
+      const idx = Math.max(0, Math.min(2, Math.round(tr.scrollLeft / step)));
       if (idx !== UI.gameIdx) syncGamePills(idx);
     });
   }, {passive: true});
@@ -1564,7 +1591,7 @@ function renderStory() {
           <div class="sb-ctrl"><span>👜 布袋</span><span class="mini-s"><button type="button" class="ghost" data-sb="bag:-1">−</button><b>${s.bag}</b><button type="button" data-sb="bag:1">+</button></span></div>
           <div class="sb-ctrl"><span>📸 累積</span><span class="mini-s"><button type="button" class="ghost" data-sb="acc:-1">−</button><b>+${s.acc}</b><button type="button" data-sb="acc:1">+</button></span></div>
           <div class="sb-ctrl"><span>✗ 失敗</span><span class="mini-s"><button type="button" class="ghost" data-sb="fail:-1">−</button><b>−${s.fail}</b><button type="button" data-sb="fail:1">+</button></span></div>
-          <button type="button" class="sb-ctrl ${s.king ? '' : 'ghost'}" data-sb="king:toggle" style="min-height:42px;justify-content:space-between"><span>👑 任務王</span><b style="color:${s.king ? 'var(--gold)' : 'var(--mute)'}">${s.king ? '+3 開' : '+0 關'}</b></button>
+          <button type="button" class="sb-ctrl ${s.king ? 'on' : 'ghost'}" data-sb="king:toggle" style="min-height:42px;justify-content:space-between"><span>👑 任務王</span><b style="color:${s.king ? 'var(--gold)' : 'var(--mute)'}">${s.king ? '+3 開' : '+0 關'}</b></button>
         </div>
         <div class="sb-dart ${hit ? 'hit' : 'miss'}">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
@@ -1593,6 +1620,7 @@ function renderStory() {
   }
 }
 function openStory(startIdx) {
+  UI.storyFrom = document.activeElement;
   UI.storyIdx = Number.isInteger(startIdx) ? Math.max(0, Math.min(5, startIdx)) : 0;
   UI.accuse = 'idle';
   UI.storyOpen = true;
@@ -1600,14 +1628,16 @@ function openStory(startIdx) {
   renderStory();
   const m = $('#story-modal');
   m.hidden = false;
-  document.body.classList.add('show-open');
+  syncShowOpen();
   $('#st-close').focus({preventScroll: true});
 }
 function closeStory() {
   const m = $('#story-modal'); if (!m || m.hidden) return;
   UI.storyOpen = false;
   m.hidden = true;
-  document.body.classList.remove('show-open');
+  syncShowOpen();
+  const f = UI.storyFrom; UI.storyFrom = null;
+  if (f && f.isConnected) f.focus({preventScroll: true});
 }
 /* Touch swipe inside Story Modal */
 (function initStorySwipe() {
@@ -1628,23 +1658,31 @@ function closeStory() {
 function openDrawReveal(task) {
   const m = $('#draw-reveal'), card = $('#dr-card'), back = $('#dr-back');
   if (!m || !card || !back) return;
+  UI.drFrom = document.activeElement;
+  closeStory();
+  setDrawer(false);
   const isAcc = task.type === 'acc';
+  const len = String(task.text || '').length;
+  const sz = len > 80 ? ' l' : len > 40 ? ' m' : '';
   card.classList.remove('flipped');
   back.className = 'dr-face dr-back' + (isAcc ? ' acc' : '');
   back.innerHTML = `
-    <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+    <div style="width:100%;display:flex;justify-content:space-between;align-items:center;flex:none">
       <span class="tag ${isAcc ? 'acc' : 'now'}" style="margin:0">${TYPE[task.type] || '秘密任務'}</span>
       <span style="font-size:12px;font-weight:900;color:#5a2fc0">完成 +1 皮斯</span>
     </div>
-    <div class="dr-tx">${esc(task.text)}</div>
-    <div style="font-size:12px;color:#5b5470">${isAcc ? '📸 達成時拍照上傳，最後結算揭曉' : '⚡ 達成後從手牌點「放大給大家看」'}</div>`;
+    <div class="dr-tx${sz}">${esc(task.text)}</div>
+    <div style="font-size:12px;color:#5b5470;flex:none">${isAcc ? '📸 達成時拍照上傳，最後結算揭曉' : '⚡ 達成後從手牌點「放大給大家看」'}</div>`;
   m.hidden = false;
-  document.body.classList.add('show-open');
+  syncShowOpen();
+  card.focus({preventScroll: true});
 }
 function closeDrawReveal() {
   const m = $('#draw-reveal'); if (!m || m.hidden) return;
   m.hidden = true;
-  document.body.classList.remove('show-open');
+  syncShowOpen();
+  const f = UI.drFrom; UI.drFrom = null;
+  if (f && f.isConnected) f.focus({preventScroll: true});
 }
 
 /* ---------- Core Firebase Application State (100% Compatible) ---------- */
@@ -1694,6 +1732,9 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.dataset && e.target.dataset.unmask) {
+    e.preventDefault(); UI.peekOne[e.target.dataset.unmask] = true; renderHand(); return;
+  }
   if (e.key !== 'Escape') return;
   if (!$('#show-card').hidden) hideCard(); else setDrawer(false);
 });
@@ -1718,7 +1759,13 @@ document.addEventListener('change', e => { const k = e.target.dataset && e.targe
 
 const prog = n => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) return; const i = b.firstElementChild; if (parseFloat(i.style.width) >= n) return; i.style.width = n + '%'; b.setAttribute('aria-valuenow', n); if (n >= 100) { b.classList.add('done'); b.setAttribute('aria-hidden', 'true'); $('#load-box').hidden = true; $('#who-gate .in').hidden = false; } };
 const trickle = setInterval(() => { const b = $('#load-bar'); if (!b || b.classList.contains('done')) { clearInterval(trickle); return; } const w = parseFloat(b.firstElementChild.style.width) || 10; b.firstElementChild.style.width = (w + (90 - w) * 0.04).toFixed(1) + '%'; }, 400);
-const gate = msg => { prog(100); $$('.gate').forEach(e => { e.textContent = msg; e.hidden = !msg; }); renderJoin(); };
+const gate = msg => {
+  prog(100);
+  $$('.gate').forEach(e => { e.textContent = msg; e.hidden = !msg; });
+  renderJoin();
+  const gt = $('#gate-toast'), gm = $('#gate-toast-msg');
+  if (gt && gm) { gm.textContent = msg || ''; gt.hidden = !msg || !$('#who-gate').hidden; }
+};
 const nameOf = id => (S.roster[id] && S.roster[id].name) || (S.players[id] && S.players[id].name) || '未命名玩家';
 const joined = () => !!S.players[S.me] && Number(S.players[S.me].epoch || 0) === epoch();
 const round = () => Number(S.cfg.round || 0);
@@ -1944,7 +1991,7 @@ function renderJoin() {
 }
 
 function renderWrite() {
-  const el = $('#m-write'); if (!S.me) { el.innerHTML = ''; return; }
+  const el = $('#m-write'); if (!S.me) { setHTML(el, ''); return; }
   const mine = S.pool.filter(p => !p.ex && p.author === S.me);
   const slots = [0, 1].map(i => {
     const p = mine[i];
@@ -1971,7 +2018,7 @@ function renderWrite() {
     return `<div class="ex-col"><h4 class="ex-h ${k}">${nm}</h4>${xs.map(p => `<div class="slip ${k}"><span class="k">${TYPE[k]}</span>${esc(p.text)}</div>`).join('') || '<p class="note">沒有這類範例。</p>'}</div>`; }).join('')}</div>` : '<p class="note" style="margin-top:8px">還沒有範例任務。</p>');
 }
 
-function applyStepStates(map, prefix) {
+function applyStepStates(map) {
   const L = {on: '進行中', done: '✓ 已結束', todo: '未開始'};
   for (const [k, v] of Object.entries(map)) {
     const id = 'step-' + k;
@@ -2083,11 +2130,11 @@ function showCard(t) {
   const o = $('#show-card');
   S.showFrom = document.activeElement;
   setHTML(o.querySelector('.show-in'), `<p class="show-k">${esc(nameOf(S.me))} 的立即任務</p><p class="show-tx${t.text.length > 60 ? ' l' : t.text.length > 24 ? ' m' : ''}">${esc(t.text)}</p><p class="show-sub">我完成了！大家檢查一下 👀</p><button type="button" class="ghost small" id="show-close">關閉</button>`);
-  o.hidden = false; document.body.classList.add('show-open');
+  o.hidden = false; syncShowOpen();
   const b = $('#show-close'); if (b) b.focus({preventScroll: true});
   o.querySelector('.show-in').scrollTop = 0;
 }
-function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; document.body.classList.remove('show-open'); const f = S.showFrom; S.showFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
+function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; syncShowOpen(); const f = S.showFrom; S.showFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
 function setDrawer(open) {
   document.body.classList.toggle('drawer-open', open);
   const b = $('#drawer-btn'); if (b) b.setAttribute('aria-expanded', open);
@@ -2241,32 +2288,32 @@ function updatePredPips(uid, val) {
 function clearPredDrafts() { Object.keys(S.d).forEach(k => { if (k.startsWith('g:')) delete S.d[k]; }); }
 function predClosed() { return !!(S.results && S.results.published) || (!S.cfg.predOpen && !!(S.myPred || (S.cfg.bags && Object.keys(S.cfg.bags).length) || S.cfg.revealAcc)); }
 function renderPredForm() {
-  const el = $('#p-form'); if (!S.me) { el.innerHTML = ''; return; }
-  if (!joined()) { el.innerHTML = '<p class="note">先加入遊戲才能預言。</p>'; return; }
+  const el = $('#p-form'); if (!S.me) { setHTML(el, ''); return; }
+  if (!joined()) { setHTML(el, '<p class="note">先加入遊戲才能預言。</p>'); return; }
   const others = playerIds().filter(id => id !== S.me);
   const g = (S.myPred && S.myPred.g) || {};
   const open = !!S.cfg.predOpen && !(S.results && S.results.published);
   if (!open && S.predEdit) { S.predEdit = false; clearPredDrafts(); }
   const locked = !!S.myPred && !S.predEdit;
   const dis = !(open && !locked);
-  if (!others.length) { el.innerHTML = '<p class="note">等其他玩家加入後才能預言。</p>'; return; }
+  if (!others.length) { setHTML(el, '<p class="note">等其他玩家加入後才能預言。</p>'); return; }
   const strip = `<div class="f-strip" aria-label="布袋加累積成功減未完成加任務王，完全猜中加1皮斯"><span class="fp">👜布袋</span>+<span class="fp ok">📸累積</span>−<span class="fp ng">✗失敗</span>+<span class="fp gd">👑王</span><span class="ftgt">🎯 命中 +1 <img src="img/piece.webp" alt=""></span></div>`;
   const stMsg = open ? '' : predClosed()
     ? '<p class="note">🔒 預言已截止，無法修改。</p>'
     : '<div class="wait-bar"><span class="wi" aria-hidden="true">🔮</span><span>等待主持人開放預言</span></div>';
   const cards = `<div class="p-cards">${others.map(id => {
     const dk = 'g:' + id;
-    const curVal = dk in S.d ? S.d[dk] : (g[id] ?? '');
     return `<div class="p-card${dis ? ' locked' : ''}">
       <div class="p-card-top">${avImg(id, 'pav')}<span class="pn">${esc(nameOf(id))}</span>
       <div class="stepper"><button type="button" class="st-btn" data-pstep="-1" data-uid="${esc(id)}" ${dis ? 'disabled' : ''} aria-label="減少 ${esc(nameOf(id))} 的猜測">−</button><input class="pin" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="${esc(dk)}" data-def="${esc(g[id] ?? '')}" ${dis ? 'disabled' : ''} aria-label="猜 ${esc(nameOf(id))} 的皮斯數"><button type="button" class="st-btn" data-pstep="1" data-uid="${esc(id)}" ${dis ? 'disabled' : ''} aria-label="增加 ${esc(nameOf(id))} 的猜測">+</button></div></div>
-      <div class="p-pips" data-pips="${esc(id)}">${pipsHTML(curVal)}</div>
+      <div class="p-pips" data-pips="${esc(id)}">${pipsHTML(g[id] ?? '')}</div>
     </div>`;
   }).join('')}</div>`;
   const doneCnt = others.filter(id => g[id] !== undefined).length;
   setHTML(el, strip + stMsg + cards +
     (open ? `<div class="row"><button type="button" class="gold-btn" id="p-save" style="flex:1" ${locked || S.predSaving ? 'disabled' : ''}>${S.predSaving ? '封印中…' : '🔮 送出預言'}</button>${locked ? '<button type="button" class="ghost" id="p-edit">修改</button>' : S.myPred ? '<button type="button" class="ghost" id="p-cancel">取消修改</button>' : ''}</div>` : '') +
     (S.myPred ? `<span class="lock-pill">${locked ? '🔒 已封印' : '✏️ 修改中'} ${doneCnt}/${others.length} 位</span>` : ''));
+  others.forEach(id => { const dk = 'g:' + id; updatePredPips(id, dk in S.d ? S.d[dk] : (g[id] ?? '')); });
 }
 
 function avImg(uid, cls) { const nm = nameOf(uid); return `<img class="${cls}" src="${esc(avatarOf(nm))}" alt="" width="64" height="64" loading="lazy">`; }
@@ -2405,14 +2452,17 @@ function celebrate() {
   requestAnimationFrame(step);
 }
 function replayAwardReveal() {
+  clearAwardTimers();
   const st = $('#a-body .stage'); if (!st) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { celebrate(); return; }
   st.classList.add('rv-hide');
   st.querySelectorAll('.rv-show').forEach(el => el.classList.remove('rv-show'));
   const g = st.querySelector('.ground'), p3 = st.querySelector('.p3'), p2 = st.querySelector('.p2'), p1 = st.querySelector('.p1');
-  setTimeout(() => { if (g) g.classList.add('rv-show'); }, 220);
-  setTimeout(() => { if (p3) p3.classList.add('rv-show'); if (p2) p2.classList.add('rv-show'); }, 950);
-  setTimeout(() => { if (p1) p1.classList.add('rv-show'); st.classList.remove('rv-hide'); celebrate(); }, 1850);
+  UI.awardTimers.push(
+    setTimeout(() => { if (g) g.classList.add('rv-show'); }, 220),
+    setTimeout(() => { if (p3) p3.classList.add('rv-show'); if (p2) p2.classList.add('rv-show'); }, 950),
+    setTimeout(() => { if (p1) p1.classList.add('rv-show'); st.classList.remove('rv-hide'); celebrate(); }, 1850)
+  );
 }
 function memTasks() {
   if (!(S.cfg.revealAcc && S.results && S.results.published && S.reveal)) return [];
@@ -2523,21 +2573,29 @@ function openMem(i) {
     <div class="st-w ${t.ok ? 'ok' : 'ng'}" role="img" aria-label="${t.ok ? '任務成功' : '任務失敗'}">${stampSvg(t.ok)}</div>
     <button type="button" class="x-close" id="mem-close" aria-label="關閉">✕</button></div>`;
   S.memFrom = document.activeElement;
-  o.hidden = false; document.body.classList.add('show-open');
+  o.hidden = false; syncShowOpen();
   o.querySelectorAll('.tile img').forEach(im => { if (!im.complete) { im.addEventListener('load', layMem); im.addEventListener('error', layMem); } });
   const box = $('#mem-phs');
-  if (box && window.ResizeObserver) new ResizeObserver(() => layMem()).observe(box); else if (box && !S.memRz) { S.memRz = true; window.addEventListener('resize', layMem); }
+  if (S.memObs) { S.memObs.disconnect(); S.memObs = null; }
+  if (box && window.ResizeObserver) { S.memObs = new ResizeObserver(() => layMem()); S.memObs.observe(box); } else if (box && !S.memRz) { S.memRz = true; window.addEventListener('resize', layMem); }
   layMem();
   const b = $('#mem-close'); if (b) b.focus({preventScroll: true});
 }
-function closeMem() { const o = $('#mem-card'); if (!o || o.hidden) return; o.hidden = true; o.innerHTML = ''; document.body.classList.remove('show-open'); const f = S.memFrom; S.memFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
+function closeMem() {
+  if (S.memObs) { S.memObs.disconnect(); S.memObs = null; }
+  const o = $('#mem-card'); if (!o || o.hidden) return;
+  o.hidden = true; o.innerHTML = ''; syncShowOpen();
+  const f = S.memFrom; S.memFrom = null; if (f && f.isConnected) f.focus({preventScroll: true});
+}
 
 function renderAward() {
+  clearAwardTimers();
   const el = $('#a-body'), rep = $('#award-replay');
   renderMem();
   const pub = !!(S.results && S.results.published);
   if (rep) rep.hidden = !pub;
-  if (!pub) { el.innerHTML = '<div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div>'; return; }
+  const setPen = txt => $$('.pen-who').forEach(e => { e.textContent = txt; });
+  if (!pub) { setPen('最後一名'); el.innerHTML = '<div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div>'; return; }
   const rows = S.results.rows || [];
   const at = k => rows.filter(r => r.rank === k);
   const ranks = [...new Set(rows.map(r => r.rank))];
@@ -2545,6 +2603,7 @@ function renderAward() {
   const spot = (i, cls) => { const k = ranks[i]; if (k === undefined || (ranks.length > 1 && k === last)) return `<div class="p ${cls}"></div>`;
     const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div style="font-size:13px;color:var(--gold);font-weight:900">${esc(rs[0].total)} 枚</div></div>`; };
   const pen = ranks.length > 1 ? at(last) : [];
+  setPen(pen.length ? pen.map(r => nameOf(r.uid)).join('、') : '最後一名');
   const ground = pen.length ? `<div class="ground" role="group" aria-label="懲罰：${pen.map(r => esc(nameOf(r.uid))).join('、')}">${pen.map(r => `<div class="gw">${avImg(r.uid, 'cav')}<span class="tear" aria-hidden="true">💧</span><span class="tear b" aria-hidden="true">💧</span><span class="sob" aria-hidden="true">😭</span></div><span class="gn">${esc(nameOf(r.uid))}</span>`).join('')}<span class="gl">懲罰</span></div>` : '';
   el.innerHTML = `<div class="stage"><div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>${ground}</div>
   <div class="rv-head"><h3>結算明細</h3><button type="button" class="small ghost" id="res-view">${S.resChart ? '看明細卡片' : '看堆疊長條圖'}</button></div>
@@ -2646,13 +2705,14 @@ document.addEventListener('click', e => {
   // Story modal controls
   if (id === 'st-close') { closeStory(); return; }
   if (id === 'st-prev' && UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); return; }
+  if (id === 'gate-toast-x') { gate(''); return; }
   if (id === 'st-next') { if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); } else closeStory(); return; }
   if (ds.ac) { UI.accuse = 'idle'; renderStory(); requestAnimationFrame(() => { UI.accuse = ds.ac; renderStory(); }); return; }
   if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
   if (ds.sb) {
     const [k, v] = ds.sb.split(':');
     if (k === 'king') UI.sb.king = UI.sb.king ? 0 : 3;
-    else UI.sb[k] = Math.max(0, Math.min(12, UI.sb[k] + Number(v)));
+    else UI.sb[k] = Math.max(0, Math.min(k === 'guess' ? 27 : 12, UI.sb[k] + Number(v)));
     renderStory(); return;
   }
 
@@ -2696,7 +2756,7 @@ document.addEventListener('click', e => {
   if (id === 'award-replay') { replayAwardReveal(); return; }
 
   if (ds.drawer) { setDrawer(ds.drawer === 'open' ? true : ds.drawer === 'close' ? false : !document.body.classList.contains('drawer-open')); return; }
-  if (ds.who !== undefined) { S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = $('.joinbox:not([hidden]) .who-pw'); if (i) i.focus(); }
+  if (ds.who !== undefined) { const box = t.closest('.joinbox'); S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = box && box.querySelector('.who-pw'); if (i) i.focus(); }
   else if (t.classList.contains('who-bind')) {
     const pw = (t.parentElement.querySelector('.who-pw').value || '').trim().toLowerCase();
     if (!pw || !S.who) return;
@@ -2755,11 +2815,8 @@ document.addEventListener('click', e => {
   }
   else if (id === 'h-intro' && S.owner) act(() => S.db.doc('config/game').set({...S.cfg, introOpen: !S.cfg.introOpen}));
   else if (ds.wtype) {
-    const v = ds.wtype === 'acc' ? 'acc' : 'now';
-    S.d.wtype = v;
-    const h = $('#w-type'); if (h) h.value = v;
-    $$('#m-write .tp-btn').forEach(b => { const on = b.dataset.wtype === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    const tx = $('#w-text'); if (tx) tx.placeholder = v === 'acc' ? '例：拍到 5 張腳掌照片' : '例：讓小青跟我擊掌';
+    S.d.wtype = ds.wtype === 'acc' ? 'acc' : 'now';
+    renderWrite();
   }
   else if (ds.pstep) {
     const inp = t.parentElement && t.parentElement.querySelector('.pin');
@@ -2774,7 +2831,8 @@ document.addEventListener('click', e => {
     const text = $('#w-text').value.trim(); if (!text) return;
     const n = S.pool.filter(p => !p.ex && p.author === S.me).length; if (n >= 20) return;
     t.disabled = true;
-    act(async () => { await S.db.collection('pool').add({text, type: $('#w-type').value, author: S.me, ex: false, taken: false, at: Date.now()}); delete S.d.wtext; $('#w-text') && ($('#w-text').value = ''); });
+    act(async () => { await S.db.collection('pool').add({text, type: $('#w-type').value, author: S.me, ex: false, taken: false, at: Date.now()}); delete S.d.wtext; $('#w-text') && ($('#w-text').value = ''); })
+      .finally(() => { if (t.isConnected) t.disabled = false; });
   }
   else if (ds.delW) {
     if (S.delWArm !== ds.delW) { S.delWArm = ds.delW; renderWrite(); return; }
@@ -3037,7 +3095,8 @@ async function init() {
   db.doc('config/game').onSnapshot(s => {
     S.cfg = s.exists ? {...s.data()} : {}; S.cfgPending = !!s.metadata.hasPendingWrites;
     if (!s.metadata.fromCache) S.cfgReady = true;
-    UI.manualStep = {};
+    const pk = JSON.stringify([S.cfg.round || 0, S.cfg.epoch || 0, !!S.cfg.writeOpen, !!S.cfg.drawOpen, !!S.cfg.resetting, !!S.cfg.predOpen, !!S.cfg.revealAcc]);
+    if (pk !== UI.phaseKey) { UI.phaseKey = pk; UI.manualStep = {}; }
     syncPreds(); renderAll(); cleanStale(); syncSum();
   }, err);
   db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll();
