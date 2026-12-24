@@ -98,14 +98,14 @@ body.show-open{overflow:hidden}
 .tb-a.live-gold .tb-dot{display:block;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulseDot 1.6s ease-in-out infinite}
 @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
 
-/* Center Gold Hand FAB inside Tab Bar */
+/* Center Gold My-Missions FAB inside Tab Bar */
 .tb-mid{display:flex;flex-direction:column;align-items:center;margin-top:-22px}
 #drawer-btn{position:relative;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff4be,#f0b829 58%,#9e6909);border:2px solid #fff3c2;box-shadow:0 6px 22px rgba(245,197,66,.48),0 0 0 4px rgba(11,7,22,.9);display:grid;place-items:center}
-#drawer-btn img{width:17px;height:auto;filter:drop-shadow(0 2px 3px rgba(35,20,0,.55))}
+#drawer-btn svg{width:27px;height:27px;display:block;filter:drop-shadow(0 1px 1px rgba(255,244,190,.4))}
 #drawer-btn .cnt{position:absolute;top:-3px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e8455d;color:#fff;border:2px solid #0b0716;font:900 11px/17px var(--font);text-align:center}
 #drawer-btn .ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(245,197,66,.55);pointer-events:none;opacity:0}
 #drawer-btn.has-act .ring{animation:fabRing 2.4s cubic-bezier(.2,.7,.2,1) infinite}
-.tb-mid-lbl{font-size:11px;font-weight:900;color:var(--gold);margin-top:3px;line-height:1}
+.tb-mid-lbl{font-size:11px;font-weight:900;color:var(--gold);margin-top:3px;line-height:1;white-space:nowrap}
 @keyframes fabRing{0%{transform:scale(.95);opacity:.75}75%{transform:scale(1.24);opacity:0}100%{opacity:0}}
 
 /* ---------- LOBBY HERO ---------- */
@@ -447,11 +447,21 @@ body.drawer-open{overflow:hidden}
 
 /* Story Interactive Widgets */
 .st-card{border-radius:16px;padding:14px;background:rgba(12,7,26,.88);border:1px solid var(--line2)}
+.st-hero-vis{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.st-avs{display:flex;align-items:center}
+.st-avs img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #2b1854;margin-left:-8px}
+.st-avs img:first-child{margin-left:0}
+.st-hero-arrow{color:var(--gold);font-weight:900;font-size:14px}
+.st-hero-pc{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:900;color:var(--gold)}
+.st-hero-pc img{height:24px;width:auto}
 .st-flow{display:grid;gap:8px}
-.st-frow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.st-fnum{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font:900 14px/30px var(--font);text-align:center;flex:none}
+.st-frow{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.st-fic{position:relative;width:40px;height:40px;border-radius:12px;background:rgba(115,66,223,.24);border:1px solid rgba(168,116,255,.45);display:grid;place-items:center;font-size:20px;flex:none}
+.st-fnum{position:absolute;left:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:var(--pri);border:1.5px solid #140b2c;color:#fff;font:900 10px/16px var(--font);text-align:center}
+.st-frow>div{flex:1;min-width:0}
 .st-frow b{display:block;font-size:15px}
-.st-frow small{font-size:12px;color:var(--mute)}
+.st-frow small{font-size:12px;color:var(--mute);display:block;line-height:1.35}
+.st-ftag{flex:none;font-size:11px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.35);color:var(--gold);white-space:nowrap}
 
 /* Story Slide 2: Now vs Acc demo */
 .st-dual{display:grid;gap:10px}
@@ -465,7 +475,10 @@ body.drawer-open{overflow:hidden}
 @keyframes camFlash{0%,80%,100%{box-shadow:none}86%{box-shadow:0 0 22px #fff;background:#93c5fd}}
 
 /* Story Slide 3: Interactive Accusation Theater */
-.ac-stage{display:flex;align-items:center;justify-content:space-between;padding:14px 8px;position:relative}
+.ac-bub-wrap{display:flex;justify-content:flex-start;margin:10px 0 4px}
+.ac-bub{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:92%;padding:9px 13px;border-radius:14px 14px 14px 6px;background:linear-gradient(135deg,#2a1859,#1b103a);border:1.5px solid var(--red);color:#fff;font-size:13.5px;font-weight:900;line-height:1.35;box-shadow:0 6px 18px rgba(115,66,223,.32)}
+.ac-bub::after{content:"";position:absolute;left:28px;bottom:-8px;width:13px;height:13px;background:#1f1242;border-right:1.5px solid var(--red);border-bottom:1.5px solid var(--red);transform:rotate(45deg)}
+.ac-stage{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 10px;position:relative}
 .ac-p{display:flex;flex-direction:column;align-items:center;gap:4px;width:82px;text-align:center;z-index:2}
 .ac-p img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2.5px solid var(--line2);transition:border-color .25s,box-shadow .25s}
 .ac-p.gain img{border-color:#4ade80;box-shadow:0 0 18px rgba(74,222,128,.65)}
@@ -1134,7 +1147,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
       <div class="step-body">
         <div id="m-hand-sum" class="hand-sum"></div>
         <div class="row">
-          <button type="button" class="gold-btn small" data-drawer="open">🃏 拉起我的手牌</button>
+          <button type="button" class="gold-btn small" data-drawer="open">📋 打開我的任務</button>
           <button type="button" class="ghost small" data-story="2">⚡ 看質疑規則</button>
         </div>
       </div>
@@ -1327,12 +1340,17 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
       <span>任務</span>
     </a>
     <div class="tb-mid">
-      <button type="button" id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false" aria-label="打開我的秘密任務">
+      <button type="button" id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false" aria-label="打開我的任務">
         <span class="ring" aria-hidden="true"></span>
-        <img src="img/piece.webp" alt="">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="4" y="5" width="14" height="18" rx="2.5" transform="rotate(-10 11 14)" fill="rgba(28,17,2,.24)" stroke="#1c1102" stroke-width="1.8"/>
+          <rect x="10" y="5" width="14" height="18" rx="2.5" transform="rotate(6 17 14)" fill="#fff6d4" stroke="#1c1102" stroke-width="1.9"/>
+          <path d="M12.5 9.2h9.2" transform="rotate(6 17 14)" stroke="#d12f48" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13.8 15.2l2.3 2.3 4.3-4.6" transform="rotate(6 17 14)" fill="none" stroke="#1c1102" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <span class="cnt">0</span>
       </button>
-      <span class="tb-mid-lbl" id="tb-mid-lbl" hidden>手牌</span>
+      <span class="tb-mid-lbl" id="tb-mid-lbl" hidden>我的任務</span>
     </div>
     <a class="tb-a" href="#predict" data-tab="predict">
       <span class="tb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><i class="tb-dot"></i></span>
@@ -1345,12 +1363,12 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
   </div>
 </nav>
 
-<!-- ==================== BOTTOM SHEET: MY SECRET HAND ==================== -->
+<!-- ==================== BOTTOM SHEET: MY SECRET MISSIONS ==================== -->
 <div id="drawer-bd" data-drawer-close></div>
-<aside id="drawer" aria-label="我的秘密任務" aria-hidden="true">
+<aside id="drawer" aria-label="我的任務" aria-hidden="true">
   <div class="dr-grip" aria-hidden="true"></div>
   <div class="dh">
-    <h3 id="d-name">我的手牌</h3>
+    <h3 id="d-name">我的任務</h3>
     <button type="button" class="ghost small" id="peek-btn" aria-pressed="false">👁️ 防偷窺</button>
     <button type="button" class="ghost small" data-drawer="close" aria-label="收起">收起</button>
   </div>
@@ -1376,8 +1394,8 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
     </div>
     <div class="st-body" id="st-body"></div>
     <div class="st-nav">
-      <button type="button" class="ghost" id="st-prev">← 上一幕</button>
-      <button type="button" class="gold-btn" id="st-next">下一幕 →</button>
+      <button type="button" class="ghost" id="st-prev">← 上一張</button>
+      <button type="button" class="gold-btn" id="st-next">下一張 →</button>
     </div>
   </div>
 </div>
@@ -1399,7 +1417,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
     </div>
   </div>
   <div class="dr-actions">
-    <button type="button" class="gold-btn" id="dr-ok">收進我的手牌</button>
+    <button type="button" class="gold-btn" id="dr-ok">收進我的任務</button>
   </div>
 </div>
 
@@ -1529,17 +1547,30 @@ function renderStory() {
   ];
   $('#st-kicker').textContent = kickers[idx];
   $('#st-prev').disabled = idx === 0;
-  $('#st-next').textContent = idx === total - 1 ? '看懂了！開始遊戲' : '下一幕 →';
+  $('#st-next').textContent = idx === total - 1 ? '看懂了！開始遊戲' : '下一張 →';
 
   const body = $('#st-body');
   if (idx === 0) {
     body.innerHTML = `
       <div class="st-h"><h2>5 人不淘汰，狂搶皮斯！</h2><p>所有皮斯藏進自己布袋，誰最多誰贏九族門票</p></div>
+      <div class="st-hero-vis" aria-hidden="true">
+        <div class="st-avs">
+          <img src="img/avatar/jack.webp" alt="">
+          <img src="img/avatar/tina.webp" alt="">
+          <img src="img/avatar/ariel.webp" alt="">
+          <img src="img/avatar/kevin.webp" alt="">
+          <img src="img/avatar/ching.webp" alt="">
+        </div>
+        <span class="st-hero-arrow">→</span>
+        <span class="st-hero-pc"><img src="img/piece.webp" alt="">狂搶皮斯</span>
+        <span class="st-hero-arrow">→</span>
+        <span style="font-size:22px;line-height:1">🏆</span>
+      </div>
       <div class="st-flow">
-        <div class="st-frow"><span class="st-fnum">1</span><div><b>秘密任務</b><small>寫 2 張進池 → 抽 2 張偷偷執行，防別人猜中</small></div></div>
-        <div class="st-frow"><span class="st-fnum">2</span><div><b>三個主遊戲</b><small>Scout・達尼・Flip 7，每款都能花 1 皮斯開大招</small></div></div>
-        <div class="st-frow"><span class="st-fnum">3</span><div><b>皮斯預言</b><small>開布袋前先猜每人最終皮斯數，完全命中 +1</small></div></div>
-        <div class="st-frow"><span class="st-fnum">4</span><div><b>結算與獎懲</b><small>公開累積任務照片、揭曉頒獎台與九族獎懲</small></div></div>
+        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">1</span>🕵️</span><div><b>秘密任務</b><small>寫 2 張進池 → 抽 2 張偷偷執行，防別人猜中</small></div><span class="st-ftag">⚡📸</span></div>
+        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">2</span>🎲</span><div><b>三個主遊戲</b><small>Scout・達尼・Flip 7，每款都能花 1 皮斯開大招</small></div><span class="st-ftag">3 局</span></div>
+        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">3</span>🔮</span><div><b>皮斯預言</b><small>開布袋前先猜每人最終皮斯數，完全命中 +1</small></div><span class="st-ftag">🎯 +1</span></div>
+        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">4</span>🏆</span><div><b>結算與獎懲</b><small>公開累積任務照片、揭曉頒獎台與九族獎懲</small></div><span class="st-ftag">🎟️🧥</span></div>
       </div>`;
   } else if (idx === 1) {
     body.innerHTML = `
@@ -1561,6 +1592,9 @@ function renderStory() {
       <div class="st-h"><h2>隨時可以「質疑」別人任務！</h2><p>說對大意就算猜中，點下面兩顆鈕看皮斯怎麼飛 👇</p></div>
       <div class="st-card">
         <div class="note" style="text-align:center">範例・峻賢的任務：<b style="color:#fff">「讓小青跟我擊掌」</b></div>
+        <div class="ac-bub-wrap">
+          <div class="ac-bub"><span aria-hidden="true">💬</span><span>你的任務是不是要跟我擊掌？</span></div>
+        </div>
         <div class="ac-stage">
           <div class="ac-p${a === 'hit' ? ' gain' : a === 'miss' ? ' lose' : ''}">
             <img src="img/avatar/ching.webp" alt="小青">
@@ -1714,7 +1748,7 @@ function openDrawReveal(task) {
       <span style="font-size:12px;font-weight:900;color:#5a2fc0">完成 +1 皮斯</span>
     </div>
     <div class="dr-tx${sz}">${esc(task.text)}</div>
-    <div style="font-size:12px;color:#5b5470;flex:none">${isAcc ? '📸 達成時拍照上傳，最後結算揭曉' : '⚡ 達成後從手牌點「放大給大家看」'}</div>`;
+    <div style="font-size:12px;color:#5b5470;flex:none">${isAcc ? '📸 達成時拍照上傳，最後結算揭曉' : '⚡ 達成後從「我的任務」點「放大給大家看」'}</div>`;
   m.hidden = false;
   syncShowOpen();
   card.focus({preventScroll: true});
@@ -2093,7 +2127,7 @@ function renderDraw() {
   else if (n < 2) h += `<div class="row"><button type="button" class="gold-btn" id="d-draw" style="flex:1">🎲 抽第 ${n + 1} 張任務（翻牌開包）</button></div>`;
   else h += `<p class="note">想多拿皮斯可加抽（未完成每張扣 <span class="pts neg">−1 皮斯</span>）</p>
     <div class="row"><button type="button" id="d-extra" style="flex:1">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '➕ 我要加抽'}</button>${S.extraArm && !S.busy ? '<button type="button" class="ghost" id="d-cancel">取消</button>' : ''}</div>`;
-  if (n) h += '<div class="row" style="margin-top:8px"><button type="button" class="ghost small" data-drawer="open">🃏 打開我的手牌</button></div>';
+  if (n) h += '<div class="row" style="margin-top:8px"><button type="button" class="ghost small" data-drawer="open">📋 打開我的任務</button></div>';
   el.innerHTML = h;
   if (S.busy) $$('#d-draw,#d-extra').forEach(b => { b.disabled = true; b.textContent = '抽卡中…'; });
 }
@@ -2125,7 +2159,7 @@ function renderDrawerBtn() {
   const actCnt = S.me ? curHand().filter(t => t.status === 'active').length : 0;
   const c = b.querySelector('.cnt'); c.textContent = actCnt; c.hidden = !S.me || actCnt === 0;
   b.classList.toggle('has-act', actCnt > 0);
-  const n = $('#d-name'); if (n) n.textContent = S.me ? nameOf(S.me) + ' 的手牌' : '先選你的身分';
+  const n = $('#d-name'); if (n) n.textContent = S.me ? nameOf(S.me) + ' 的任務' : '先選你的身分';
   const dn = $('#d-note'); if (dn) dn.hidden = !S.me;
   const pk = $('#peek-btn');
   if (pk) {
@@ -2168,7 +2202,7 @@ function renderHand() {
   if (!S.me) { if (sumEl) setHTML(sumEl, ''); setHTML(el, ''); return; }
   const cur = curHand();
   if (sumEl) {
-    if (!cur.length) setHTML(sumEl, '<span class="hs-pill">🃏 抽完任務後會收在底部金色手牌</span>');
+    if (!cur.length) setHTML(sumEl, '<span class="hs-pill">📋 抽完任務後會收在底部「我的任務」</span>');
     else {
       const a = cur.filter(t => t.status === 'active').length;
       const d = cur.filter(t => t.status === 'done').length;
