@@ -445,7 +445,7 @@ body.drawer-open{overflow:hidden}
 
 /* ---------- POKER FOLD PEEK-TO-REVEAL (左右折牌咪牌) MODAL ---------- */
 #draw-reveal{position:fixed;inset:0;z-index:88;background:radial-gradient(circle at 50% 45%,rgba(120,66,232,.34),rgba(5,3,12,.95) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
-.dr-scene{position:relative;width:min(80vw,296px);height:min(410px,62vh);height:min(410px,62dvh);min-height:220px;flex:none;display:grid;place-items:center;perspective:1100px}
+.dr-scene{position:relative;width:min(80vw,296px);height:min(410px,62vh);height:min(410px,62dvh);min-height:220px;flex:none;display:grid;place-items:center;-webkit-perspective:1100px;perspective:1100px}
 .dr-aura{position:absolute;inset:-24px;border-radius:36px;background:radial-gradient(circle,rgba(245,197,66,.42) 0%,rgba(168,116,255,.28) 44%,transparent 72%);filter:blur(14px);opacity:.7;transform:scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
 .dr-scene.now .dr-aura{background:radial-gradient(circle,rgba(232,69,93,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
 .dr-scene.acc .dr-aura{background:radial-gradient(circle,rgba(74,144,255,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
@@ -511,7 +511,7 @@ body.drawer-open{overflow:hidden}
 @keyframes tfSp{0%{opacity:0;transform:translate(-50%,0) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),var(--ty)) scale(1.15)}}
 .tf-lbl{margin-top:4px;padding:4px 12px;border-radius:999px;background:rgba(19,11,42,.92);border:1px solid rgba(245,197,66,.65);color:#fff2bd;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tfLbl .4s cubic-bezier(.2,1.4,.4,1) .52s both}
 @keyframes tfLbl{0%{opacity:0;transform:scale(.75) translateY(6px)}100%{opacity:1;transform:none}}
-#task-confetti{position:fixed;inset:0;z-index:93;pointer-events:none}
+#task-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:93;pointer-events:none}
 
 /* ---------- IG STORY RULE THEATER MODAL ---------- */
 #story-modal{position:fixed;inset:0;z-index:90;background:#070410;display:flex;align-items:center;justify-content:center}
@@ -780,7 +780,7 @@ body.drawer-open{overflow:hidden}
 #mem-card .st-w.ng{right:7%;transform:rotate(11deg);opacity:.9;animation:stamp-ng 1.3s ease-out both}
 @keyframes stamp-ok{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
 @keyframes stamp-ng{0%{opacity:0;transform:translateY(-12px) rotate(4deg) scale(1.4)}35%{opacity:.9;transform:translateY(0) rotate(13deg) scale(1)}45%{transform:translateX(-3px) rotate(9deg)}55%{transform:translateX(3px) rotate(12deg)}65%{transform:translateX(-2px) rotate(10deg)}75%{transform:translateX(2px) rotate(12deg)}100%{opacity:.9;transform:rotate(11deg)}}
-#confetti{position:fixed;inset:0;z-index:75;pointer-events:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:75;pointer-events:none}
 
 /* Show Card (Giant Landscape Sign) */
 #show-card{position:fixed;inset:0;z-index:84;background:#07050e;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -1555,7 +1555,8 @@ const UI = {
   gameIdx: 0, danyMode: 'sub',
   manualStep: {}, phaseKey: null,
   focusCast: null, awardTimers: [], awardPlayed: null,
-  storyFrom: null, drFrom: null, drRevealed: false
+  storyFrom: null, drFrom: null, drRevealed: false,
+  drRaf: 0, drFoldP: 0, drFoldDir: -1, tossTimer: 0
 };
 /* ---------- Core Firebase Application State (100% Compatible) ---------- */
 const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false, poolLoaded: false,
@@ -1622,8 +1623,6 @@ function route() {
     const cf = document.getElementById('confetti'); if (cf) cf.remove();
   }
 }
-addEventListener('hashchange', route);
-route();
 
 /* Game Carousel Scroll Sync */
 (function initCarousel() {
@@ -1860,15 +1859,14 @@ function closeStory() {
 })();
 
 /* ---------- Poker Fold Peek-to-Reveal (左右折牌咪牌) Draw Modal ---------- */
-let drRaf = 0, drFoldP = 0, drFoldDir = -1, tossTimer = 0;
-function cancelDrawRaf() { if (drRaf) { cancelAnimationFrame(drRaf); drRaf = 0; } }
+function cancelDrawRaf() { if (UI.drRaf) { cancelAnimationFrame(UI.drRaf); UI.drRaf = 0; } }
 function applyFold(dir, prog) {
   const card = $('#dr-card'), bf = $('#dr-back-face'), flap = $('#dr-flap'), sh = $('#dr-crease-sh'), aura = $('#dr-aura'), hint = $('#dr-hint');
   if (!card || !bf || !flap || !sh) return;
   const W = card.clientWidth || 290;
   const p = Math.max(0, Math.min(1, prog));
-  drFoldDir = dir < 0 ? -1 : 1;
-  drFoldP = p;
+  UI.drFoldDir = dir < 0 ? -1 : 1;
+  UI.drFoldP = p;
   if (p <= 0.002) {
     bf.style.clipPath = bf.style.webkitClipPath = 'inset(0 0 0 0)';
     bf.style.opacity = '1';
@@ -1879,7 +1877,7 @@ function applyFold(dir, prog) {
     return;
   }
   const revealPx = p * W;
-  const fromR = drFoldDir < 0;
+  const fromR = UI.drFoldDir < 0;
   const clip = fromR ? `inset(0 ${revealPx.toFixed(1)}px 0 0)` : `inset(0 0 0 ${revealPx.toFixed(1)}px)`;
   bf.style.clipPath = bf.style.webkitClipPath = clip;
   bf.style.opacity = p >= 0.995 ? '0' : '1';
@@ -1901,7 +1899,7 @@ function applyFold(dir, prog) {
   sh.style.opacity = (Math.sin(p * Math.PI) * 0.78).toFixed(3);
   if (fromR) { sh.style.right = 'auto'; sh.style.left = (W - revealPx).toFixed(1) + 'px'; }
   else { sh.style.left = 'auto'; sh.style.right = (W - revealPx).toFixed(1) + 'px'; }
-  card.style.transform = `rotateY(${(drFoldDir * Math.sin(p * Math.PI) * 8.5).toFixed(2)}deg)`;
+  card.style.transform = `rotateY(${(UI.drFoldDir * Math.sin(p * Math.PI) * 8.5).toFixed(2)}deg)`;
   if (aura) { aura.style.opacity = (0.68 + p * 0.32).toFixed(3); aura.style.transform = `scale(${(0.96 + p * 0.16).toFixed(3)})`; }
   if (hint && !UI.drRevealed && p > 0.05) hint.textContent = p >= 0.52 ? '🔥 放手翻開正面！' : '👀 折牌咪牌中… 放手會彈回，翻過一半即揭曉！';
 }
@@ -1915,18 +1913,18 @@ function animateFold(dir, fromP, toP, dur, onDone) {
     const t = Math.min(1, (now - t0) / dur);
     const e = toP > fromP ? (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) : (1 - Math.pow(1 - t, 3));
     applyFold(dir, fromP + (toP - fromP) * e);
-    if (t < 1) drRaf = requestAnimationFrame(step);
-    else { drRaf = 0; if (onDone) onDone(); }
+    if (t < 1) UI.drRaf = requestAnimationFrame(step);
+    else { UI.drRaf = 0; if (onDone) onDone(); }
   };
-  drRaf = requestAnimationFrame(step);
+  UI.drRaf = requestAnimationFrame(step);
 }
 function revealDrawCard(dir) {
   if (UI.drRevealed) return;
   UI.drRevealed = true;
   const scene = $('#dr-scene'), card = $('#dr-card'), bf = $('#dr-back-face'), flap = $('#dr-flap'), sh = $('#dr-crease-sh'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
   if (openBtn) openBtn.hidden = true;
-  const d = dir || drFoldDir || -1;
-  const startP = drFoldP > 0.02 ? drFoldP : 0;
+  const d = dir || UI.drFoldDir || -1;
+  const startP = UI.drFoldP > 0.02 ? UI.drFoldP : 0;
   const dur = Math.round(380 * (1 - startP * 0.6));
   animateFold(d, startP, 1, dur, () => {
     if (bf) bf.hidden = true;
@@ -1980,6 +1978,10 @@ function closeDrawReveal() {
   const card = $('#dr-card');
   if (!card) return;
   let dragging = false, pid = null, sx = 0, sy = 0, curDx = 0, lock = null, moved = false;
+  const resetHint = () => {
+    const hint = $('#dr-hint');
+    if (hint && !UI.drRevealed) hint.textContent = '👈👉 左右滑動慢慢折牌，翻過一半即揭曉！';
+  };
   card.addEventListener('pointerdown', e => {
     if (UI.drRevealed || e.button > 0) return;
     cancelDrawRaf();
@@ -2009,24 +2011,24 @@ function closeDrawReveal() {
     if (UI.drRevealed) return;
     if (!moved && lock !== 'v') { revealDrawCard(-1); return; }
     if (lock === 'h') {
-      if (drFoldP >= 0.52) revealDrawCard(curDx < 0 ? -1 : 1);
-      else animateFold(drFoldDir, drFoldP, 0, 220, () => {
-        const hint = $('#dr-hint'); if (hint && !UI.drRevealed) hint.textContent = '👈👉 左右滑動慢慢折牌，翻過一半即揭曉！';
-      });
+      if (UI.drFoldP >= 0.52) revealDrawCard(curDx < 0 ? -1 : 1);
+      else animateFold(UI.drFoldDir, UI.drFoldP, 0, 220, resetHint);
+    } else if (UI.drFoldP > 0) {
+      animateFold(UI.drFoldDir, UI.drFoldP, 0, 180, resetHint);
     }
   };
   card.addEventListener('pointerup', finish);
   card.addEventListener('pointercancel', e => {
     if (!dragging || e.pointerId !== pid) return;
     dragging = false; pid = null;
-    if (!UI.drRevealed) animateFold(drFoldDir, drFoldP, 0, 180);
+    if (!UI.drRevealed) animateFold(UI.drFoldDir, UI.drFoldP, 0, 180, resetHint);
   });
 })();
 
 /* Write-Task Toss-into-Pool Micro-Animation */
 function playTossAnim(type, text) {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  clearTimeout(tossTimer);
+  clearTimeout(UI.tossTimer);
   const old = document.getElementById('toss-fx'); if (old) old.remove();
   const isAcc = type === 'acc';
   const snippet = Array.from(String(text || '')).slice(0, 10).join('') + (Array.from(String(text || '')).length > 10 ? '…' : '');
@@ -2040,7 +2042,7 @@ function playTossAnim(type, text) {
     </div>
     <div class="tf-lbl">✨ 已丟進任務池！</div>`;
   document.body.appendChild(el);
-  tossTimer = setTimeout(() => { if (el.isConnected) el.remove(); }, 1250);
+  UI.tossTimer = setTimeout(() => { if (el.isConnected) el.remove(); }, 1250);
 }
 
 /* Task Completion Confetti Burst (Above Drawer) */
@@ -2052,7 +2054,9 @@ function burstConfetti(rect) {
   document.body.appendChild(c);
   const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
   c.width = W * dpr; c.height = H * dpr;
-  const x = c.getContext('2d'); x.scale(dpr, dpr);
+  const x = c.getContext('2d');
+  if (!x) { c.remove(); return; }
+  x.scale(dpr, dpr);
   const ox = rect && rect.width ? rect.left + rect.width / 2 : W * 0.5;
   const oy = rect && rect.height ? rect.top + rect.height / 2 : H * 0.52;
   const cols = ['#f5c542', '#a874ff', '#ff6b80', '#4ade80', '#60a5fa', '#ffffff', '#fbbf24'];
@@ -3723,6 +3727,8 @@ async function init() {
   }
   if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); }, err);
 }
+addEventListener('hashchange', route);
+route();
 init().catch(e => { console.error(e); gate('互動功能載入失敗，請重新整理。'); });
 }
 </script>
