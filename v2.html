@@ -443,41 +443,75 @@ body.drawer-open{overflow:hidden}
 #m-hand .task.masked .m-hide small{color:var(--mute);font-size:12px}
 .d-warn{margin-top:14px;padding:10px 12px;border:1px dashed rgba(232,69,93,.6);border-radius:12px;color:#ff94a4;font-size:13px;font-weight:700;text-align:center}
 
-/* ---------- GACHA PEEK-TO-REVEAL (咪牌) MODAL ---------- */
+/* ---------- POKER FOLD PEEK-TO-REVEAL (左右折牌咪牌) MODAL ---------- */
 #draw-reveal{position:fixed;inset:0;z-index:88;background:radial-gradient(circle at 50% 45%,rgba(120,66,232,.34),rgba(5,3,12,.95) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
-.dr-scene{position:relative;width:min(84vw,310px);height:min(388px,63vh);height:min(388px,63dvh);min-height:220px;flex:none;display:grid;place-items:center}
+.dr-scene{position:relative;width:min(80vw,296px);height:min(410px,62vh);height:min(410px,62dvh);min-height:220px;flex:none;display:grid;place-items:center;-webkit-perspective:1100px;perspective:1100px}
 .dr-aura{position:absolute;inset:-24px;border-radius:36px;background:radial-gradient(circle,rgba(245,197,66,.42) 0%,rgba(168,116,255,.28) 44%,transparent 72%);filter:blur(14px);opacity:.7;transform:scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
 .dr-scene.now .dr-aura{background:radial-gradient(circle,rgba(232,69,93,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
 .dr-scene.acc .dr-aura{background:radial-gradient(circle,rgba(74,144,255,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
 .dr-burst{position:absolute;inset:-38px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,244,190,.95) 0%,rgba(245,197,66,.55) 38%,transparent 70%)}
 .dr-scene.popped .dr-burst{animation:drBurst .75s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes drBurst{0%{opacity:.95;transform:scale(.35)}60%{opacity:.55;transform:scale(1.32)}100%{opacity:0;transform:scale(1.55)}}
-.dr-card{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,.72),0 0 0 1.5px rgba(245,197,66,.45);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:drEnter .45s cubic-bezier(.22,1,.36,1) both}
+.dr-card{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;box-shadow:0 22px 58px rgba(0,0,0,.74),0 0 0 1.5px rgba(245,197,66,.45);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:drEnter .45s cubic-bezier(.22,1,.36,1) both;will-change:transform}
 .dr-card.revealed{cursor:default;touch-action:pan-y;box-shadow:0 22px 60px rgba(0,0,0,.75),0 0 0 2px var(--gold),0 0 34px rgba(245,197,66,.48);animation:drRevealPop .42s cubic-bezier(.2,1.35,.4,1)}
 @keyframes drEnter{0%{opacity:0;transform:scale(.82) translateY(28px)}100%{opacity:1;transform:none}}
 @keyframes drRevealPop{0%{transform:scale(.95)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
-.dr-back{position:absolute;inset:0;background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center}
-.dr-back.acc{border-top-color:var(--acc)}
-.dr-back .dr-tx{font-size:21px;font-weight:900;line-height:1.4;word-break:break-word;overflow-y:auto;max-height:100%;padding:2px 0}
-.dr-back .dr-tx.m{font-size:17px}.dr-back .dr-tx.l{font-size:15px;line-height:1.45}
-.dr-cover{position:absolute;inset:0;z-index:3;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center;background:radial-gradient(circle at 50% 34%,rgba(140,86,255,.55),transparent 62%),linear-gradient(155deg,#2c1562,#100724 72%,#1a0d38);border:2px solid rgba(245,197,66,.75);box-shadow:inset 0 0 28px rgba(245,197,66,.16);will-change:transform,opacity;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease}
-.dr-cover.peeling{transition:none}
-.dr-cover.gone-up{transform:translateY(-116%) rotate(-3deg);opacity:0;pointer-events:none}
-.dr-cover.gone-dn{transform:translateY(116%) rotate(3deg);opacity:0;pointer-events:none}
-.dr-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,244,190,.15) 48%,transparent 76%);pointer-events:none;animation:drShimmer 2.8s ease-in-out infinite}
-@keyframes drShimmer{0%,100%{transform:translateX(-110%)}55%{transform:translateX(110%)}}
-.dr-seam{position:absolute;left:0;right:0;height:6px;opacity:0;pointer-events:none;transition:opacity .15s}
-.dr-seam.top{top:0;background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 18px var(--gold)}
-.dr-seam.bot{bottom:0;background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 18px var(--gold)}
-.dr-scene.now .dr-seam{background:linear-gradient(90deg,transparent,var(--now),#fff0b3,var(--now),transparent);box-shadow:0 0 20px var(--now)}
-.dr-scene.acc .dr-seam{background:linear-gradient(90deg,transparent,var(--acc),#e0f2fe,var(--acc),transparent);box-shadow:0 0 20px var(--acc)}
-.dr-crest{width:76px;height:76px;border-radius:50%;background:rgba(245,197,66,.14);border:2px solid rgba(245,197,66,.6);display:grid;place-items:center;animation:zapGlow 2.2s ease-in-out infinite}
+.dr-front{position:absolute;inset:0;background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center}
+.dr-front.acc{border-top-color:var(--acc)}
+.dr-front .dr-tx{font-size:21px;font-weight:900;line-height:1.4;word-break:break-word;overflow-y:auto;max-height:100%;padding:2px 0}
+.dr-front .dr-tx.m{font-size:17px}.dr-front .dr-tx.l{font-size:15px;line-height:1.45}
+
+/* Poker Card Back */
+.dr-back-face{position:absolute;inset:0;z-index:2;border-radius:20px;padding:9px;background:linear-gradient(150deg,#fff9ed,#e6d7bd);box-shadow:inset 0 0 0 1px rgba(120,86,28,.28);will-change:clip-path}
+.dr-pk-frame{position:relative;width:100%;height:100%;border-radius:13px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;border:2px solid rgba(245,197,66,.82);box-shadow:inset 0 0 0 3px #14082c,inset 0 0 0 4.5px rgba(245,197,66,.42),inset 0 0 28px rgba(168,116,255,.32);background:radial-gradient(circle at 50% 42%,rgba(136,78,255,.45),transparent 62%),repeating-linear-gradient(45deg,rgba(245,197,66,.085) 0 1px,transparent 1px 12px),repeating-linear-gradient(-45deg,rgba(245,197,66,.085) 0 1px,transparent 1px 12px),linear-gradient(155deg,#2c1464,#110728 65%,#1c0c40)}
+.dr-pk-frame::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 24%,rgba(255,244,190,.16) 49%,transparent 74%);pointer-events:none;animation:drShimmer 3s ease-in-out infinite}
+@keyframes drShimmer{0%,100%{transform:translateX(-115%)}55%{transform:translateX(115%)}}
+.dr-pk-pip{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;font-size:15px;font-weight:900;color:var(--gold);text-shadow:0 1px 6px rgba(0,0,0,.65);pointer-events:none}
+.dr-pk-pip i{font-style:normal;font-size:10px;margin-top:2px;color:#fff2bd}
+.dr-pk-pip.tl{top:10px;left:11px}
+.dr-pk-pip.br{bottom:10px;right:11px;transform:rotate(180deg)}
+.dr-pk-mid{margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+.dr-pk-title{font-size:19px;color:#fff;letter-spacing:.1em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.dr-pk-sub{font-size:12px;color:#d6caef;font-weight:700}
+.dr-crest{width:76px;height:76px;border-radius:50%;background:rgba(245,197,66,.14);border:2px solid rgba(245,197,66,.68);display:grid;place-items:center;animation:zapGlow 2.2s ease-in-out infinite}
 .dr-crest img{height:42px;width:auto}
-.dr-cue{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff2bd;font-size:13px;font-weight:900}
-.dr-chev{font-size:15px;letter-spacing:2px;color:var(--gold);animation:drChev 1.4s ease-in-out infinite}
-@keyframes drChev{0%,100%{transform:translateY(2px);opacity:.55}50%{transform:translateY(-4px);opacity:1}}
+.dr-cue{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff2bd;font-size:13px;font-weight:900}
+.dr-chev{font-size:14px;letter-spacing:1.5px;color:var(--gold);animation:drChevH 1.5s ease-in-out infinite}
+@keyframes drChevH{0%,100%{transform:translateX(-4px);opacity:.65}50%{transform:translateX(4px);opacity:1}}
+
+/* Poker Fold Crease Shadow & Curled Flap */
+.dr-crease-sh{position:absolute;top:0;bottom:0;width:30px;z-index:3;opacity:0;pointer-events:none}
+.dr-crease-sh.from-r{background:linear-gradient(90deg,rgba(12,6,26,.65),rgba(12,6,26,.22) 45%,transparent)}
+.dr-crease-sh.from-l{background:linear-gradient(270deg,rgba(12,6,26,.65),rgba(12,6,26,.22) 45%,transparent)}
+.dr-flap{position:absolute;top:-2px;bottom:-2px;width:0;z-index:4;opacity:0;pointer-events:none;overflow:hidden;will-change:transform,width,left,right}
+.dr-flap-in{position:absolute;inset:0}
+.dr-flap.from-r{border-radius:14px 3px 3px 14px;box-shadow:-14px 0 26px rgba(4,2,12,.72),-2px 0 6px rgba(0,0,0,.45)}
+.dr-flap.from-r .dr-flap-in{background:linear-gradient(270deg,#fff9ec 0%,#d7cbe8 14%,#4e2f8f 42%,#24114c 78%,#120828 100%)}
+.dr-flap.from-l{border-radius:3px 14px 14px 3px;box-shadow:14px 0 26px rgba(4,2,12,.72),2px 0 6px rgba(0,0,0,.45)}
+.dr-flap.from-l .dr-flap-in{background:linear-gradient(90deg,#fff9ec 0%,#d7cbe8 14%,#4e2f8f 42%,#24114c 78%,#120828 100%)}
+.dr-flap-edge{position:absolute;top:0;bottom:0;width:5px}
+.dr-flap.from-r .dr-flap-edge{right:0;background:linear-gradient(180deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 14px var(--gold)}
+.dr-flap.from-l .dr-flap-edge{left:0;background:linear-gradient(180deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 14px var(--gold)}
+.dr-scene.now .dr-flap-edge{background:linear-gradient(180deg,transparent,var(--now),#fff0b3,var(--now),transparent);box-shadow:0 0 16px var(--now)}
+.dr-scene.acc .dr-flap-edge{background:linear-gradient(180deg,transparent,var(--acc),#e0f2fe,var(--acc),transparent);box-shadow:0 0 16px var(--acc)}
 .dr-hint{margin-top:12px;font-size:13px;font-weight:700;color:#e4d6ff;text-align:center;min-height:1.4em}
 .dr-actions{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex:none}
+
+/* Write-Task Toss-into-Pool Animation */
+#toss-fx{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:86;pointer-events:none;width:236px;height:158px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:tfWrap 1.2s ease both}
+@keyframes tfWrap{0%{opacity:0;transform:translateX(-50%) scale(.9)}10%{opacity:1;transform:translateX(-50%) scale(1)}82%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
+.tf-card{position:absolute;top:2px;left:50%;margin-left:-76px;width:152px;padding:7px 10px;border-radius:10px;background:#fbf8ff;color:#1a132c;border-left:5px solid var(--now);box-shadow:0 10px 26px rgba(0,0,0,.55);font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:tfCard .68s cubic-bezier(.34,.1,.62,1) forwards}
+.tf-card.acc{border-left-color:var(--acc)}
+@keyframes tfCard{0%{opacity:0;transform:translate(-34px,-14px) rotate(-14deg) scale(.92)}18%{opacity:1;transform:translate(-18px,-22px) rotate(-7deg) scale(1.06)}55%{opacity:1;transform:translate(8px,32px) rotate(12deg) scale(.76)}88%{opacity:.95;transform:translate(0,82px) rotate(22deg) scale(.34)}100%{opacity:0;transform:translate(0,94px) rotate(26deg) scale(.18)}}
+.tf-bowl-w{position:relative;width:96px;height:66px;display:grid;place-items:center}
+.tf-bowl{width:84px;height:60px;filter:drop-shadow(0 6px 18px rgba(168,116,255,.55));animation:tfBowl 1.2s ease both}
+@keyframes tfBowl{0%,52%{transform:scale(1)}62%{transform:scale(1.18,.82) translateY(4px)}72%{transform:scale(.93,1.1) translateY(-3px)}82%,100%{transform:scale(1)}}
+.tf-sp{position:absolute;top:14px;left:50%;font-size:14px;opacity:0;animation:tfSp .55s ease-out .58s forwards}
+.tf-sp.s1{--tx:-38px;--ty:-32px}.tf-sp.s2{--tx:38px;--ty:-30px}.tf-sp.s3{--tx:-24px;--ty:-44px}.tf-sp.s4{--tx:24px;--ty:-42px}
+@keyframes tfSp{0%{opacity:0;transform:translate(-50%,0) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),var(--ty)) scale(1.15)}}
+.tf-lbl{margin-top:4px;padding:4px 12px;border-radius:999px;background:rgba(19,11,42,.92);border:1px solid rgba(245,197,66,.65);color:#fff2bd;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tfLbl .4s cubic-bezier(.2,1.4,.4,1) .52s both}
+@keyframes tfLbl{0%{opacity:0;transform:scale(.75) translateY(6px)}100%{opacity:1;transform:none}}
+#task-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:93;pointer-events:none}
 
 /* ---------- IG STORY RULE THEATER MODAL ---------- */
 #story-modal{position:fixed;inset:0;z-index:90;background:#070410;display:flex;align-items:center;justify-content:center}
@@ -613,7 +647,7 @@ body.drawer-open{overflow:hidden}
 .players{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:16px}
 .players .pl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#21113f,#120a22)}
 .players .pl.hi{border-color:var(--gold);box-shadow:0 0 22px rgba(245,197,66,.22)}
-.players img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--red);box-shadow:0 0 22px rgba(168,116,255,.6)}
+.players img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:4px solid var(--p-ring,var(--red));box-shadow:var(--p-glow,0 0 22px rgba(168,116,255,.6))}
 .players h3{font-family:var(--font);margin:4px 0 6px;font-size:22px;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 .players h3 small{font:400 14px/1 var(--font);color:var(--mute)}
 .players p{margin:0 0 4px;font-size:15px}
@@ -623,7 +657,6 @@ body.drawer-open{overflow:hidden}
 .players .pl-ed label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
 .players .pl-ed textarea{min-height:60px}
 .players .pl-t{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:#e7dbff;padding:2px 10px;border-radius:999px;background:var(--red2);border:1px solid var(--red);margin-bottom:4px}
-.p-col{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;border:1.5px solid var(--p-bd,var(--line2));background:var(--p-bg,rgba(255,255,255,.06));color:var(--p-tx,#fff);line-height:1.3}
 .p-dot{width:10px;height:10px;border-radius:50%;background:var(--p-hex,#a874ff);border:1.5px solid rgba(255,255,255,.55);display:inline-block;flex:none}
 .gb-box{flex:1 0 100%;width:100%;margin-top:2px;padding-top:12px;border-top:1px dashed var(--line)}
 .players .pl.editing .gb-box{flex:none}
@@ -641,7 +674,7 @@ body.drawer-open{overflow:hidden}
 .fx-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#f8d15c,#d19617);color:#1a1102;font-size:12px;font-weight:900;letter-spacing:.06em;margin-bottom:10px}
 .fx-winners{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:6px 0 8px}
 .fx-win{display:flex;flex-direction:column;align-items:center;gap:4px}
-.fx-win img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 22px rgba(245,197,66,.55)}
+.fx-win img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:4px solid var(--p-ring,var(--gold));box-shadow:var(--p-glow,0 0 22px rgba(245,197,66,.55))}
 .fx-win b{font-size:18px;color:#fff}
 .fx-sub{font-size:13px;color:var(--gold);font-weight:900;margin:0 0 14px}
 .fx-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 10px;padding:6px 2px 2px}
@@ -747,7 +780,7 @@ body.drawer-open{overflow:hidden}
 #mem-card .st-w.ng{right:7%;transform:rotate(11deg);opacity:.9;animation:stamp-ng 1.3s ease-out both}
 @keyframes stamp-ok{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
 @keyframes stamp-ng{0%{opacity:0;transform:translateY(-12px) rotate(4deg) scale(1.4)}35%{opacity:.9;transform:translateY(0) rotate(13deg) scale(1)}45%{transform:translateX(-3px) rotate(9deg)}55%{transform:translateX(3px) rotate(12deg)}65%{transform:translateX(-2px) rotate(10deg)}75%{transform:translateX(2px) rotate(12deg)}100%{opacity:.9;transform:rotate(11deg)}}
-#confetti{position:fixed;inset:0;z-index:75;pointer-events:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:75;pointer-events:none}
 
 /* Show Card (Giant Landscape Sign) */
 #show-card{position:fixed;inset:0;z-index:84;background:#07050e;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -813,9 +846,9 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.dr-card,.dr-cover::before,.dr-chev,.dr-scene.popped .dr-burst,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.dr-card,.dr-pk-frame::before,.dr-chev,.dr-scene.popped .dr-burst,#toss-fx,.tf-card,.tf-bowl,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
-  .dr-cover,.dr-aura,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
+  .dr-aura,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
 </style>
 </head>
@@ -1465,32 +1498,37 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   </div>
 </div>
 
-<!-- ==================== MODAL: GACHA PEEK-TO-REVEAL (咪牌) ==================== -->
+<!-- ==================== MODAL: POKER FOLD PEEK-TO-REVEAL (左右折牌咪牌) ==================== -->
 <div id="draw-reveal" role="dialog" aria-modal="true" aria-label="抽到新任務" hidden>
   <div class="dr-scene" id="dr-scene">
     <div class="dr-aura" id="dr-aura" aria-hidden="true"></div>
     <div class="dr-burst" aria-hidden="true"></div>
-    <div class="dr-card" id="dr-card" role="button" tabindex="0" aria-label="上下滑動咪牌，或點擊揭曉剛抽到的秘密任務">
-      <div class="dr-back" id="dr-back"></div>
-      <div class="dr-cover" id="dr-cover">
-        <span class="dr-seam top" id="dr-seam-top" aria-hidden="true"></span>
-        <span style="font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--gold)">機密任務封條</span>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
-          <div class="dr-crest"><img src="img/piece.webp" alt=""></div>
-          <b style="font-size:18px;color:#fff">已抽出你的秘密任務！</b>
-          <span class="note">確認旁邊沒人偷看再咪牌</span>
+    <div class="dr-card" id="dr-card" role="button" tabindex="0" aria-label="左右滑動折牌咪牌，或點擊揭曉剛抽到的秘密任務">
+      <div class="dr-front" id="dr-front"></div>
+      <div class="dr-back-face" id="dr-back-face">
+        <div class="dr-pk-frame">
+          <span class="dr-pk-pip tl" aria-hidden="true">♠<i>★</i></span>
+          <span class="dr-pk-pip br" aria-hidden="true">♠<i>★</i></span>
+          <div class="dr-pk-mid">
+            <div class="dr-crest"><img src="img/piece.webp" alt=""></div>
+            <b class="dr-pk-title">秘密任務</b>
+            <span class="dr-pk-sub">確認旁邊沒人偷看再翻牌</span>
+          </div>
+          <div class="dr-cue">
+            <span class="dr-chev" aria-hidden="true">‹ ‹  左右折牌  › ›</span>
+          </div>
         </div>
-        <div class="dr-cue">
-          <span class="dr-chev" aria-hidden="true">⌃ ⌃</span>
-          <span>上下滑動咪牌・點擊開獎</span>
-        </div>
-        <span class="dr-seam bot" id="dr-seam-bot" aria-hidden="true"></span>
+      </div>
+      <div class="dr-crease-sh" id="dr-crease-sh" aria-hidden="true"></div>
+      <div class="dr-flap" id="dr-flap" aria-hidden="true">
+        <div class="dr-flap-in"></div>
+        <div class="dr-flap-edge"></div>
       </div>
     </div>
   </div>
-  <p class="dr-hint" id="dr-hint">👆 上下滑動慢慢咪牌，滑到底揭曉！</p>
+  <p class="dr-hint" id="dr-hint">👈👉 左右滑動慢慢折牌，翻過一半即揭曉！</p>
   <div class="dr-actions">
-    <button type="button" class="ghost" id="dr-open-now">✨ 直接開獎</button>
+    <button type="button" class="ghost" id="dr-open-now">✨ 直接翻開</button>
     <button type="button" class="gold-btn" id="dr-ok">收進我的任務</button>
   </div>
 </div>
@@ -1517,7 +1555,8 @@ const UI = {
   gameIdx: 0, danyMode: 'sub',
   manualStep: {}, phaseKey: null,
   focusCast: null, awardTimers: [], awardPlayed: null,
-  storyFrom: null, drFrom: null, drRevealed: false
+  storyFrom: null, drFrom: null, drRevealed: false,
+  drRaf: 0, drFoldP: 0, drFoldDir: -1, tossTimer: 0
 };
 /* ---------- Core Firebase Application State (100% Compatible) ---------- */
 const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false, poolLoaded: false,
@@ -1584,8 +1623,6 @@ function route() {
     const cf = document.getElementById('confetti'); if (cf) cf.remove();
   }
 }
-addEventListener('hashchange', route);
-route();
 
 /* Game Carousel Scroll Sync */
 (function initCarousel() {
@@ -1821,25 +1858,88 @@ function closeStory() {
   });
 })();
 
-/* ---------- Gacha Peek-to-Reveal (咪牌) Draw Modal ---------- */
+/* ---------- Poker Fold Peek-to-Reveal (左右折牌咪牌) Draw Modal ---------- */
+function cancelDrawRaf() { if (UI.drRaf) { cancelAnimationFrame(UI.drRaf); UI.drRaf = 0; } }
+function applyFold(dir, prog) {
+  const card = $('#dr-card'), bf = $('#dr-back-face'), flap = $('#dr-flap'), sh = $('#dr-crease-sh'), aura = $('#dr-aura'), hint = $('#dr-hint');
+  if (!card || !bf || !flap || !sh) return;
+  const W = card.clientWidth || 290;
+  const p = Math.max(0, Math.min(1, prog));
+  UI.drFoldDir = dir < 0 ? -1 : 1;
+  UI.drFoldP = p;
+  if (p <= 0.002) {
+    bf.style.clipPath = bf.style.webkitClipPath = 'inset(0 0 0 0)';
+    bf.style.opacity = '1';
+    flap.style.opacity = '0'; flap.style.width = '0px';
+    sh.style.opacity = '0';
+    card.style.transform = '';
+    if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
+    return;
+  }
+  const revealPx = p * W;
+  const fromR = UI.drFoldDir < 0;
+  const clip = fromR ? `inset(0 ${revealPx.toFixed(1)}px 0 0)` : `inset(0 0 0 ${revealPx.toFixed(1)}px)`;
+  bf.style.clipPath = bf.style.webkitClipPath = clip;
+  bf.style.opacity = p >= 0.995 ? '0' : '1';
+  const flapW = Math.max(0, Math.min(revealPx, (W - revealPx) * 0.95 + 22, W * 0.44));
+  const fadeEdge = p > 0.86 ? Math.max(0, (1 - p) / 0.14) : Math.min(1, p * 6);
+  flap.className = 'dr-flap ' + (fromR ? 'from-r' : 'from-l');
+  flap.style.opacity = fadeEdge.toFixed(3);
+  flap.style.width = flapW.toFixed(1) + 'px';
+  if (fromR) {
+    flap.style.left = 'auto'; flap.style.right = revealPx.toFixed(1) + 'px';
+    flap.style.transformOrigin = 'right center';
+    flap.style.transform = `perspective(540px) rotateY(${(-10 - p * 26).toFixed(1)}deg) skewY(${(-p * 2.4).toFixed(2)}deg)`;
+  } else {
+    flap.style.right = 'auto'; flap.style.left = revealPx.toFixed(1) + 'px';
+    flap.style.transformOrigin = 'left center';
+    flap.style.transform = `perspective(540px) rotateY(${(10 + p * 26).toFixed(1)}deg) skewY(${(p * 2.4).toFixed(2)}deg)`;
+  }
+  sh.className = 'dr-crease-sh ' + (fromR ? 'from-r' : 'from-l');
+  sh.style.opacity = (Math.sin(p * Math.PI) * 0.78).toFixed(3);
+  if (fromR) { sh.style.right = 'auto'; sh.style.left = (W - revealPx).toFixed(1) + 'px'; }
+  else { sh.style.left = 'auto'; sh.style.right = (W - revealPx).toFixed(1) + 'px'; }
+  card.style.transform = `rotateY(${(UI.drFoldDir * Math.sin(p * Math.PI) * 8.5).toFixed(2)}deg)`;
+  if (aura) { aura.style.opacity = (0.68 + p * 0.32).toFixed(3); aura.style.transform = `scale(${(0.96 + p * 0.16).toFixed(3)})`; }
+  if (hint && !UI.drRevealed && p > 0.05) hint.textContent = p >= 0.52 ? '🔥 放手翻開正面！' : '👀 折牌咪牌中… 放手會彈回，翻過一半即揭曉！';
+}
+function animateFold(dir, fromP, toP, dur, onDone) {
+  cancelDrawRaf();
+  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || dur <= 0) {
+    applyFold(dir, toP); if (onDone) onDone(); return;
+  }
+  const t0 = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    const e = toP > fromP ? (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) : (1 - Math.pow(1 - t, 3));
+    applyFold(dir, fromP + (toP - fromP) * e);
+    if (t < 1) UI.drRaf = requestAnimationFrame(step);
+    else { UI.drRaf = 0; if (onDone) onDone(); }
+  };
+  UI.drRaf = requestAnimationFrame(step);
+}
 function revealDrawCard(dir) {
   if (UI.drRevealed) return;
   UI.drRevealed = true;
-  const scene = $('#dr-scene'), card = $('#dr-card'), cover = $('#dr-cover'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
-  if (cover) {
-    cover.classList.remove('peeling');
-    cover.style.transform = '';
-    cover.classList.add(dir > 0 ? 'gone-dn' : 'gone-up');
-  }
-  if (card) card.classList.add('revealed');
-  if (scene) { scene.classList.remove('popped'); void scene.offsetWidth; scene.classList.add('popped'); }
-  if (aura) { aura.style.opacity = '1'; aura.style.transform = 'scale(1.12)'; }
-  if (hint) hint.textContent = '✨ 揭曉完成！記得偷偷執行別被猜中';
+  const scene = $('#dr-scene'), card = $('#dr-card'), bf = $('#dr-back-face'), flap = $('#dr-flap'), sh = $('#dr-crease-sh'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
   if (openBtn) openBtn.hidden = true;
+  const d = dir || UI.drFoldDir || -1;
+  const startP = UI.drFoldP > 0.02 ? UI.drFoldP : 0;
+  const dur = Math.round(380 * (1 - startP * 0.6));
+  animateFold(d, startP, 1, dur, () => {
+    if (bf) bf.hidden = true;
+    if (flap) flap.style.opacity = '0';
+    if (sh) sh.style.opacity = '0';
+    if (card) { card.style.transform = ''; card.classList.add('revealed'); }
+    if (scene) { scene.classList.remove('popped'); void scene.offsetWidth; scene.classList.add('popped'); }
+    if (aura) { aura.style.opacity = '1'; aura.style.transform = 'scale(1.12)'; }
+    if (hint) hint.textContent = '✨ 翻牌完成！記得偷偷執行別被猜中';
+  });
 }
 function openDrawReveal(task) {
-  const m = $('#draw-reveal'), scene = $('#dr-scene'), card = $('#dr-card'), back = $('#dr-back'), cover = $('#dr-cover'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
-  if (!m || !card || !back || !cover) return;
+  const m = $('#draw-reveal'), scene = $('#dr-scene'), card = $('#dr-card'), front = $('#dr-front'), bf = $('#dr-back-face'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
+  if (!m || !card || !front || !bf) return;
+  cancelDrawRaf();
   closeStory();
   setDrawer(false);
   UI.drFrom = document.activeElement;
@@ -1849,16 +1949,13 @@ function openDrawReveal(task) {
   const sz = len > 80 ? ' l' : len > 40 ? ' m' : '';
   if (scene) scene.className = 'dr-scene ' + (isAcc ? 'acc' : 'now');
   card.classList.remove('revealed');
-  cover.className = 'dr-cover';
-  cover.style.transform = '';
+  bf.hidden = false;
+  applyFold(-1, 0);
   if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
-  const st = $('#dr-seam-top'), sb = $('#dr-seam-bot');
-  if (st) st.style.opacity = '0';
-  if (sb) sb.style.opacity = '0';
-  if (hint) hint.textContent = '👆 上下滑動慢慢咪牌，滑到底揭曉！';
+  if (hint) hint.textContent = '👈👉 左右滑動慢慢折牌，翻過一半即揭曉！';
   if (openBtn) openBtn.hidden = false;
-  back.className = 'dr-back' + (isAcc ? ' acc' : '');
-  back.innerHTML = `
+  front.className = 'dr-front' + (isAcc ? ' acc' : '');
+  front.innerHTML = `
     <div style="width:100%;display:flex;justify-content:space-between;align-items:center;flex:none">
       <span class="tag ${isAcc ? 'acc' : 'now'}" style="margin:0">${TYPE[task.type] || '秘密任務'}</span>
       <span style="font-size:12px;font-weight:900;color:#5a2fc0">完成 +1 皮斯</span>
@@ -1870,6 +1967,7 @@ function openDrawReveal(task) {
   card.focus({preventScroll: true});
 }
 function closeDrawReveal() {
+  cancelDrawRaf();
   const m = $('#draw-reveal'); if (!m || m.hidden) return;
   m.hidden = true;
   syncShowOpen();
@@ -1877,52 +1975,122 @@ function closeDrawReveal() {
   if (f && f.isConnected) f.focus({preventScroll: true});
 }
 (function initDrawPeek() {
-  const card = $('#dr-card'), cover = $('#dr-cover');
-  if (!card || !cover) return;
-  let dragging = false, pid = null, sy = 0, curDy = 0, moved = false;
-  const setSeam = (dy, prog) => {
-    const st = $('#dr-seam-top'), sb = $('#dr-seam-bot'), aura = $('#dr-aura'), hint = $('#dr-hint');
-    if (st) st.style.opacity = dy > 4 ? String(Math.min(1, prog * 1.4)) : '0';
-    if (sb) sb.style.opacity = dy < -4 ? String(Math.min(1, prog * 1.4)) : '0';
-    if (aura) { aura.style.opacity = String(0.65 + prog * 0.35); aura.style.transform = `scale(${(0.96 + prog * 0.16).toFixed(3)})`; }
-    if (hint && prog > 0.08) hint.textContent = prog >= 1 ? '🔥 放手立即開獎！' : '👀 咪牌中… 放手會蓋回，滑到底揭曉！';
-  };
-  const resetCover = () => {
-    cover.classList.remove('peeling');
-    cover.style.transform = '';
-    const st = $('#dr-seam-top'), sb = $('#dr-seam-bot'), aura = $('#dr-aura'), hint = $('#dr-hint');
-    if (st) st.style.opacity = '0';
-    if (sb) sb.style.opacity = '0';
-    if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
-    if (hint && !UI.drRevealed) hint.textContent = '👆 上下滑動慢慢咪牌，滑到底揭曉！';
+  const card = $('#dr-card');
+  if (!card) return;
+  let dragging = false, pid = null, sx = 0, sy = 0, curDx = 0, lock = null, moved = false;
+  const resetHint = () => {
+    const hint = $('#dr-hint');
+    if (hint && !UI.drRevealed) hint.textContent = '👈👉 左右滑動慢慢折牌，翻過一半即揭曉！';
   };
   card.addEventListener('pointerdown', e => {
     if (UI.drRevealed || e.button > 0) return;
-    dragging = true; pid = e.pointerId; sy = e.clientY; curDy = 0; moved = false;
-    cover.classList.add('peeling');
+    cancelDrawRaf();
+    dragging = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; curDx = 0; lock = null; moved = false;
     try { card.setPointerCapture(pid); } catch (er) {}
   });
   card.addEventListener('pointermove', e => {
     if (!dragging || e.pointerId !== pid || UI.drRevealed) return;
-    curDy = e.clientY - sy;
-    if (Math.abs(curDy) > 6) moved = true;
-    const h = card.clientHeight || 340;
-    const clamped = Math.max(-h * 0.92, Math.min(h * 0.92, curDy));
-    const prog = Math.min(1, Math.abs(clamped) / (h * 0.52));
-    cover.style.transform = `translateY(${clamped.toFixed(1)}px) rotate(${(clamped * 0.012).toFixed(2)}deg)`;
-    setSeam(clamped, prog);
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!lock && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+        lock = 'v';
+        const hint = $('#dr-hint'); if (hint) hint.textContent = '👈👉 僅限左右滑動折牌喔！';
+        return;
+      }
+      lock = 'h'; moved = true;
+    }
+    if (lock !== 'h') return;
+    curDx = dx;
+    const W = card.clientWidth || 290;
+    const prog = Math.min(0.92, Math.abs(dx) / (W * 0.78));
+    applyFold(dx < 0 ? -1 : 1, prog);
   });
   const finish = e => {
     if (!dragging || e.pointerId !== pid) return;
     dragging = false; pid = null;
     if (UI.drRevealed) return;
-    const h = card.clientHeight || 340;
-    if (!moved || Math.abs(curDy) >= h * 0.52) revealDrawCard(curDy > 0 ? 1 : -1);
-    else resetCover();
+    if (!moved && lock !== 'v') { revealDrawCard(-1); return; }
+    if (lock === 'h') {
+      if (UI.drFoldP >= 0.52) revealDrawCard(curDx < 0 ? -1 : 1);
+      else animateFold(UI.drFoldDir, UI.drFoldP, 0, 220, resetHint);
+    } else if (UI.drFoldP > 0) {
+      animateFold(UI.drFoldDir, UI.drFoldP, 0, 180, resetHint);
+    }
   };
   card.addEventListener('pointerup', finish);
-  card.addEventListener('pointercancel', e => { if (!dragging || e.pointerId !== pid) return; dragging = false; pid = null; if (!UI.drRevealed) resetCover(); });
+  card.addEventListener('pointercancel', e => {
+    if (!dragging || e.pointerId !== pid) return;
+    dragging = false; pid = null;
+    if (!UI.drRevealed) animateFold(UI.drFoldDir, UI.drFoldP, 0, 180, resetHint);
+  });
 })();
+
+/* Write-Task Toss-into-Pool Micro-Animation */
+function playTossAnim(type, text) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  clearTimeout(UI.tossTimer);
+  const old = document.getElementById('toss-fx'); if (old) old.remove();
+  const isAcc = type === 'acc';
+  const snippet = Array.from(String(text || '')).slice(0, 10).join('') + (Array.from(String(text || '')).length > 10 ? '…' : '');
+  const el = document.createElement('div');
+  el.id = 'toss-fx';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="tf-card${isAcc ? ' acc' : ''}">${isAcc ? '📸 ' : '⚡ '}${esc(snippet)}</div>
+    <div class="tf-bowl-w">
+      <span class="tf-sp s1">✨</span><span class="tf-sp s2">✨</span><span class="tf-sp s3">★</span><span class="tf-sp s4">★</span>
+      <svg class="tf-bowl" viewBox="0 0 84 60"><path d="M8 20Q12 52 42 52Q72 52 76 20Z" fill="#2a1656" stroke="#f5c542" stroke-width="2.6"/><ellipse cx="42" cy="20" rx="34" ry="8" fill="#46258a" stroke="#f5c542" stroke-width="2.4"/><text x="42" y="42" text-anchor="middle" fill="#fff2bd" font-size="11" font-weight="900">任務池</text></svg>
+    </div>
+    <div class="tf-lbl">✨ 已丟進任務池！</div>`;
+  document.body.appendChild(el);
+  UI.tossTimer = setTimeout(() => { if (el.isConnected) el.remove(); }, 1250);
+}
+
+/* Task Completion Confetti Burst (Above Drawer) */
+function burstConfetti(rect) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const old = document.getElementById('task-confetti'); if (old) old.remove();
+  const c = document.createElement('canvas');
+  c.id = 'task-confetti'; c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  const x = c.getContext('2d');
+  if (!x) { c.remove(); return; }
+  x.scale(dpr, dpr);
+  const ox = rect && rect.width ? rect.left + rect.width / 2 : W * 0.5;
+  const oy = rect && rect.height ? rect.top + rect.height / 2 : H * 0.52;
+  const cols = ['#f5c542', '#a874ff', '#ff6b80', '#4ade80', '#60a5fa', '#ffffff', '#fbbf24'];
+  const ps = Array.from({length: 72}, () => {
+    const ang = -Math.PI / 2 + (Math.random() - 0.5) * 1.95;
+    const spd = 4.5 + Math.random() * 8.5;
+    return {
+      x: ox + (Math.random() - 0.5) * 24, y: oy + (Math.random() - 0.5) * 12,
+      vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2.2,
+      w: 5 + Math.random() * 6, h: 7 + Math.random() * 6,
+      r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.35,
+      c: cols[Math.floor(Math.random() * cols.length)],
+      circ: Math.random() < 0.25
+    };
+  });
+  const t0 = performance.now();
+  const step = now => {
+    if (!c.isConnected) return;
+    const t = now - t0;
+    x.clearRect(0, 0, W, H);
+    x.globalAlpha = t > 1400 ? Math.max(0, 1 - (t - 1400) / 600) : 1;
+    ps.forEach(p => {
+      p.vx *= 0.985; p.vy += 0.24;
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r);
+      x.fillStyle = p.c;
+      if (p.circ) { x.beginPath(); x.arc(0, 0, p.w * 0.45, 0, 6.28); x.fill(); }
+      else x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      x.restore();
+    });
+    if (t < 2000) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
 
 /* Swipe Down to Close "我的任務" Drawer */
 (function initDrawerSwipe() {
@@ -2126,11 +2294,11 @@ const PWCH = 'abcdefghjkmnpqrstuvwxyz23456789';
 const genPw = () => Array.from(crypto.getRandomValues(new Uint32Array(6)), n => PWCH[n % PWCH.length]).join('');
 
 const COLORS = {
-  red:   {label: '紅',   emoji: '🔴', hex: '#e8455d', bg: 'rgba(232,69,93,.22)',  bd: '#ff6b80', tx: '#ffe5e9'},
-  blue:  {label: '藍',   emoji: '🔵', hex: '#3b82f6', bg: 'rgba(59,130,246,.22)', bd: '#60a5fa', tx: '#dbeafe'},
-  green: {label: '綠',   emoji: '🟢', hex: '#22c55e', bg: 'rgba(34,197,94,.22)',  bd: '#4ade80', tx: '#dcfce7'},
-  brown: {label: '咖啡', emoji: '🟤', hex: '#b87442', bg: 'rgba(184,116,66,.28)', bd: '#d69560', tx: '#f8e3d0'},
-  black: {label: '黑',   emoji: '⚫', hex: '#1c1926', bg: 'rgba(18,16,24,.94)',   bd: '#948ca8', tx: '#f4f2f8'}
+  red:   {label: '紅',   emoji: '🔴', hex: '#e8455d', bg: 'rgba(232,69,93,.22)',  bd: '#ff6b80', tx: '#ffe5e9', ring: '#ff4d67', glow: '0 0 0 2px rgba(255,77,103,.32),0 0 24px rgba(232,69,93,.78)'},
+  blue:  {label: '藍',   emoji: '🔵', hex: '#3b82f6', bg: 'rgba(59,130,246,.22)', bd: '#60a5fa', tx: '#dbeafe', ring: '#3b82f6', glow: '0 0 0 2px rgba(96,165,250,.32),0 0 24px rgba(59,130,246,.78)'},
+  green: {label: '綠',   emoji: '🟢', hex: '#22c55e', bg: 'rgba(34,197,94,.22)',  bd: '#4ade80', tx: '#dcfce7', ring: '#22c55e', glow: '0 0 0 2px rgba(74,222,128,.32),0 0 24px rgba(34,197,94,.75)'},
+  brown: {label: '咖啡', emoji: '🟤', hex: '#b87442', bg: 'rgba(184,116,66,.28)', bd: '#d69560', tx: '#f8e3d0', ring: '#c47b45', glow: '0 0 0 2px rgba(214,149,96,.32),0 0 24px rgba(184,116,66,.78)'},
+  black: {label: '黑',   emoji: '⚫', hex: '#1c1926', bg: 'rgba(18,16,24,.94)',   bd: '#948ca8', tx: '#f4f2f8', ring: '#0b0a10', glow: '0 0 0 2px rgba(255,255,255,.42),0 0 22px rgba(0,0,0,.95)'}
 };
 const COLOR_KEYS = ['red', 'blue', 'green', 'brown', 'black'];
 const colorOf = pid => { const k = pid && S.roster[pid] && S.roster[pid].color; return k && Object.prototype.hasOwnProperty.call(COLORS, k) ? k : ''; };
@@ -2138,10 +2306,9 @@ const colorStyle = k => {
   const c = k && COLORS[k];
   return c ? `--p-hex:${c.hex};--p-bg:${c.bg};--p-bd:${c.bd};--p-tx:${c.tx}` : '--p-hex:#a874ff;--p-bg:rgba(168,116,255,.16);--p-bd:rgba(168,116,255,.5);--p-tx:#ece5ff';
 };
-const colorBadgeHTML = pid => {
-  const k = colorOf(pid); if (!k) return '';
-  const c = COLORS[k];
-  return `<span class="p-col" style="${colorStyle(k)}"><i class="p-dot" aria-hidden="true"></i>${esc(c.label)}</span>`;
+const avatarRingStyle = pid => {
+  const k = colorOf(pid), c = k && COLORS[k];
+  return c ? `--p-ring:${c.ring};--p-glow:${c.glow}` : '';
 };
 function allGuestbookMsgs() {
   const out = [];
@@ -2200,7 +2367,7 @@ function renderTabDots() {
 /* ---------- Player Intros & Guestbook ---------- */
 const CARDS = $$('.players .pl[data-card]').map(li => {
   const h = li.querySelector('h3');
-  return {key: li.dataset.card, box: li.querySelector(':scope > div'), gb: li.querySelector('.gb-box'), name: h.firstChild.textContent.trim(), en: h.querySelector('small').textContent.trim(),
+  return {key: li.dataset.card, img: li.querySelector(':scope > img'), box: li.querySelector(':scope > div'), gb: li.querySelector('.gb-box'), name: h.firstChild.textContent.trim(), en: h.querySelector('small').textContent.trim(),
     t: li.querySelector('.pl-t').textContent, a: li.querySelector('h3 + p').textContent, b: li.querySelector('p.note').textContent, h: h.outerHTML};
 });
 const INTRO_MAX = {t: 12, a: 80, b: 120};
@@ -2233,19 +2400,23 @@ function renderIntro() {
   }
   for (const c of CARDS) {
     const pid = m[c.key], v = introOf(c, pid);
+    const ck = colorOf(pid), col = ck && COLORS[ck];
+    if (c.img) {
+      if (col) { c.img.style.setProperty('--p-ring', col.ring); c.img.style.setProperty('--p-glow', col.glow); }
+      else { c.img.style.removeProperty('--p-ring'); c.img.style.removeProperty('--p-glow'); }
+    }
     const dockT = document.querySelector(`[data-dock-t="${c.key}"]`);
     if (dockT) dockT.textContent = v.t;
     const can = !!pid && S.introReady && (S.owner || (open && pid === S.me));
-    const headH = `<h3>${esc(c.name)} <small>${esc(c.en)}</small>${colorBadgeHTML(pid)}</h3>`;
     let h;
     if (can && S.introEdit === c.key) {
       const busy = S.introBusy === c.key;
       h = `<div class="pl-ed"><label for="it-${c.key}">稱號</label><input id="it-${c.key}" data-k="it:${c.key}" data-def="${esc(v.t)}" maxlength="${INTRO_MAX.t}">
-      ${headH}<label for="ia-${c.key}">介紹</label><textarea id="ia-${c.key}" data-k="ia:${c.key}" data-def="${esc(v.a)}" maxlength="${INTRO_MAX.a}"></textarea>
+      ${c.h}<label for="ia-${c.key}">介紹</label><textarea id="ia-${c.key}" data-k="ia:${c.key}" data-def="${esc(v.a)}" maxlength="${INTRO_MAX.a}"></textarea>
       <label for="ib-${c.key}">補充（可留空）</label><textarea id="ib-${c.key}" data-k="ib:${c.key}" data-def="${esc(v.b)}" maxlength="${INTRO_MAX.b}"></textarea>
       <div class="row"><button type="button" class="small" data-intro-save="${c.key}" ${busy ? 'disabled' : ''}>${busy ? '儲存中…' : '儲存'}</button><button type="button" class="small ghost" data-intro-cancel="${c.key}">取消</button>${v.custom ? `<button type="button" class="small ghost" data-intro-reset="${c.key}" ${busy ? 'disabled' : ''}>${S.introResetArm === c.key ? '確定恢復？' : '恢復原本介紹'}</button>` : ''}</div></div>`;
     } else {
-      h = `<p class="pl-t">${esc(v.t)}</p>${headH}<p>${esc(v.a)}</p>${v.b ? `<p class="note">${esc(v.b)}</p>` : ''}` +
+      h = `<p class="pl-t">${esc(v.t)}</p>${c.h}<p>${esc(v.a)}</p>${v.b ? `<p class="note">${esc(v.b)}</p>` : ''}` +
         (can ? `<div class="row" style="margin-top:8px"><button type="button" class="small ghost" data-intro-edit="${c.key}">編輯${pid === S.me ? '我的介紹' : ''}</button></div>` : '');
     }
     c.box.parentElement.classList.toggle('editing', can && S.introEdit === c.key);
@@ -2270,7 +2441,7 @@ function renderGuestbook() {
     const form = S.me
       ? `<div class="gb-form"><input type="text" class="gb-in" data-k="gb:${c.key}" maxlength="20" placeholder="給 ${esc(c.name)} 留言（限 10 字）" aria-label="給 ${esc(c.name)} 留言，限 10 字以內"><button type="button" class="small" data-gb-send="${c.key}" ${S.gbBusy === c.key ? 'disabled' : ''}>${S.gbBusy === c.key ? '送出中…' : '留言'}</button></div>`
       : '<p class="note" style="margin:0;font-size:12px">先綁定自己的玩家身分就能留言。</p>';
-    setHTML(c.gb, `<div class="gb-hd"><span>💬 留言板${ms.length ? `（${ms.length} 則）` : ''}</span><span>顏色＝留言者</span></div><div class="gb-list">${chips}</div>${form}`);
+    setHTML(c.gb, `<div class="gb-hd"><span>💬 留言板${ms.length ? `（${ms.length} 則）` : ''}</span></div><div class="gb-list">${chips}</div>${form}`);
   }
 }
 function renderIntroHost(m) {
@@ -2970,7 +3141,8 @@ function renderBestEffect(pub) {
     const pid = mMap[c.key];
     const nm = pid ? nameOf(pid) : c.name;
     const img = pid ? avImg(pid, '') : `<img src="img/avatar/${c.key}.webp" alt="${esc(c.name)}">`;
-    return `<div class="fx-win">${img}<b>${esc(nm)}</b>${colorBadgeHTML(pid)}</div>`;
+    const rStyle = avatarRingStyle(pid);
+    return `<div class="fx-win"${rStyle ? ` style="${rStyle}"` : ''}>${img}<b>${esc(nm)}</b></div>`;
   }).join('');
   const wallMsgs = winners.flatMap(c => {
     const pid = mMap[c.key];
@@ -3265,9 +3437,10 @@ document.addEventListener('click', e => {
   }
   else if (id === 'w-add') {
     const text = $('#w-text').value.trim(); if (!text) return;
+    const type = $('#w-type').value;
     const n = S.pool.filter(p => !p.ex && p.author === S.me).length; if (n >= 20) return;
     t.disabled = true;
-    act(async () => { await S.db.collection('pool').add({text, type: $('#w-type').value, author: S.me, ex: false, taken: false, at: Date.now()}); delete S.d.wtext; $('#w-text') && ($('#w-text').value = ''); })
+    act(async () => { await S.db.collection('pool').add({text, type, author: S.me, ex: false, taken: false, at: Date.now()}); delete S.d.wtext; $('#w-text') && ($('#w-text').value = ''); playTossAnim(type, text); })
       .finally(() => { if (t.isConnected) t.disabled = false; });
   }
   else if (ds.delW) {
@@ -3364,11 +3537,15 @@ document.addEventListener('click', e => {
       if (warn) alertBox('任務已刪除，但有部分資料沒清乾淨（例如任務池沒放回）。請重新整理後再確認一次。');
     });
   }
-  else if (ds.st) act(async () => {
-    await S.db.doc('data/users/' + S.me + '/' + ds.id).update({status: ds.st, upDone: false});
-    const t = S.hand.find(h => h.id === ds.id);
-    if (t && t.type === 'acc') await S.db.doc('acct/' + S.me + '/items/' + ds.id).set({text: t.text, status: ds.st, round: Number(t.round || 0), at: Date.now()});
-  });
+  else if (ds.st) {
+    const isDone = ds.st === 'done', rect = isDone ? t.getBoundingClientRect() : null;
+    act(async () => {
+      await S.db.doc('data/users/' + S.me + '/' + ds.id).update({status: ds.st, upDone: false});
+      const tk = S.hand.find(h => h.id === ds.id);
+      if (tk && tk.type === 'acc') await S.db.doc('acct/' + S.me + '/items/' + ds.id).set({text: tk.text, status: ds.st, round: Number(tk.round || 0), at: Date.now()});
+      if (isDone) try { burstConfetti(rect); } catch (e) { console.warn(e); }
+    });
+  }
   else if (ds.mem !== undefined) openMem(+ds.mem);
   else if (id === 'mem-close') closeMem();
   else if (id === 'mem-lay') setMemLay((memLay() + 1) % MEM_LAYS.length);
@@ -3550,6 +3727,8 @@ async function init() {
   }
   if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); }, err);
 }
+addEventListener('hashchange', route);
+route();
 init().catch(e => { console.error(e); gate('互動功能載入失敗，請重新整理。'); });
 }
 </script>
