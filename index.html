@@ -314,6 +314,7 @@ body.show-open{overflow:hidden}
 .w-slot{width:26px;height:34px;border-radius:6px;border:2px dashed #5a4f78;display:grid;place-items:center;font-size:13px;font-weight:900;color:#6f648c}
 .w-slot.ok{border:0;background:#efe9f8;color:#1b1430;border-top:5px solid var(--now)}
 .w-slot.ok.acc{border-top-color:var(--acc)}
+.w-slot.plus{border-color:var(--red);color:var(--red);background:rgba(168,116,255,.1)}
 .w-prog .wt{flex:1;font-size:14px;font-weight:700}
 .w-prog .wt small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .w-prog .wk{font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--ok-soft);color:#86efac;white-space:nowrap}
@@ -348,8 +349,33 @@ body.show-open{overflow:hidden}
 .hs-pill.ok{border-color:rgba(74,222,128,.5);color:#86efac}
 .hs-pill.ng{border-color:rgba(232,69,93,.5);color:#ff94a4}
 
-/* Mission Flowchart & Example Slips */
-.flow-fig{display:block;width:100%;max-width:560px;height:auto;margin:6px auto 16px}
+/* Mission Flowchart (Main-Theme Animated Bento) & Example Slips */
+.mf-flow{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:4px 2px;margin:4px 0 16px}
+.mf-tile{position:relative;background:linear-gradient(160deg,rgba(27,18,52,.95),rgba(12,8,24,.96));border:1px solid var(--line);border-radius:16px;padding:13px 8px 11px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mf-n{position:absolute;top:7px;left:7px;width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,#7d49f0,#5a28c7);border:1px solid rgba(203,174,255,.45);color:#fff;font:900 11px/19px var(--font);text-align:center}
+.mf-stage{height:56px;width:100%;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:5px;overflow:hidden}
+.mf-tile b{font-size:13.5px;line-height:1.3;color:#fff}
+.mf-tile small{font-size:11.5px;color:var(--mute);margin-top:2px;line-height:1.3}
+.mf-ar{display:grid;place-items:center;color:var(--gold);font-size:16px;font-weight:900;line-height:1;filter:drop-shadow(0 0 6px rgba(245,197,66,.55));animation:mfPulse 2.2s ease-in-out infinite}
+.mf-ar.down{grid-column:3;height:20px;animation-delay:.4s}
+.mf-ar.left{animation-delay:.8s}
+@keyframes mfPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+.mf-slips{display:flex;align-items:center;gap:5px}
+.mf-card{width:24px;height:32px;border-radius:4px;background:#f3eefb;border-top:5px solid var(--now);box-shadow:0 3px 10px rgba(0,0,0,.45);position:relative;display:grid;place-items:center;font-size:12px;font-weight:900;color:#c62f45}
+.mf-card.acc{border-top-color:var(--acc);color:#2563eb}
+.mf-card.til-l{transform:rotate(-8deg)}.mf-card.til-r{transform:rotate(7deg)}
+.mf-card.plus{background:rgba(168,116,255,.12);border:1.5px dashed var(--red);border-top-width:1.5px;color:var(--red);box-shadow:none}
+.mf-pen{font-size:19px;margin-left:-4px;animation:mfWrite 2.2s ease-in-out infinite}
+@keyframes mfWrite{0%,100%{transform:translate(0,0) rotate(0deg)}40%{transform:translate(-4px,3px) rotate(-14deg)}70%{transform:translate(2px,-2px) rotate(6deg)}}
+.mf-drop-cards{position:absolute;top:1px;display:flex;gap:5px}
+.mf-drop-cards .mf-card{width:19px;height:24px;border-top-width:4px;animation:dropBag 2.5s ease-in-out infinite}
+.mf-drop-cards .mf-card:nth-child(2){animation-delay:.45s}
+.mf-pool{margin-top:26px;display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:999px;background:#261550;border:1.5px solid var(--red);font-size:11.5px;font-weight:900;color:#e5d8ff;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.mf-draw-cards{display:flex;align-items:center;gap:5px;animation:mfFloat 2.4s ease-in-out infinite}
+@keyframes mfFloat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
+.mf-win{display:flex;align-items:center;gap:9px}
+.mf-win .mf-card{width:28px;height:36px;transform:rotate(-5deg)}
+.mf-win img{height:34px;width:auto;animation:zapGlow 2.1s ease-in-out infinite}
 .ex-box{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(16,11,31,.88)}
 .ex-box-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .ex-box-hd h3{margin:0;font-family:var(--font);font-size:17px}
@@ -380,13 +406,15 @@ body.show-open{overflow:hidden}
 /* Bottom Sheet Drawer */
 #drawer-bd{position:fixed;inset:0;z-index:55;background:rgba(3,2,8,.68);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
 #drawer{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:540px;margin:0 auto;max-height:86vh;max-height:86dvh;background:linear-gradient(180deg,#1a1134,#0f0a20);border-top:1.5px solid rgba(188,150,255,.45);border-radius:24px 24px 0 0;box-shadow:0 -12px 44px rgba(0,0,0,.7);transform:translateY(104%);transition:transform .3s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column;visibility:hidden}
+#drawer.dragging,#drawer-bd.dragging{transition:none!important}
 body.drawer-open #drawer{transform:none;visibility:visible}
 body.drawer-open #drawer-bd{opacity:1;pointer-events:auto}
 body.drawer-open{overflow:hidden}
-.dr-grip{width:40px;height:4px;border-radius:99px;background:rgba(200,180,255,.3);margin:10px auto 2px;flex:none}
-#drawer .dh{display:flex;align-items:center;gap:8px;padding:10px 16px 12px;border-bottom:1px solid var(--line)}
+.dr-grip-zone{padding:10px 0 4px;cursor:grab;touch-action:none;flex:none}
+.dr-grip{width:46px;height:5px;border-radius:99px;background:rgba(200,180,255,.38);margin:0 auto}
+#drawer .dh{display:flex;align-items:center;gap:8px;padding:6px 16px 12px;border-bottom:1px solid var(--line);touch-action:none}
 #drawer .dh h3{margin:0;flex:1;font-size:18px;font-family:var(--font)}
-#drawer .db{overflow-y:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));flex:1}
+#drawer .db{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:14px 16px calc(24px + env(safe-area-inset-bottom));flex:1}
 #d-me{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,6,22,.7)}
 #d-me img,#d-me .ph{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold);background:var(--bg)}
 #d-me .ph{display:grid;place-items:center;font-size:22px;font-weight:900;color:var(--mute)}
@@ -415,24 +443,45 @@ body.drawer-open{overflow:hidden}
 #m-hand .task.masked .m-hide small{color:var(--mute);font-size:12px}
 .d-warn{margin-top:14px;padding:10px 12px;border:1px dashed rgba(232,69,93,.6);border-radius:12px;color:#ff94a4;font-size:13px;font-weight:700;text-align:center}
 
-/* ---------- 3D DRAW REVEAL MODAL ---------- */
-#draw-reveal{position:fixed;inset:0;z-index:88;background:rgba(5,3,12,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}
-.dr-scene{perspective:1000px;-webkit-perspective:1000px;width:min(82vw,300px);height:min(360px,62vh);height:min(360px,62dvh);min-height:240px;flex:none}
-.dr-card{position:relative;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.22,1,.36,1);cursor:pointer}
-.dr-card.flipped{transform:rotateY(180deg)}
-.dr-face{position:absolute;inset:0;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.dr-front{transform:rotateY(0deg) translateZ(1px);background:radial-gradient(circle at 50% 35%,rgba(125,73,240,.5),transparent 65%),linear-gradient(155deg,#2a145c,#0f0722);border:2px solid rgba(245,197,66,.65);box-shadow:0 16px 48px rgba(109,63,209,.5)}
-.dr-crest{width:76px;height:76px;border-radius:50%;background:rgba(245,197,66,.12);border:2px solid rgba(245,197,66,.55);display:grid;place-items:center;animation:zapGlow 2.2s ease-in-out infinite}
-.dr-crest img{height:42px;width:auto}
-.dr-back{transform:rotateY(180deg) translateZ(1px);background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);box-shadow:0 16px 48px rgba(0,0,0,.6)}
+/* ---------- GACHA PEEK-TO-REVEAL (咪牌) MODAL ---------- */
+#draw-reveal{position:fixed;inset:0;z-index:88;background:radial-gradient(circle at 50% 45%,rgba(120,66,232,.34),rgba(5,3,12,.95) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow:hidden}
+.dr-scene{position:relative;width:min(84vw,310px);height:min(388px,63vh);height:min(388px,63dvh);min-height:260px;flex:none;display:grid;place-items:center}
+.dr-aura{position:absolute;inset:-24px;border-radius:36px;background:radial-gradient(circle,rgba(245,197,66,.42) 0%,rgba(168,116,255,.28) 44%,transparent 72%);filter:blur(14px);opacity:.7;transform:scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
+.dr-scene.now .dr-aura{background:radial-gradient(circle,rgba(232,69,93,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
+.dr-scene.acc .dr-aura{background:radial-gradient(circle,rgba(74,144,255,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
+.dr-burst{position:absolute;inset:-38px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,244,190,.95) 0%,rgba(245,197,66,.55) 38%,transparent 70%)}
+.dr-scene.popped .dr-burst{animation:drBurst .75s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes drBurst{0%{opacity:.95;transform:scale(.35)}60%{opacity:.55;transform:scale(1.32)}100%{opacity:0;transform:scale(1.55)}}
+.dr-card{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,.72),0 0 0 1.5px rgba(245,197,66,.45);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:drEnter .45s cubic-bezier(.22,1,.36,1) both}
+.dr-card.revealed{cursor:default;box-shadow:0 22px 60px rgba(0,0,0,.75),0 0 0 2px var(--gold),0 0 34px rgba(245,197,66,.48);animation:drRevealPop .42s cubic-bezier(.2,1.35,.4,1)}
+@keyframes drEnter{0%{opacity:0;transform:scale(.82) translateY(28px)}100%{opacity:1;transform:none}}
+@keyframes drRevealPop{0%{transform:scale(.95)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+.dr-back{position:absolute;inset:0;background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center}
 .dr-back.acc{border-top-color:var(--acc)}
 .dr-back .dr-tx{font-size:21px;font-weight:900;line-height:1.4;word-break:break-word;overflow-y:auto;max-height:100%;padding:2px 0}
 .dr-back .dr-tx.m{font-size:17px}.dr-back .dr-tx.l{font-size:15px;line-height:1.45}
-.dr-actions{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex:none}
+.dr-cover{position:absolute;inset:0;z-index:3;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center;background:radial-gradient(circle at 50% 34%,rgba(140,86,255,.55),transparent 62%),linear-gradient(155deg,#2c1562,#100724 72%,#1a0d38);border:2px solid rgba(245,197,66,.75);box-shadow:inset 0 0 28px rgba(245,197,66,.16);will-change:transform,opacity;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease}
+.dr-cover.peeling{transition:none}
+.dr-cover.gone-up{transform:translateY(-116%) rotate(-3deg);opacity:0;pointer-events:none}
+.dr-cover.gone-dn{transform:translateY(116%) rotate(3deg);opacity:0;pointer-events:none}
+.dr-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,244,190,.15) 48%,transparent 76%);pointer-events:none;animation:drShimmer 2.8s ease-in-out infinite}
+@keyframes drShimmer{0%,100%{transform:translateX(-110%)}55%{transform:translateX(110%)}}
+.dr-seam{position:absolute;left:0;right:0;height:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.dr-seam.top{top:0;background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 18px var(--gold)}
+.dr-seam.bot{bottom:0;background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 18px var(--gold)}
+.dr-scene.now .dr-seam{background:linear-gradient(90deg,transparent,var(--now),#fff0b3,var(--now),transparent);box-shadow:0 0 20px var(--now)}
+.dr-scene.acc .dr-seam{background:linear-gradient(90deg,transparent,var(--acc),#e0f2fe,var(--acc),transparent);box-shadow:0 0 20px var(--acc)}
+.dr-crest{width:76px;height:76px;border-radius:50%;background:rgba(245,197,66,.14);border:2px solid rgba(245,197,66,.6);display:grid;place-items:center;animation:zapGlow 2.2s ease-in-out infinite}
+.dr-crest img{height:42px;width:auto}
+.dr-cue{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff2bd;font-size:13px;font-weight:900}
+.dr-chev{font-size:15px;letter-spacing:2px;color:var(--gold);animation:drChev 1.4s ease-in-out infinite}
+@keyframes drChev{0%,100%{transform:translateY(2px);opacity:.55}50%{transform:translateY(-4px);opacity:1}}
+.dr-hint{margin-top:12px;font-size:13px;font-weight:700;color:#e4d6ff;text-align:center;min-height:1.4em}
+.dr-actions{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex:none}
 
 /* ---------- IG STORY RULE THEATER MODAL ---------- */
 #story-modal{position:fixed;inset:0;z-index:90;background:#070410;display:flex;align-items:center;justify-content:center}
-.st-frame{width:min(100vw,460px);height:100%;max-height:100vh;max-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(90% 45% at 50% 0%,rgba(109,54,214,.42),transparent 65%),linear-gradient(180deg,#150b2d,#080512);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));position:relative}
+.st-frame{width:min(100vw,460px);height:100%;max-height:100vh;max-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(90% 45% at 50% 0%,rgba(109,54,214,.42),transparent 65%),linear-gradient(180deg,#150b2d,#080512);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .st-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px;flex:none}
 .st-bar{height:3.5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .st-bar i{display:block;height:100%;background:var(--gold);transition:width .25s}
@@ -443,7 +492,7 @@ body.drawer-open{overflow:hidden}
 .st-h{text-align:center}
 .st-h h2{font-size:23px;color:#fff;margin-bottom:4px}
 .st-h p{font-size:13px;color:var(--mute);margin:0}
-.st-nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding-top:12px;flex:none}
+.st-tap-hint{padding-top:10px;text-align:center;font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.04em;flex:none;pointer-events:none;user-select:none}
 
 /* Story Interactive Widgets */
 .st-card{border-radius:16px;padding:14px;background:rgba(12,7,26,.88);border:1px solid var(--line2)}
@@ -475,10 +524,10 @@ body.drawer-open{overflow:hidden}
 @keyframes camFlash{0%,80%,100%{box-shadow:none}86%{box-shadow:0 0 22px #fff;background:#93c5fd}}
 
 /* Story Slide 3: Interactive Accusation Theater */
-.ac-bub-wrap{display:flex;justify-content:flex-start;margin:10px 0 4px}
+.ac-bub-wrap{display:flex;justify-content:flex-start;margin:12px 0 4px}
 .ac-bub{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:92%;padding:9px 13px;border-radius:14px 14px 14px 6px;background:linear-gradient(135deg,#2a1859,#1b103a);border:1.5px solid var(--red);color:#fff;font-size:13.5px;font-weight:900;line-height:1.35;box-shadow:0 6px 18px rgba(115,66,223,.32)}
 .ac-bub::after{content:"";position:absolute;left:28px;bottom:-8px;width:13px;height:13px;background:#1f1242;border-right:1.5px solid var(--red);border-bottom:1.5px solid var(--red);transform:rotate(45deg)}
-.ac-stage{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 10px;position:relative}
+.ac-stage{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 4px;position:relative}
 .ac-p{display:flex;flex-direction:column;align-items:center;gap:4px;width:82px;text-align:center;z-index:2}
 .ac-p img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2.5px solid var(--line2);transition:border-color .25s,box-shadow .25s}
 .ac-p.gain img{border-color:#4ade80;box-shadow:0 0 18px rgba(74,222,128,.65)}
@@ -509,20 +558,22 @@ body.drawer-open{overflow:hidden}
 .kg-p .cr{position:absolute;top:-26px;font-size:26px;transition:transform .25s,opacity .25s}
 .kg-p.tie .cr{opacity:.45;transform:rotate(18deg) scale(.85);filter:grayscale(.8)}
 
-/* Story Slide 5: Interactive Prediction Sandbox */
-.sb-blocks{min-height:48px;border-radius:12px;background:#080514;border:1px solid var(--line);padding:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.sb-b{width:24px;height:30px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:900;color:#130a24;transition:all .2s}
-.sb-b.bag{background:#a874ff}.sb-b.acc{background:#60a5fa}.sb-b.king{background:var(--gold)}
-.sb-b.cut{background:rgba(232,69,93,.22);border:1px solid rgba(232,69,93,.7);color:#ff94a4;text-decoration:line-through;opacity:.6}
-.sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.sb-ctrl{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px 8px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px;font-weight:700}
-.sb-ctrl>span:first-child{white-space:nowrap}
-.sb-ctrl.on{border-color:var(--gold);background:var(--gold-soft)}
-.sb-ctrl .mini-s{display:flex;align-items:center;gap:5px;flex:none}
-.sb-ctrl button{width:26px;height:26px;min-height:26px;padding:0;border-radius:7px;font-size:15px}
-.sb-dart{margin-top:8px;padding:10px 12px;border-radius:13px;border:1px solid var(--line2);transition:background .2s,border-color .2s}
-.sb-dart.hit{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.55)}
-.sb-dart.miss{background:rgba(232,69,93,.12);border-color:rgba(232,69,93,.45)}
+/* Story Slide 5: Illustrated Prediction Formula & Example */
+.pf-eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+.pf-pill{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-width:52px;text-align:center}
+.pf-pill .pi{font-size:18px;line-height:1.1}
+.pf-pill b{font-size:11px;color:var(--ink)}
+.pf-pill.ok{border-color:rgba(74,144,255,.55);background:rgba(74,144,255,.12)}
+.pf-pill.ng{border-color:rgba(232,69,93,.55);background:rgba(232,69,93,.12)}
+.pf-pill.gd{border-color:rgba(245,197,66,.6);background:rgba(245,197,66,.14)}
+.pf-pill.gd b{color:var(--gold)}
+.pf-op{font-size:15px;font-weight:900;color:var(--mute)}
+.pf-math{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0;font-size:14px;font-weight:900}
+.pf-math span{padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.06)}
+.pf-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0 12px;text-align:center}
+.pf-box{padding:8px 6px;border-radius:12px;background:#090614;border:1px solid var(--line)}
+.pf-box small{display:block;font-size:11px;color:var(--mute)}
+.pf-box b{display:block;font-size:21px;color:var(--gold);line-height:1.2}
 
 /* ---------- PREDICTION WORKSPACE ---------- */
 .f-strip{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:9px 11px;border-radius:12px;background:#0a0616;border:1px solid var(--line);margin-bottom:10px;font-size:12px;font-weight:700;color:var(--mute)}
@@ -558,20 +609,46 @@ body.drawer-open{overflow:hidden}
 .res-done .rd-ic{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;font-size:32px}
 .res-done .rd-ic img{height:34px;width:auto}
 
-/* ---------- PLAYERS CAST SHOWCASE ---------- */
+/* ---------- PLAYERS CAST SHOWCASE & GUESTBOOK ---------- */
 .players{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:16px}
-.players .pl{display:flex;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#21113f,#120a22)}
+.players .pl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#21113f,#120a22)}
 .players .pl.hi{border-color:var(--gold);box-shadow:0 0 22px rgba(245,197,66,.22)}
 .players img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--red);box-shadow:0 0 22px rgba(168,116,255,.6)}
-.players h3{font-family:var(--font);margin:4px 0 6px;font-size:22px}
-.players h3 small{font:400 14px/1 var(--font);color:var(--mute);margin-left:4px}
+.players h3{font-family:var(--font);margin:4px 0 6px;font-size:22px;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.players h3 small{font:400 14px/1 var(--font);color:var(--mute)}
 .players p{margin:0 0 4px;font-size:15px}
-.players .pl>div{flex:1;min-width:0}
+.players .pl>div:first-of-type{flex:1;min-width:0}
 .players .pl.editing{flex-direction:column;align-items:stretch}
 .players .pl.editing img{width:72px;height:72px;align-self:center}
 .players .pl-ed label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
 .players .pl-ed textarea{min-height:60px}
 .players .pl-t{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:#e7dbff;padding:2px 10px;border-radius:999px;background:var(--red2);border:1px solid var(--red);margin-bottom:4px}
+.p-col{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;border:1.5px solid var(--p-bd,var(--line2));background:var(--p-bg,rgba(255,255,255,.06));color:var(--p-tx,#fff);line-height:1.3}
+.p-dot{width:10px;height:10px;border-radius:50%;background:var(--p-hex,#a874ff);border:1.5px solid rgba(255,255,255,.55);display:inline-block;flex:none}
+.gb-box{flex:1 0 100%;width:100%;margin-top:2px;padding-top:12px;border-top:1px dashed var(--line)}
+.gb-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px;font-weight:900;color:var(--mute)}
+.gb-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gb-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--p-bd,var(--line2));background:var(--p-bg,rgba(168,116,255,.15));color:var(--p-tx,#fff);font-size:13px;font-weight:700;line-height:1.25;max-width:100%;word-break:break-word}
+.gb-x{width:20px;height:20px;min-height:20px;padding:0;margin-left:2px;border-radius:50%;background:rgba(255,255,255,.14);border:0;color:inherit;font-size:11px;line-height:1}
+.gb-form{display:flex;gap:6px;align-items:center}
+.gb-form input{flex:1;min-width:0;padding:8px 10px;font-size:14px}
+.gb-form button{flex:none;min-height:38px;padding:7px 12px;font-size:13px}
+.r-csel{width:auto;min-width:86px;padding:5px 6px;font-size:13px}
+
+/* Best Effect Award (Hidden Award on Podium) */
+.fx-award{margin-top:24px;border-radius:20px;padding:18px 14px;text-align:center;background:radial-gradient(90% 65% at 50% 0%,rgba(245,197,66,.26),transparent 65%),linear-gradient(165deg,#25114a,#100822);border:1.5px solid rgba(245,197,66,.65);box-shadow:0 12px 36px rgba(115,66,223,.35)}
+.fx-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#f8d15c,#d19617);color:#1a1102;font-size:12px;font-weight:900;letter-spacing:.06em;margin-bottom:10px}
+.fx-winners{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:6px 0 8px}
+.fx-win{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fx-win img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 22px rgba(245,197,66,.55)}
+.fx-win b{font-size:18px;color:#fff}
+.fx-sub{font-size:13px;color:var(--gold);font-weight:900;margin:0 0 14px}
+.fx-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 10px;padding:6px 2px 2px}
+.fx-msg{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:14px;border:1.8px solid var(--p-bd,var(--gold));background:var(--p-bg,rgba(168,116,255,.2));color:var(--p-tx,#fff);font-size:15px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.38);transform-origin:center;animation:fxWiggle 2.2s ease-in-out infinite}
+.fx-msg:nth-child(2n){animation-name:fxWiggleAlt;animation-duration:2.5s}
+.fx-msg:nth-child(3n){animation-duration:1.95s}
+@keyframes fxWiggle{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}25%{transform:translateY(-5px) rotate(4deg) scale(1.05)}50%{transform:translateY(1px) rotate(-4deg) scale(.97)}75%{transform:translateY(-4px) rotate(3deg) scale(1.04)}}
+@keyframes fxWiggleAlt{0%,100%{transform:translateY(0) rotate(3deg) scale(1)}30%{transform:translateY(-6px) rotate(-4.5deg) scale(1.06)}65%{transform:translateY(2px) rotate(4deg) scale(.97)}}
 
 /* ---------- AWARD PODIUM & MEMORY CARDS ---------- */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px;margin:20px 0 18px;border-bottom:3px solid #3a2f55}
@@ -718,8 +795,6 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .host .adj,.host .bag{width:70px;min-width:64px;padding:7px 6px;text-align:center}
 .tw{overflow-x:auto}
-footer{text-align:center;color:var(--dim);font-size:12px;padding:18px 16px calc(var(--tab-h) + 26px + env(safe-area-inset-bottom))}
-body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 
 /* Global Alert / Error Toast (visible on every view and above drawers) */
 #gate-toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:94;width:min(calc(100vw - 24px),500px);display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;border-radius:14px;background:rgba(44,16,38,.96);border:1.5px solid rgba(232,69,93,.72);color:#ffe4e9;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -731,16 +806,15 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
   .vs-grid{gap:8px}.vs-card{padding:12px 10px}
   .stepper .st-btn{width:34px;height:34px;min-height:34px}.stepper .pin{width:46px;font-size:16px}
   .p-pips{padding-left:0}
-  .sb-ctrl{padding:6px 6px;font-size:11px}.sb-ctrl button{width:24px;height:24px;min-height:24px;font-size:14px}
 }
 @media(max-width:365px){
   .players .pl{gap:12px;padding:14px 12px}
   .players img{width:88px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.dr-card,.dr-cover::before,.dr-chev,.dr-scene.popped .dr-burst,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
-  .dr-card,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
+  .dr-cover,.dr-aura,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
 </style>
 </head>
@@ -1029,7 +1103,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
     <div class="host" id="h-roster-box" hidden></div>
     <div class="host" id="h-intro-box" hidden></div>
     <div class="host" id="h-factory-box" hidden></div>
-    <p class="note host-login" style="margin:20px 0 6px;text-align:center"></p>
   </main>
 </div>
 
@@ -1047,68 +1120,65 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
     <div class="status gate" hidden></div>
     <div class="card joinbox" hidden></div>
 
-    <!-- 4-Panel Mission Flowchart -->
-    <svg id="m-flow" class="flow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" font-family="Noto Sans TC, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif" role="img" aria-label="秘密任務流程：1 玩家寫兩張任務，2 寫完後將任務丟進任務池，3 每人隨機抽兩個任務或更多，4 完成任務拿 1 皮斯">
-      <defs>
-        <path id="fl-ar" d="M0 -9H30V-21L54 0L30 21V9H0Z" fill="#a874ff"/>
-        <g id="fl-tile"><rect width="240" height="220" rx="16" fill="#0a0812" stroke="#40345e" stroke-width="2"/></g>
-      </defs>
+    <!-- 4-Step Animated Mission Flowchart (Matches Main Bento Theme) -->
+    <div id="m-flow" class="mf-flow" role="list" aria-label="秘密任務流程：1 寫 2 張以上任務，2 丟進任務池，3 隨機抽 2 張，4 完成拿 1 皮斯">
+      <div class="mf-tile" role="listitem">
+        <span class="mf-n" aria-hidden="true">1</span>
+        <div class="mf-stage" aria-hidden="true">
+          <div class="mf-slips">
+            <span class="mf-card til-l">⚡</span>
+            <span class="mf-card acc til-r">📸</span>
+            <span class="mf-pen">✍️</span>
+          </div>
+        </div>
+        <b>寫 2 張以上任務</b>
+        <small>紅即時・藍累積</small>
+      </div>
 
-      <g transform="translate(20 20)">
-        <use href="#fl-tile"/>
-        <path d="M22 160Q22 120 60 120Q98 120 98 160Z" fill="#bdb5d2"/>
-        <circle cx="60" cy="92" r="22" fill="#bdb5d2"/>
-        <g transform="rotate(-8 128 86)"><rect x="104" y="48" width="50" height="66" rx="4" fill="#efe9f8"/><rect x="104" y="48" width="50" height="7" fill="#e0445a"/>
-        <rect x="112" y="66" width="34" height="5" rx="2.5" fill="#8a8399"/><rect x="112" y="77" width="26" height="5" rx="2.5" fill="#8a8399"/><rect x="112" y="88" width="30" height="5" rx="2.5" fill="#8a8399"/></g>
-        <g transform="rotate(7 186 84)"><rect x="162" y="46" width="50" height="66" rx="4" fill="#efe9f8"/><rect x="162" y="46" width="50" height="7" fill="#3b82f6"/>
-        <rect x="170" y="64" width="34" height="5" rx="2.5" fill="#8a8399"/><rect x="170" y="75" width="18" height="5" rx="2.5" fill="#8a8399"/></g>
-        <g transform="rotate(38 196 96)"><rect x="190" y="52" width="11" height="52" rx="2" fill="#a874ff"/><rect x="190" y="52" width="11" height="9" rx="2" fill="#6d3fd1"/><path d="M190 104h11l-5.5 11z" fill="#f5c542"/></g>
-        <circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">1</text>
-        <text x="120" y="198" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">玩家寫兩張任務</text>
-      </g>
+      <span class="mf-ar" aria-hidden="true">→</span>
 
-      <g transform="translate(340 20)">
-        <use href="#fl-tile"/>
-        <g transform="rotate(-18 82 52)"><rect x="64" y="28" width="36" height="46" rx="3" fill="#efe9f8"/><rect x="64" y="28" width="36" height="6" fill="#e0445a"/></g>
-        <g transform="rotate(12 124 40)"><rect x="106" y="16" width="36" height="46" rx="3" fill="#efe9f8"/><rect x="106" y="16" width="36" height="6" fill="#3b82f6"/></g>
-        <g transform="rotate(26 168 66)"><rect x="150" y="42" width="36" height="46" rx="3" fill="#efe9f8"/><rect x="150" y="42" width="36" height="6" fill="#e0445a"/></g>
-        <path d="M38 110Q46 156 120 158Q194 156 202 110Z" fill="#2a1656" stroke="#a874ff" stroke-width="3" stroke-linejoin="round"/>
-        <ellipse cx="120" cy="110" rx="82" ry="16" fill="#3b1f72" stroke="#a874ff" stroke-width="3"/>
-        <text x="120" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#bdb5d2">任務池</text>
-        <circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">2</text>
-        <text x="120" y="198" text-anchor="middle" font-size="19" font-weight="700" fill="#f5f2fb">寫完後將任務丟進任務池</text>
-      </g>
+      <div class="mf-tile" role="listitem">
+        <span class="mf-n" aria-hidden="true">2</span>
+        <div class="mf-stage" aria-hidden="true">
+          <div class="mf-drop-cards">
+            <span class="mf-card"></span>
+            <span class="mf-card acc"></span>
+          </div>
+          <div class="mf-pool">任務池</div>
+        </div>
+        <b>丟進任務池</b>
+        <small>混入公開範例</small>
+      </div>
 
-      <g transform="translate(340 300)">
-        <use href="#fl-tile"/>
-        <path d="M58 124Q64 150 120 152Q176 150 182 124Z" fill="#2a1656" stroke="#a874ff" stroke-width="3" stroke-linejoin="round"/>
-        <ellipse cx="120" cy="124" rx="62" ry="12" fill="#3b1f72" stroke="#a874ff" stroke-width="3"/>
-        <g transform="rotate(-12 92 64)"><rect x="70" y="34" width="44" height="58" rx="4" fill="#efe9f8"/><rect x="70" y="34" width="44" height="7" fill="#e0445a"/></g>
-        <g transform="rotate(10 142 60)"><rect x="120" y="30" width="44" height="58" rx="4" fill="#efe9f8"/><rect x="120" y="30" width="44" height="7" fill="#3b82f6"/></g>
-        <rect x="180" y="44" width="36" height="48" rx="4" fill="none" stroke="#a874ff" stroke-width="2.5" stroke-dasharray="6 5"/>
-        <text x="198" y="78" text-anchor="middle" font-size="26" font-weight="900" fill="#a874ff">+</text>
-        <path d="M92 108V98M142 106V94" stroke="#a874ff" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">3</text>
-        <text x="120" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">每人隨機抽兩個任務</text>
-        <text x="120" y="209" text-anchor="middle" font-size="16" fill="#bdb5d2">（或更多）</text>
-      </g>
+      <span class="mf-ar down" aria-hidden="true">↓</span>
 
-      <g transform="translate(20 300)">
-        <use href="#fl-tile"/>
-        <g transform="rotate(-5 104 84)"><rect x="62" y="28" width="84" height="110" rx="4" fill="#efe9f8"/><rect x="62" y="28" width="84" height="9" fill="#e0445a"/>
-        <rect x="74" y="50" width="60" height="6" rx="3" fill="#c9c4d6"/><rect x="74" y="62" width="44" height="6" rx="3" fill="#c9c4d6"/>
-        <circle cx="104" cy="104" r="24" fill="none" stroke="#e0445a" stroke-width="4"/>
-        <path d="M92 104l9 9 16-18" fill="none" stroke="#e0445a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <image href="img/piece.webp" x="164" y="32" width="36" height="76"/>
-        <circle cx="208" cy="40" r="3.5" fill="#fff2b8"/><circle cx="160" cy="118" r="3" fill="#fff2b8"/><circle cx="214" cy="112" r="2.5" fill="#fff2b8"/>
-        <circle cx="24" cy="24" r="16" fill="#6d3fd1"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">4</text>
-        <text x="120" y="198" text-anchor="middle" font-size="22" font-weight="700" fill="#f5f2fb">完成任務拿 1 皮斯</text>
-      </g>
+      <div class="mf-tile" role="listitem" style="grid-column:1">
+        <span class="mf-n" aria-hidden="true">4</span>
+        <div class="mf-stage" aria-hidden="true">
+          <div class="mf-win">
+            <span class="mf-card">✓</span>
+            <img src="img/piece.webp" alt="" width="48" height="101">
+          </div>
+        </div>
+        <b>完成拿 1 皮斯</b>
+        <small>沒完成結算 −1</small>
+      </div>
 
-      <use href="#fl-ar" transform="translate(273 130)"/>
-      <use href="#fl-ar" transform="translate(460 245) rotate(90)"/>
-      <use href="#fl-ar" transform="translate(327 410) rotate(180)"/>
-    </svg>
+      <span class="mf-ar left" aria-hidden="true">←</span>
+
+      <div class="mf-tile" role="listitem">
+        <span class="mf-n" aria-hidden="true">3</span>
+        <div class="mf-stage" aria-hidden="true">
+          <div class="mf-draw-cards">
+            <span class="mf-card til-l">?</span>
+            <span class="mf-card acc til-r">?</span>
+            <span class="mf-card plus">+</span>
+          </div>
+        </div>
+        <b>隨機抽 2 張</b>
+        <small>想衝分隨時加抽</small>
+      </div>
+    </div>
 
     <!-- 3-Stage Phase Stepper -->
     <div class="pbar c3" role="group" aria-label="秘密任務階段">
@@ -1173,7 +1243,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
       <h2>預言與結算</h2>
       <div class="v-head-actions">
         <button type="button" class="host-jump" data-scroll-to="p-host" hidden>👑 控台</button>
-        <button type="button" class="pill-btn" data-story="4">🧮 公式沙盒</button>
       </div>
     </div>
 
@@ -1252,11 +1321,11 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
     <p class="note" id="intro-hint" hidden></p>
 
     <ul class="players">
-      <li class="pl" data-card="jack"><img src="img/avatar/jack.webp" alt="承祐" width="256" height="256" loading="lazy"><div><p class="pl-t">球員兼裁判</p><h3>承祐 <small>YoBro</small></h3><p>心狠手辣的主持人，一邊主持一邊偷偷收割皮斯。</p><p class="note">嘴上說公平公正，眼神早已鎖定你的布袋。最危險的敵人，就是手握麥克風的那個。</p></div></li>
-      <li class="pl" data-card="tina"><img src="img/avatar/tina.webp" alt="庭儀" width="256" height="256" loading="lazy"><div><p class="pl-t">儀號人物</p><h3>庭儀 <small>Tina</small></h3><p>儀臉無辜，心裡藏著三套計畫，哪儀套是真的連她自己都不知道。</p><p class="note">別懷儀，跟她對上眼的那儀刻，你的皮斯就注定留下儀憾。</p></div></li>
-      <li class="pl" data-card="ariel"><img src="img/avatar/ariel.webp" alt="瑞兒" width="256" height="256" loading="lazy"><div><p class="pl-t">微笑刺客</p><h3>瑞兒 <small>Ariel</small></h3><p>笑得人畜無害毫無殺氣，回過神來皮斯已經不見蹤跡。</p><p class="note">單身不是沒魅力，只是忙著打敗你。</p></div></li>
-      <li class="pl" data-card="kevin"><img src="img/avatar/kevin.webp" alt="峻賢" width="256" height="256" loading="lazy"><div><p class="pl-t">名偵探</p><h3>峻賢 <small>Kevin</small></h3><p>推理遊戲的佼佼者，福爾摩斯都會畏懼三分。</p><p class="note">你還沒開口，秘密任務就已經被看穿！質疑一出手，皮斯到手。</p></div></li>
-      <li class="pl" data-card="ching"><img src="img/avatar/ching.webp" alt="小青" width="256" height="256" loading="lazy"><div><p class="pl-t">唬牌大師</p><h3>小青 <small>Ching</small></h3><p>手上是爛牌還是同花順，看那張臉永遠猜不出來。</p><p class="note">就算抽不到 Vaundy 的票，抽走你的皮斯絕對毫不手軟。</p></div></li>
+      <li class="pl" data-card="jack"><img src="img/avatar/jack.webp" alt="承祐" width="256" height="256" loading="lazy"><div><p class="pl-t">球員兼裁判</p><h3>承祐 <small>YoBro</small></h3><p>心狠手辣的主持人，一邊主持一邊偷偷收割皮斯。</p><p class="note">嘴上說公平公正，眼神早已鎖定你的布袋。最危險的敵人，就是手握麥克風的那個。</p></div><div class="gb-box" data-gb="jack"></div></li>
+      <li class="pl" data-card="tina"><img src="img/avatar/tina.webp" alt="庭儀" width="256" height="256" loading="lazy"><div><p class="pl-t">儀號人物</p><h3>庭儀 <small>Tina</small></h3><p>儀臉無辜，心裡藏著三套計畫，哪儀套是真的連她自己都不知道。</p><p class="note">別懷儀，跟她對上眼的那儀刻，你的皮斯就注定留下儀憾。</p></div><div class="gb-box" data-gb="tina"></div></li>
+      <li class="pl" data-card="ariel"><img src="img/avatar/ariel.webp" alt="瑞兒" width="256" height="256" loading="lazy"><div><p class="pl-t">微笑刺客</p><h3>瑞兒 <small>Ariel</small></h3><p>笑得人畜無害毫無殺氣，回過神來皮斯已經不見蹤跡。</p><p class="note">單身不是沒魅力，只是忙著打敗你。</p></div><div class="gb-box" data-gb="ariel"></div></li>
+      <li class="pl" data-card="kevin"><img src="img/avatar/kevin.webp" alt="峻賢" width="256" height="256" loading="lazy"><div><p class="pl-t">名偵探</p><h3>峻賢 <small>Kevin</small></h3><p>推理遊戲的佼佼者，福爾摩斯都會畏懼三分。</p><p class="note">你還沒開口，秘密任務就已經被看穿！質疑一出手，皮斯到手。</p></div><div class="gb-box" data-gb="kevin"></div></li>
+      <li class="pl" data-card="ching"><img src="img/avatar/ching.webp" alt="小青" width="256" height="256" loading="lazy"><div><p class="pl-t">唬牌大師</p><h3>小青 <small>Ching</small></h3><p>手上是爛牌還是同花順，看那張臉永遠猜不出來。</p><p class="note">就算抽不到 Vaundy 的票，抽走你的皮斯絕對毫不手軟。</p></div><div class="gb-box" data-gb="ching"></div></li>
     </ul>
   </div>
 </div>
@@ -1266,7 +1335,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
   <div class="shell">
     <div class="v-head">
       <h2>頒獎台</h2>
-      <button type="button" class="pill-btn" id="award-replay" hidden>🎬 倒數揭榜</button>
     </div>
 
     <div id="a-body"><div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div></div>
@@ -1277,6 +1345,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
     </div>
     <p class="note" style="margin-top:8px;text-align:center">第一名同分猜拳決定・最後一名同分一起受罰</p>
 
+    <div id="a-fx"></div>
     <div id="a-mem"></div>
   </div>
 </div>
@@ -1326,8 +1395,6 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
   </div>
 </div>
 
-<footer>跨年夜 魔鬼的計謀・行動遊戲中控台</footer>
-
 <!-- ==================== BOTTOM THUMB NAVIGATION ==================== -->
 <nav id="tabbar" aria-label="主導覽列">
   <div class="tb-in">
@@ -1366,7 +1433,7 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
 <!-- ==================== BOTTOM SHEET: MY SECRET MISSIONS ==================== -->
 <div id="drawer-bd" data-drawer-close></div>
 <aside id="drawer" aria-label="我的任務" aria-hidden="true">
-  <div class="dr-grip" aria-hidden="true"></div>
+  <div class="dr-grip-zone" id="dr-grip-zone" aria-hidden="true"><div class="dr-grip"></div></div>
   <div class="dh">
     <h3 id="d-name">我的任務</h3>
     <button type="button" class="ghost small" id="peek-btn" aria-pressed="false">👁️ 防偷窺</button>
@@ -1393,30 +1460,36 @@ body[data-v="timer"] footer{padding-bottom:calc(28px + env(safe-area-inset-botto
       <button type="button" class="st-close" id="st-close" aria-label="關閉圖解">✕</button>
     </div>
     <div class="st-body" id="st-body"></div>
-    <div class="st-nav">
-      <button type="button" class="ghost" id="st-prev">← 上一張</button>
-      <button type="button" class="gold-btn" id="st-next">下一張 →</button>
-    </div>
+    <div class="st-tap-hint" id="st-tap-hint" aria-hidden="true">點右側下一張 ›</div>
   </div>
 </div>
 
-<!-- ==================== MODAL: 3D CARD DRAW REVEAL ==================== -->
+<!-- ==================== MODAL: GACHA PEEK-TO-REVEAL (咪牌) ==================== -->
 <div id="draw-reveal" role="dialog" aria-modal="true" aria-label="抽到新任務" hidden>
-  <div class="dr-scene">
-    <div class="dr-card" id="dr-card" role="button" tabindex="0" aria-label="點擊翻開剛抽到的秘密任務">
-      <div class="dr-face dr-front">
-        <span style="font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--gold)">秘密任務</span>
+  <div class="dr-scene" id="dr-scene">
+    <div class="dr-aura" id="dr-aura" aria-hidden="true"></div>
+    <div class="dr-burst" aria-hidden="true"></div>
+    <div class="dr-card" id="dr-card" role="button" tabindex="0" aria-label="上下滑動咪牌，或點擊揭曉剛抽到的秘密任務">
+      <div class="dr-back" id="dr-back"></div>
+      <div class="dr-cover" id="dr-cover">
+        <span class="dr-seam top" id="dr-seam-top" aria-hidden="true"></span>
+        <span style="font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--gold)">機密任務封條</span>
         <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
           <div class="dr-crest"><img src="img/piece.webp" alt=""></div>
-          <b style="font-size:18px">已從任務池抽出一張！</b>
-          <span class="note">確認旁邊沒人偷看再翻牌</span>
+          <b style="font-size:18px;color:#fff">已抽出你的秘密任務！</b>
+          <span class="note">確認旁邊沒人偷看再咪牌</span>
         </div>
-        <span class="btn gold-btn small" style="pointer-events:none">👆 點擊翻牌揭曉</span>
+        <div class="dr-cue">
+          <span class="dr-chev" aria-hidden="true">⌃ ⌃</span>
+          <span>上下滑動咪牌・點擊開獎</span>
+        </div>
+        <span class="dr-seam bot" id="dr-seam-bot" aria-hidden="true"></span>
       </div>
-      <div class="dr-face dr-back" id="dr-back"></div>
     </div>
   </div>
+  <p class="dr-hint" id="dr-hint">👆 上下滑動慢慢咪牌，滑到底揭曉！</p>
   <div class="dr-actions">
+    <button type="button" class="ghost" id="dr-open-now">✨ 直接開獎</button>
     <button type="button" class="gold-btn" id="dr-ok">收進我的任務</button>
   </div>
 </div>
@@ -1438,12 +1511,12 @@ const TYPE = {now: '立即任務', acc: '累積任務'};
 /* ---------- UI state (Story Theater, Carousel, Anti-peek) ---------- */
 const UI = {
   storyOpen: false, storyIdx: 0, accuse: 'idle', kingTie: false,
-  sb: {bag: 7, acc: 1, fail: 2, king: 0, guess: 6},
+  predEx: 'hit',
   peekShield: false, peekOne: {},
   gameIdx: 0, danyMode: 'sub',
   manualStep: {}, phaseKey: null,
-  focusCast: null, awardTimers: [],
-  storyFrom: null, drFrom: null
+  focusCast: null, awardTimers: [], awardPlayed: null,
+  storyFrom: null, drFrom: null, drRevealed: false
 };
 /* ---------- Core Firebase Application State (100% Compatible) ---------- */
 const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false, poolLoaded: false,
@@ -1487,7 +1560,7 @@ function route() {
   closeStory();
   closeDrawReveal();
   const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
-  if (v !== 'award') clearAwardTimers();
+  if (v !== 'award') { clearAwardTimers(); UI.awardPlayed = null; }
   if (v !== 'home') {
     window.scrollTo(0, 0);
     if (v === 'players' && UI.focusCast) {
@@ -1503,8 +1576,12 @@ function route() {
   } else if (h) {
     const t = document.getElementById(h); if (t) t.scrollIntoView();
   }
-  if (v === 'award') setTimeout(() => { try { celebrate(); } catch (e) { console.warn(e); } }, 0);
-  else { const cf = document.getElementById('confetti'); if (cf) cf.remove(); }
+  if (v === 'award') {
+    UI.awardPlayed = null;
+    if (S.results && S.results.published) setTimeout(() => playAwardReveal(), 40);
+  } else {
+    const cf = document.getElementById('confetti'); if (cf) cf.remove();
+  }
 }
 addEventListener('hashchange', route);
 route();
@@ -1542,12 +1619,12 @@ function renderStory() {
     '2 / 6 • 秘密任務雙類型',
     '3 / 6 • 互動質疑劇場',
     '4 / 6 • 加抽與任務王',
-    '5 / 6 • 預言公式互動沙盒',
+    '5 / 6 • 皮斯預言怎麼算',
     '6 / 6 • 最終獎懲'
   ];
   $('#st-kicker').textContent = kickers[idx];
-  $('#st-prev').disabled = idx === 0;
-  $('#st-next').textContent = idx === total - 1 ? '看懂了！開始遊戲' : '下一張 →';
+  const th = $('#st-tap-hint');
+  if (th) th.textContent = idx === 0 ? '點右側下一張 ›' : idx === total - 1 ? '‹ 點左側上一張　•　點右側開始遊戲 ›' : '‹ 點左側上一張　•　點右側下一張 ›';
 
   const body = $('#st-body');
   if (idx === 0) {
@@ -1591,7 +1668,12 @@ function renderStory() {
     body.innerHTML = `
       <div class="st-h"><h2>隨時可以「質疑」別人任務！</h2><p>說對大意就算猜中，點下面兩顆鈕看皮斯怎麼飛 👇</p></div>
       <div class="st-card">
-        <div class="note" style="text-align:center">範例・峻賢的任務：<b style="color:#fff">「讓小青跟我擊掌」</b></div>
+        <div class="ac-slip">
+          <div style="font-size:11px;font-weight:900;color:#c62f45">峻賢的秘密任務卡</div>
+          <div style="font-size:16px;font-weight:900;margin-top:2px">讓小青跟我擊掌</div>
+          ${a === 'hit' ? '<div class="ac-stamp ng"><span>✗ 任務失敗・結算再 −1</span></div>' : ''}
+          ${a === 'miss' ? '<div class="ac-stamp ok"><span>🛡️ 猜錯！任務繼續有效</span></div>' : ''}
+        </div>
         <div class="ac-bub-wrap">
           <div class="ac-bub"><span aria-hidden="true">💬</span><span>你的任務是不是要跟我擊掌？</span></div>
         </div>
@@ -1611,12 +1693,6 @@ function renderStory() {
             <b>峻賢(目標)</b>
             <span class="ac-delta ${a === 'miss' ? 'up' : a === 'hit' ? 'dn' : ''}">${a === 'hit' ? '−1 給對方' : a === 'miss' ? '+1 皮斯!' : ''}</span>
           </div>
-        </div>
-        <div class="ac-slip">
-          <div style="font-size:11px;font-weight:900;color:#c62f45">峻賢的任務卡</div>
-          <div style="font-size:15px;font-weight:900;margin-top:2px">讓小青跟我擊掌</div>
-          ${a === 'hit' ? '<div class="ac-stamp ng"><span>✗ 任務失敗・結算再 −1</span></div>' : ''}
-          ${a === 'miss' ? '<div class="ac-stamp ok"><span>🛡️ 猜錯！任務繼續有效</span></div>' : ''}
         </div>
       </div>
       <div class="row" style="margin:0">
@@ -1645,42 +1721,42 @@ function renderStory() {
         <div style="font-size:13px"><b>加抽任務</b>：隨時可加抽拉開差距，但加抽的沒完成一樣每張扣 <span class="pts neg">−1</span>！</div>
       </div>`;
   } else if (idx === 4) {
-    const s = UI.sb;
-    const total = Math.max(0, s.bag + s.acc - s.fail + s.king);
-    const hit = s.guess === total;
-    const blocks = [...Array(s.bag).fill('bag'), ...Array(s.acc).fill('acc'), ...Array(s.king).fill('king')];
-    const cuts = Math.min(s.fail, blocks.length);
+    const hit = UI.predEx !== 'miss';
     body.innerHTML = `
-      <div class="st-h"><h2>預言沙盒：要猜的數字怎麼算？</h2><p>先寫預言 → 開袋 → 結算任務（<b>不含</b>預言獎勵）</p></div>
-      <div class="st-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px">
-          <span style="display:flex;align-items:center;gap:6px"><img src="img/avatar/kevin.webp" alt="" style="width:24px;height:24px;border-radius:50%"><b>峻賢的皮斯堆疊</b></span>
-          <b style="color:var(--gold);font-size:15px">🎯 靶心：${total} 枚</b>
+      <div class="st-h"><h2>皮斯預言：要猜的數字怎麼算？</h2><p>先寫預言 → 開布袋 → 算任務（<b>不含</b>預言 +1 獎勵）</p></div>
+      <div class="st-card" style="padding:12px 10px">
+        <div class="pf-eq" aria-label="布袋加累積成功減未完成加任務王等於預言目標數字">
+          <span class="pf-pill"><span class="pi">👜</span><b>布袋</b></span>
+          <span class="pf-op">+</span>
+          <span class="pf-pill ok"><span class="pi">📸</span><b>累積</b></span>
+          <span class="pf-op">−</span>
+          <span class="pf-pill ng"><span class="pi">✗</span><b>失敗</b></span>
+          <span class="pf-op">+</span>
+          <span class="pf-pill gd"><span class="pi">👑</span><b>任務王</b></span>
+          <span class="pf-op">=</span>
+          <span class="pf-pill gd"><span class="pi">🎯</span><b>目標數</b></span>
         </div>
-        <div class="sb-blocks">
-          ${blocks.length ? blocks.map((c, i) => {
-            const cut = i >= blocks.length - cuts;
-            return `<span class="sb-b ${cut ? 'cut' : c}">${cut ? '✗' : '+1'}</span>`;
-          }).join('') : '<span class="note">0 枚（最低扣到 0）</span>'}
+        <p class="note" style="text-align:center;margin:8px 0 0;font-size:12px">最低扣到 0 枚，猜中一人就額外 +1 皮斯</p>
+      </div>
+      <div class="dn-seg" style="margin:0">
+        <button type="button" class="${hit ? 'on gold-tab' : ''}" data-pex="hit">🎯 完全命中舉例</button>
+        <button type="button" class="${!hit ? 'on' : ''}" data-pex="miss">✗ 差 1 枚舉例</button>
+      </div>
+      <div class="st-card" style="text-align:center">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px">
+          <img src="img/avatar/kevin.webp" alt="峻賢" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)">
+          <b>舉例・峻賢結算</b>
         </div>
-        <div class="sb-grid">
-          <div class="sb-ctrl"><span>👜 布袋</span><span class="mini-s"><button type="button" class="ghost" data-sb="bag:-1">−</button><b>${s.bag}</b><button type="button" data-sb="bag:1">+</button></span></div>
-          <div class="sb-ctrl"><span>📸 累積</span><span class="mini-s"><button type="button" class="ghost" data-sb="acc:-1">−</button><b>+${s.acc}</b><button type="button" data-sb="acc:1">+</button></span></div>
-          <div class="sb-ctrl"><span>✗ 失敗</span><span class="mini-s"><button type="button" class="ghost" data-sb="fail:-1">−</button><b>−${s.fail}</b><button type="button" data-sb="fail:1">+</button></span></div>
-          <button type="button" class="sb-ctrl ${s.king ? 'on' : 'ghost'}" data-sb="king:toggle" style="min-height:42px;justify-content:space-between"><span>👑 任務王</span><b style="color:${s.king ? 'var(--gold)' : 'var(--mute)'}">${s.king ? '+3 開' : '+0 關'}</b></button>
+        <div class="pf-math">
+          <span>👜 7</span>+<span>📸 1</span>−<span style="color:#ff94a4">✗ 2</span>+<span style="color:var(--gold)">👑 0</span>=<span style="color:var(--gold)">6 枚</span>
         </div>
-        <div class="sb-dart ${hit ? 'hit' : 'miss'}">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <b style="font-size:13px">🎯 你的預言數字</b>
-            <div style="display:flex;align-items:center;gap:8px">
-              <button type="button" class="ghost small" data-sb="guess:-1" style="min-width:34px;padding:0">−</button>
-              <b style="font-size:20px;color:var(--gold);min-width:26px;text-align:center">${s.guess}</b>
-              <button type="button" class="small" data-sb="guess:1" style="min-width:34px;padding:0">+</button>
-            </div>
-          </div>
-          <div style="margin-top:6px;font-size:13px;font-weight:900;color:${hit ? '#86efac' : '#ff94a4'}">
-            ${hit ? '✓ 完全命中！你額外得 +1 皮斯！' : `✗ 差 ${Math.abs(s.guess - total)} 枚不算（數字要完全一樣）`}
-          </div>
+        <div class="pf-vs">
+          <div class="pf-box"><small>峻賢目標數</small><b>6 枚</b></div>
+          <span style="font-weight:900;color:var(--mute)">VS</span>
+          <div class="pf-box"><small>你的預言</small><b style="color:${hit ? '#86efac' : '#ff94a4'}">${hit ? '6 枚' : '7 枚'}</b></div>
+        </div>
+        <div style="padding:10px;border-radius:12px;background:${hit ? 'rgba(74,222,128,.14)' : 'var(--now-soft)'};color:${hit ? '#86efac' : '#ff94a4'};font-weight:900;font-size:14px">
+          ${hit ? '✓ 完全命中！你額外得 +1 皮斯！' : '✗ 差 1 枚不算（數字必須完全一樣）'}
         </div>
       </div>`;
   } else {
@@ -1699,6 +1775,7 @@ function openStory(startIdx) {
   UI.storyFrom = document.activeElement;
   UI.storyIdx = Number.isInteger(startIdx) ? Math.max(0, Math.min(5, startIdx)) : 0;
   UI.accuse = 'idle';
+  UI.predEx = 'hit';
   UI.storyOpen = true;
   setDrawer(false);
   renderStory();
@@ -1715,33 +1792,71 @@ function closeStory() {
   const f = UI.storyFrom; UI.storyFrom = null;
   if (f && f.isConnected) f.focus({preventScroll: true});
 }
-/* Touch swipe inside Story Modal */
-(function initStorySwipe() {
+/* Tap Left/Right & Touch Swipe inside Story Modal */
+(function initStoryGestures() {
   const f = $('#st-frame'); if (!f) return;
-  let sx = 0, sy = 0;
+  let sx = 0, sy = 0, swipedAt = 0;
   f.addEventListener('touchstart', e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, {passive: true});
   f.addEventListener('touchend', e => {
     if (!UI.storyOpen || !e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      if (dx < 0 && UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); }
+      swipedAt = Date.now();
+      if (dx < 0) { if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); } else closeStory(); }
       else if (dx > 0 && UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); }
     }
   }, {passive: true});
+  f.addEventListener('click', e => {
+    if (!UI.storyOpen || Date.now() - swipedAt < 350) return;
+    if (e.target.closest('button, a, input, select, textarea')) return;
+    const r = f.getBoundingClientRect();
+    const relX = (e.clientX - r.left) / (r.width || 1);
+    if (relX < 0.42) {
+      if (UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); }
+    } else {
+      if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); }
+      else closeStory();
+    }
+  });
 })();
 
-/* ---------- 3D Card Draw Reveal Modal ---------- */
+/* ---------- Gacha Peek-to-Reveal (咪牌) Draw Modal ---------- */
+function revealDrawCard(dir) {
+  if (UI.drRevealed) return;
+  UI.drRevealed = true;
+  const scene = $('#dr-scene'), card = $('#dr-card'), cover = $('#dr-cover'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
+  if (cover) {
+    cover.classList.remove('peeling');
+    cover.style.transform = '';
+    cover.classList.add(dir > 0 ? 'gone-dn' : 'gone-up');
+  }
+  if (card) card.classList.add('revealed');
+  if (scene) { scene.classList.remove('popped'); void scene.offsetWidth; scene.classList.add('popped'); }
+  if (aura) { aura.style.opacity = '1'; aura.style.transform = 'scale(1.12)'; }
+  if (hint) hint.textContent = '✨ 揭曉完成！記得偷偷執行別被猜中';
+  if (openBtn) openBtn.hidden = true;
+}
 function openDrawReveal(task) {
-  const m = $('#draw-reveal'), card = $('#dr-card'), back = $('#dr-back');
-  if (!m || !card || !back) return;
+  const m = $('#draw-reveal'), scene = $('#dr-scene'), card = $('#dr-card'), back = $('#dr-back'), cover = $('#dr-cover'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
+  if (!m || !card || !back || !cover) return;
   closeStory();
   setDrawer(false);
   UI.drFrom = document.activeElement;
+  UI.drRevealed = false;
   const isAcc = task.type === 'acc';
   const len = String(task.text || '').length;
   const sz = len > 80 ? ' l' : len > 40 ? ' m' : '';
-  card.classList.remove('flipped');
-  back.className = 'dr-face dr-back' + (isAcc ? ' acc' : '');
+  if (scene) scene.className = 'dr-scene ' + (isAcc ? 'acc' : 'now');
+  card.classList.remove('revealed');
+  cover.className = 'dr-cover';
+  cover.style.transform = '';
+  if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
+  const st = $('#dr-seam-top'), sb = $('#dr-seam-bot');
+  if (st) st.style.opacity = '0';
+  if (sb) sb.style.opacity = '0';
+  if (hint) hint.textContent = '👆 上下滑動慢慢咪牌，滑到底揭曉！';
+  if (openBtn) openBtn.hidden = false;
+  back.className = 'dr-back' + (isAcc ? ' acc' : '');
   back.innerHTML = `
     <div style="width:100%;display:flex;justify-content:space-between;align-items:center;flex:none">
       <span class="tag ${isAcc ? 'acc' : 'now'}" style="margin:0">${TYPE[task.type] || '秘密任務'}</span>
@@ -1760,6 +1875,122 @@ function closeDrawReveal() {
   const f = UI.drFrom; UI.drFrom = null;
   if (f && f.isConnected) f.focus({preventScroll: true});
 }
+(function initDrawPeek() {
+  const card = $('#dr-card'), cover = $('#dr-cover');
+  if (!card || !cover) return;
+  let dragging = false, pid = null, sy = 0, curDy = 0, moved = false;
+  const setSeam = (dy, prog) => {
+    const st = $('#dr-seam-top'), sb = $('#dr-seam-bot'), aura = $('#dr-aura'), hint = $('#dr-hint');
+    if (st) st.style.opacity = dy > 4 ? String(Math.min(1, prog * 1.4)) : '0';
+    if (sb) sb.style.opacity = dy < -4 ? String(Math.min(1, prog * 1.4)) : '0';
+    if (aura) { aura.style.opacity = String(0.65 + prog * 0.35); aura.style.transform = `scale(${(0.96 + prog * 0.16).toFixed(3)})`; }
+    if (hint && prog > 0.08) hint.textContent = prog >= 0.52 ? '🔥 放手立即開獎！' : '👀 咪牌中… 放手會蓋回，滑到底揭曉！';
+  };
+  const resetCover = () => {
+    cover.classList.remove('peeling');
+    cover.style.transform = '';
+    const st = $('#dr-seam-top'), sb = $('#dr-seam-bot'), aura = $('#dr-aura'), hint = $('#dr-hint');
+    if (st) st.style.opacity = '0';
+    if (sb) sb.style.opacity = '0';
+    if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
+    if (hint && !UI.drRevealed) hint.textContent = '👆 上下滑動慢慢咪牌，滑到底揭曉！';
+  };
+  card.addEventListener('pointerdown', e => {
+    if (UI.drRevealed || e.button > 0) return;
+    dragging = true; pid = e.pointerId; sy = e.clientY; curDy = 0; moved = false;
+    cover.classList.add('peeling');
+    try { card.setPointerCapture(pid); } catch (er) {}
+  });
+  card.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== pid || UI.drRevealed) return;
+    curDy = e.clientY - sy;
+    if (Math.abs(curDy) > 6) moved = true;
+    const h = card.clientHeight || 340;
+    const clamped = Math.max(-h * 0.92, Math.min(h * 0.92, curDy));
+    const prog = Math.min(1, Math.abs(clamped) / (h * 0.52));
+    cover.style.transform = `translateY(${clamped.toFixed(1)}px) rotate(${(clamped * 0.012).toFixed(2)}deg)`;
+    setSeam(clamped, prog);
+  });
+  const finish = e => {
+    if (!dragging || e.pointerId !== pid) return;
+    dragging = false; pid = null;
+    if (UI.drRevealed) return;
+    const h = card.clientHeight || 340;
+    if (!moved || Math.abs(curDy) >= h * 0.52) revealDrawCard(curDy > 0 ? 1 : -1);
+    else resetCover();
+  };
+  card.addEventListener('pointerup', finish);
+  card.addEventListener('pointercancel', e => { if (!dragging || e.pointerId !== pid) return; dragging = false; pid = null; if (!UI.drRevealed) resetCover(); });
+})();
+
+/* Swipe Down to Close "我的任務" Drawer */
+(function initDrawerSwipe() {
+  const dr = $('#drawer'), bd = $('#drawer-bd'), db = $('#drawer .db');
+  if (!dr || !bd) return;
+  let active = false, sy = 0, dy = 0, st = 0, mode = null;
+  const clearInline = () => {
+    dr.classList.remove('dragging'); bd.classList.remove('dragging');
+    dr.style.transform = ''; bd.style.opacity = '';
+  };
+  const applyDy = d => {
+    dr.classList.add('dragging'); bd.classList.add('dragging');
+    dr.style.transform = `translateY(${d.toFixed(1)}px)`;
+    bd.style.opacity = String(Math.max(0, 1 - d / 320).toFixed(3));
+  };
+  const endDrag = () => {
+    if (!active) return;
+    const d = dy, dt = Date.now() - st;
+    active = false; dy = 0; mode = null;
+    clearInline();
+    if (d > 85 || (d > 38 && dt < 240)) setDrawer(false);
+  };
+  // Touch swipe anywhere on handle/header, or inside .db when already scrolled to top
+  dr.addEventListener('touchstart', e => {
+    if (!document.body.classList.contains('drawer-open') || e.touches.length !== 1) return;
+    const inHeader = !!e.target.closest('.dr-grip-zone, .dh');
+    if (!inHeader && db && db.scrollTop > 0) return;
+    if (inHeader && e.target.closest('button')) return;
+    active = true; mode = inHeader ? 'head' : 'body';
+    sy = e.touches[0].clientY; dy = 0; st = Date.now();
+  }, {passive: true});
+  dr.addEventListener('touchmove', e => {
+    if (!active || !e.touches.length) return;
+    const d = e.touches[0].clientY - sy;
+    if (d <= 0) {
+      if (mode === 'body' && dy === 0) { active = false; return; }
+      dy = 0; applyDy(0); return;
+    }
+    if (mode === 'body' && db && db.scrollTop > 0) { active = false; clearInline(); return; }
+    if (e.cancelable) e.preventDefault();
+    dy = d; applyDy(d);
+  }, {passive: false});
+  dr.addEventListener('touchend', endDrag, {passive: true});
+  dr.addEventListener('touchcancel', () => { active = false; dy = 0; mode = null; clearInline(); }, {passive: true});
+  // Pointer drag on grip/header for mouse & stylus users
+  const headTargets = [$('#dr-grip-zone'), $('#drawer .dh')].filter(Boolean);
+  let pAct = false, pId = null, pSy = 0, pDy = 0, pSt = 0;
+  headTargets.forEach(el => {
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch' || e.button > 0 || !document.body.classList.contains('drawer-open') || e.target.closest('button')) return;
+      pAct = true; pId = e.pointerId; pSy = e.clientY; pDy = 0; pSt = Date.now();
+      try { el.setPointerCapture(pId); } catch (er) {}
+    });
+    el.addEventListener('pointermove', e => {
+      if (!pAct || e.pointerId !== pId) return;
+      pDy = Math.max(0, e.clientY - pSy);
+      applyDy(pDy);
+    });
+    const pEnd = e => {
+      if (!pAct || e.pointerId !== pId) return;
+      const d = pDy, dt = Date.now() - pSt;
+      pAct = false; pId = null; pDy = 0;
+      clearInline();
+      if (d > 85 || (d > 38 && dt < 240)) setDrawer(false);
+    };
+    el.addEventListener('pointerup', pEnd);
+    el.addEventListener('pointercancel', () => { if (!pAct) return; pAct = false; pId = null; pDy = 0; clearInline(); });
+  });
+})();
 
 document.addEventListener('toggle', e => { if (e.target.id === 'h-pool') S.poolOpen = e.target.open; if (e.target.id === 'h-hands') S.hhOpen = e.target.open; }, true);
 function setHTML(el, html) {
@@ -1787,13 +2018,13 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if (UI.storyOpen) {
     if (e.key === 'Escape') closeStory();
-    else if (e.key === 'ArrowRight' && UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); }
+    else if (e.key === 'ArrowRight') { if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); } else closeStory(); }
     else if (e.key === 'ArrowLeft' && UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); }
     return;
   }
   if (!$('#draw-reveal').hidden) {
     if (e.key === 'Escape') closeDrawReveal();
-    else if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'dr-card') { e.preventDefault(); e.target.classList.toggle('flipped'); }
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'dr-card') { e.preventDefault(); revealDrawCard(-1); }
     return;
   }
   if (!$('#mem-card').hidden) {
@@ -1810,8 +2041,16 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('who-pw')) { const b = e.target.parentElement.querySelector('.who-bind'); if (b) b.click(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !e.repeat && e.target.id === 'r-name') { e.preventDefault(); const b = $('#r-add'); if (b && !b.disabled) b.click(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !e.repeat && e.target.classList && e.target.classList.contains('gb-in')) { e.preventDefault(); const b = e.target.parentElement && e.target.parentElement.querySelector('[data-gb-send]'); if (b && !b.disabled) b.click(); } });
 document.addEventListener('change', e => {
-  const k = e.target.dataset && e.target.dataset.ic; if (!k || !S.owner) return;
+  const ds = e.target.dataset; if (!ds) return;
+  if (ds.rColor && S.owner) {
+    const id = ds.rColor, val = e.target.value;
+    if (val && !Object.prototype.hasOwnProperty.call(COLORS, val)) return;
+    act(() => S.db.doc('roster/' + id).update({color: val})).finally(() => { const b = $('#h-roster-box'); if (b) b._h = null; renderRoster(); renderIntro(); renderAward(); });
+    return;
+  }
+  const k = ds.ic; if (!k || !S.owner) return;
   const v = e.target.value, cur = introMap()[k];
   act(async () => {
     for (const id of rosterIds()) {
@@ -1881,6 +2120,38 @@ function watchSums() {
 const PWCH = 'abcdefghjkmnpqrstuvwxyz23456789';
 const genPw = () => Array.from(crypto.getRandomValues(new Uint32Array(6)), n => PWCH[n % PWCH.length]).join('');
 
+const COLORS = {
+  red:   {label: '紅',   emoji: '🔴', hex: '#e8455d', bg: 'rgba(232,69,93,.22)',  bd: '#ff6b80', tx: '#ffe5e9'},
+  blue:  {label: '藍',   emoji: '🔵', hex: '#3b82f6', bg: 'rgba(59,130,246,.22)', bd: '#60a5fa', tx: '#dbeafe'},
+  green: {label: '綠',   emoji: '🟢', hex: '#22c55e', bg: 'rgba(34,197,94,.22)',  bd: '#4ade80', tx: '#dcfce7'},
+  brown: {label: '咖啡', emoji: '🟤', hex: '#b87442', bg: 'rgba(184,116,66,.28)', bd: '#d69560', tx: '#f8e3d0'},
+  black: {label: '黑',   emoji: '⚫', hex: '#1c1926', bg: 'rgba(18,16,24,.94)',   bd: '#948ca8', tx: '#f4f2f8'}
+};
+const COLOR_KEYS = ['red', 'blue', 'green', 'brown', 'black'];
+const colorOf = pid => { const k = pid && S.roster[pid] && S.roster[pid].color; return k && Object.prototype.hasOwnProperty.call(COLORS, k) ? k : ''; };
+const colorStyle = k => {
+  const c = k && COLORS[k];
+  return c ? `--p-hex:${c.hex};--p-bg:${c.bg};--p-bd:${c.bd};--p-tx:${c.tx}` : '--p-hex:#a874ff;--p-bg:rgba(168,116,255,.16);--p-bd:rgba(168,116,255,.5);--p-tx:#ece5ff';
+};
+const colorBadgeHTML = pid => {
+  const k = colorOf(pid); if (!k) return '';
+  const c = COLORS[k];
+  return `<span class="p-col" style="${colorStyle(k)}"><i class="p-dot" aria-hidden="true"></i>${esc(c.label)}</span>`;
+};
+function allGuestbookMsgs() {
+  const out = [];
+  for (const pid of playerIds()) {
+    const ms = S.players[pid] && Array.isArray(S.players[pid].msgs) ? S.players[pid].msgs : [];
+    for (const m of ms) {
+      if (!m || typeof m.to !== 'string' || typeof m.text !== 'string') continue;
+      const text = m.text.trim(); if (!text) continue;
+      out.push({id: String(m.id || ''), from: pid, to: m.to, text, at: Number(m.at) || 0});
+    }
+  }
+  out.sort((a, b) => a.at - b.at);
+  return out;
+}
+
 function renderHostLogin() {
   $$('.host-jump').forEach(b => { b.hidden = !S.owner; });
   $$('.host-login').forEach(el => {
@@ -1896,15 +2167,17 @@ function renderRoster() {
   const ids = Object.keys(S.roster).sort((a, b) => (S.roster[a].at || 0) - (S.roster[b].at || 0));
   const cnt = {}; Object.values(S.binds).forEach(b => { if (b.pw === (S.secrets[b.pid] || {}).pw) cnt[b.pid] = (cnt[b.pid] || 0) + 1; });
   const myb = S.me ? `你這支手機目前是 <b>${esc(nameOf(S.me))}</b>。` : '你這支手機還沒選玩家，記得在下面名單加入自己，再到秘密任務頁選自己的名字。';
+  const cOpts = cur => '<option value="">未設</option>' + COLOR_KEYS.map(k => `<option value="${k}"${cur === k ? ' selected' : ''}>${COLORS[k].emoji} ${COLORS[k].label}</option>`).join('');
   setHTML(el, `<h3>主持人：玩家名單與密碼</h3>
-  <p class="note">只有你看得到這塊。把密碼私下傳給每位玩家，首次打開選名字輸入即可綁定手機。${myb}</p>
-  <div class="tw"><table><tr><th>玩家</th><th>密碼</th><th>手機</th><th></th></tr>${ids.map(id => `<tr><td>${esc(S.roster[id].name)}</td><td><code>${esc((S.secrets[id] || {}).pw || '')}</code></td><td>${cnt[id] || 0}</td><td><button type="button" class="small ghost" data-r-pw="${esc(id)}">換密碼</button> <button type="button" class="small ghost" data-r-unbind="${esc(id)}">解綁</button> <button type="button" class="small ghost" data-r-del="${esc(id)}">${S.rDelArm === id ? '確定刪除？' : '刪除'}</button></td></tr>`).join('')}</table></div>
-  <div class="row"><input id="r-name" data-k="rname" value="${esc(S.d.rname || '')}" maxlength="12" placeholder="玩家名字" aria-label="玩家名字"><button type="button" id="r-add">新增玩家</button></div>`);
+  <p class="note">只有你看得到這塊。把密碼私下傳給每位玩家，並可指定每位玩家的代表色（留言板會用顏色區分）。${myb}</p>
+  <div class="tw"><table><tr><th>玩家</th><th>顏色</th><th>密碼</th><th>手機</th><th></th></tr>${ids.map(id => `<tr><td>${esc(S.roster[id].name)}</td><td><select class="r-csel" data-r-color="${esc(id)}" aria-label="${esc(S.roster[id].name)} 的代表色">${cOpts(colorOf(id))}</select></td><td><code>${esc((S.secrets[id] || {}).pw || '')}</code></td><td>${cnt[id] || 0}</td><td><button type="button" class="small ghost" data-r-pw="${esc(id)}">換密碼</button> <button type="button" class="small ghost" data-r-unbind="${esc(id)}">解綁</button> <button type="button" class="small ghost" data-r-del="${esc(id)}">${S.rDelArm === id ? '確定刪除？' : '刪除'}</button></td></tr>`).join('')}</table></div>
+  <div class="row"><input id="r-name" data-k="rname" value="${esc(S.d.rname || '')}" maxlength="12" placeholder="玩家名字" aria-label="玩家名字"><button type="button" id="r-add">新增玩家</button></div>
+  <div class="row" style="margin-top:12px"><button type="button" class="small ghost" data-host="out">主持人登出</button></div>`);
 }
 function renderFHost() {
   const el = $('#h-factory-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
   setHTML(el, `<h3>主持人：清除所有資料</h3>
-  <p class="note">清除後回到原廠設定：玩家任務、照片、預言、結算全部刪除，任務池保留目前 ${S.pool.filter(p => p.ex).length} 張範例任務，所有開關關閉。玩家名單和人物介紹保留。</p>
+  <p class="note">清除後回到原廠設定：玩家任務、照片、留言、預言、結算全部刪除，任務池保留目前 ${S.pool.filter(p => p.ex).length} 張範例任務，所有開關關閉。玩家名單、顏色和人物介紹保留。</p>
   <div class="row"><button type="button" class="ghost" id="h-factory" ${S.factoryBusy ? 'disabled' : ''}>${S.factoryBusy ? '清除中…' : S.factoryArm ? '確定清除所有資料？無法復原' : '清除所有資料'}</button>${S.factoryArm && !S.factoryBusy ? '<button type="button" class="ghost" id="h-factory-no">取消</button>' : ''}</div>`);
 }
 
@@ -1919,10 +2192,10 @@ function renderTabDots() {
   if (tA) tA.classList.toggle('live-gold', pub);
 }
 
-/* ---------- Player Intros ---------- */
+/* ---------- Player Intros & Guestbook ---------- */
 const CARDS = $$('.players .pl[data-card]').map(li => {
   const h = li.querySelector('h3');
-  return {key: li.dataset.card, box: li.querySelector(':scope > div'), name: h.firstChild.textContent.trim(), en: h.querySelector('small').textContent.trim(),
+  return {key: li.dataset.card, box: li.querySelector(':scope > div'), gb: li.querySelector('.gb-box'), name: h.firstChild.textContent.trim(), en: h.querySelector('small').textContent.trim(),
     t: li.querySelector('.pl-t').textContent, a: li.querySelector('h3 + p').textContent, b: li.querySelector('p.note').textContent, h: h.outerHTML};
 });
 const INTRO_MAX = {t: 12, a: 80, b: 120};
@@ -1958,21 +2231,42 @@ function renderIntro() {
     const dockT = document.querySelector(`[data-dock-t="${c.key}"]`);
     if (dockT) dockT.textContent = v.t;
     const can = !!pid && S.introReady && (S.owner || (open && pid === S.me));
+    const headH = `<h3>${esc(c.name)} <small>${esc(c.en)}</small>${colorBadgeHTML(pid)}</h3>`;
     let h;
     if (can && S.introEdit === c.key) {
       const busy = S.introBusy === c.key;
       h = `<div class="pl-ed"><label for="it-${c.key}">稱號</label><input id="it-${c.key}" data-k="it:${c.key}" data-def="${esc(v.t)}" maxlength="${INTRO_MAX.t}">
-      ${c.h}<label for="ia-${c.key}">介紹</label><textarea id="ia-${c.key}" data-k="ia:${c.key}" data-def="${esc(v.a)}" maxlength="${INTRO_MAX.a}"></textarea>
+      ${headH}<label for="ia-${c.key}">介紹</label><textarea id="ia-${c.key}" data-k="ia:${c.key}" data-def="${esc(v.a)}" maxlength="${INTRO_MAX.a}"></textarea>
       <label for="ib-${c.key}">補充（可留空）</label><textarea id="ib-${c.key}" data-k="ib:${c.key}" data-def="${esc(v.b)}" maxlength="${INTRO_MAX.b}"></textarea>
       <div class="row"><button type="button" class="small" data-intro-save="${c.key}" ${busy ? 'disabled' : ''}>${busy ? '儲存中…' : '儲存'}</button><button type="button" class="small ghost" data-intro-cancel="${c.key}">取消</button>${v.custom ? `<button type="button" class="small ghost" data-intro-reset="${c.key}" ${busy ? 'disabled' : ''}>${S.introResetArm === c.key ? '確定恢復？' : '恢復原本介紹'}</button>` : ''}</div></div>`;
     } else {
-      h = `<p class="pl-t">${esc(v.t)}</p>${c.h}<p>${esc(v.a)}</p>${v.b ? `<p class="note">${esc(v.b)}</p>` : ''}` +
+      h = `<p class="pl-t">${esc(v.t)}</p>${headH}<p>${esc(v.a)}</p>${v.b ? `<p class="note">${esc(v.b)}</p>` : ''}` +
         (can ? `<div class="row" style="margin-top:8px"><button type="button" class="small ghost" data-intro-edit="${c.key}">編輯${pid === S.me ? '我的介紹' : ''}</button></div>` : '');
     }
     c.box.parentElement.classList.toggle('editing', can && S.introEdit === c.key);
     setHTML(c.box, h);
   }
+  renderGuestbook();
   renderIntroHost(m);
+}
+function renderGuestbook() {
+  const all = allGuestbookMsgs();
+  for (const c of CARDS) {
+    if (!c.gb) continue;
+    const ms = all.filter(m => m.to === c.key);
+    const chips = ms.length
+      ? ms.map(m => {
+          const ck = colorOf(m.from);
+          const cLbl = ck ? COLORS[ck].label + '色玩家' : '玩家';
+          const canDel = m.from === S.me || S.owner;
+          return `<span class="gb-chip" style="${colorStyle(ck)}" title="${esc(cLbl)}留言"><i class="p-dot" aria-hidden="true"></i><span>${esc(m.text)}</span>${canDel ? `<button type="button" class="gb-x" data-del-msg="${esc(m.from)}:${esc(m.id)}" aria-label="刪除留言">✕</button>` : ''}</span>`;
+        }).join('')
+      : '<span class="note" style="font-size:12px">還沒有人留言，快留一句吧！</span>';
+    const form = S.me
+      ? `<div class="gb-form"><input type="text" class="gb-in" data-k="gb:${c.key}" maxlength="10" placeholder="給 ${esc(c.name)} 留言（限 10 字）" aria-label="給 ${esc(c.name)} 留言，限 10 字以內"><button type="button" class="small" data-gb-send="${c.key}" ${S.gbBusy === c.key ? 'disabled' : ''}>${S.gbBusy === c.key ? '送出中…' : '留言'}</button></div>`
+      : '<p class="note" style="margin:0;font-size:12px">先綁定自己的玩家身分就能留言。</p>';
+    setHTML(c.gb, `<div class="gb-hd"><span>💬 留言板${ms.length ? `（${ms.length} 則）` : ''}</span><span>顏色＝留言者</span></div><div class="gb-list">${chips}</div>${form}`);
+  }
 }
 function renderIntroHost(m) {
   const el = $('#h-intro-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
@@ -2053,8 +2347,8 @@ function renderWrite() {
   const slots = [0, 1].map(i => {
     const p = mine[i];
     return p ? `<span class="w-slot ok${p.type === 'acc' ? ' acc' : ''}" aria-hidden="true">✓</span>` : `<span class="w-slot" aria-hidden="true">${i + 1}</span>`;
-  }).join('');
-  const progBar = `<div class="w-prog"><div class="w-slots">${slots}</div><div class="wt">${mine.length < 2 ? `已投入 ${mine.length} / 2 張` : `已投入 ${mine.length} 張`}<small>🔒 只有你自己看得到</small></div>${mine.length >= 2 ? '<span class="wk">✓ 已達標</span>' : ''}</div>`;
+  }).join('') + '<span class="w-slot plus" aria-hidden="true">+</span>';
+  const progBar = `<div class="w-prog"><div class="w-slots">${slots}</div><div class="wt">${mine.length < 2 ? `已寫 ${mine.length} 張（至少 2 張，可多寫）` : `已寫 ${mine.length} 張（可繼續加寫）`}<small>🔒 只有你自己看得到</small></div>${mine.length >= 2 ? '<span class="wk">✓ 已達低標</span>' : ''}</div>`;
   const list = mine.map(p => `<div class="task"><span class="tag ${p.type === 'acc' ? 'acc' : 'now'}">${TYPE[p.type] || ''}</span><span class="tx">${esc(p.text)}</span>
     ${S.cfg.writeOpen && !p.taken ? `<div class="row"><button type="button" class="small ghost" data-del-w="${esc(p.id)}">${S.delWArm === p.id ? '確定刪除？' : '刪除'}</button></div>` : ''}</div>`).join('');
   const curT = S.d.wtype === 'acc' ? 'acc' : 'now';
@@ -2124,7 +2418,7 @@ function renderDraw() {
   else if (S.cfg.resetting) h += '<p class="note">⏳ 主持人正在重置任務，請稍等。</p>';
   else if (!S.poolReady) h += '<p class="note">讀取任務池中…</p>';
   else if (!left) h += '<p class="note">任務池已經抽完了。</p>';
-  else if (n < 2) h += `<div class="row"><button type="button" class="gold-btn" id="d-draw" style="flex:1">🎲 抽第 ${n + 1} 張任務（翻牌開包）</button></div>`;
+  else if (n < 2) h += `<div class="row"><button type="button" class="gold-btn" id="d-draw" style="flex:1">🎲 抽第 ${n + 1} 張任務（咪牌開獎）</button></div>`;
   else h += `<p class="note">想多拿皮斯可加抽（未完成每張扣 <span class="pts neg">−1 皮斯</span>）</p>
     <div class="row"><button type="button" id="d-extra" style="flex:1">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '➕ 我要加抽'}</button>${S.extraArm && !S.busy ? '<button type="button" class="ghost" id="d-cancel">取消</button>' : ''}</div>`;
   if (n) h += '<div class="row" style="margin-top:8px"><button type="button" class="ghost small" data-drawer="open">📋 打開我的任務</button></div>';
@@ -2192,7 +2486,9 @@ function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; syncSho
 function setDrawer(open) {
   document.body.classList.toggle('drawer-open', open);
   const b = $('#drawer-btn'); if (b) b.setAttribute('aria-expanded', open);
-  const d = $('#drawer'); if (d) d.setAttribute('aria-hidden', !open);
+  const d = $('#drawer'), bd = $('#drawer-bd');
+  if (d) { d.setAttribute('aria-hidden', !open); d.classList.remove('dragging'); d.style.transform = ''; }
+  if (bd) { bd.classList.remove('dragging'); bd.style.opacity = ''; }
   if (!open) UI.peekOne = {};
 }
 
@@ -2505,18 +2801,27 @@ function celebrate() {
   };
   requestAnimationFrame(step);
 }
-function replayAwardReveal() {
+function playAwardReveal() {
   clearAwardTimers();
   const st = $('#a-body .stage'); if (!st) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { celebrate(); return; }
+  UI.awardPlayed = String((S.results && S.results.at) || 'pub');
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    st.classList.remove('rv-hide');
+    try { celebrate(); } catch (e) { console.warn(e); }
+    return;
+  }
   st.classList.add('rv-hide');
   st.querySelectorAll('.rv-show').forEach(el => el.classList.remove('rv-show'));
-  const g = st.querySelector('.ground'), p3 = st.querySelector('.p3'), p2 = st.querySelector('.p2'), p1 = st.querySelector('.p1');
-  UI.awardTimers.push(
-    setTimeout(() => { if (g) g.classList.add('rv-show'); }, 220),
-    setTimeout(() => { if (p3) p3.classList.add('rv-show'); if (p2) p2.classList.add('rv-show'); }, 950),
-    setTimeout(() => { if (p1) p1.classList.add('rv-show'); st.classList.remove('rv-hide'); celebrate(); }, 1850)
-  );
+  const p3 = st.querySelector('.p3'), p2 = st.querySelector('.p2'), p1 = st.querySelector('.p1'), g = st.querySelector('.ground');
+  const steps = [];
+  if (p3 && p3.querySelector('.nm')) steps.push(() => p3.classList.add('rv-show'));
+  else if (p3) p3.classList.add('rv-show');
+  if (p2 && p2.querySelector('.nm')) steps.push(() => p2.classList.add('rv-show'));
+  else if (p2) p2.classList.add('rv-show');
+  if (p1) steps.push(() => { p1.classList.add('rv-show'); try { celebrate(); } catch (e) { console.warn(e); } });
+  if (g) steps.push(() => { g.classList.add('rv-show'); st.classList.remove('rv-hide'); });
+  else steps.push(() => { st.classList.remove('rv-hide'); });
+  steps.forEach((fn, i) => UI.awardTimers.push(setTimeout(fn, 260 + i * 880)));
 }
 function memTasks() {
   if (!(S.cfg.revealAcc && S.results && S.results.published && S.reveal)) return [];
@@ -2642,14 +2947,51 @@ function closeMem() {
   const f = S.memFrom; S.memFrom = null; if (f && f.isConnected) f.focus({preventScroll: true});
 }
 
+function renderBestEffect(pub) {
+  const el = $('#a-fx'); if (!el) return;
+  if (!pub) { setHTML(el, ''); return; }
+  const all = allGuestbookMsgs();
+  if (!all.length) { setHTML(el, ''); return; }
+  const byCard = {};
+  for (const c of CARDS) byCard[c.key] = [];
+  for (const m of all) if (Object.prototype.hasOwnProperty.call(byCard, m.to)) byCard[m.to].push(m);
+  const max = Math.max(0, ...CARDS.map(c => byCard[c.key].length));
+  if (!max) { setHTML(el, ''); return; }
+  const mMap = introMap();
+  const winners = CARDS.filter(c => byCard[c.key].length === max);
+  const winCards = winners.map(c => {
+    const pid = mMap[c.key];
+    const nm = pid ? nameOf(pid) : c.name;
+    const img = pid ? avImg(pid, '') : `<img src="img/avatar/${c.key}.webp" alt="${esc(c.name)}">`;
+    return `<div class="fx-win">${img}<b>${esc(nm)}</b>${colorBadgeHTML(pid)}</div>`;
+  }).join('');
+  const wallMsgs = winners.flatMap(c => byCard[c.key].map(msg => ({...msg, target: c.name})));
+  const wall = wallMsgs.map((msg, i) => {
+    const ck = colorOf(msg.from);
+    const pref = winners.length > 1 ? `<small style="opacity:.78">${esc(msg.target)}：</small>` : '';
+    return `<span class="fx-msg" style="${colorStyle(ck)};animation-delay:${(i * -0.37).toFixed(2)}s"><i class="p-dot" aria-hidden="true"></i>${pref}${esc(msg.text)}</span>`;
+  }).join('');
+  setHTML(el, `<section class="fx-award" aria-label="特別隱藏獎項：最佳效果獎">
+    <div class="fx-badge">🎭 隱藏特別獎・最佳效果獎</div>
+    <div class="fx-winners">${winCards}</div>
+    <p class="fx-sub">獲得最多留言（共 ${max} 則）！大家對${winners.length > 1 ? '他們' : '他'}留下的話：</p>
+    <div class="fx-wall">${wall}</div>
+  </section>`);
+}
+
 function renderAward() {
-  clearAwardTimers();
-  const el = $('#a-body'), rep = $('#award-replay');
+  const el = $('#a-body');
   renderMem();
   const pub = !!(S.results && S.results.published);
-  if (rep) rep.hidden = !pub;
   const setPen = txt => $$('.pen-who').forEach(e => { e.textContent = txt; });
-  if (!pub) { setPen('最後一名'); el.innerHTML = '<div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div>'; return; }
+  if (!pub) {
+    clearAwardTimers();
+    UI.awardPlayed = null;
+    setPen('最後一名');
+    setHTML(el, '<div class="status">主持人公布結算結果後，這裡會顯示最終名次。</div>');
+    renderBestEffect(false);
+    return;
+  }
   const rows = S.results.rows || [];
   const at = k => rows.filter(r => r.rank === k);
   const ranks = [...new Set(rows.map(r => r.rank))];
@@ -2659,9 +3001,14 @@ function renderAward() {
   const pen = ranks.length > 1 ? at(last) : [];
   setPen(pen.length ? pen.map(r => nameOf(r.uid)).join('、') : '最後一名');
   const ground = pen.length ? `<div class="ground" role="group" aria-label="懲罰：${pen.map(r => esc(nameOf(r.uid))).join('、')}">${pen.map(r => `<div class="gw">${avImg(r.uid, 'cav')}<span class="tear" aria-hidden="true">💧</span><span class="tear b" aria-hidden="true">💧</span><span class="sob" aria-hidden="true">😭</span></div><span class="gn">${esc(nameOf(r.uid))}</span>`).join('')}<span class="gl">懲罰</span></div>` : '';
-  el.innerHTML = `<div class="stage"><div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>${ground}</div>
+  const html = `<div class="stage"><div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>${ground}</div>
   <div class="rv-head"><h3>結算明細</h3><button type="button" class="small ghost" id="res-view">${S.resChart ? '看明細卡片' : '看堆疊長條圖'}</button></div>
   ${S.resChart ? resultChart(rows) : resultTable(rows)}`;
+  if (el._h !== html) clearAwardTimers();
+  setHTML(el, html);
+  renderBestEffect(true);
+  const sig = String((S.results && S.results.at) || 'pub');
+  if (document.body.dataset.v === 'award' && UI.awardPlayed !== sig) playAwardReveal();
 }
 
 /* ---------- Actions ---------- */
@@ -2742,9 +3089,6 @@ document.addEventListener('click', e => {
   const unmask = e.target.closest('[data-unmask]');
   if (unmask) { UI.peekOne[unmask.dataset.unmask] = true; renderHand(); return; }
 
-  // 3D Draw Reveal flip card
-  if (e.target.closest('#dr-card')) { $('#dr-card').classList.toggle('flipped'); return; }
-
   // Toggle step collapse by clicking header
   const sh = e.target.closest('[data-toggle-step]');
   if (sh) {
@@ -2758,20 +3102,46 @@ document.addEventListener('click', e => {
 
   // Story modal controls
   if (id === 'st-close') { closeStory(); return; }
-  if (id === 'st-prev' && UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); return; }
   if (id === 'gate-toast-x') { gate(''); return; }
-  if (id === 'st-next') { if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); } else closeStory(); return; }
   if (ds.ac) { UI.accuse = 'idle'; renderStory(); requestAnimationFrame(() => { UI.accuse = ds.ac; renderStory(); }); return; }
   if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
-  if (ds.sb) {
-    const [k, v] = ds.sb.split(':');
-    if (k === 'king') UI.sb.king = UI.sb.king ? 0 : 3;
-    else UI.sb[k] = Math.max(0, Math.min(k === 'guess' ? 27 : 12, UI.sb[k] + Number(v)));
-    renderStory(); return;
-  }
+  if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderStory(); return; }
 
-  // Draw Reveal close
+  // Gacha Draw Reveal controls
+  if (id === 'dr-open-now') { revealDrawCard(-1); return; }
   if (id === 'dr-ok') { closeDrawReveal(); return; }
+
+  // Players Guestbook send & delete
+  if (ds.gbSend) {
+    const k = ds.gbSend;
+    if (!S.me || !CARDS.some(c => c.key === k) || S.gbBusy) return;
+    const form = t.closest('.gb-form');
+    const inp = form && form.querySelector('.gb-in');
+    const txt = ((inp && inp.value) || '').trim();
+    if (!txt) return;
+    if (Array.from(txt).length > 10) { alertBox('留言限制 10 個字以內！'); return; }
+    const cur = (S.players[S.me] && Array.isArray(S.players[S.me].msgs)) ? S.players[S.me].msgs : [];
+    if (cur.length >= 50) { alertBox('你已經留滿 50 則留言了。'); return; }
+    const next = [...cur, {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), to: k, text: txt, at: Date.now()}];
+    S.gbBusy = k; renderGuestbook();
+    act(async () => {
+      if (joined()) await S.db.doc('players/' + S.me).update({msgs: next});
+      else await S.db.doc('players/' + S.me).set({name: nameOf(S.me), epoch: epoch(), at: Date.now(), msgs: next});
+      delete S.d['gb:' + k];
+      if (inp && inp.isConnected) inp.value = '';
+    }).finally(() => { S.gbBusy = null; renderGuestbook(); });
+    return;
+  }
+  if (ds.delMsg) {
+    const sep = ds.delMsg.indexOf(':');
+    if (sep <= 0) return;
+    const authorPid = ds.delMsg.slice(0, sep), mid = ds.delMsg.slice(sep + 1);
+    if (!mid || !(authorPid === S.me || S.owner)) return;
+    const cur = (S.players[authorPid] && Array.isArray(S.players[authorPid].msgs)) ? S.players[authorPid].msgs : [];
+    const next = cur.filter(m => String((m && m.id) || '') !== mid);
+    act(() => S.db.doc('players/' + authorPid).update({msgs: next}));
+    return;
+  }
 
   // Lobby Game Carousel Pills & Dany Toggle
   if (ds.gjump !== undefined) { scrollToGame(Number(ds.gjump), true); return; }
@@ -2809,9 +3179,6 @@ document.addEventListener('click', e => {
   // Anti-peek toggle & single remask
   if (id === 'peek-btn') { UI.peekShield = !UI.peekShield; UI.peekOne = {}; renderHand(); return; }
   if (ds.remask) { delete UI.peekOne[ds.remask]; renderHand(); return; }
-
-  // Award Countdown Replay
-  if (id === 'award-replay') { replayAwardReveal(); return; }
 
   if (ds.drawer) { setDrawer(ds.drawer === 'open' ? true : ds.drawer === 'close' ? false : !document.body.classList.contains('drawer-open')); return; }
   if (ds.who !== undefined) { const box = t.closest('.joinbox'); S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = box && box.querySelector('.who-pw'); if (i) i.focus(); }
@@ -3157,9 +3524,7 @@ async function init() {
     if (pk !== UI.phaseKey) { UI.phaseKey = pk; UI.manualStep = {}; }
     syncPreds(); renderAll(); cleanStale(); syncSum();
   }, err);
-  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll();
-    if (!S.confettiDone && S.results && S.results.published && document.body.dataset.v === 'award') { S.confettiDone = true; try { celebrate(); } catch (e) { console.warn(e); } }
-  }, err);
+  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll(); }, err);
   db.collection('intro').onSnapshot(s => { S.intro = {}; s.docs.forEach(d => S.intro[d.id] = d.data()); S.introReady = true; renderIntro(); }, e => console.warn(e));
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolLoaded = true; S.poolReady = !s.metadata.fromCache;
