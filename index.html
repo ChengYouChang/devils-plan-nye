@@ -513,6 +513,61 @@ body.drawer-open{overflow:hidden}
 @keyframes tfLbl{0%{opacity:0;transform:scale(.75) translateY(6px)}100%{opacity:1;transform:none}}
 #task-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:93;pointer-events:none}
 
+/* ---------- EXTRA-DRAW BOX PULL-UP & GOLD RARITY MODAL ---------- */
+#extra-reveal{position:fixed;inset:0;z-index:89;background:radial-gradient(circle at 50% 48%,rgba(120,66,232,.36),rgba(5,3,12,.96) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#extra-reveal.is-gold.tease,#extra-reveal.is-gold.zoomed{background:radial-gradient(circle at 50% 45%,rgba(245,197,66,.34),rgba(56,28,8,.42) 42%,rgba(7,4,12,.96) 72%)}
+.ex-scene{position:relative;width:min(86vw,312px);height:min(420px,64vh);height:min(420px,64dvh);min-height:260px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#extra-reveal.zoomed .ex-scene{touch-action:pan-y}
+.ex-aura{position:absolute;inset:-28px;border-radius:40px;background:radial-gradient(circle,rgba(168,116,255,.45) 0%,rgba(115,66,223,.22) 48%,transparent 72%);filter:blur(16px);opacity:.65;transform:scale(.92);pointer-events:none;transition:opacity .25s,transform .25s,background .35s}
+#extra-reveal.is-gold.tease .ex-aura,#extra-reveal.is-gold.zoomed .ex-aura{background:radial-gradient(circle,rgba(255,228,112,.88) 0%,rgba(245,197,66,.46) 44%,transparent 72%);opacity:1;transform:scale(1.16)}
+.ex-rays{position:absolute;inset:-64px;border-radius:50%;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(245,197,66,.26) 0deg 12deg,transparent 12deg 28deg);-webkit-mask-image:radial-gradient(circle,black 25%,transparent 68%);mask-image:radial-gradient(circle,black 25%,transparent 68%);transition:opacity .35s}
+#extra-reveal.is-gold.zoomed .ex-rays{opacity:.95;animation:exSpin 14s linear infinite}
+@keyframes exSpin{to{transform:rotate(360deg)}}
+.ex-burst{position:absolute;inset:-44px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,248,205,.96) 0%,rgba(168,116,255,.55) 42%,transparent 70%)}
+#extra-reveal.is-gold .ex-burst{background:radial-gradient(circle,rgba(255,252,224,1) 0%,rgba(245,197,66,.78) 40%,transparent 72%)}
+#extra-reveal.popped .ex-burst{animation:drBurst .82s cubic-bezier(.16,1,.3,1) forwards}
+
+/* Box + Emerging Card Stage */
+.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+#extra-reveal.zoomed .ex-pull-stage{opacity:0;transform:translateY(52px) scale(.84);pointer-events:none}
+.ex-slot-clip{position:relative;width:210px;height:210px;margin-bottom:-24px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.ex-slip{position:relative;width:168px;height:224px;border-radius:16px;padding:7px;background:linear-gradient(150deg,#fff9ed,#e6d7bd);box-shadow:0 12px 28px rgba(0,0,0,.6);transform:translateY(148px) scale(.86);will-change:transform;animation:exBob 2s ease-in-out infinite}
+.ex-slip.dragging{animation:none}
+@keyframes exBob{0%,100%{transform:translateY(148px) scale(.86)}50%{transform:translateY(138px) scale(.88)}}
+.ex-slip-in{width:100%;height:100%;border-radius:11px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center;border:2px solid rgba(245,197,66,.82);background:radial-gradient(circle at 50% 35%,rgba(142,84,255,.55),transparent 65%),linear-gradient(160deg,#2d1466,#12072b);transition:border-color .25s,box-shadow .25s,background .25s}
+#extra-reveal.is-gold.tease .ex-slip{background:linear-gradient(145deg,#fffbe0,#f5c542,#fff0a6);box-shadow:0 0 32px rgba(245,197,66,.9),0 12px 28px rgba(0,0,0,.65)}
+#extra-reveal.is-gold.tease .ex-slip-in{border-color:#fff6c4;background:radial-gradient(circle at 50% 30%,rgba(255,244,178,.85),transparent 60%),linear-gradient(155deg,#e39d14,#7a4504);box-shadow:inset 0 0 24px rgba(255,235,130,.7)}
+.ex-slip-chev{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--gold);animation:exChevUp 1.3s ease-in-out infinite}
+@keyframes exChevUp{0%,100%{transform:translateY(2px);opacity:.65}50%{transform:translateY(-4px);opacity:1}}
+.ex-slip-tag{font-size:11px;font-weight:900;color:#fff;letter-spacing:.08em}
+.ex-slip-ic{width:46px;height:46px;border-radius:50%;background:rgba(245,197,66,.16);border:1.5px solid rgba(245,197,66,.65);display:grid;place-items:center;margin-top:4px}
+.ex-slip-ic img{height:28px;width:auto}
+
+.ex-box{position:relative;z-index:3;width:248px;height:142px;border-radius:18px 18px 22px 22px;background:linear-gradient(180deg,#3c1d7e 0%,#220f4e 36%,#13082e 100%);border:2px solid rgba(245,197,66,.78);box-shadow:0 20px 44px rgba(0,0,0,.78),inset 0 2px 0 rgba(255,242,189,.35),inset 0 -10px 24px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;will-change:transform}
+.ex-box-lid{position:absolute;top:-11px;left:-6px;right:-6px;height:28px;border-radius:14px 14px 8px 8px;background:linear-gradient(180deg,#522aa6,#2b1360);border:2px solid rgba(245,197,66,.85);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.ex-box-slit{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:176px;height:9px;border-radius:999px;background:#070312;border:1px solid rgba(245,197,66,.55);box-shadow:inset 0 2px 6px rgba(0,0,0,.95),0 0 14px rgba(168,116,255,.55);transition:box-shadow .25s,border-color .25s}
+#extra-reveal.is-gold.tease .ex-box-slit{border-color:#fff5bf;box-shadow:inset 0 1px 4px rgba(255,235,130,.8),0 0 26px rgba(245,197,66,1),0 0 44px rgba(255,220,90,.85)}
+.ex-box-crest{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:4px 14px;border-radius:999px;background:rgba(10,5,22,.62);border:1px solid rgba(245,197,66,.6);color:#fff2bd;font-size:14px;font-weight:900;letter-spacing:.12em}
+.ex-box-crest img{height:18px;width:auto}
+.ex-box-sub{font-size:11px;font-weight:700;color:#cabcf0;letter-spacing:.06em}
+.ex-rivet{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff4be,#c58b16);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ex-rivet.r1{bottom:12px;left:12px}.ex-rivet.r2{bottom:12px;right:12px}
+
+/* Zoomed Detail Card (Normal vs SSR Gold Card) */
+.ex-detail{position:absolute;inset:0;z-index:5;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center;background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);box-shadow:0 24px 64px rgba(0,0,0,.8),0 0 0 2px rgba(168,116,255,.72);opacity:0;transform:translateY(52px) scale(.52);pointer-events:none;overflow:hidden}
+.ex-detail.acc{border-top-color:var(--acc)}
+#extra-reveal.zoomed .ex-detail{opacity:1;transform:none;pointer-events:auto;animation:exZoomIn .52s cubic-bezier(.18,1.28,.36,1) both}
+@keyframes exZoomIn{0%{opacity:0;transform:translateY(68px) scale(.48) rotate(-4deg)}62%{opacity:1;transform:translateY(-6px) scale(1.04) rotate(1deg)}100%{opacity:1;transform:none}}
+.ex-detail .dr-tx{font-size:21px;font-weight:900;line-height:1.4;word-break:break-word;overflow-y:auto;max-height:100%;padding:2px 0;position:relative;z-index:2}
+.ex-detail .dr-tx.m{font-size:17px}.ex-detail .dr-tx.l{font-size:15px;line-height:1.45}
+.ex-rarity{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.1em;background:#ece5ff;color:#4f24b5;position:relative;z-index:2}
+.ex-detail.gold{background:linear-gradient(145deg,#fffbe3 0%,#fae078 36%,#fff4b8 66%,#e5a620 100%);color:#241403;border:2.5px solid #fff6c2;border-top:10px solid #d98806;box-shadow:0 26px 70px rgba(0,0,0,.82),0 0 0 2px #f5c542,0 0 42px rgba(245,197,66,.78)}
+.ex-detail.gold::before{content:"";position:absolute;inset:-40%;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.68) 46%,rgba(255,230,120,.32) 52%,transparent 66%);animation:exGoldFoil 2.4s ease-in-out infinite}
+@keyframes exGoldFoil{0%{transform:translateX(-70%) rotate(8deg)}100%{transform:translateX(70%) rotate(8deg)}}
+.ex-detail.gold .ex-rarity{background:linear-gradient(135deg,#2a1602,#593006);color:#ffe47a;border:1px solid #fff3b0;box-shadow:0 3px 12px rgba(120,66,0,.4)}
+.ex-detail.gold .ex-foot{color:#5e3908!important}
+.ex-detail .ex-top,.ex-detail .ex-foot{position:relative;z-index:2}
+
 /* ---------- IG STORY RULE THEATER MODAL ---------- */
 #story-modal{position:fixed;inset:0;z-index:90;background:#070410;display:flex;align-items:center;justify-content:center}
 .st-frame{width:min(100vw,460px);height:100%;max-height:100vh;max-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(90% 45% at 50% 0%,rgba(109,54,214,.42),transparent 65%),linear-gradient(180deg,#150b2d,#080512);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -846,9 +901,9 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.dr-card,.dr-pk-frame::before,.dr-chev,.dr-scene.popped .dr-burst,#toss-fx,.tf-card,.tf-bowl,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-crest,.dr-card,.dr-pk-frame::before,.dr-chev,.dr-scene.popped .dr-burst,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-bowl,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
-  .dr-aura,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
+  .dr-aura,.ex-aura,.ex-rays,.ex-pull-stage,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
 </style>
 </head>
@@ -1477,8 +1532,8 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
     <div id="d-me" hidden></div>
     <div class="card joinbox" hidden></div>
     <div class="row" id="d-note" style="margin:0 0 10px">
-      <a class="btn small ghost" href="#mission" data-drawer-link>去任務頁</a>
-      <button type="button" class="small ghost" data-story="1">🎬 規則圖解</button>
+      <button type="button" class="small ghost" id="d-go-write" data-drawer-jump="step-w" style="flex:1">✍️ 寫任務</button>
+      <button type="button" class="small ghost" id="d-go-draw" data-drawer-jump="step-d" style="flex:1">🎲 抽任務</button>
     </div>
     <div id="m-hand"></div>
     <input type="file" id="ph-file" accept="image/*" multiple hidden aria-label="選擇照片">
@@ -1533,6 +1588,39 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   </div>
 </div>
 
+<!-- ==================== MODAL: EXTRA-DRAW TASK POOL BOX PULL-UP ==================== -->
+<div id="extra-reveal" role="dialog" aria-modal="true" aria-label="加抽新任務" hidden>
+  <div class="ex-scene" id="ex-scene">
+    <div class="ex-aura" id="ex-aura" aria-hidden="true"></div>
+    <div class="ex-rays" aria-hidden="true"></div>
+    <div class="ex-burst" aria-hidden="true"></div>
+    <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從任務池箱子抽出一張任務卡">
+      <div class="ex-slot-clip">
+        <div class="ex-slip" id="ex-slip">
+          <div class="ex-slip-in">
+            <span class="ex-slip-chev" aria-hidden="true">⌃ ⌃</span>
+            <span class="ex-slip-tag">往上抽出</span>
+            <div class="ex-slip-ic"><img src="img/piece.webp" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div class="ex-box" id="ex-box">
+        <div class="ex-box-lid"><div class="ex-box-slit"></div></div>
+        <div class="ex-box-crest"><img src="img/piece.webp" alt=""><span>任務池</span></div>
+        <span class="ex-box-sub">加抽神秘箱・往上抽卡</span>
+        <i class="ex-rivet r1" aria-hidden="true"></i>
+        <i class="ex-rivet r2" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="ex-detail" id="ex-detail"></div>
+  </div>
+  <p class="dr-hint" id="ex-hint">👆 往上滑動，從任務池箱子抽出一張任務！</p>
+  <div class="dr-actions">
+    <button type="button" class="ghost" id="ex-open-now">✨ 直接抽出</button>
+    <button type="button" class="gold-btn" id="ex-ok">收進我的任務</button>
+  </div>
+</div>
+
 <!-- ==================== MODAL: MEMORY CARD & SHOW CARD ==================== -->
 <div id="mem-card" role="dialog" aria-modal="true" aria-label="回憶小卡" hidden></div>
 <div id="show-card" role="dialog" aria-modal="true" aria-label="任務放大" hidden><div class="show-in"></div></div>
@@ -1556,7 +1644,8 @@ const UI = {
   manualStep: {}, phaseKey: null,
   focusCast: null, awardTimers: [], awardPlayed: null,
   storyFrom: null, drFrom: null, drRevealed: false,
-  drRaf: 0, drFoldP: 0, drFoldDir: -1, tossTimer: 0
+  drRaf: 0, drFoldP: 0, drFoldDir: -1, tossTimer: 0,
+  exFrom: null, exDone: false, exGold: false, exRaf: 0, exPullP: 0
 };
 /* ---------- Core Firebase Application State (100% Compatible) ---------- */
 const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}, secrets: {}, binds: {}, who: null, pool: [], poolReady: false, poolLoaded: false,
@@ -1564,7 +1653,7 @@ const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}
   extraArm: false, preview: null, sums: {}, sumUnsub: {}, d: {}};
 
 function syncShowOpen() {
-  const any = ['#story-modal', '#draw-reveal', '#mem-card', '#show-card'].some(s => { const e = $(s); return e && !e.hidden; });
+  const any = ['#story-modal', '#draw-reveal', '#extra-reveal', '#mem-card', '#show-card'].some(s => { const e = $(s); return e && !e.hidden; });
   document.body.classList.toggle('show-open', any);
 }
 function clearAwardTimers() {
@@ -1599,6 +1688,7 @@ function route() {
   closeMem();
   closeStory();
   closeDrawReveal();
+  closeExtraReveal();
   const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
   if (v !== 'award') { clearAwardTimers(); UI.awardPlayed = null; }
   if (v !== 'home') {
@@ -1941,6 +2031,7 @@ function openDrawReveal(task) {
   if (!m || !card || !front || !bf) return;
   cancelDrawRaf();
   closeStory();
+  closeExtraReveal();
   setDrawer(false);
   UI.drFrom = document.activeElement;
   UI.drRevealed = false;
@@ -2022,6 +2113,165 @@ function closeDrawReveal() {
     if (!dragging || e.pointerId !== pid) return;
     dragging = false; pid = null;
     if (!UI.drRevealed) animateFold(UI.drFoldDir, UI.drFoldP, 0, 180, resetHint);
+  });
+})();
+
+/* ---------- Extra-Draw Task Pool Box Pull-Up & Gold Rarity Modal ---------- */
+function rollExtraGold() {
+  let miss = 0, hit = 0;
+  try {
+    const raw = JSON.parse(localStorage.getItem('extraGoldState') || 'null');
+    if (raw && Number.isInteger(raw.m) && Number.isInteger(raw.h)) { miss = raw.m; hit = raw.h; }
+  } catch (e) {}
+  const prob = miss >= 2 ? 1 : hit >= 2 ? 0.15 : miss === 1 ? 0.72 : hit === 1 ? 0.28 : 0.5;
+  const isGold = Math.random() < prob;
+  const next = isGold ? {m: 0, h: hit + 1} : {m: miss + 1, h: 0};
+  try { localStorage.setItem('extraGoldState', JSON.stringify(next)); } catch (e) {}
+  return isGold;
+}
+function cancelExtraRaf() { if (UI.exRaf) { cancelAnimationFrame(UI.exRaf); UI.exRaf = 0; } }
+function applyExtraPull(prog) {
+  const m = $('#extra-reveal'), slip = $('#ex-slip'), box = $('#ex-box'), aura = $('#ex-aura'), hint = $('#ex-hint');
+  if (!m || !slip || !box) return;
+  const p = Math.max(0, Math.min(1, prog));
+  UI.exPullP = p;
+  if (p <= 0.002) {
+    slip.classList.remove('dragging');
+    slip.style.transform = '';
+    box.style.transform = '';
+    m.classList.remove('tease');
+    if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
+    return;
+  }
+  slip.classList.add('dragging');
+  slip.style.transform = `translateY(${(148 - p * 158).toFixed(1)}px) scale(${(0.86 + p * 0.2).toFixed(3)})`;
+  box.style.transform = `translateX(${(Math.sin(p * 28) * p * 2.6).toFixed(1)}px) translateY(${(p * 4).toFixed(1)}px)`;
+  m.classList.toggle('tease', p >= 0.34);
+  if (aura) { aura.style.opacity = (0.65 + p * 0.35).toFixed(3); aura.style.transform = `scale(${(0.92 + p * 0.24).toFixed(3)})`; }
+  if (hint && !UI.exDone && p > 0.06) {
+    if (p >= 0.55) hint.textContent = UI.exGold ? '✨ 金光爆發！放手抽出 SSR 金卡！' : '🔥 放手抽出並放大揭曉！';
+    else hint.textContent = '👀 正在從箱子拉出… 繼續往上拉！';
+  }
+}
+function animateExtraPull(fromP, toP, dur, onDone) {
+  cancelExtraRaf();
+  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || dur <= 0) {
+    applyExtraPull(toP); if (onDone) onDone(); return;
+  }
+  const t0 = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    const e = toP > fromP ? (1 - Math.pow(1 - t, 3)) : (1 - Math.pow(1 - t, 3));
+    applyExtraPull(fromP + (toP - fromP) * e);
+    if (t < 1) UI.exRaf = requestAnimationFrame(step);
+    else { UI.exRaf = 0; if (onDone) onDone(); }
+  };
+  UI.exRaf = requestAnimationFrame(step);
+}
+function completeExtraPull() {
+  if (UI.exDone) return;
+  UI.exDone = true;
+  const m = $('#extra-reveal'), openBtn = $('#ex-open-now'), hint = $('#ex-hint'), box = $('#ex-box'), slip = $('#ex-slip');
+  if (openBtn) openBtn.hidden = true;
+  const startP = UI.exPullP > 0.02 ? UI.exPullP : 0;
+  const dur = Math.round(280 * (1 - startP * 0.55));
+  animateExtraPull(startP, 1, dur, () => {
+    if (!m || m.hidden) return;
+    if (box) box.style.transform = '';
+    if (slip) slip.style.transform = '';
+    m.classList.add('zoomed');
+    m.classList.remove('popped'); void m.offsetWidth; m.classList.add('popped');
+    if (hint) hint.textContent = UI.exGold ? '🌟 恭喜抽中 SSR 金卡！記得偷偷執行別被猜中' : '✨ 已抽出任務卡！記得偷偷執行別被猜中';
+    if (UI.exGold) try { burstConfetti(null); } catch (e) { console.warn(e); }
+  });
+}
+function openExtraDrawReveal(task) {
+  const m = $('#extra-reveal'), detail = $('#ex-detail'), stage = $('#ex-pull-stage'), hint = $('#ex-hint'), openBtn = $('#ex-open-now'), aura = $('#ex-aura');
+  if (!m || !detail || !stage) return;
+  cancelExtraRaf();
+  closeStory();
+  closeDrawReveal();
+  setDrawer(false);
+  UI.exFrom = document.activeElement;
+  UI.exDone = false;
+  UI.exGold = rollExtraGold();
+  const isAcc = task.type === 'acc';
+  const len = String(task.text || '').length;
+  const sz = len > 80 ? ' l' : len > 40 ? ' m' : '';
+  m.className = UI.exGold ? 'is-gold' : '';
+  applyExtraPull(0);
+  if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
+  if (hint) hint.textContent = '👆 往上滑動，從任務池箱子抽出一張任務！';
+  if (openBtn) openBtn.hidden = false;
+  detail.className = 'ex-detail' + (isAcc ? ' acc' : '') + (UI.exGold ? ' gold' : '');
+  detail.innerHTML = `
+    <div class="ex-top" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;flex:none">
+      <span class="ex-rarity">${UI.exGold ? '★ SSR 金卡 ★' : '◆ 機密任務卡'}</span>
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+        <span class="tag ${isAcc ? 'acc' : 'now'}" style="margin:0">${TYPE[task.type] || '秘密任務'}</span>
+        <span style="font-size:12px;font-weight:900;color:${UI.exGold ? '#7a4504' : '#5a2fc0'}">完成 +1 皮斯</span>
+      </div>
+    </div>
+    <div class="dr-tx${sz}">${esc(task.text)}</div>
+    <div class="ex-foot" style="font-size:12px;color:#5b5470;flex:none">${isAcc ? '📸 達成時拍照上傳，最後結算揭曉' : '⚡ 達成後從「我的任務」點「放大給大家看」'}</div>`;
+  m.hidden = false;
+  syncShowOpen();
+  stage.focus({preventScroll: true});
+}
+function closeExtraReveal() {
+  cancelExtraRaf();
+  const m = $('#extra-reveal'); if (!m || m.hidden) return;
+  m.hidden = true;
+  syncShowOpen();
+  const f = UI.exFrom; UI.exFrom = null;
+  if (f && f.isConnected) f.focus({preventScroll: true});
+}
+(function initExtraPull() {
+  const stage = $('#ex-pull-stage');
+  if (!stage) return;
+  let dragging = false, pid = null, sx = 0, sy = 0, lock = null, moved = false;
+  const resetHint = () => {
+    const hint = $('#ex-hint');
+    if (hint && !UI.exDone) hint.textContent = '👆 往上滑動，從任務池箱子抽出一張任務！';
+  };
+  stage.addEventListener('pointerdown', e => {
+    if (UI.exDone || e.button > 0) return;
+    cancelExtraRaf();
+    dragging = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; lock = null; moved = false;
+    try { stage.setPointerCapture(pid); } catch (er) {}
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== pid || UI.exDone) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!lock && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      if (dy < 0 && Math.abs(dy) >= Math.abs(dx) * 0.85) { lock = 'up'; moved = true; }
+      else {
+        lock = 'other';
+        const hint = $('#ex-hint'); if (hint) hint.textContent = '👆 請往上滑動，把任務卡從箱子抽出來！';
+        return;
+      }
+    }
+    if (lock !== 'up') return;
+    const prog = Math.min(1, Math.max(0, -dy / 160));
+    applyExtraPull(prog);
+  });
+  const finish = e => {
+    if (!dragging || e.pointerId !== pid) return;
+    dragging = false; pid = null;
+    if (UI.exDone) return;
+    if (!moved && lock !== 'other') { completeExtraPull(); return; }
+    if (lock === 'up') {
+      if (UI.exPullP >= 0.55) completeExtraPull();
+      else animateExtraPull(UI.exPullP, 0, 220, resetHint);
+    } else if (UI.exPullP > 0) {
+      animateExtraPull(UI.exPullP, 0, 180, resetHint);
+    }
+  };
+  stage.addEventListener('pointerup', finish);
+  stage.addEventListener('pointercancel', e => {
+    if (!dragging || e.pointerId !== pid) return;
+    dragging = false; pid = null;
+    if (!UI.exDone) animateExtraPull(UI.exPullP, 0, 180, resetHint);
   });
 })();
 
@@ -2198,6 +2448,11 @@ document.addEventListener('keydown', e => {
   if (!$('#draw-reveal').hidden) {
     if (e.key === 'Escape') closeDrawReveal();
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'dr-card') { e.preventDefault(); revealDrawCard(-1); }
+    return;
+  }
+  if (!$('#extra-reveal').hidden) {
+    if (e.key === 'Escape') closeExtraReveal();
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'ex-pull-stage') { e.preventDefault(); completeExtraPull(); }
     return;
   }
   if (!$('#mem-card').hidden) {
@@ -2631,6 +2886,13 @@ function renderDrawerBtn() {
   b.classList.toggle('has-act', actCnt > 0);
   const n = $('#d-name'); if (n) n.textContent = S.me ? nameOf(S.me) + ' 的任務' : '先選你的身分';
   const dn = $('#d-note'); if (dn) dn.hidden = !S.me;
+  const gw = $('#d-go-write'), gd = $('#d-go-draw'), pub = !!(S.results && S.results.published);
+  if (gw) gw.classList.toggle('ghost', pub || !S.cfg.writeOpen);
+  if (gd) {
+    const drawOn = !pub && !!S.cfg.drawOpen && !S.cfg.resetting;
+    gd.classList.toggle('ghost', !drawOn);
+    gd.classList.toggle('gold-btn', drawOn);
+  }
   const pk = $('#peek-btn');
   if (pk) {
     pk.hidden = !S.me;
@@ -3196,7 +3458,7 @@ function renderAward() {
 /* ---------- Actions ---------- */
 async function act(fn) { try { await fn(); } catch (e) { console.error(e); fail(e); } }
 
-async function draw() {
+async function draw(isExtra) {
   if (S.busy) return;
   S.busy = true; renderDraw();
   let drawnCard = null;
@@ -3231,7 +3493,10 @@ async function draw() {
     if (!S.cfg.resetting) alertBox('任務池已經抽完了。');
   } finally {
     S.busy = false; S.extraArm = false; renderDraw();
-    if (drawnCard) openDrawReveal(drawnCard);
+    if (drawnCard) {
+      if (isExtra) openExtraDrawReveal(drawnCard);
+      else openDrawReveal(drawnCard);
+    }
   }
 }
 
@@ -3263,9 +3528,21 @@ document.addEventListener('click', e => {
   const dockA = e.target.closest('[data-focus-card]');
   if (dockA) { UI.focusCast = dockA.dataset.focusCard; return; }
 
-  // Drawer backdrop / close link
+  // Drawer backdrop / Write-or-Draw jump shortcuts
   if (e.target.closest('[data-drawer-close]')) { setDrawer(false); return; }
-  if (e.target.closest('[data-drawer-link]')) { setDrawer(false); if (location.hash === '#mission') window.scrollTo(0, 0); return; }
+  const dj = e.target.closest('[data-drawer-jump]');
+  if (dj) {
+    const sid = dj.dataset.drawerJump;
+    setDrawer(false);
+    UI.manualStep[sid] = true;
+    if (location.hash !== '#mission') location.hash = '#mission';
+    const el = document.getElementById(sid);
+    if (el) {
+      el.classList.remove('closed');
+      setTimeout(() => { if (document.body.dataset.v === 'mission') el.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60);
+    }
+    return;
+  }
 
   // Unmask single secret card in privacy mode
   const unmask = e.target.closest('[data-unmask]');
@@ -3289,9 +3566,11 @@ document.addEventListener('click', e => {
   if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
   if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderStory(); return; }
 
-  // Gacha Draw Reveal controls
+  // Poker Fold Draw Reveal & Extra-Draw Box Pull-Up controls
   if (id === 'dr-open-now') { revealDrawCard(-1); return; }
   if (id === 'dr-ok') { closeDrawReveal(); return; }
+  if (id === 'ex-open-now') { completeExtraPull(); return; }
+  if (id === 'ex-ok') { closeExtraReveal(); return; }
 
   // Players Guestbook send & delete
   if (ds.gbSend) {
@@ -3447,8 +3726,8 @@ document.addEventListener('click', e => {
     if (S.delWArm !== ds.delW) { S.delWArm = ds.delW; renderWrite(); return; }
     S.delWArm = null; act(() => S.db.doc('pool/' + ds.delW).delete());
   }
-  else if (id === 'd-draw') act(draw);
-  else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
+  else if (id === 'd-draw') act(() => draw(false));
+  else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(() => draw(true)); }
   else if (id === 'h-reset') {
     if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
     S.resetting = true; renderMHost();
