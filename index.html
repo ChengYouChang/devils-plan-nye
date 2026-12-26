@@ -444,7 +444,7 @@ body.drawer-open{overflow:hidden}
 .d-warn{margin-top:14px;padding:10px 12px;border:1px dashed rgba(232,69,93,.6);border-radius:12px;color:#ff94a4;font-size:13px;font-weight:700;text-align:center}
 
 /* ---------- POKER FOLD PEEK-TO-REVEAL (左右折牌咪牌) MODAL ---------- */
-#draw-reveal{position:fixed;inset:0;z-index:88;background:radial-gradient(circle at 50% 45%,rgba(120,66,232,.34),rgba(5,3,12,.95) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#draw-reveal{position:fixed;inset:0;z-index:88;background:radial-gradient(circle at 50% 45%,rgba(120,66,232,.34),rgba(5,3,12,.95) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .dr-scene{position:relative;width:min(80vw,296px);height:min(410px,62vh);height:min(410px,62dvh);min-height:220px;flex:none;display:grid;place-items:center;-webkit-perspective:1100px;perspective:1100px}
 .dr-aura{position:absolute;inset:-24px;border-radius:36px;background:radial-gradient(circle,rgba(245,197,66,.42) 0%,rgba(168,116,255,.28) 44%,transparent 72%);filter:blur(14px);opacity:.7;transform:scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
 .dr-scene.now .dr-aura{background:radial-gradient(circle,rgba(232,69,93,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
@@ -514,7 +514,7 @@ body.drawer-open{overflow:hidden}
 #task-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:93;pointer-events:none}
 
 /* ---------- EXTRA-DRAW BOX PULL-UP & GOLD RARITY MODAL ---------- */
-#extra-reveal{position:fixed;inset:0;z-index:89;background:radial-gradient(circle at 50% 48%,rgba(120,66,232,.36),rgba(5,3,12,.96) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#extra-reveal{position:fixed;inset:0;z-index:89;background:radial-gradient(circle at 50% 48%,rgba(120,66,232,.36),rgba(5,3,12,.96) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #extra-reveal.is-gold.tease,#extra-reveal.is-gold.zoomed{background:radial-gradient(circle at 50% 45%,rgba(245,197,66,.34),rgba(56,28,8,.42) 42%,rgba(7,4,12,.96) 72%)}
 .ex-scene{position:relative;width:min(86vw,312px);height:min(420px,64vh);height:min(420px,64dvh);min-height:260px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #extra-reveal.zoomed .ex-scene{touch-action:pan-y}
@@ -543,13 +543,13 @@ body.drawer-open{overflow:hidden}
 .ex-slip-ic{width:46px;height:46px;border-radius:50%;background:rgba(245,197,66,.16);border:1.5px solid rgba(245,197,66,.65);display:grid;place-items:center;margin-top:4px}
 .ex-slip-ic img{height:28px;width:auto}
 
-.ex-box{position:relative;z-index:3;width:248px;height:142px;border-radius:18px 18px 22px 22px;background:linear-gradient(180deg,#3c1d7e 0%,#220f4e 36%,#13082e 100%);border:2px solid rgba(245,197,66,.78);box-shadow:0 20px 44px rgba(0,0,0,.78),inset 0 2px 0 rgba(255,242,189,.35),inset 0 -10px 24px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;will-change:transform}
-.ex-box-lid{position:absolute;top:-11px;left:-6px;right:-6px;height:28px;border-radius:14px 14px 8px 8px;background:linear-gradient(180deg,#522aa6,#2b1360);border:2px solid rgba(245,197,66,.85);box-shadow:0 6px 14px rgba(0,0,0,.5)}
-.ex-box-slit{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:176px;height:9px;border-radius:999px;background:#070312;border:1px solid rgba(245,197,66,.55);box-shadow:inset 0 2px 6px rgba(0,0,0,.95),0 0 14px rgba(168,116,255,.55);transition:box-shadow .25s,border-color .25s}
-#extra-reveal.is-gold.tease .ex-box-slit{border-color:#fff5bf;box-shadow:inset 0 1px 4px rgba(255,235,130,.8),0 0 26px rgba(245,197,66,1),0 0 44px rgba(255,220,90,.85)}
-.ex-box-crest{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:4px 14px;border-radius:999px;background:rgba(10,5,22,.62);border:1px solid rgba(245,197,66,.6);color:#fff2bd;font-size:14px;font-weight:900;letter-spacing:.12em}
-.ex-box-crest img{height:18px;width:auto}
-.ex-box-sub{font-size:11px;font-weight:700;color:#cabcf0;letter-spacing:.06em}
+.ex-chest{position:relative;z-index:3;width:248px;height:142px;border-radius:18px 18px 22px 22px;background:linear-gradient(180deg,#3c1d7e 0%,#220f4e 36%,#13082e 100%);border:2px solid rgba(245,197,66,.78);box-shadow:0 20px 44px rgba(0,0,0,.78),inset 0 2px 0 rgba(255,242,189,.35),inset 0 -10px 24px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;will-change:transform}
+.ex-chest-lid{position:absolute;top:-11px;left:-6px;right:-6px;height:28px;border-radius:14px 14px 8px 8px;background:linear-gradient(180deg,#522aa6,#2b1360);border:2px solid rgba(245,197,66,.85);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.ex-chest-slit{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:176px;height:9px;border-radius:999px;background:#070312;border:1px solid rgba(245,197,66,.55);box-shadow:inset 0 2px 6px rgba(0,0,0,.95),0 0 14px rgba(168,116,255,.55);transition:box-shadow .25s,border-color .25s}
+#extra-reveal.is-gold.tease .ex-chest-slit{border-color:#fff5bf;box-shadow:inset 0 1px 4px rgba(255,235,130,.8),0 0 26px rgba(245,197,66,1),0 0 44px rgba(255,220,90,.85)}
+.ex-chest-crest{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:4px 14px;border-radius:999px;background:rgba(10,5,22,.62);border:1px solid rgba(245,197,66,.6);color:#fff2bd;font-size:14px;font-weight:900;letter-spacing:.12em}
+.ex-chest-crest img{height:18px;width:auto}
+.ex-chest-sub{font-size:11px;font-weight:700;color:#cabcf0;letter-spacing:.06em}
 .ex-rivet{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff4be,#c58b16);box-shadow:0 1px 3px rgba(0,0,0,.6)}
 .ex-rivet.r1{bottom:12px;left:12px}.ex-rivet.r2{bottom:12px;right:12px}
 
@@ -1604,10 +1604,10 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
           </div>
         </div>
       </div>
-      <div class="ex-box" id="ex-box">
-        <div class="ex-box-lid"><div class="ex-box-slit"></div></div>
-        <div class="ex-box-crest"><img src="img/piece.webp" alt=""><span>任務池</span></div>
-        <span class="ex-box-sub">加抽神秘箱・往上抽卡</span>
+      <div class="ex-chest" id="ex-box">
+        <div class="ex-chest-lid"><div class="ex-chest-slit"></div></div>
+        <div class="ex-chest-crest"><img src="img/piece.webp" alt=""><span>任務池</span></div>
+        <span class="ex-chest-sub">加抽神秘箱・往上抽卡</span>
         <i class="ex-rivet r1" aria-hidden="true"></i>
         <i class="ex-rivet r2" aria-hidden="true"></i>
       </div>
@@ -2121,7 +2121,7 @@ function rollExtraGold() {
   let miss = 0, hit = 0;
   try {
     const raw = JSON.parse(localStorage.getItem('extraGoldState') || 'null');
-    if (raw && Number.isInteger(raw.m) && Number.isInteger(raw.h)) { miss = raw.m; hit = raw.h; }
+    if (raw && Number.isInteger(raw.m) && Number.isInteger(raw.h)) { miss = Math.max(0, raw.m); hit = Math.max(0, raw.h); }
   } catch (e) {}
   const prob = miss >= 2 ? 1 : hit >= 2 ? 0.15 : miss === 1 ? 0.72 : hit === 1 ? 0.28 : 0.5;
   const isGold = Math.random() < prob;
@@ -2161,7 +2161,7 @@ function animateExtraPull(fromP, toP, dur, onDone) {
   const t0 = performance.now();
   const step = now => {
     const t = Math.min(1, (now - t0) / dur);
-    const e = toP > fromP ? (1 - Math.pow(1 - t, 3)) : (1 - Math.pow(1 - t, 3));
+    const e = 1 - Math.pow(1 - t, 3);
     applyExtraPull(fromP + (toP - fromP) * e);
     if (t < 1) UI.exRaf = requestAnimationFrame(step);
     else { UI.exRaf = 0; if (onDone) onDone(); }
