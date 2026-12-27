@@ -516,7 +516,7 @@ body.drawer-open{overflow:hidden}
 /* ---------- EXTRA-DRAW 3D VAULT BOX PULL-UP & GOLD RARITY MODAL ---------- */
 #extra-reveal{position:fixed;inset:0;z-index:89;background:radial-gradient(circle at 50% 48%,rgba(120,66,232,.36),rgba(5,3,12,.96) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #extra-reveal.is-gold.tease,#extra-reveal.is-gold.zoomed{background:radial-gradient(circle at 50% 45%,rgba(245,197,66,.34),rgba(56,28,8,.42) 42%,rgba(7,4,12,.96) 72%)}
-.ex-scene{position:relative;width:min(88vw,316px);height:min(430px,65vh);height:min(430px,65dvh);min-height:270px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.ex-scene{position:relative;width:min(88vw,316px);height:min(440px,66vh);height:min(440px,66dvh);min-height:280px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #extra-reveal.zoomed .ex-scene{touch-action:pan-y}
 .ex-aura{position:absolute;inset:-28px;border-radius:40px;background:radial-gradient(circle,rgba(154,104,255,.45) 0%,rgba(115,66,223,.2) 48%,transparent 72%);filter:blur(16px);opacity:.65;transform:scale(.92);pointer-events:none;transition:opacity .25s,transform .25s,background .35s}
 #extra-reveal.is-gold.tease .ex-aura,#extra-reveal.is-gold.zoomed .ex-aura{background:radial-gradient(circle,rgba(255,228,112,.88) 0%,rgba(245,197,66,.46) 44%,transparent 72%);opacity:1;transform:scale(1.16)}
@@ -527,20 +527,20 @@ body.drawer-open{overflow:hidden}
 #extra-reveal.is-gold .ex-burst{background:radial-gradient(circle,rgba(255,252,224,1) 0%,rgba(245,197,66,.78) 40%,transparent 72%)}
 #extra-reveal.popped .ex-burst{animation:drBurst .82s cubic-bezier(.16,1,.3,1) forwards}
 
-/* 3D Obsidian Vault Chest + Emerging Title-Style Card */
-.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+/* Minimalist Obsidian Acrylic Ballot Box + Emerging Title-Style Card */
+.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
 #extra-reveal.zoomed .ex-pull-stage{opacity:0;transform:translateY(52px) scale(.84);pointer-events:none}
-.ex-chest{position:relative;width:min(82vw,286px);aspect-ratio:640/442;flex:none;will-change:transform;filter:drop-shadow(0 22px 36px rgba(0,0,0,.85))}
+.ex-chest{position:relative;width:min(56vw,206px);aspect-ratio:540/774;flex:none;will-change:transform;filter:drop-shadow(0 22px 38px rgba(0,0,0,.88))}
 .ex-chest-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ex-chest-back{z-index:1}
-.ex-chest-front{z-index:3;-webkit-clip-path:inset(9.5% 0 0 0);clip-path:inset(9.5% 0 0 0)}
-.ex-slot-glow{position:absolute;z-index:4;top:8.8%;left:26.5%;right:26.5%;height:4px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(196,154,255,.85),#ffffff,rgba(196,154,255,.85),transparent);box-shadow:0 0 14px rgba(168,116,255,.95),0 0 26px rgba(140,86,255,.65);opacity:.78;transition:all .25s}
+.ex-chest-front{z-index:3;-webkit-clip-path:inset(8.5% 0 0 0);clip-path:inset(8.5% 0 0 0)}
+.ex-slot-glow{position:absolute;z-index:4;top:7.9%;left:26%;right:26%;height:3.5px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(196,154,255,.85),#ffffff,rgba(196,154,255,.85),transparent);box-shadow:0 0 12px rgba(168,116,255,.9),0 0 24px rgba(140,86,255,.55);opacity:.72;transition:all .25s}
 #extra-reveal.is-gold.tease .ex-slot-glow{background:linear-gradient(90deg,transparent,#f5c542,#fffce0,#f5c542,transparent);box-shadow:0 0 18px #fff5bf,0 0 34px rgba(245,197,66,1),0 0 54px rgba(255,214,72,.9);opacity:1}
 
-.ex-slot-clip{position:absolute;left:50%;bottom:90.5%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-240px -100px 0 -100px);clip-path:inset(-240px -100px 0 -100px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
-.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform:translateY(148px) scale(.76);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
+.ex-slot-clip{position:absolute;left:50%;bottom:91.5%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-260px -120px 0 -120px);clip-path:inset(-260px -120px 0 -120px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform-origin:center bottom;transform:translateY(74px) scale(.58);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
 .ex-slip.dragging{animation:none}
-@keyframes exBob{0%,100%{transform:translateY(148px) scale(.76)}50%{transform:translateY(140px) scale(.78)}}
+@keyframes exBob{0%,100%{transform:translateY(74px) scale(.58)}50%{transform:translateY(66px) scale(.6)}}
 .ex-slip-in{position:relative;width:100%;height:100%;border-radius:11px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;border:1.5px solid rgba(215,226,248,.62);box-shadow:inset 0 0 0 2.5px #090612,inset 0 0 0 3.5px rgba(176,192,224,.28),inset 0 0 26px rgba(110,60,210,.45);background:#090512;transition:border-color .25s,box-shadow .25s}
 .ex-slip-in::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,transparent 24%,rgba(232,240,255,.22) 48%,transparent 72%);pointer-events:none;animation:drShimmer 3s ease-in-out infinite}
 #extra-reveal.is-gold.tease .ex-slip{background:linear-gradient(145deg,#fffbe0 0%,#f5c542 40%,#fff2aa 70%,#b87c0d 100%);box-shadow:0 0 36px rgba(245,197,66,.95),0 14px 32px rgba(0,0,0,.72)}
@@ -1595,9 +1595,9 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
     <div class="ex-aura" id="ex-aura" aria-hidden="true"></div>
     <div class="ex-rays" aria-hidden="true"></div>
     <div class="ex-burst" aria-hidden="true"></div>
-    <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從任務池箱子抽出一張任務卡">
+    <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從投票箱抽出一張任務卡">
       <div class="ex-chest" id="ex-box">
-        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務池抽卡箱" width="640" height="442">
+        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務投票箱" width="540" height="774">
         <div class="ex-slot-clip">
           <div class="ex-slip" id="ex-slip">
             <div class="ex-slip-in">
@@ -1609,13 +1609,13 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
             </div>
           </div>
         </div>
-        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="640" height="442">
+        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="540" height="774">
         <span class="ex-slot-glow" aria-hidden="true"></span>
       </div>
     </div>
     <div class="ex-detail" id="ex-detail"></div>
   </div>
-  <p class="dr-hint" id="ex-hint">👆 往上滑動，從任務池箱子抽出一張任務！</p>
+  <p class="dr-hint" id="ex-hint">👆 往上滑動，從投票箱抽出一張任務！</p>
   <div class="dr-actions">
     <button type="button" class="ghost" id="ex-open-now">✨ 直接抽出</button>
     <button type="button" class="gold-btn" id="ex-ok">收進我的任務</button>
@@ -2145,13 +2145,13 @@ function applyExtraPull(prog) {
     return;
   }
   slip.classList.add('dragging');
-  slip.style.transform = `translateY(${(148 - p * 168).toFixed(1)}px) scale(${(0.76 + p * 0.30).toFixed(3)})`;
-  box.style.transform = `translateX(${(Math.sin(p * 28) * p * 2.4).toFixed(1)}px) translateY(${(p * 4).toFixed(1)}px)`;
+  slip.style.transform = `translateY(${(74 - p * 100).toFixed(1)}px) scale(${(0.58 + p * 0.48).toFixed(3)})`;
+  box.style.transform = `translateX(${(Math.sin(p * 28) * p * 2.2).toFixed(1)}px) translateY(${(p * 3).toFixed(1)}px)`;
   m.classList.toggle('tease', p >= 0.34);
   if (aura) { aura.style.opacity = (0.65 + p * 0.35).toFixed(3); aura.style.transform = `scale(${(0.92 + p * 0.24).toFixed(3)})`; }
   if (hint && !UI.exDone && p > 0.06) {
     if (p >= 0.55) hint.textContent = UI.exGold ? '✨ 金光爆發！放手抽出 SSR 金卡！' : '🔥 放手抽出並放大揭曉！';
-    else hint.textContent = '👀 正在從箱子拉出… 繼續往上拉！';
+    else hint.textContent = '👀 正在從投票箱拉出… 繼續往上拉！';
   }
 }
 function animateExtraPull(fromP, toP, dur, onDone) {
@@ -2202,7 +2202,7 @@ function openExtraDrawReveal(task) {
   m.className = UI.exGold ? 'is-gold' : '';
   applyExtraPull(0);
   if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
-  if (hint) hint.textContent = '👆 往上滑動，從任務池箱子抽出一張任務！';
+  if (hint) hint.textContent = '👆 往上滑動，從投票箱抽出一張任務！';
   if (openBtn) openBtn.hidden = false;
   detail.className = 'ex-detail' + (isAcc ? ' acc' : '') + (UI.exGold ? ' gold' : '');
   detail.innerHTML = `
@@ -2233,7 +2233,7 @@ function closeExtraReveal() {
   let dragging = false, pid = null, sx = 0, sy = 0, lock = null, moved = false;
   const resetHint = () => {
     const hint = $('#ex-hint');
-    if (hint && !UI.exDone) hint.textContent = '👆 往上滑動，從任務池箱子抽出一張任務！';
+    if (hint && !UI.exDone) hint.textContent = '👆 往上滑動，從投票箱抽出一張任務！';
   };
   stage.addEventListener('pointerdown', e => {
     if (UI.exDone || e.button > 0) return;
@@ -2248,7 +2248,7 @@ function closeExtraReveal() {
       if (dy < 0 && Math.abs(dy) >= Math.abs(dx) * 0.85) { lock = 'up'; moved = true; }
       else {
         lock = 'other';
-        const hint = $('#ex-hint'); if (hint) hint.textContent = '👆 請往上滑動，把任務卡從箱子抽出來！';
+        const hint = $('#ex-hint'); if (hint) hint.textContent = '👆 請往上滑動，把任務卡從投票箱抽出來！';
         return;
       }
     }
