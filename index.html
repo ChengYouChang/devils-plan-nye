@@ -376,7 +376,7 @@ body.show-open{overflow:hidden}
 .mf-win{display:flex;align-items:center;gap:9px}
 .mf-win .mf-card{width:28px;height:36px;transform:rotate(-5deg)}
 .mf-win img{height:34px;width:auto;animation:zapGlow 2.1s ease-in-out infinite}
-.ex-box{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(16,11,31,.88)}
+.ex-box{margin:12px 0;border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(16,11,31,.88)}
 .ex-box-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .ex-box-hd h3{margin:0;font-family:var(--font);font-size:17px}
 .ex-box-hd span{font-size:12px;color:var(--mute);font-weight:700}
@@ -475,20 +475,20 @@ body.drawer-open{overflow:hidden}
 #extra-reveal.is-gold .ex-burst{background:radial-gradient(circle,rgba(255,252,224,1) 0%,rgba(245,197,66,.78) 40%,transparent 72%)}
 #extra-reveal.popped .ex-burst{animation:drBurst .82s cubic-bezier(.16,1,.3,1) forwards}
 
-/* Compact Minimalist White Acrylic Ballot Box + Emerging Title-Style Card */
-.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+/* Compact Minimalist White Frosted Bowl + Emerging Title-Style Card */
+.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:20px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
 #extra-reveal.zoomed .ex-pull-stage{opacity:0;transform:translateY(52px) scale(.84);pointer-events:none}
-.ex-chest{position:relative;width:min(50vw,186px);aspect-ratio:560/474;flex:none;will-change:transform;filter:drop-shadow(0 18px 34px rgba(0,0,0,.76)) drop-shadow(0 0 22px rgba(255,255,255,.16))}
+.ex-chest{position:relative;width:min(56vw,206px);aspect-ratio:560/373;flex:none;will-change:transform;filter:drop-shadow(0 18px 34px rgba(0,0,0,.76)) drop-shadow(0 0 22px rgba(255,255,255,.16))}
 .ex-chest-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ex-chest-back{z-index:1}
-.ex-chest-front{z-index:3;-webkit-clip-path:inset(9.2% 0 0 0);clip-path:inset(9.2% 0 0 0)}
-.ex-slot-glow{position:absolute;z-index:4;top:8.4%;left:31%;right:31%;height:3.5px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(196,154,255,.85),#ffffff,rgba(196,154,255,.85),transparent);box-shadow:0 0 12px rgba(168,116,255,.9),0 0 24px rgba(140,86,255,.55);opacity:.72;transition:all .25s}
-#extra-reveal.is-gold.tease .ex-slot-glow{background:linear-gradient(90deg,transparent,#f5c542,#fffce0,#f5c542,transparent);box-shadow:0 0 18px #fff5bf,0 0 34px rgba(245,197,66,1),0 0 54px rgba(255,214,72,.9);opacity:1}
+.ex-chest-front{z-index:3;-webkit-clip-path:polygon(0% 28%,8% 31.4%,16% 35.9%,26% 39.4%,38% 41.6%,50% 42.1%,62% 41.6%,74% 39.4%,84% 36.2%,92% 31.4%,100% 28%,100% 100%,0% 100%);clip-path:polygon(0% 28%,8% 31.4%,16% 35.9%,26% 39.4%,38% 41.6%,50% 42.1%,62% 41.6%,74% 39.4%,84% 36.2%,92% 31.4%,100% 28%,100% 100%,0% 100%)}
+.ex-slot-glow{position:absolute;z-index:2;top:37%;left:20%;right:20%;height:12px;border-radius:50%;filter:blur(5px);pointer-events:none;background:radial-gradient(ellipse at center,rgba(220,196,255,.9) 0%,rgba(168,116,255,.55) 55%,transparent 100%);opacity:.75;transition:all .25s}
+#extra-reveal.is-gold.tease .ex-slot-glow{background:radial-gradient(ellipse at center,#fffce0 0%,rgba(245,197,66,.95) 55%,transparent 100%);box-shadow:0 0 26px rgba(245,197,66,.95);opacity:1}
 
-.ex-slot-clip{position:absolute;left:50%;bottom:90.8%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-260px -120px 0 -120px);clip-path:inset(-260px -120px 0 -120px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
-.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform-origin:center bottom;transform:translateY(38px) scale(.41);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
+.ex-slot-clip{position:absolute;left:50%;bottom:57.5%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-280px -120px 0 -120px);clip-path:inset(-280px -120px 0 -120px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform-origin:center bottom;transform:translateY(34px) scale(.54);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
 .ex-slip.dragging{animation:none}
-@keyframes exBob{0%,100%{transform:translateY(38px) scale(.41)}50%{transform:translateY(31px) scale(.43)}}
+@keyframes exBob{0%,100%{transform:translateY(34px) scale(.54)}50%{transform:translateY(27px) scale(.56)}}
 .ex-slip-in{position:relative;width:100%;height:100%;border-radius:11px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;border:1.5px solid rgba(215,226,248,.62);box-shadow:inset 0 0 0 2.5px #090612,inset 0 0 0 3.5px rgba(176,192,224,.28),inset 0 0 26px rgba(110,60,210,.45);background:#090512;transition:border-color .25s,box-shadow .25s}
 .ex-slip-in::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,transparent 24%,rgba(232,240,255,.22) 48%,transparent 72%);pointer-events:none;animation:drShimmer 3s ease-in-out infinite}
 #extra-reveal.is-gold.tease .ex-slip{background:linear-gradient(145deg,#fffbe0 0%,#f5c542 40%,#fff2aa 70%,#b87c0d 100%);box-shadow:0 0 36px rgba(245,197,66,.95),0 14px 32px rgba(0,0,0,.72)}
@@ -610,6 +610,9 @@ body.drawer-open{overflow:hidden}
 .pf-box{padding:8px 6px;border-radius:12px;background:#090614;border:1px solid var(--line)}
 .pf-box small{display:block;font-size:11px;color:var(--mute)}
 .pf-box b{display:block;font-size:21px;color:var(--gold);line-height:1.2}
+.p-flow{display:grid;gap:10px;margin:12px 0 14px;padding:14px 12px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(90% 55% at 50% 0%,rgba(115,66,223,.22),transparent 70%),rgba(16,11,31,.88)}
+.p-flow .st-h h3{margin:0 0 3px;font-family:var(--font);font-size:17px;color:#fff}
+.p-flow .st-h p{font-size:12px;color:var(--mute);margin:0}
 
 /* ---------- PREDICTION WORKSPACE ---------- */
 .f-strip{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:9px 11px;border-radius:12px;background:#0a0616;border:1px solid var(--line);margin-bottom:10px;font-size:12px;font-weight:700;color:var(--mute)}
@@ -1223,6 +1226,15 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
       <button type="button" class="pstep" id="pb-h" data-jump-step="step-h">3. 執行中<small>未開始</small></button>
     </div>
 
+    <!-- Public Example Pool (Above Write Step) -->
+    <section class="ex-box" id="m-ex-panel" aria-labelledby="m-ex-title">
+      <div class="ex-box-hd">
+        <h3 id="m-ex-title">任務池公開範例</h3>
+        <span id="m-ex-n">讀取中…</span>
+      </div>
+      <div id="m-ex"><p class="note">讀取中…</p></div>
+    </section>
+
     <!-- Step 1: Write -->
     <div class="step" id="step-w" data-st="todo">
       <div class="sh" data-toggle-step="step-w">
@@ -1259,15 +1271,6 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
       </div>
     </div>
 
-    <!-- Public Example Pool (Always Visible) -->
-    <section class="ex-box" id="m-ex-panel" aria-labelledby="m-ex-title">
-      <div class="ex-box-hd">
-        <h3 id="m-ex-title">任務池公開範例</h3>
-        <span id="m-ex-n">讀取中…</span>
-      </div>
-      <div id="m-ex"><p class="note">讀取中…</p></div>
-    </section>
-
     <div class="host" id="m-host" hidden></div>
   </div>
 </div>
@@ -1284,6 +1287,9 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 
     <div class="status gate" hidden></div>
     <div class="card joinbox" hidden></div>
+
+    <!-- Piece Prediction Illustrated Flowchart & Example (Mirrors Rule Guide) -->
+    <section id="p-flow" class="p-flow" aria-label="皮斯預言公式與舉例"></section>
 
     <!-- 4-Stage Phase Stepper -->
     <div class="pbar c4" role="group" aria-label="結算階段">
@@ -1499,15 +1505,15 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   </div>
 </div>
 
-<!-- ==================== MODAL: BALLOT BOX PULL-UP DRAW ==================== -->
+<!-- ==================== MODAL: TASK POOL BOWL PULL-UP DRAW ==================== -->
 <div id="extra-reveal" role="dialog" aria-modal="true" aria-label="抽到新任務" hidden>
   <div class="ex-scene" id="ex-scene">
     <div class="ex-aura" id="ex-aura" aria-hidden="true"></div>
     <div class="ex-rays" aria-hidden="true"></div>
     <div class="ex-burst" aria-hidden="true"></div>
-    <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從投票箱抽出一張任務卡">
+    <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從任務池抽出一張任務卡">
       <div class="ex-chest" id="ex-box">
-        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務投票箱" width="560" height="474">
+        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務池" width="560" height="373">
         <div class="ex-slot-clip">
           <div class="ex-slip" id="ex-slip">
             <div class="ex-slip-in">
@@ -1519,13 +1525,13 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
             </div>
           </div>
         </div>
-        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="560" height="474">
+        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="560" height="373">
         <span class="ex-slot-glow" aria-hidden="true"></span>
       </div>
     </div>
     <div class="ex-detail" id="ex-detail"></div>
   </div>
-  <p class="dr-hint" id="ex-hint">👆 往上滑動，從投票箱抽出一張任務！</p>
+  <p class="dr-hint" id="ex-hint">👆 往上滑動，從任務池抽出一張任務！</p>
   <div class="dr-actions">
     <button type="button" class="ghost" id="ex-open-now">✨ 直接抽出</button>
     <button type="button" class="gold-btn" id="ex-ok">收進我的任務</button>
@@ -1757,44 +1763,7 @@ function renderStory() {
         <div style="font-size:13px"><b>加抽任務</b>：隨時可加抽拉開差距，但加抽的沒完成一樣每張扣 <span class="pts neg">−1</span>！</div>
       </div>`;
   } else if (idx === 4) {
-    const hit = UI.predEx !== 'miss';
-    body.innerHTML = `
-      <div class="st-h"><h2>皮斯預言：要猜的數字怎麼算？</h2><p>先寫預言 → 開布袋 → 算任務（<b>不含</b>預言 +1 獎勵）</p></div>
-      <div class="st-card" style="padding:12px 10px">
-        <div class="pf-eq" aria-label="布袋加累積成功減未完成加任務王等於預言目標數字">
-          <span class="pf-pill"><span class="pi">👜</span><b>布袋</b></span>
-          <span class="pf-op">+</span>
-          <span class="pf-pill ok"><span class="pi">📸</span><b>累積</b></span>
-          <span class="pf-op">−</span>
-          <span class="pf-pill ng"><span class="pi">✗</span><b>失敗</b></span>
-          <span class="pf-op">+</span>
-          <span class="pf-pill gd"><span class="pi">👑</span><b>任務王</b></span>
-          <span class="pf-op">=</span>
-          <span class="pf-pill gd"><span class="pi">🎯</span><b>目標數</b></span>
-        </div>
-        <p class="note" style="text-align:center;margin:8px 0 0;font-size:12px">最低扣到 0 枚，猜中一人就額外 +1 皮斯</p>
-      </div>
-      <div class="dn-seg" style="margin:0">
-        <button type="button" class="${hit ? 'on gold-tab' : ''}" data-pex="hit">🎯 完全命中舉例</button>
-        <button type="button" class="${!hit ? 'on' : ''}" data-pex="miss">✗ 差 1 枚舉例</button>
-      </div>
-      <div class="st-card" style="text-align:center">
-        <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px">
-          <img src="img/avatar/kevin.webp" alt="峻賢" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)">
-          <b>舉例・峻賢結算</b>
-        </div>
-        <div class="pf-math">
-          <span>👜 7</span>+<span>📸 1</span>−<span style="color:#ff94a4">✗ 2</span>+<span style="color:var(--gold)">👑 0</span>=<span style="color:var(--gold)">6 枚</span>
-        </div>
-        <div class="pf-vs">
-          <div class="pf-box"><small>峻賢目標數</small><b>6 枚</b></div>
-          <span style="font-weight:900;color:var(--mute)">VS</span>
-          <div class="pf-box"><small>你的預言</small><b style="color:${hit ? '#86efac' : '#ff94a4'}">${hit ? '6 枚' : '7 枚'}</b></div>
-        </div>
-        <div style="padding:10px;border-radius:12px;background:${hit ? 'rgba(74,222,128,.14)' : 'var(--now-soft)'};color:${hit ? '#86efac' : '#ff94a4'};font-weight:900;font-size:14px">
-          ${hit ? '✓ 完全命中！你額外得 +1 皮斯！' : '✗ 差 1 枚不算（數字必須完全一樣）'}
-        </div>
-      </div>`;
+    body.innerHTML = predGuideHTML(false);
   } else {
     body.innerHTML = `
       <div class="st-h"><h2>跨年前揭曉：九族文化村獎懲</h2><p>努力談判、偷解任務、精準預言吧！</p></div>
@@ -1806,6 +1775,53 @@ function renderStory() {
         第一名同分 ➔ 猜拳決生死<br>最後一名同分 ➔ 一起穿醜衣受罰
       </div>`;
   }
+}
+function predGuideHTML(inPage) {
+  const hit = UI.predEx !== 'miss';
+  const hd = inPage
+    ? '<div class="st-h"><h3>皮斯預言：要猜的數字怎麼算？</h3><p>先寫預言 → 開布袋 → 算任務（<b>不含</b>預言 +1 獎勵）</p></div>'
+    : '<div class="st-h"><h2>皮斯預言：要猜的數字怎麼算？</h2><p>先寫預言 → 開布袋 → 算任務（<b>不含</b>預言 +1 獎勵）</p></div>';
+  return `
+    ${hd}
+    <div class="st-card" style="padding:12px 10px">
+      <div class="pf-eq" aria-label="布袋加累積成功減未完成加任務王等於預言目標數字">
+        <span class="pf-pill"><span class="pi">👜</span><b>布袋</b></span>
+        <span class="pf-op">+</span>
+        <span class="pf-pill ok"><span class="pi">📸</span><b>累積</b></span>
+        <span class="pf-op">−</span>
+        <span class="pf-pill ng"><span class="pi">✗</span><b>失敗</b></span>
+        <span class="pf-op">+</span>
+        <span class="pf-pill gd"><span class="pi">👑</span><b>任務王</b></span>
+        <span class="pf-op">=</span>
+        <span class="pf-pill gd"><span class="pi">🎯</span><b>目標數</b></span>
+      </div>
+      <p class="note" style="text-align:center;margin:8px 0 0;font-size:12px">最低扣到 0 枚，猜中一人就額外 +1 皮斯</p>
+    </div>
+    <div class="dn-seg" style="margin:0">
+      <button type="button" class="${hit ? 'on gold-tab' : ''}" data-pex="hit">🎯 完全命中舉例</button>
+      <button type="button" class="${!hit ? 'on' : ''}" data-pex="miss">✗ 差 1 枚舉例</button>
+    </div>
+    <div class="st-card" style="text-align:center">
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px">
+        <img src="img/avatar/kevin.webp" alt="峻賢" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)">
+        <b>舉例・峻賢結算</b>
+      </div>
+      <div class="pf-math">
+        <span>👜 7</span>+<span>📸 1</span>−<span style="color:#ff94a4">✗ 2</span>+<span style="color:var(--gold)">👑 0</span>=<span style="color:var(--gold)">6 枚</span>
+      </div>
+      <div class="pf-vs">
+        <div class="pf-box"><small>峻賢目標數</small><b>6 枚</b></div>
+        <span style="font-weight:900;color:var(--mute)">VS</span>
+        <div class="pf-box"><small>你的預言</small><b style="color:${hit ? '#86efac' : '#ff94a4'}">${hit ? '6 枚' : '7 枚'}</b></div>
+      </div>
+      <div style="padding:10px;border-radius:12px;background:${hit ? 'rgba(74,222,128,.14)' : 'var(--now-soft)'};color:${hit ? '#86efac' : '#ff94a4'};font-weight:900;font-size:14px">
+        ${hit ? '✓ 完全命中！你額外得 +1 皮斯！' : '✗ 差 1 枚不算（數字必須完全一樣）'}
+      </div>
+    </div>`;
+}
+function renderPredGuide() {
+  const el = $('#p-flow');
+  if (el) el.innerHTML = predGuideHTML(true);
 }
 function openStory(startIdx) {
   UI.storyFrom = document.activeElement;
@@ -1856,7 +1872,7 @@ function closeStory() {
   });
 })();
 
-/* ---------- Ballot Box Pull-Up & Gold Rarity Draw Modal ---------- */
+/* ---------- Task Pool Bowl Pull-Up & Gold Rarity Draw Modal ---------- */
 function rollExtraGold() {
   let miss = 0, hit = 0;
   try {
@@ -1884,13 +1900,13 @@ function applyExtraPull(prog) {
     return;
   }
   slip.classList.add('dragging');
-  slip.style.transform = `translateY(${(38 - p * 64).toFixed(1)}px) scale(${(0.41 + p * 0.65).toFixed(3)})`;
+  slip.style.transform = `translateY(${(34 - p * 68).toFixed(1)}px) scale(${(0.54 + p * 0.52).toFixed(3)})`;
   box.style.transform = `translateX(${(Math.sin(p * 28) * p * 2.2).toFixed(1)}px) translateY(${(p * 3).toFixed(1)}px)`;
   m.classList.toggle('tease', p >= 0.34);
   if (aura) { aura.style.opacity = (0.65 + p * 0.35).toFixed(3); aura.style.transform = `scale(${(0.92 + p * 0.24).toFixed(3)})`; }
   if (hint && !UI.exDone && p > 0.06) {
     if (p >= 0.55) hint.textContent = UI.exGold ? '✨ 金光爆發！放手抽出 SSR 金卡！' : '🔥 放手抽出並放大揭曉！';
-    else hint.textContent = '👀 正在從投票箱拉出… 繼續往上拉！';
+    else hint.textContent = '👀 正在從任務池拉出… 繼續往上拉！';
   }
 }
 function animateExtraPull(fromP, toP, dur, onDone) {
@@ -1940,7 +1956,7 @@ function openExtraDrawReveal(task) {
   m.className = UI.exGold ? 'is-gold' : '';
   applyExtraPull(0);
   if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
-  if (hint) hint.textContent = '👆 往上滑動，從投票箱抽出一張任務！';
+  if (hint) hint.textContent = '👆 往上滑動，從任務池抽出一張任務！';
   if (openBtn) openBtn.hidden = false;
   detail.className = 'ex-detail' + (isAcc ? ' acc' : '') + (UI.exGold ? ' gold' : '');
   detail.innerHTML = `
@@ -1971,7 +1987,7 @@ function closeExtraReveal() {
   let dragging = false, pid = null, sx = 0, sy = 0, lock = null, moved = false;
   const resetHint = () => {
     const hint = $('#ex-hint');
-    if (hint && !UI.exDone) hint.textContent = '👆 往上滑動，從投票箱抽出一張任務！';
+    if (hint && !UI.exDone) hint.textContent = '👆 往上滑動，從任務池抽出一張任務！';
   };
   stage.addEventListener('pointerdown', e => {
     if (UI.exDone || e.button > 0) return;
@@ -1986,7 +2002,7 @@ function closeExtraReveal() {
       if (dy < 0 && Math.abs(dy) >= Math.abs(dx) * 0.85) { lock = 'up'; moved = true; }
       else {
         lock = 'other';
-        const hint = $('#ex-hint'); if (hint) hint.textContent = '👆 請往上滑動，把任務卡從投票箱抽出來！';
+        const hint = $('#ex-hint'); if (hint) hint.textContent = '👆 請往上滑動，把任務卡從任務池抽出來！';
         return;
       }
     }
@@ -3276,7 +3292,7 @@ document.addEventListener('click', e => {
   if (id === 'gate-toast-x') { gate(''); return; }
   if (ds.ac) { UI.accuse = 'idle'; renderStory(); requestAnimationFrame(() => { UI.accuse = ds.ac; renderStory(); }); return; }
   if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
-  if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderStory(); return; }
+  if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderPredGuide(); if (UI.storyOpen) renderStory(); return; }
 
   // Ballot Box Pull-Up draw controls
   if (id === 'ex-open-now') { completeExtraPull(); return; }
@@ -3713,6 +3729,7 @@ async function init() {
   if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); }, err);
 }
 addEventListener('hashchange', route);
+renderPredGuide();
 route();
 init().catch(e => { console.error(e); gate('互動功能載入失敗，請重新整理。'); });
 }
