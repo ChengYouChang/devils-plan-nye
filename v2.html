@@ -421,8 +421,6 @@ body.drawer-open{overflow:hidden}
 #d-me .nm{font-size:17px;font-weight:900}
 #d-me .bio{font-size:12px;line-height:1.4;color:#d6c6ff;margin-top:1px}
 #d-me .st{font-size:12px;color:var(--gold);font-weight:700;margin-top:2px}
-#peek-btn{padding:6px 11px;min-height:34px;font-size:12px;border-radius:999px}
-#peek-btn.on{background:rgba(245,197,66,.2);border-color:var(--gold);color:var(--gold)}
 
 #m-hand .task{background:#fbf8ff;color:#1b1430;border:0;border-top:6px solid var(--pri);box-shadow:0 6px 16px rgba(0,0,0,.4);margin-top:12px}
 #m-hand .task.now{border-top-color:var(--now)}#m-hand .task.acc{border-top-color:var(--acc)}
@@ -437,63 +435,13 @@ body.drawer-open{overflow:hidden}
 #m-hand .task.done,#m-hand .task.void{background:#a59eb3;box-shadow:none;border-top-color:#77708a;opacity:1}
 #m-hand .task.done .tx,#m-hand .task.void .tx{color:#2e2939;font-weight:400;text-decoration:line-through}
 #m-hand .task.done .tag,#m-hand .task.void .tag,#m-hand .task.done .note,#m-hand .task.void .note{color:#2e2939;border-color:#6b6480}
-#m-hand .task.masked{background:linear-gradient(145deg,#25154a,#140b2c);color:#f2ecff;border:1.5px solid rgba(245,197,66,.45);border-top:6px solid var(--gold);cursor:pointer}
-#m-hand .task.masked .m-hide{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px}
-#m-hand .task.masked .m-hide b{font-size:14px;color:var(--gold)}
-#m-hand .task.masked .m-hide small{color:var(--mute);font-size:12px}
 .d-warn{margin-top:14px;padding:10px 12px;border:1px dashed rgba(232,69,93,.6);border-radius:12px;color:#ff94a4;font-size:13px;font-weight:700;text-align:center}
 
-/* ---------- POKER FOLD PEEK-TO-REVEAL (左右折牌咪牌) MODAL ---------- */
-#draw-reveal{position:fixed;inset:0;z-index:88;background:radial-gradient(circle at 50% 45%,rgba(120,66,232,.34),rgba(5,3,12,.95) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.dr-scene{position:relative;width:min(80vw,296px);height:min(410px,62vh);height:min(410px,62dvh);min-height:220px;flex:none;display:grid;place-items:center;-webkit-perspective:1100px;perspective:1100px}
-.dr-aura{position:absolute;inset:-24px;border-radius:36px;background:radial-gradient(circle,rgba(245,197,66,.42) 0%,rgba(168,116,255,.28) 44%,transparent 72%);filter:blur(14px);opacity:.7;transform:scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
-.dr-scene.now .dr-aura{background:radial-gradient(circle,rgba(232,69,93,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
-.dr-scene.acc .dr-aura{background:radial-gradient(circle,rgba(74,144,255,.55) 0%,rgba(245,197,66,.35) 45%,transparent 72%)}
-.dr-burst{position:absolute;inset:-38px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,244,190,.95) 0%,rgba(245,197,66,.55) 38%,transparent 70%)}
-.dr-scene.popped .dr-burst{animation:drBurst .75s cubic-bezier(.16,1,.3,1) forwards}
+/* Shared Draw Modal Helpers & Card Back Texture */
 @keyframes drBurst{0%{opacity:.95;transform:scale(.35)}60%{opacity:.55;transform:scale(1.32)}100%{opacity:0;transform:scale(1.55)}}
-.dr-card{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;box-shadow:0 22px 58px rgba(0,0,0,.74),0 0 0 1.5px rgba(245,197,66,.45);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:drEnter .45s cubic-bezier(.22,1,.36,1) both;will-change:transform}
-.dr-card.revealed{cursor:default;touch-action:pan-y;box-shadow:0 22px 60px rgba(0,0,0,.75),0 0 0 2px var(--gold),0 0 34px rgba(245,197,66,.48);animation:drRevealPop .42s cubic-bezier(.2,1.35,.4,1)}
-@keyframes drEnter{0%{opacity:0;transform:scale(.82) translateY(28px)}100%{opacity:1;transform:none}}
-@keyframes drRevealPop{0%{transform:scale(.95)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
-.dr-front{position:absolute;inset:0;background:#fbf8ff;color:#1a132c;border-top:10px solid var(--now);padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;text-align:center}
-.dr-front.acc{border-top-color:var(--acc)}
-.dr-front .dr-tx{font-size:21px;font-weight:900;line-height:1.4;word-break:break-word;overflow-y:auto;max-height:100%;padding:2px 0}
-.dr-front .dr-tx.m{font-size:17px}.dr-front .dr-tx.l{font-size:15px;line-height:1.45}
-
-/* Card Back — "魔鬼的計謀 跨年夜" Obsidian & Brushed-Silver Style */
-.dr-back-face{position:absolute;inset:0;z-index:2;border-radius:20px;padding:6px;background:linear-gradient(145deg,#c9d3e8 0%,#2d3448 26%,#0d0e16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);will-change:clip-path}
-.dr-pk-frame{position:relative;width:100%;height:100%;border-radius:15px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;border:1.5px solid rgba(215,226,248,.68);box-shadow:inset 0 0 0 3px #0a0714,inset 0 0 0 4px rgba(176,192,224,.32),inset 0 0 36px rgba(96,52,196,.42);background:#090512}
-.dr-pk-frame::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,transparent 24%,rgba(232,240,255,.22) 48%,rgba(168,116,255,.16) 54%,transparent 74%);pointer-events:none;animation:drShimmer 3s ease-in-out infinite}
 @keyframes drShimmer{0%,100%{transform:translateX(-115%)}55%{transform:translateX(115%)}}
 .cb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;filter:contrast(1.18) saturate(1.15) brightness(.72);pointer-events:none}
 .cb-vignette{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 22%,rgba(5,3,12,.82) 100%);pointer-events:none}
-.dr-pk-pip{position:absolute;z-index:2;font-size:12px;font-weight:900;color:#cfd9ee;text-shadow:0 0 8px rgba(168,116,255,.7);pointer-events:none;opacity:.82}
-.dr-pk-pip.tl{top:10px;left:12px}
-.dr-pk-pip.br{bottom:10px;right:12px;transform:rotate(180deg)}
-.dr-pk-mid{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:2;width:100%}
-.cb-title{width:88%;max-width:228px;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.92)) drop-shadow(0 0 18px rgba(154,108,255,.45))}
-.cb-emblem{height:24px;width:auto;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))}
-.dr-pk-sub{font-size:12px;color:#c9c2df;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.85)}
-.dr-cue{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;color:#e6eefc;font-size:13px;font-weight:900}
-.dr-chev{font-size:13px;letter-spacing:1.8px;color:#d6e2fa;text-shadow:0 0 10px rgba(168,116,255,.8);animation:drChevH 1.5s ease-in-out infinite}
-@keyframes drChevH{0%,100%{transform:translateX(-4px);opacity:.65}50%{transform:translateX(4px);opacity:1}}
-
-/* Poker Fold Crease Shadow & Curled Flap */
-.dr-crease-sh{position:absolute;top:0;bottom:0;width:30px;z-index:3;opacity:0;pointer-events:none}
-.dr-crease-sh.from-r{background:linear-gradient(90deg,rgba(12,6,26,.65),rgba(12,6,26,.22) 45%,transparent)}
-.dr-crease-sh.from-l{background:linear-gradient(270deg,rgba(12,6,26,.65),rgba(12,6,26,.22) 45%,transparent)}
-.dr-flap{position:absolute;top:-2px;bottom:-2px;width:0;z-index:4;opacity:0;pointer-events:none;overflow:hidden;will-change:transform,width,left,right}
-.dr-flap-in{position:absolute;inset:0}
-.dr-flap.from-r{border-radius:14px 3px 3px 14px;box-shadow:-14px 0 26px rgba(4,2,12,.76),-2px 0 6px rgba(0,0,0,.5)}
-.dr-flap.from-r .dr-flap-in{background:linear-gradient(270deg,#edf3ff 0%,#9aa6be 14%,#2d2446 44%,#140f24 78%,#07050f 100%)}
-.dr-flap.from-l{border-radius:3px 14px 14px 3px;box-shadow:14px 0 26px rgba(4,2,12,.76),2px 0 6px rgba(0,0,0,.5)}
-.dr-flap.from-l .dr-flap-in{background:linear-gradient(90deg,#edf3ff 0%,#9aa6be 14%,#2d2446 44%,#140f24 78%,#07050f 100%)}
-.dr-flap-edge{position:absolute;top:0;bottom:0;width:5px}
-.dr-flap.from-r .dr-flap-edge{right:0;background:linear-gradient(180deg,transparent,#dbe6ff,#fff,#dbe6ff,transparent);box-shadow:0 0 14px rgba(190,210,255,.9)}
-.dr-flap.from-l .dr-flap-edge{left:0;background:linear-gradient(180deg,transparent,#dbe6ff,#fff,#dbe6ff,transparent);box-shadow:0 0 14px rgba(190,210,255,.9)}
-.dr-scene.now .dr-flap-edge{background:linear-gradient(180deg,transparent,var(--now),#fff0b3,var(--now),transparent);box-shadow:0 0 16px var(--now)}
-.dr-scene.acc .dr-flap-edge{background:linear-gradient(180deg,transparent,var(--acc),#e0f2fe,var(--acc),transparent);box-shadow:0 0 16px var(--acc)}
 .dr-hint{margin-top:12px;font-size:13px;font-weight:700;color:#e4d6ff;text-align:center;min-height:1.4em}
 .dr-actions{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex:none}
 
@@ -513,10 +461,10 @@ body.drawer-open{overflow:hidden}
 @keyframes tfLbl{0%{opacity:0;transform:scale(.75) translateY(6px)}100%{opacity:1;transform:none}}
 #task-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:93;pointer-events:none}
 
-/* ---------- EXTRA-DRAW 3D VAULT BOX PULL-UP & GOLD RARITY MODAL ---------- */
+/* ---------- BALLOT BOX PULL-UP & GOLD RARITY DRAW MODAL ---------- */
 #extra-reveal{position:fixed;inset:0;z-index:89;background:radial-gradient(circle at 50% 48%,rgba(120,66,232,.36),rgba(5,3,12,.96) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #extra-reveal.is-gold.tease,#extra-reveal.is-gold.zoomed{background:radial-gradient(circle at 50% 45%,rgba(245,197,66,.34),rgba(56,28,8,.42) 42%,rgba(7,4,12,.96) 72%)}
-.ex-scene{position:relative;width:min(88vw,316px);height:min(440px,66vh);height:min(440px,66dvh);min-height:280px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.ex-scene{position:relative;width:min(88vw,316px);height:min(400px,62vh);height:min(400px,62dvh);min-height:250px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #extra-reveal.zoomed .ex-scene{touch-action:pan-y}
 .ex-aura{position:absolute;inset:-28px;border-radius:40px;background:radial-gradient(circle,rgba(154,104,255,.45) 0%,rgba(115,66,223,.2) 48%,transparent 72%);filter:blur(16px);opacity:.65;transform:scale(.92);pointer-events:none;transition:opacity .25s,transform .25s,background .35s}
 #extra-reveal.is-gold.tease .ex-aura,#extra-reveal.is-gold.zoomed .ex-aura{background:radial-gradient(circle,rgba(255,228,112,.88) 0%,rgba(245,197,66,.46) 44%,transparent 72%);opacity:1;transform:scale(1.16)}
@@ -527,20 +475,20 @@ body.drawer-open{overflow:hidden}
 #extra-reveal.is-gold .ex-burst{background:radial-gradient(circle,rgba(255,252,224,1) 0%,rgba(245,197,66,.78) 40%,transparent 72%)}
 #extra-reveal.popped .ex-burst{animation:drBurst .82s cubic-bezier(.16,1,.3,1) forwards}
 
-/* Minimalist Obsidian Acrylic Ballot Box + Emerging Title-Style Card */
-.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+/* Compact Minimalist White Acrylic Ballot Box + Emerging Title-Style Card */
+.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
 #extra-reveal.zoomed .ex-pull-stage{opacity:0;transform:translateY(52px) scale(.84);pointer-events:none}
-.ex-chest{position:relative;width:min(56vw,206px);aspect-ratio:540/774;flex:none;will-change:transform;filter:drop-shadow(0 22px 38px rgba(0,0,0,.88))}
+.ex-chest{position:relative;width:min(50vw,186px);aspect-ratio:560/474;flex:none;will-change:transform;filter:drop-shadow(0 18px 34px rgba(0,0,0,.76)) drop-shadow(0 0 22px rgba(255,255,255,.16))}
 .ex-chest-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ex-chest-back{z-index:1}
-.ex-chest-front{z-index:3;-webkit-clip-path:inset(8.5% 0 0 0);clip-path:inset(8.5% 0 0 0)}
-.ex-slot-glow{position:absolute;z-index:4;top:7.9%;left:26%;right:26%;height:3.5px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(196,154,255,.85),#ffffff,rgba(196,154,255,.85),transparent);box-shadow:0 0 12px rgba(168,116,255,.9),0 0 24px rgba(140,86,255,.55);opacity:.72;transition:all .25s}
+.ex-chest-front{z-index:3;-webkit-clip-path:inset(9.2% 0 0 0);clip-path:inset(9.2% 0 0 0)}
+.ex-slot-glow{position:absolute;z-index:4;top:8.4%;left:31%;right:31%;height:3.5px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(196,154,255,.85),#ffffff,rgba(196,154,255,.85),transparent);box-shadow:0 0 12px rgba(168,116,255,.9),0 0 24px rgba(140,86,255,.55);opacity:.72;transition:all .25s}
 #extra-reveal.is-gold.tease .ex-slot-glow{background:linear-gradient(90deg,transparent,#f5c542,#fffce0,#f5c542,transparent);box-shadow:0 0 18px #fff5bf,0 0 34px rgba(245,197,66,1),0 0 54px rgba(255,214,72,.9);opacity:1}
 
-.ex-slot-clip{position:absolute;left:50%;bottom:91.5%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-260px -120px 0 -120px);clip-path:inset(-260px -120px 0 -120px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
-.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform-origin:center bottom;transform:translateY(74px) scale(.58);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
+.ex-slot-clip{position:absolute;left:50%;bottom:90.8%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-260px -120px 0 -120px);clip-path:inset(-260px -120px 0 -120px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform-origin:center bottom;transform:translateY(38px) scale(.41);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
 .ex-slip.dragging{animation:none}
-@keyframes exBob{0%,100%{transform:translateY(74px) scale(.58)}50%{transform:translateY(66px) scale(.6)}}
+@keyframes exBob{0%,100%{transform:translateY(38px) scale(.41)}50%{transform:translateY(31px) scale(.43)}}
 .ex-slip-in{position:relative;width:100%;height:100%;border-radius:11px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;border:1.5px solid rgba(215,226,248,.62);box-shadow:inset 0 0 0 2.5px #090612,inset 0 0 0 3.5px rgba(176,192,224,.28),inset 0 0 26px rgba(110,60,210,.45);background:#090512;transition:border-color .25s,box-shadow .25s}
 .ex-slip-in::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,transparent 24%,rgba(232,240,255,.22) 48%,transparent 72%);pointer-events:none;animation:drShimmer 3s ease-in-out infinite}
 #extra-reveal.is-gold.tease .ex-slip{background:linear-gradient(145deg,#fffbe0 0%,#f5c542 40%,#fff2aa 70%,#b87c0d 100%);box-shadow:0 0 36px rgba(245,197,66,.95),0 14px 32px rgba(0,0,0,.72)}
@@ -900,9 +848,9 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,.dr-card,.dr-pk-frame::before,.dr-chev,.dr-scene.popped .dr-burst,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-bowl,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-bowl,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
-  .dr-aura,.ex-aura,.ex-rays,.ex-pull-stage,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
+  .ex-aura,.ex-rays,.ex-pull-stage,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
 </style>
 </head>
@@ -1524,7 +1472,6 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   <div class="dr-grip-zone" id="dr-grip-zone" aria-hidden="true"><div class="dr-grip"></div></div>
   <div class="dh">
     <h3 id="d-name">我的任務</h3>
-    <button type="button" class="ghost small" id="peek-btn" aria-pressed="false">👁️ 防偷窺</button>
     <button type="button" class="ghost small" data-drawer="close" aria-label="收起">收起</button>
   </div>
   <div class="db">
@@ -1552,52 +1499,15 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   </div>
 </div>
 
-<!-- ==================== MODAL: POKER FOLD PEEK-TO-REVEAL (左右折牌咪牌) ==================== -->
-<div id="draw-reveal" role="dialog" aria-modal="true" aria-label="抽到新任務" hidden>
-  <div class="dr-scene" id="dr-scene">
-    <div class="dr-aura" id="dr-aura" aria-hidden="true"></div>
-    <div class="dr-burst" aria-hidden="true"></div>
-    <div class="dr-card" id="dr-card" role="button" tabindex="0" aria-label="左右滑動折牌咪牌，或點擊揭曉剛抽到的秘密任務">
-      <div class="dr-front" id="dr-front"></div>
-      <div class="dr-back-face" id="dr-back-face">
-        <div class="dr-pk-frame">
-          <img class="cb-bg" src="img/bg.webp" alt="" aria-hidden="true">
-          <span class="cb-vignette" aria-hidden="true"></span>
-          <span class="dr-pk-pip tl" aria-hidden="true">◆</span>
-          <span class="dr-pk-pip br" aria-hidden="true">◆</span>
-          <div class="dr-pk-mid">
-            <img class="cb-title" src="img/title.webp" alt="魔鬼的計謀 跨年夜" width="948" height="632">
-            <img class="cb-emblem" src="img/piece.webp" alt="" aria-hidden="true">
-            <span class="dr-pk-sub">確認旁邊沒人偷看再翻牌</span>
-          </div>
-          <div class="dr-cue">
-            <span class="dr-chev" aria-hidden="true">‹ ‹  左右折牌  › ›</span>
-          </div>
-        </div>
-      </div>
-      <div class="dr-crease-sh" id="dr-crease-sh" aria-hidden="true"></div>
-      <div class="dr-flap" id="dr-flap" aria-hidden="true">
-        <div class="dr-flap-in"></div>
-        <div class="dr-flap-edge"></div>
-      </div>
-    </div>
-  </div>
-  <p class="dr-hint" id="dr-hint">👈👉 左右滑動慢慢折牌，翻過一半即揭曉！</p>
-  <div class="dr-actions">
-    <button type="button" class="ghost" id="dr-open-now">✨ 直接翻開</button>
-    <button type="button" class="gold-btn" id="dr-ok">收進我的任務</button>
-  </div>
-</div>
-
-<!-- ==================== MODAL: EXTRA-DRAW 3D VAULT BOX PULL-UP ==================== -->
-<div id="extra-reveal" role="dialog" aria-modal="true" aria-label="加抽新任務" hidden>
+<!-- ==================== MODAL: BALLOT BOX PULL-UP DRAW ==================== -->
+<div id="extra-reveal" role="dialog" aria-modal="true" aria-label="抽到新任務" hidden>
   <div class="ex-scene" id="ex-scene">
     <div class="ex-aura" id="ex-aura" aria-hidden="true"></div>
     <div class="ex-rays" aria-hidden="true"></div>
     <div class="ex-burst" aria-hidden="true"></div>
     <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從投票箱抽出一張任務卡">
       <div class="ex-chest" id="ex-box">
-        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務投票箱" width="540" height="774">
+        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務投票箱" width="560" height="474">
         <div class="ex-slot-clip">
           <div class="ex-slip" id="ex-slip">
             <div class="ex-slip-in">
@@ -1609,7 +1519,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
             </div>
           </div>
         </div>
-        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="540" height="774">
+        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="560" height="474">
         <span class="ex-slot-glow" aria-hidden="true"></span>
       </div>
     </div>
@@ -1636,16 +1546,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const VIEWS = ['mission', 'predict', 'award', 'players'];
 const TYPE = {now: '立即任務', acc: '累積任務'};
 
-/* ---------- UI state (Story Theater, Carousel, Anti-peek) ---------- */
+/* ---------- UI state (Story Theater, Carousel, Draw Modal) ---------- */
 const UI = {
   storyOpen: false, storyIdx: 0, accuse: 'idle', kingTie: false,
   predEx: 'hit',
-  peekShield: false, peekOne: {},
   gameIdx: 0, danyMode: 'sub',
   manualStep: {}, phaseKey: null,
   focusCast: null, awardTimers: [], awardPlayed: null,
-  storyFrom: null, drFrom: null, drRevealed: false,
-  drRaf: 0, drFoldP: 0, drFoldDir: -1, tossTimer: 0,
+  storyFrom: null, tossTimer: 0,
   exFrom: null, exDone: false, exGold: false, exRaf: 0, exPullP: 0
 };
 /* ---------- Core Firebase Application State (100% Compatible) ---------- */
@@ -1654,7 +1562,7 @@ const S = {db: null, user: null, me: null, owner: false, players: {}, roster: {}
   extraArm: false, preview: null, sums: {}, sumUnsub: {}, d: {}};
 
 function syncShowOpen() {
-  const any = ['#story-modal', '#draw-reveal', '#extra-reveal', '#mem-card', '#show-card'].some(s => { const e = $(s); return e && !e.hidden; });
+  const any = ['#story-modal', '#extra-reveal', '#mem-card', '#show-card'].some(s => { const e = $(s); return e && !e.hidden; });
   document.body.classList.toggle('show-open', any);
 }
 function clearAwardTimers() {
@@ -1688,7 +1596,6 @@ function route() {
   setDrawer(false);
   closeMem();
   closeStory();
-  closeDrawReveal();
   closeExtraReveal();
   const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
   if (v !== 'award') { clearAwardTimers(); UI.awardPlayed = null; }
@@ -1949,175 +1856,7 @@ function closeStory() {
   });
 })();
 
-/* ---------- Poker Fold Peek-to-Reveal (左右折牌咪牌) Draw Modal ---------- */
-function cancelDrawRaf() { if (UI.drRaf) { cancelAnimationFrame(UI.drRaf); UI.drRaf = 0; } }
-function applyFold(dir, prog) {
-  const card = $('#dr-card'), bf = $('#dr-back-face'), flap = $('#dr-flap'), sh = $('#dr-crease-sh'), aura = $('#dr-aura'), hint = $('#dr-hint');
-  if (!card || !bf || !flap || !sh) return;
-  const W = card.clientWidth || 290;
-  const p = Math.max(0, Math.min(1, prog));
-  UI.drFoldDir = dir < 0 ? -1 : 1;
-  UI.drFoldP = p;
-  if (p <= 0.002) {
-    bf.style.clipPath = bf.style.webkitClipPath = 'inset(0 0 0 0)';
-    bf.style.opacity = '1';
-    flap.style.opacity = '0'; flap.style.width = '0px';
-    sh.style.opacity = '0';
-    card.style.transform = '';
-    if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
-    return;
-  }
-  const revealPx = p * W;
-  const fromR = UI.drFoldDir < 0;
-  const clip = fromR ? `inset(0 ${revealPx.toFixed(1)}px 0 0)` : `inset(0 0 0 ${revealPx.toFixed(1)}px)`;
-  bf.style.clipPath = bf.style.webkitClipPath = clip;
-  bf.style.opacity = p >= 0.995 ? '0' : '1';
-  const flapW = Math.max(0, Math.min(revealPx, (W - revealPx) * 0.95 + 22, W * 0.44));
-  const fadeEdge = p > 0.86 ? Math.max(0, (1 - p) / 0.14) : Math.min(1, p * 6);
-  flap.className = 'dr-flap ' + (fromR ? 'from-r' : 'from-l');
-  flap.style.opacity = fadeEdge.toFixed(3);
-  flap.style.width = flapW.toFixed(1) + 'px';
-  if (fromR) {
-    flap.style.left = 'auto'; flap.style.right = revealPx.toFixed(1) + 'px';
-    flap.style.transformOrigin = 'right center';
-    flap.style.transform = `perspective(540px) rotateY(${(-10 - p * 26).toFixed(1)}deg) skewY(${(-p * 2.4).toFixed(2)}deg)`;
-  } else {
-    flap.style.right = 'auto'; flap.style.left = revealPx.toFixed(1) + 'px';
-    flap.style.transformOrigin = 'left center';
-    flap.style.transform = `perspective(540px) rotateY(${(10 + p * 26).toFixed(1)}deg) skewY(${(p * 2.4).toFixed(2)}deg)`;
-  }
-  sh.className = 'dr-crease-sh ' + (fromR ? 'from-r' : 'from-l');
-  sh.style.opacity = (Math.sin(p * Math.PI) * 0.78).toFixed(3);
-  if (fromR) { sh.style.right = 'auto'; sh.style.left = (W - revealPx).toFixed(1) + 'px'; }
-  else { sh.style.left = 'auto'; sh.style.right = (W - revealPx).toFixed(1) + 'px'; }
-  card.style.transform = `rotateY(${(UI.drFoldDir * Math.sin(p * Math.PI) * 8.5).toFixed(2)}deg)`;
-  if (aura) { aura.style.opacity = (0.68 + p * 0.32).toFixed(3); aura.style.transform = `scale(${(0.96 + p * 0.16).toFixed(3)})`; }
-  if (hint && !UI.drRevealed && p > 0.05) hint.textContent = p >= 0.52 ? '🔥 放手翻開正面！' : '👀 折牌咪牌中… 放手會彈回，翻過一半即揭曉！';
-}
-function animateFold(dir, fromP, toP, dur, onDone) {
-  cancelDrawRaf();
-  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || dur <= 0) {
-    applyFold(dir, toP); if (onDone) onDone(); return;
-  }
-  const t0 = performance.now();
-  const step = now => {
-    const t = Math.min(1, (now - t0) / dur);
-    const e = toP > fromP ? (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) : (1 - Math.pow(1 - t, 3));
-    applyFold(dir, fromP + (toP - fromP) * e);
-    if (t < 1) UI.drRaf = requestAnimationFrame(step);
-    else { UI.drRaf = 0; if (onDone) onDone(); }
-  };
-  UI.drRaf = requestAnimationFrame(step);
-}
-function revealDrawCard(dir) {
-  if (UI.drRevealed) return;
-  UI.drRevealed = true;
-  const scene = $('#dr-scene'), card = $('#dr-card'), bf = $('#dr-back-face'), flap = $('#dr-flap'), sh = $('#dr-crease-sh'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
-  if (openBtn) openBtn.hidden = true;
-  const d = dir || UI.drFoldDir || -1;
-  const startP = UI.drFoldP > 0.02 ? UI.drFoldP : 0;
-  const dur = Math.round(380 * (1 - startP * 0.6));
-  animateFold(d, startP, 1, dur, () => {
-    if (bf) bf.hidden = true;
-    if (flap) flap.style.opacity = '0';
-    if (sh) sh.style.opacity = '0';
-    if (card) { card.style.transform = ''; card.classList.add('revealed'); }
-    if (scene) { scene.classList.remove('popped'); void scene.offsetWidth; scene.classList.add('popped'); }
-    if (aura) { aura.style.opacity = '1'; aura.style.transform = 'scale(1.12)'; }
-    if (hint) hint.textContent = '✨ 翻牌完成！記得偷偷執行別被猜中';
-  });
-}
-function openDrawReveal(task) {
-  const m = $('#draw-reveal'), scene = $('#dr-scene'), card = $('#dr-card'), front = $('#dr-front'), bf = $('#dr-back-face'), hint = $('#dr-hint'), openBtn = $('#dr-open-now'), aura = $('#dr-aura');
-  if (!m || !card || !front || !bf) return;
-  cancelDrawRaf();
-  closeStory();
-  closeExtraReveal();
-  setDrawer(false);
-  UI.drFrom = document.activeElement;
-  UI.drRevealed = false;
-  const isAcc = task.type === 'acc';
-  const len = String(task.text || '').length;
-  const sz = len > 80 ? ' l' : len > 40 ? ' m' : '';
-  if (scene) scene.className = 'dr-scene ' + (isAcc ? 'acc' : 'now');
-  card.classList.remove('revealed');
-  bf.hidden = false;
-  applyFold(-1, 0);
-  if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
-  if (hint) hint.textContent = '👈👉 左右滑動慢慢折牌，翻過一半即揭曉！';
-  if (openBtn) openBtn.hidden = false;
-  front.className = 'dr-front' + (isAcc ? ' acc' : '');
-  front.innerHTML = `
-    <div style="width:100%;display:flex;justify-content:space-between;align-items:center;flex:none">
-      <span class="tag ${isAcc ? 'acc' : 'now'}" style="margin:0">${TYPE[task.type] || '秘密任務'}</span>
-      <span style="font-size:12px;font-weight:900;color:#5a2fc0">完成 +1 皮斯</span>
-    </div>
-    <div class="dr-tx${sz}">${esc(task.text)}</div>
-    <div style="font-size:12px;color:#5b5470;flex:none">${isAcc ? '📸 達成時拍照上傳，最後結算揭曉' : '⚡ 達成後從「我的任務」點「放大給大家看」'}</div>`;
-  m.hidden = false;
-  syncShowOpen();
-  card.focus({preventScroll: true});
-}
-function closeDrawReveal() {
-  cancelDrawRaf();
-  const m = $('#draw-reveal'); if (!m || m.hidden) return;
-  m.hidden = true;
-  syncShowOpen();
-  const f = UI.drFrom; UI.drFrom = null;
-  if (f && f.isConnected) f.focus({preventScroll: true});
-}
-(function initDrawPeek() {
-  const card = $('#dr-card');
-  if (!card) return;
-  let dragging = false, pid = null, sx = 0, sy = 0, curDx = 0, lock = null, moved = false;
-  const resetHint = () => {
-    const hint = $('#dr-hint');
-    if (hint && !UI.drRevealed) hint.textContent = '👈👉 左右滑動慢慢折牌，翻過一半即揭曉！';
-  };
-  card.addEventListener('pointerdown', e => {
-    if (UI.drRevealed || e.button > 0) return;
-    cancelDrawRaf();
-    dragging = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; curDx = 0; lock = null; moved = false;
-    try { card.setPointerCapture(pid); } catch (er) {}
-  });
-  card.addEventListener('pointermove', e => {
-    if (!dragging || e.pointerId !== pid || UI.drRevealed) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (!lock && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-      if (Math.abs(dy) > Math.abs(dx) * 1.15) {
-        lock = 'v';
-        const hint = $('#dr-hint'); if (hint) hint.textContent = '👈👉 僅限左右滑動折牌喔！';
-        return;
-      }
-      lock = 'h'; moved = true;
-    }
-    if (lock !== 'h') return;
-    curDx = dx;
-    const W = card.clientWidth || 290;
-    const prog = Math.min(0.92, Math.abs(dx) / (W * 0.78));
-    applyFold(dx < 0 ? -1 : 1, prog);
-  });
-  const finish = e => {
-    if (!dragging || e.pointerId !== pid) return;
-    dragging = false; pid = null;
-    if (UI.drRevealed) return;
-    if (!moved && lock !== 'v') { revealDrawCard(-1); return; }
-    if (lock === 'h') {
-      if (UI.drFoldP >= 0.52) revealDrawCard(curDx < 0 ? -1 : 1);
-      else animateFold(UI.drFoldDir, UI.drFoldP, 0, 220, resetHint);
-    } else if (UI.drFoldP > 0) {
-      animateFold(UI.drFoldDir, UI.drFoldP, 0, 180, resetHint);
-    }
-  };
-  card.addEventListener('pointerup', finish);
-  card.addEventListener('pointercancel', e => {
-    if (!dragging || e.pointerId !== pid) return;
-    dragging = false; pid = null;
-    if (!UI.drRevealed) animateFold(UI.drFoldDir, UI.drFoldP, 0, 180, resetHint);
-  });
-})();
-
-/* ---------- Extra-Draw Task Pool Box Pull-Up & Gold Rarity Modal ---------- */
+/* ---------- Ballot Box Pull-Up & Gold Rarity Draw Modal ---------- */
 function rollExtraGold() {
   let miss = 0, hit = 0;
   try {
@@ -2145,7 +1884,7 @@ function applyExtraPull(prog) {
     return;
   }
   slip.classList.add('dragging');
-  slip.style.transform = `translateY(${(74 - p * 100).toFixed(1)}px) scale(${(0.58 + p * 0.48).toFixed(3)})`;
+  slip.style.transform = `translateY(${(38 - p * 64).toFixed(1)}px) scale(${(0.41 + p * 0.65).toFixed(3)})`;
   box.style.transform = `translateX(${(Math.sin(p * 28) * p * 2.2).toFixed(1)}px) translateY(${(p * 3).toFixed(1)}px)`;
   m.classList.toggle('tease', p >= 0.34);
   if (aura) { aura.style.opacity = (0.65 + p * 0.35).toFixed(3); aura.style.transform = `scale(${(0.92 + p * 0.24).toFixed(3)})`; }
@@ -2191,7 +1930,6 @@ function openExtraDrawReveal(task) {
   if (!m || !detail || !stage) return;
   cancelExtraRaf();
   closeStory();
-  closeDrawReveal();
   setDrawer(false);
   UI.exFrom = document.activeElement;
   UI.exDone = false;
@@ -2446,11 +2184,6 @@ document.addEventListener('keydown', e => {
     else if (e.key === 'ArrowLeft' && UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); }
     return;
   }
-  if (!$('#draw-reveal').hidden) {
-    if (e.key === 'Escape') closeDrawReveal();
-    else if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'dr-card') { e.preventDefault(); revealDrawCard(-1); }
-    return;
-  }
   if (!$('#extra-reveal').hidden) {
     if (e.key === 'Escape') closeExtraReveal();
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'ex-pull-stage') { e.preventDefault(); completeExtraPull(); }
@@ -2462,9 +2195,6 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'Tab' && !$('#show-card').hidden) { e.preventDefault(); const b = $('#show-close'); if (b) b.focus({preventScroll: true}); return; }
-  if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.dataset && e.target.dataset.unmask) {
-    e.preventDefault(); UI.peekOne[e.target.dataset.unmask] = true; renderHand(); return;
-  }
   if (e.key !== 'Escape') return;
   if (!$('#show-card').hidden) hideCard(); else setDrawer(false);
 });
@@ -2850,7 +2580,7 @@ function renderDraw() {
   else if (S.cfg.resetting) h += '<p class="note">⏳ 主持人正在重置任務，請稍等。</p>';
   else if (!S.poolReady) h += '<p class="note">讀取任務池中…</p>';
   else if (!left) h += '<p class="note">任務池已經抽完了。</p>';
-  else if (n < 2) h += `<div class="row"><button type="button" class="gold-btn" id="d-draw" style="flex:1">🎲 抽第 ${n + 1} 張任務（咪牌開獎）</button></div>`;
+  else if (n < 2) h += `<div class="row"><button type="button" class="gold-btn" id="d-draw" style="flex:1">🎲 抽第 ${n + 1} 張任務</button></div>`;
   else h += `<p class="note">想多拿皮斯可加抽（未完成每張扣 <span class="pts neg">−1 皮斯</span>）</p>
     <div class="row"><button type="button" id="d-extra" style="flex:1">${S.extraArm ? `確定加抽第 ${n + 1} 張？` : '➕ 我要加抽'}</button>${S.extraArm && !S.busy ? '<button type="button" class="ghost" id="d-cancel">取消</button>' : ''}</div>`;
   if (n) h += '<div class="row" style="margin-top:8px"><button type="button" class="ghost small" data-drawer="open">📋 打開我的任務</button></div>';
@@ -2894,13 +2624,6 @@ function renderDrawerBtn() {
     gd.classList.toggle('ghost', !drawOn);
     gd.classList.toggle('gold-btn', drawOn);
   }
-  const pk = $('#peek-btn');
-  if (pk) {
-    pk.hidden = !S.me;
-    pk.classList.toggle('on', UI.peekShield);
-    pk.setAttribute('aria-pressed', UI.peekShield);
-    pk.textContent = UI.peekShield ? '🙈 防偷窺：開' : '👁️ 防偷窺';
-  }
   const me = $('#d-me');
   if (me) {
     me.hidden = !S.me;
@@ -2928,7 +2651,6 @@ function setDrawer(open) {
   const d = $('#drawer'), bd = $('#drawer-bd');
   if (d) { d.setAttribute('aria-hidden', !open); d.classList.remove('dragging'); d.style.transform = ''; }
   if (bd) { bd.classList.remove('dragging'); bd.style.opacity = ''; }
-  if (!open) UI.peekOne = {};
 }
 
 function renderHand() {
@@ -2956,13 +2678,9 @@ function renderHand() {
   const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
     <div class="row"><span class="tx">${esc(t.text)}</span><button type="button" class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
   setHTML(el, hs.map(t => {
-    if (UI.peekShield && !UI.peekOne[t.id] && t.status === 'active') {
-      return `<div class="task masked" data-unmask="${esc(t.id)}" role="button" tabindex="0"><div class="m-hide"><div><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}" style="background:rgba(0,0,0,.3)">${TYPE[t.type] || ''}</span><b>🔒 內容已遮蔽</b></div><small>點一下偷看</small></div></div>`;
-    }
     if (t.type === 'acc' && t.status === 'done' && t.upDone) return slim(t);
     return `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
       ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中・任務失敗</span>' : ''}
-      ${UI.peekShield && t.status === 'active' ? `<button type="button" class="small ghost" data-remask="${esc(t.id)}" style="float:right;min-height:28px;padding:2px 8px;font-size:11px">🙈 蓋回</button>` : ''}
       <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
       <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${t.status === 'active'
         ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">✓ 完成了</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">被猜中了</button>`
@@ -3459,7 +3177,7 @@ function renderAward() {
 /* ---------- Actions ---------- */
 async function act(fn) { try { await fn(); } catch (e) { console.error(e); fail(e); } }
 
-async function draw(isExtra) {
+async function draw() {
   if (S.busy) return;
   S.busy = true; renderDraw();
   let drawnCard = null;
@@ -3494,10 +3212,7 @@ async function draw(isExtra) {
     if (!S.cfg.resetting) alertBox('任務池已經抽完了。');
   } finally {
     S.busy = false; S.extraArm = false; renderDraw();
-    if (drawnCard) {
-      if (isExtra) openExtraDrawReveal(drawnCard);
-      else openDrawReveal(drawnCard);
-    }
+    if (drawnCard) openExtraDrawReveal(drawnCard);
   }
 }
 
@@ -3545,10 +3260,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Unmask single secret card in privacy mode
-  const unmask = e.target.closest('[data-unmask]');
-  if (unmask) { UI.peekOne[unmask.dataset.unmask] = true; renderHand(); return; }
-
   // Toggle step collapse by clicking header
   const sh = e.target.closest('[data-toggle-step]');
   if (sh) {
@@ -3567,9 +3278,7 @@ document.addEventListener('click', e => {
   if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
   if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderStory(); return; }
 
-  // Poker Fold Draw Reveal & Extra-Draw Box Pull-Up controls
-  if (id === 'dr-open-now') { revealDrawCard(-1); return; }
-  if (id === 'dr-ok') { closeDrawReveal(); return; }
+  // Ballot Box Pull-Up draw controls
   if (id === 'ex-open-now') { completeExtraPull(); return; }
   if (id === 'ex-ok') { closeExtraReveal(); return; }
 
@@ -3638,10 +3347,6 @@ document.addEventListener('click', e => {
     if (el) { UI.manualStep[sid] = true; el.classList.remove('closed'); el.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
     return;
   }
-
-  // Anti-peek toggle & single remask
-  if (id === 'peek-btn') { UI.peekShield = !UI.peekShield; UI.peekOne = {}; renderHand(); return; }
-  if (ds.remask) { delete UI.peekOne[ds.remask]; renderHand(); return; }
 
   if (ds.drawer) { setDrawer(ds.drawer === 'open' ? true : ds.drawer === 'close' ? false : !document.body.classList.contains('drawer-open')); return; }
   if (ds.who !== undefined) { const box = t.closest('.joinbox'); S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = box && box.querySelector('.who-pw'); if (i) i.focus(); }
@@ -3727,8 +3432,8 @@ document.addEventListener('click', e => {
     if (S.delWArm !== ds.delW) { S.delWArm = ds.delW; renderWrite(); return; }
     S.delWArm = null; act(() => S.db.doc('pool/' + ds.delW).delete());
   }
-  else if (id === 'd-draw') act(() => draw(false));
-  else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(() => draw(true)); }
+  else if (id === 'd-draw') act(draw);
+  else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
   else if (id === 'h-reset') {
     if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
     S.resetting = true; renderMHost();
