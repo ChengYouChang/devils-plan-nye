@@ -332,7 +332,7 @@ body.show-open{overflow:hidden}
 
 .draw-vis{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:14px;background:#0b0718;border:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
 .pool-b{display:flex;align-items:center;gap:10px}
-.pool-b svg{width:38px;height:32px;flex:none}
+.pool-b .pool-ic{height:40px;width:auto;flex:none;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.65))}
 .pool-b b{font-size:22px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
 .pool-b small{display:block;font-size:12px;color:var(--mute)}
 .h-slots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -445,26 +445,32 @@ body.drawer-open{overflow:hidden}
 .dr-hint{margin-top:12px;font-size:13px;font-weight:700;color:#e4d6ff;text-align:center;min-height:1.4em}
 .dr-actions{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex:none}
 
-/* Write-Task Toss-into-Pool Animation */
-#toss-fx{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:86;pointer-events:none;width:236px;height:158px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:tfWrap 1.2s ease both}
-@keyframes tfWrap{0%{opacity:0;transform:translateX(-50%) scale(.9)}10%{opacity:1;transform:translateX(-50%) scale(1)}82%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
-.tf-card{position:absolute;top:2px;left:50%;margin-left:-76px;width:152px;padding:7px 10px;border-radius:10px;background:#fbf8ff;color:#1a132c;border-left:5px solid var(--now);box-shadow:0 10px 26px rgba(0,0,0,.55);font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:tfCard .68s cubic-bezier(.34,.1,.62,1) forwards}
+/* Write-Task Drop-into-Ballot-Box Animation */
+#toss-fx{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:86;pointer-events:none;width:220px;height:242px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:tfWrap 1.35s ease both}
+@keyframes tfWrap{0%{opacity:0;transform:translateX(-50%) scale(.92)}10%{opacity:1;transform:translateX(-50%) scale(1)}84%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
+.tf-box-w{position:relative;width:102px;aspect-ratio:540/774;flex:none}
+.tf-box{position:relative;width:100%;height:100%;filter:drop-shadow(0 14px 28px rgba(0,0,0,.82)) drop-shadow(0 0 16px rgba(168,116,255,.35));animation:tfBox 1.35s ease both}
+@keyframes tfBox{0%,38%{transform:scale(1)}46%{transform:scale(1.07,.93) translateY(3px)}56%{transform:scale(.97,1.03) translateY(-2px)}66%,100%{transform:scale(1)}}
+.tf-box-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.tf-box-back{z-index:1}
+.tf-box-front{z-index:3;-webkit-clip-path:inset(8.5% 0 0 0);clip-path:inset(8.5% 0 0 0)}
+.tf-slot-clip{position:absolute;left:50%;bottom:91.5%;transform:translateX(-50%);width:168px;height:96px;overflow:visible;-webkit-clip-path:inset(-120px -60px 0 -60px);clip-path:inset(-120px -60px 0 -60px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.tf-card{width:146px;padding:7px 10px;border-radius:9px;background:#fbf8ff;color:#1a132c;border-left:5px solid var(--now);box-shadow:0 10px 24px rgba(0,0,0,.55);font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:center bottom;animation:tfCard .74s cubic-bezier(.32,.08,.56,1) forwards}
 .tf-card.acc{border-left-color:var(--acc)}
-@keyframes tfCard{0%{opacity:0;transform:translate(-34px,-14px) rotate(-14deg) scale(.92)}18%{opacity:1;transform:translate(-18px,-22px) rotate(-7deg) scale(1.06)}55%{opacity:1;transform:translate(8px,32px) rotate(12deg) scale(.76)}88%{opacity:.95;transform:translate(0,82px) rotate(22deg) scale(.34)}100%{opacity:0;transform:translate(0,94px) rotate(26deg) scale(.18)}}
-.tf-bowl-w{position:relative;width:96px;height:66px;display:grid;place-items:center}
-.tf-bowl{width:84px;height:60px;filter:drop-shadow(0 6px 18px rgba(168,116,255,.55));animation:tfBowl 1.2s ease both}
-@keyframes tfBowl{0%,52%{transform:scale(1)}62%{transform:scale(1.18,.82) translateY(4px)}72%{transform:scale(.93,1.1) translateY(-3px)}82%,100%{transform:scale(1)}}
-.tf-sp{position:absolute;top:14px;left:50%;font-size:14px;opacity:0;animation:tfSp .55s ease-out .58s forwards}
-.tf-sp.s1{--tx:-38px;--ty:-32px}.tf-sp.s2{--tx:38px;--ty:-30px}.tf-sp.s3{--tx:-24px;--ty:-44px}.tf-sp.s4{--tx:24px;--ty:-42px}
+@keyframes tfCard{0%{opacity:0;transform:translate(-22px,-66px) rotate(-10deg) scale(.92)}20%{opacity:1;transform:translate(-6px,-60px) rotate(-4deg) scale(1)}48%{opacity:1;transform:translate(0,-16px) rotate(0deg) scale(.34)}78%{opacity:1;transform:translate(0,38px) rotate(0deg) scale(.30)}100%{opacity:0;transform:translate(0,44px) rotate(0deg) scale(.28)}}
+.tf-slot-glow{position:absolute;z-index:4;top:8.1%;left:26%;right:26%;height:3.5px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(245,197,66,.95),#fff9d6,rgba(245,197,66,.95),transparent);box-shadow:0 0 14px rgba(245,197,66,.95),0 0 26px rgba(168,116,255,.75);opacity:0;animation:tfGlow 1.35s ease both}
+@keyframes tfGlow{0%,32%{opacity:0;transform:scaleX(.7)}42%{opacity:1;transform:scaleX(1.18)}66%{opacity:.45;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.85)}}
+.tf-sp{position:absolute;top:6px;left:50%;z-index:5;font-size:14px;opacity:0;animation:tfSp .55s ease-out .54s forwards}
+.tf-sp.s1{--tx:-38px;--ty:-32px}.tf-sp.s2{--tx:38px;--ty:-30px}.tf-sp.s3{--tx:-24px;--ty:-46px}.tf-sp.s4{--tx:24px;--ty:-44px}
 @keyframes tfSp{0%{opacity:0;transform:translate(-50%,0) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),var(--ty)) scale(1.15)}}
-.tf-lbl{margin-top:4px;padding:4px 12px;border-radius:999px;background:rgba(19,11,42,.92);border:1px solid rgba(245,197,66,.65);color:#fff2bd;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tfLbl .4s cubic-bezier(.2,1.4,.4,1) .52s both}
+.tf-lbl{margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(19,11,42,.92);border:1px solid rgba(245,197,66,.65);color:#fff2bd;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tfLbl .4s cubic-bezier(.2,1.4,.4,1) .52s both}
 @keyframes tfLbl{0%{opacity:0;transform:scale(.75) translateY(6px)}100%{opacity:1;transform:none}}
 #task-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:93;pointer-events:none}
 
 /* ---------- BALLOT BOX PULL-UP & GOLD RARITY DRAW MODAL ---------- */
 #extra-reveal{position:fixed;inset:0;z-index:89;background:radial-gradient(circle at 50% 48%,rgba(120,66,232,.36),rgba(5,3,12,.96) 68%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #extra-reveal.is-gold.tease,#extra-reveal.is-gold.zoomed{background:radial-gradient(circle at 50% 45%,rgba(245,197,66,.34),rgba(56,28,8,.42) 42%,rgba(7,4,12,.96) 72%)}
-.ex-scene{position:relative;width:min(88vw,316px);height:min(400px,62vh);height:min(400px,62dvh);min-height:250px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.ex-scene{position:relative;width:min(88vw,316px);height:min(440px,66vh);height:min(440px,66dvh);min-height:280px;flex:none;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #extra-reveal.zoomed .ex-scene{touch-action:pan-y}
 .ex-aura{position:absolute;inset:-28px;border-radius:40px;background:radial-gradient(circle,rgba(154,104,255,.45) 0%,rgba(115,66,223,.2) 48%,transparent 72%);filter:blur(16px);opacity:.65;transform:scale(.92);pointer-events:none;transition:opacity .25s,transform .25s,background .35s}
 #extra-reveal.is-gold.tease .ex-aura,#extra-reveal.is-gold.zoomed .ex-aura{background:radial-gradient(circle,rgba(255,228,112,.88) 0%,rgba(245,197,66,.46) 44%,transparent 72%);opacity:1;transform:scale(1.16)}
@@ -475,20 +481,20 @@ body.drawer-open{overflow:hidden}
 #extra-reveal.is-gold .ex-burst{background:radial-gradient(circle,rgba(255,252,224,1) 0%,rgba(245,197,66,.78) 40%,transparent 72%)}
 #extra-reveal.popped .ex-burst{animation:drBurst .82s cubic-bezier(.16,1,.3,1) forwards}
 
-/* Compact Minimalist White Frosted Bowl + Emerging Title-Style Card */
-.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:20px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+/* Minimalist Black Obsidian Acrylic Ballot Box + Emerging Title-Style Card */
+.ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
 #extra-reveal.zoomed .ex-pull-stage{opacity:0;transform:translateY(52px) scale(.84);pointer-events:none}
-.ex-chest{position:relative;width:min(56vw,206px);aspect-ratio:560/373;flex:none;will-change:transform;filter:drop-shadow(0 18px 34px rgba(0,0,0,.76)) drop-shadow(0 0 22px rgba(255,255,255,.16))}
+.ex-chest{position:relative;width:min(50vw,194px,36vh);aspect-ratio:540/774;flex:none;will-change:transform;filter:drop-shadow(0 22px 38px rgba(0,0,0,.88)) drop-shadow(0 0 18px rgba(138,88,245,.22))}
 .ex-chest-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ex-chest-back{z-index:1}
-.ex-chest-front{z-index:3;-webkit-clip-path:polygon(0% 28%,8% 31.4%,16% 35.9%,26% 39.4%,38% 41.6%,50% 42.1%,62% 41.6%,74% 39.4%,84% 36.2%,92% 31.4%,100% 28%,100% 100%,0% 100%);clip-path:polygon(0% 28%,8% 31.4%,16% 35.9%,26% 39.4%,38% 41.6%,50% 42.1%,62% 41.6%,74% 39.4%,84% 36.2%,92% 31.4%,100% 28%,100% 100%,0% 100%)}
-.ex-slot-glow{position:absolute;z-index:2;top:37%;left:20%;right:20%;height:12px;border-radius:50%;filter:blur(5px);pointer-events:none;background:radial-gradient(ellipse at center,rgba(220,196,255,.9) 0%,rgba(168,116,255,.55) 55%,transparent 100%);opacity:.75;transition:all .25s}
-#extra-reveal.is-gold.tease .ex-slot-glow{background:radial-gradient(ellipse at center,#fffce0 0%,rgba(245,197,66,.95) 55%,transparent 100%);box-shadow:0 0 26px rgba(245,197,66,.95);opacity:1}
+.ex-chest-front{z-index:3;-webkit-clip-path:inset(8.5% 0 0 0);clip-path:inset(8.5% 0 0 0)}
+.ex-slot-glow{position:absolute;z-index:4;top:8.1%;left:26%;right:26%;height:3.5px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(196,154,255,.85),#ffffff,rgba(196,154,255,.85),transparent);box-shadow:0 0 12px rgba(168,116,255,.9),0 0 24px rgba(140,86,255,.55);opacity:.72;transition:all .25s}
+#extra-reveal.is-gold.tease .ex-slot-glow{background:linear-gradient(90deg,transparent,#f5c542,#fffce0,#f5c542,transparent);box-shadow:0 0 18px #fff5bf,0 0 34px rgba(245,197,66,1),0 0 54px rgba(255,214,72,.9);opacity:1}
 
-.ex-slot-clip{position:absolute;left:50%;bottom:57.5%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-280px -120px 0 -120px);clip-path:inset(-280px -120px 0 -120px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
-.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform-origin:center bottom;transform:translateY(34px) scale(.54);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
+.ex-slot-clip{position:absolute;left:50%;bottom:91.5%;transform:translateX(-50%);width:190px;height:224px;overflow:visible;-webkit-clip-path:inset(-280px -120px 0 -120px);clip-path:inset(-280px -120px 0 -120px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.ex-slip{position:relative;width:168px;height:224px;border-radius:15px;padding:5px;background:linear-gradient(145deg,#cfd8eb 0%,#2d3448 28%,#0c0d16 55%,#7f8ca8 84%,#eef3ff 100%);box-shadow:0 14px 32px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.35);transform-origin:center bottom;transform:translateY(50px) scale(.48);will-change:transform;animation:exBob 2s ease-in-out infinite;transition:box-shadow .25s,background .25s}
 .ex-slip.dragging{animation:none}
-@keyframes exBob{0%,100%{transform:translateY(34px) scale(.54)}50%{transform:translateY(27px) scale(.56)}}
+@keyframes exBob{0%,100%{transform:translateY(50px) scale(.48)}50%{transform:translateY(42px) scale(.50)}}
 .ex-slip-in{position:relative;width:100%;height:100%;border-radius:11px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;border:1.5px solid rgba(215,226,248,.62);box-shadow:inset 0 0 0 2.5px #090612,inset 0 0 0 3.5px rgba(176,192,224,.28),inset 0 0 26px rgba(110,60,210,.45);background:#090512;transition:border-color .25s,box-shadow .25s}
 .ex-slip-in::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,transparent 24%,rgba(232,240,255,.22) 48%,transparent 72%);pointer-events:none;animation:drShimmer 3s ease-in-out infinite}
 #extra-reveal.is-gold.tease .ex-slip{background:linear-gradient(145deg,#fffbe0 0%,#f5c542 40%,#fff2aa 70%,#b87c0d 100%);box-shadow:0 0 36px rgba(245,197,66,.95),0 14px 32px rgba(0,0,0,.72)}
@@ -851,7 +857,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-bowl,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
   .ex-aura,.ex-rays,.ex-pull-stage,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
@@ -1505,15 +1511,15 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   </div>
 </div>
 
-<!-- ==================== MODAL: TASK POOL BOWL PULL-UP DRAW ==================== -->
+<!-- ==================== MODAL: BALLOT BOX PULL-UP DRAW ==================== -->
 <div id="extra-reveal" role="dialog" aria-modal="true" aria-label="抽到新任務" hidden>
   <div class="ex-scene" id="ex-scene">
     <div class="ex-aura" id="ex-aura" aria-hidden="true"></div>
     <div class="ex-rays" aria-hidden="true"></div>
     <div class="ex-burst" aria-hidden="true"></div>
-    <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從任務池抽出一張任務卡">
+    <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從投票箱抽出一張任務卡">
       <div class="ex-chest" id="ex-box">
-        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務池" width="560" height="373">
+        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務投票箱" width="540" height="774">
         <div class="ex-slot-clip">
           <div class="ex-slip" id="ex-slip">
             <div class="ex-slip-in">
@@ -1525,13 +1531,13 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
             </div>
           </div>
         </div>
-        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="560" height="373">
+        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="540" height="774">
         <span class="ex-slot-glow" aria-hidden="true"></span>
       </div>
     </div>
     <div class="ex-detail" id="ex-detail"></div>
   </div>
-  <p class="dr-hint" id="ex-hint">👆 往上滑動，從任務池抽出一張任務！</p>
+  <p class="dr-hint" id="ex-hint">👆 往上滑動，從投票箱抽出一張任務！</p>
   <div class="dr-actions">
     <button type="button" class="ghost" id="ex-open-now">✨ 直接抽出</button>
     <button type="button" class="gold-btn" id="ex-ok">收進我的任務</button>
@@ -1872,7 +1878,7 @@ function closeStory() {
   });
 })();
 
-/* ---------- Task Pool Bowl Pull-Up & Gold Rarity Draw Modal ---------- */
+/* ---------- Ballot Box Pull-Up & Gold Rarity Draw Modal ---------- */
 function rollExtraGold() {
   let miss = 0, hit = 0;
   try {
@@ -1900,13 +1906,13 @@ function applyExtraPull(prog) {
     return;
   }
   slip.classList.add('dragging');
-  slip.style.transform = `translateY(${(34 - p * 68).toFixed(1)}px) scale(${(0.54 + p * 0.52).toFixed(3)})`;
+  slip.style.transform = `translateY(${(50 - p * 84).toFixed(1)}px) scale(${(0.48 + p * 0.50).toFixed(3)})`;
   box.style.transform = `translateX(${(Math.sin(p * 28) * p * 2.2).toFixed(1)}px) translateY(${(p * 3).toFixed(1)}px)`;
   m.classList.toggle('tease', p >= 0.34);
   if (aura) { aura.style.opacity = (0.65 + p * 0.35).toFixed(3); aura.style.transform = `scale(${(0.92 + p * 0.24).toFixed(3)})`; }
   if (hint && !UI.exDone && p > 0.06) {
     if (p >= 0.55) hint.textContent = UI.exGold ? '✨ 金光爆發！放手抽出 SSR 金卡！' : '🔥 放手抽出並放大揭曉！';
-    else hint.textContent = '👀 正在從任務池拉出… 繼續往上拉！';
+    else hint.textContent = '👀 正在從投票箱拉出… 繼續往上拉！';
   }
 }
 function animateExtraPull(fromP, toP, dur, onDone) {
@@ -1956,7 +1962,7 @@ function openExtraDrawReveal(task) {
   m.className = UI.exGold ? 'is-gold' : '';
   applyExtraPull(0);
   if (aura) { aura.style.opacity = ''; aura.style.transform = ''; }
-  if (hint) hint.textContent = '👆 往上滑動，從任務池抽出一張任務！';
+  if (hint) hint.textContent = '👆 往上滑動，從投票箱抽出一張任務！';
   if (openBtn) openBtn.hidden = false;
   detail.className = 'ex-detail' + (isAcc ? ' acc' : '') + (UI.exGold ? ' gold' : '');
   detail.innerHTML = `
@@ -1987,7 +1993,7 @@ function closeExtraReveal() {
   let dragging = false, pid = null, sx = 0, sy = 0, lock = null, moved = false;
   const resetHint = () => {
     const hint = $('#ex-hint');
-    if (hint && !UI.exDone) hint.textContent = '👆 往上滑動，從任務池抽出一張任務！';
+    if (hint && !UI.exDone) hint.textContent = '👆 往上滑動，從投票箱抽出一張任務！';
   };
   stage.addEventListener('pointerdown', e => {
     if (UI.exDone || e.button > 0) return;
@@ -2002,7 +2008,7 @@ function closeExtraReveal() {
       if (dy < 0 && Math.abs(dy) >= Math.abs(dx) * 0.85) { lock = 'up'; moved = true; }
       else {
         lock = 'other';
-        const hint = $('#ex-hint'); if (hint) hint.textContent = '👆 請往上滑動，把任務卡從任務池抽出來！';
+        const hint = $('#ex-hint'); if (hint) hint.textContent = '👆 請往上滑動，把任務卡從投票箱抽出來！';
         return;
       }
     }
@@ -2030,24 +2036,31 @@ function closeExtraReveal() {
   });
 })();
 
-/* Write-Task Toss-into-Pool Micro-Animation */
+/* Write-Task Drop-into-Ballot-Box Micro-Animation */
 function playTossAnim(type, text) {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   clearTimeout(UI.tossTimer);
   const old = document.getElementById('toss-fx'); if (old) old.remove();
   const isAcc = type === 'acc';
-  const snippet = Array.from(String(text || '')).slice(0, 10).join('') + (Array.from(String(text || '')).length > 10 ? '…' : '');
+  const chars = Array.from(String(text || ''));
+  const snippet = chars.slice(0, 10).join('') + (chars.length > 10 ? '…' : '');
   const el = document.createElement('div');
   el.id = 'toss-fx';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="tf-card${isAcc ? ' acc' : ''}">${isAcc ? '📸 ' : '⚡ '}${esc(snippet)}</div>
-    <div class="tf-bowl-w">
+  el.innerHTML = `<div class="tf-box-w">
       <span class="tf-sp s1">✨</span><span class="tf-sp s2">✨</span><span class="tf-sp s3">★</span><span class="tf-sp s4">★</span>
-      <svg class="tf-bowl" viewBox="0 0 84 60"><path d="M8 20Q12 52 42 52Q72 52 76 20Z" fill="#2a1656" stroke="#f5c542" stroke-width="2.6"/><ellipse cx="42" cy="20" rx="34" ry="8" fill="#46258a" stroke="#f5c542" stroke-width="2.4"/><text x="42" y="42" text-anchor="middle" fill="#fff2bd" font-size="11" font-weight="900">任務池</text></svg>
+      <div class="tf-box">
+        <img class="tf-box-img tf-box-back" src="img/pool-box.webp" alt="" width="540" height="774">
+        <div class="tf-slot-clip">
+          <div class="tf-card${isAcc ? ' acc' : ''}">${isAcc ? '📸 ' : '⚡ '}${esc(snippet)}</div>
+        </div>
+        <img class="tf-box-img tf-box-front" src="img/pool-box.webp" alt="" width="540" height="774">
+        <span class="tf-slot-glow"></span>
+      </div>
     </div>
-    <div class="tf-lbl">✨ 已丟進任務池！</div>`;
+    <div class="tf-lbl">✨ 已投進任務池！</div>`;
   document.body.appendChild(el);
-  UI.tossTimer = setTimeout(() => { if (el.isConnected) el.remove(); }, 1250);
+  UI.tossTimer = setTimeout(() => { if (el.isConnected) el.remove(); }, 1400);
 }
 
 /* Task Completion Confetti Burst (Above Drawer) */
@@ -2589,8 +2602,8 @@ function renderDraw() {
     return t ? `<span class="h-slot got${t.type === 'acc' ? ' acc' : ''}${t.status !== 'active' ? ' done' : ''}" title="第 ${i + 1} 張">${t.status === 'done' ? '✓' : t.status === 'void' ? '✗' : '🕵️'}</span>`
       : `<span class="h-slot" aria-hidden="true">${i + 1}</span>`;
   }).join('') + (n >= 2 && left && S.cfg.drawOpen ? '<span class="h-slot plus" aria-hidden="true">+</span>' : '');
-  const poolSvg = '<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M4 12Q6 30 20 30Q34 30 36 12Z" fill="#2a1656" stroke="#a874ff" stroke-width="2.2"/><ellipse cx="20" cy="12" rx="16" ry="4" fill="#3b1f72" stroke="#a874ff" stroke-width="2.2"/></svg>';
-  let h = `<div class="draw-vis${S.busy ? ' drawing' : ''}"><div class="pool-b">${poolSvg}<div><b>${left}</b><small>任務池剩餘</small></div></div><div class="h-slots" aria-label="目前已抽 ${n} 張">${slots}</div></div>`;
+  const poolIcon = '<img class="pool-ic" src="img/pool-box.webp" alt="" aria-hidden="true" width="540" height="774">';
+  let h = `<div class="draw-vis${S.busy ? ' drawing' : ''}"><div class="pool-b">${poolIcon}<div><b>${left}</b><small>任務池剩餘</small></div></div><div class="h-slots" aria-label="目前已抽 ${n} 張">${slots}</div></div>`;
   if (!joined()) h += '<p class="note">先加入遊戲才能抽任務。</p>';
   else if (!S.cfg.drawOpen) h += '<p class="note">⏳ 等待主持人開放抽任務。</p>';
   else if (S.cfg.resetting) h += '<p class="note">⏳ 主持人正在重置任務，請稍等。</p>';
