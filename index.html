@@ -450,7 +450,7 @@ body.drawer-open{overflow:hidden}
 @keyframes tfWrap{0%{opacity:0;transform:translateX(-50%) scale(.92)}10%{opacity:1;transform:translateX(-50%) scale(1)}84%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
 .tf-box-w{position:relative;width:102px;aspect-ratio:540/774;flex:none}
 .tf-box{position:relative;width:100%;height:100%;filter:drop-shadow(0 14px 28px rgba(0,0,0,.82)) drop-shadow(0 0 16px rgba(168,116,255,.35));animation:tfBox 1.35s ease both}
-@keyframes tfBox{0%,54%{transform:scale(1)}63%{transform:scale(1.07,.93) translateY(3px)}74%{transform:scale(.97,1.03) translateY(-2px)}84%,100%{transform:scale(1)}}
+@keyframes tfBox{0%,38%{transform:scale(1)}46%{transform:scale(1.07,.93) translateY(3px)}56%{transform:scale(.97,1.03) translateY(-2px)}66%,100%{transform:scale(1)}}
 .tf-box-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .tf-box-back{z-index:1}
 .tf-box-front{z-index:3;-webkit-clip-path:inset(8.5% 0 0 0);clip-path:inset(8.5% 0 0 0)}
@@ -459,11 +459,11 @@ body.drawer-open{overflow:hidden}
 .tf-card.acc{border-left-color:var(--acc)}
 @keyframes tfCard{0%{opacity:0;transform:translate(-22px,-66px) rotate(-10deg) scale(.92)}20%{opacity:1;transform:translate(-6px,-60px) rotate(-4deg) scale(1)}48%{opacity:1;transform:translate(0,-16px) rotate(0deg) scale(.34)}78%{opacity:1;transform:translate(0,38px) rotate(0deg) scale(.30)}100%{opacity:0;transform:translate(0,44px) rotate(0deg) scale(.28)}}
 .tf-slot-glow{position:absolute;z-index:4;top:8.1%;left:26%;right:26%;height:3.5px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(245,197,66,.95),#fff9d6,rgba(245,197,66,.95),transparent);box-shadow:0 0 14px rgba(245,197,66,.95),0 0 26px rgba(168,116,255,.75);opacity:0;animation:tfGlow 1.35s ease both}
-@keyframes tfGlow{0%,44%{opacity:0;transform:scaleX(.7)}58%{opacity:1;transform:scaleX(1.18)}80%{opacity:.5;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.85)}}
-.tf-sp{position:absolute;top:6px;left:50%;z-index:5;font-size:14px;opacity:0;animation:tfSp .55s ease-out .56s forwards}
+@keyframes tfGlow{0%,32%{opacity:0;transform:scaleX(.7)}42%{opacity:1;transform:scaleX(1.18)}66%{opacity:.45;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.85)}}
+.tf-sp{position:absolute;top:6px;left:50%;z-index:5;font-size:14px;opacity:0;animation:tfSp .55s ease-out .54s forwards}
 .tf-sp.s1{--tx:-38px;--ty:-32px}.tf-sp.s2{--tx:38px;--ty:-30px}.tf-sp.s3{--tx:-24px;--ty:-46px}.tf-sp.s4{--tx:24px;--ty:-44px}
 @keyframes tfSp{0%{opacity:0;transform:translate(-50%,0) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),var(--ty)) scale(1.15)}}
-.tf-lbl{margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(19,11,42,.92);border:1px solid rgba(245,197,66,.65);color:#fff2bd;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tfLbl .4s cubic-bezier(.2,1.4,.4,1) .54s both}
+.tf-lbl{margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(19,11,42,.92);border:1px solid rgba(245,197,66,.65);color:#fff2bd;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tfLbl .4s cubic-bezier(.2,1.4,.4,1) .52s both}
 @keyframes tfLbl{0%{opacity:0;transform:scale(.75) translateY(6px)}100%{opacity:1;transform:none}}
 #task-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:93;pointer-events:none}
 
@@ -484,7 +484,7 @@ body.drawer-open{overflow:hidden}
 /* Minimalist Black Obsidian Acrylic Ballot Box + Emerging Title-Style Card */
 .ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
 #extra-reveal.zoomed .ex-pull-stage{opacity:0;transform:translateY(52px) scale(.84);pointer-events:none}
-.ex-chest{position:relative;width:min(50vw,194px);aspect-ratio:540/774;flex:none;will-change:transform;filter:drop-shadow(0 22px 38px rgba(0,0,0,.88)) drop-shadow(0 0 18px rgba(138,88,245,.22))}
+.ex-chest{position:relative;width:min(50vw,194px,36vh);aspect-ratio:540/774;flex:none;will-change:transform;filter:drop-shadow(0 22px 38px rgba(0,0,0,.88)) drop-shadow(0 0 18px rgba(138,88,245,.22))}
 .ex-chest-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ex-chest-back{z-index:1}
 .ex-chest-front{z-index:3;-webkit-clip-path:inset(8.5% 0 0 0);clip-path:inset(8.5% 0 0 0)}
