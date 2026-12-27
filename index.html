@@ -530,7 +530,7 @@ body.drawer-open{overflow:hidden}
 /* Box + Emerging Card Stage */
 .ex-pull-stage{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px;cursor:grab;transition:opacity .32s ease,transform .36s cubic-bezier(.22,1,.36,1)}
 #extra-reveal.zoomed .ex-pull-stage{opacity:0;transform:translateY(52px) scale(.84);pointer-events:none}
-.ex-slot-clip{position:relative;width:210px;height:210px;margin-bottom:-24px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+.ex-slot-clip{position:relative;width:210px;height:224px;margin-bottom:-20px;overflow:visible;-webkit-clip-path:inset(-220px -100px 0 -100px);clip-path:inset(-220px -100px 0 -100px);display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
 .ex-slip{position:relative;width:168px;height:224px;border-radius:16px;padding:7px;background:linear-gradient(150deg,#fff9ed,#e6d7bd);box-shadow:0 12px 28px rgba(0,0,0,.6);transform:translateY(148px) scale(.86);will-change:transform;animation:exBob 2s ease-in-out infinite}
 .ex-slip.dragging{animation:none}
 @keyframes exBob{0%,100%{transform:translateY(148px) scale(.86)}50%{transform:translateY(138px) scale(.88)}}
