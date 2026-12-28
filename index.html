@@ -849,6 +849,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 #net-lock .nl-box{width:min(100%,340px);padding:22px 20px;border-radius:18px;background:rgba(44,16,38,.96);border:1.5px solid rgba(232,69,93,.72);color:#ffe4e9;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.6)}
 #net-lock b{display:block;font-size:20px;margin:12px 0 6px}
 #net-lock p{margin:0;font-size:14px;line-height:1.5;color:#ffd0d8}
+#net-lock #net-reload{margin-top:14px}
 #net-lock .nl-spin{width:34px;height:34px;margin:0 auto;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ff6b80;animation:nlSpin .9s linear infinite}
 @keyframes nlSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#net-lock .nl-spin{animation-duration:2.4s}}
@@ -877,7 +878,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 <div id="gate-toast" role="alert" hidden><span id="gate-toast-msg"></span><button type="button" id="gate-toast-x" aria-label="關閉訊息">✕</button></div>
 
 <!-- OFFLINE LOCK -->
-<div id="net-lock" role="alertdialog" aria-modal="true" aria-labelledby="net-lock-t" aria-describedby="net-lock-d" hidden><div class="nl-box"><div class="nl-spin" aria-hidden="true"></div><b id="net-lock-t">網路不穩</b><p id="net-lock-d">正在重新連線，連上後會自動恢復。<br>請先不要關掉網頁。</p></div></div>
+<div id="net-lock" role="alertdialog" aria-modal="true" aria-labelledby="net-lock-t" aria-describedby="net-lock-d" hidden><div class="nl-box"><div class="nl-spin" aria-hidden="true"></div><b id="net-lock-t">網路不穩</b><p id="net-lock-d">正在重新連線，連上後會自動恢復。<br>請先不要關掉網頁。</p><button type="button" id="net-reload" class="small" hidden>重新整理</button></div></div>
 
 <!-- WHO-AM-I GATE -->
 <div id="who-gate" role="dialog" aria-modal="true" aria-label="我是誰">
@@ -2275,13 +2276,19 @@ const gate = msg => {
   if (gt && gm) { gm.textContent = msg || ''; gt.hidden = !msg || !$('#who-gate').hidden; }
 };
 /* ---------- Offline lock: cover the page and block input while the connection is down ---------- */
-const NET = {fc: false, watch: false, on: false, t: 0};
-const netDown = () => NET.watch && (!navigator.onLine || NET.fc);
+const NET = {fc: false, off: false, watch: false, on: false, t: 0, rt: 0};
+const onTimer = () => location.hash.slice(1).startsWith('timer-');  // the countdown timer is local only, keep it usable
+const netDown = () => NET.watch && (NET.off || NET.fc) && !onTimer();
 function showNet(on) {
   NET.on = on;
-  const el = $('#net-lock'); if (el) el.hidden = !on;
-  document.body.classList.toggle('net-down', on);
-  if (on && document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  const el = $('#net-lock'), rb = $('#net-reload');
+  if (el) el.hidden = !on;
+  clearTimeout(NET.rt); NET.rt = 0;
+  if (rb) rb.hidden = true;
+  if (on) {
+    NET.rt = setTimeout(() => { NET.rt = 0; const b = $('#net-reload'); if (NET.on && b) b.hidden = false; }, 20000);
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  }
 }
 function syncNet() {
   if (netDown()) { if (!NET.on && !NET.t) NET.t = setTimeout(() => { NET.t = 0; if (netDown()) showNet(true); }, 2000); return; }
@@ -2290,13 +2297,15 @@ function syncNet() {
 }
 function netSnap(s) {
   NET.fc = !!s.metadata.fromCache;
-  if (!NET.fc) NET.watch = true;
+  if (!NET.fc) { NET.watch = true; NET.off = false; }  // live server data always wins over the browser's online flag
   syncNet();
 }
-addEventListener('online', syncNet);
-addEventListener('offline', syncNet);
+addEventListener('offline', () => { NET.off = true; syncNet(); });
+addEventListener('online', () => { NET.off = false; syncNet(); });
+addEventListener('hashchange', syncNet);
 ['click', 'keydown', 'pointerdown', 'submit'].forEach(type => document.addEventListener(type, e => {
   if (!NET.on) return;
+  if (e.target && e.target.id === 'net-reload') { if (type === 'click') location.reload(); return; }
   e.preventDefault(); e.stopImmediatePropagation();
 }, true));
 const nameOf = id => (S.roster[id] && S.roster[id].name) || (S.players[id] && S.players[id].name) || '未命名玩家';
@@ -3744,7 +3753,7 @@ async function init() {
     S.roster = {}; s.docs.forEach(d => S.roster[d.id] = d.data());
     if (!S.me && !S.owner) { clearTimeout(timer); gate(''); }
     renderAll();
-  }, err);
+  }, e => { NET.watch = false; syncNet(); err(e); });
   if (S.owner) {
     db.collection('secrets').onSnapshot(s => { S.secrets = {}; s.docs.forEach(d => S.secrets[d.id] = d.data()); renderRoster(); }, err);
     db.collection('bind').onSnapshot(s => { S.binds = {}; s.docs.forEach(d => S.binds[d.id] = d.data()); renderRoster(); }, err);
