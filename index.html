@@ -3831,7 +3831,7 @@ document.addEventListener('click', e => {
   else if (id === 'd-draw') act(draw);
   else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
   else if (id === 'h-reset') {
-    if (S.factoryBusy || !S.cfgReady) return;
+    if (S.factoryBusy || S.revealing || !S.cfgReady) return;
     if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
     S.resetting = true; S.pubArm = false; renderMHost();
     act(async () => {
