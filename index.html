@@ -457,6 +457,8 @@ body.drawer-open{overflow:hidden}
 #m-hand .task.done,#m-hand .task.void{background:#a59eb3;box-shadow:none;border-top-color:#77708a;opacity:1}
 #m-hand .task.done .tx,#m-hand .task.void .tx{color:#2e2939;font-weight:400;text-decoration:line-through}
 #m-hand .task.done .tag,#m-hand .task.void .tag,#m-hand .task.done .note,#m-hand .task.void .note{color:#2e2939;border-color:#6b6480}
+.pub-warn{margin:12px 0 0;color:#ff94a4;font-size:14px;font-weight:700}
+ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .d-warn{margin-top:14px;padding:10px 12px;border:1px dashed rgba(232,69,93,.6);border-radius:12px;color:#ff94a4;font-size:13px;font-weight:700;text-align:center}
 
 /* Shared Draw Modal Helpers & Card Back Texture */
@@ -2435,7 +2437,7 @@ function syncPreds() {
   S.myPred = fresh(S.myPredRaw) ? S.myPredRaw : null;
   S.allPreds = {};
   for (const [k, v] of Object.entries(S.allPredsRaw || {})) if (fresh(v)) S.allPreds[k] = v;
-  if (S.cfgReady && S.seenGame !== undefined && S.seenGame !== game) { S.d = {}; S.preview = null; S.previewBags = null; }
+  if (S.cfgReady && S.seenGame !== undefined && S.seenGame !== game) { S.d = {}; S.preview = null; S.previewBags = null; S.pubArm = false; }
   if (S.cfgReady) S.seenGame = game;
   const mine = S.me && S.players[S.me];
   if (S.cfgReady && mine && Number(mine.epoch || 0) !== epoch() && !S.plCleaning) {
@@ -2463,7 +2465,7 @@ function watchSums() {
     S.sumUnsub[uid] = S.db.doc('acct/' + uid + '/sum/s').onSnapshot(s => {
       S.sums[uid] = s.exists ? s.data() : null;
       if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj);
-      renderPHost();
+      renderAcc(); renderPHost();
     }, e => console.error(e));
   }
 }
@@ -2680,10 +2682,11 @@ function renderIntroHost(m) {
   const ids = rosterIds(), open = !!S.cfg.introOpen;
   setHTML(el, `<h3>主持人：人物介紹</h3>
   <p class="note">開放後，每位玩家可以在「人物介紹」頁改自己的稱號和介紹；你隨時都能改任何人的。</p>
-  <div class="row"><button type="button" id="h-intro">${open ? '關閉玩家編輯介紹' : '開放玩家編輯介紹'}</button><a class="btn small ghost" href="#players">去人物介紹頁 →</a></div>
+  <div class="row"><button type="button" id="h-intro" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : open ? '關閉玩家編輯介紹' : '開放玩家編輯介紹'}</button><a class="btn small ghost" href="#players">去人物介紹頁 →</a></div>
   <div class="tw"><table><tr><th>介紹卡</th><th>玩家</th></tr>${CARDS.map(c => `<tr><td>${esc(c.name)} ${esc(c.en)}</td><td><select data-ic="${c.key}" aria-label="${esc(c.name)} 的介紹卡由誰編輯"><option value="">（沒有人）</option>${ids.map(id => `<option value="${esc(id)}"${m[c.key] === id ? ' selected' : ''}>${esc(S.roster[id].name)}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`);
 }
 
+const cfgWait = () => S.cfgReady ? '' : 'disabled';  // host switches stay off until the saved settings have loaded
 const curHand = () => S.hand.filter(t => Number(t.round || 0) === round());
 async function cleanStale() {
   if (!S.cfgReady || !S.handReady || S.cleaning || S.cfgPending) return;
@@ -2961,7 +2964,8 @@ function renderAcc() {
   const J = t => t.ok === true ? '<span class="tag judge ok">✓ 成功 +1</span>' : t.ok === false ? '<span class="tag judge ng">✗ 失敗 −1</span>' : '<span class="tag judge">⏳ 待判定</span>';
   const pend = ts.filter(t => t.ok === undefined).length;
   const canJudge = S.owner && !(S.results && S.results.published);
-  setHTML(el, (canJudge && pend ? `<div class="row"><button type="button" class="judge-all" style="flex:1">一鍵結算任務（${pend} 張待判定都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><div class="acc-hd">${avImg(t.uid, 'acc-av')}<b>${esc(nameOf(t.uid))}</b><span class="tag acc">累積</span>${J(t)}</div>
+  const late = canJudge ? lateAcc().length : 0;
+  setHTML(el, (canJudge ? `<div class="row"><button type="button" class="ghost" id="acc-late" style="flex:1" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : late ? `＋ 加入剛完成的 ${late} 張任務` : '更新任務和照片'}</button></div>` : '') + (canJudge && pend ? `<div class="row"><button type="button" class="judge-all" style="flex:1">一鍵結算任務（${pend} 張待判定都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><div class="acc-hd">${avImg(t.uid, 'acc-av')}<b>${esc(nameOf(t.uid))}</b><span class="tag acc">累積</span>${J(t)}</div>
     <div class="tx" style="margin-top:6px;font-weight:700">${esc(t.text)}</div>
     <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
     ${canJudge ? `<div class="row"><button type="button" class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">✓ 任務成功</button><button type="button" class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">✗ 任務失敗</button></div>` : ''}</div>`).join('')
@@ -3031,8 +3035,8 @@ function renderMHost() {
   written.forEach(p => byAuthor[p.author] = (byAuthor[p.author] || 0) + 1);
   setHTML(el, `<h3>主持人面板：秘密任務</h3>
   <p class="note">只有你看得到這塊。玩家寫的任務內容預設不顯示。</p>
-  <div class="row"><button type="button" id="h-write">${S.cfg.writeOpen ? '關閉寫任務' : '開放寫任務'}</button><button type="button" id="h-draw">${S.cfg.drawOpen ? '關閉抽任務' : '開放抽任務'}</button></div>
-  <div class="row"><button type="button" class="ghost" id="h-reset" ${S.resetting ? 'disabled' : ''}>${S.resetting ? '重置中…' : S.resetArm ? '確定重置？玩家寫的任務和抽到的任務都會刪除' : '重置任務'}</button>${S.resetArm && !S.resetting ? '<button type="button" class="ghost" id="h-reset-no">取消</button>' : ''}</div>
+  <div class="row"><button type="button" id="h-write" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : S.cfg.writeOpen ? '關閉寫任務' : '開放寫任務'}</button><button type="button" id="h-draw" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : S.cfg.drawOpen ? '關閉抽任務' : '開放抽任務'}</button></div>
+  <div class="row"><button type="button" class="ghost" id="h-reset" ${S.resetting ? 'disabled' : cfgWait()}>${S.resetting ? '重置中…' : S.resetArm ? '確定重置？玩家寫的任務和抽到的任務都會刪除' : '重置任務'}</button>${S.resetArm && !S.resetting ? '<button type="button" class="ghost" id="h-reset-no">取消</button>' : ''}</div>
   <details class="tg" id="h-pool" ${S.poolOpen ? 'open' : ''}><summary>任務池：範例 ${ex.length} 張、玩家 ${written.length} 張，已抽走 ${S.pool.filter(p => p.taken).length} 張</summary>
   <div class="tw"><table><tr><th>玩家</th><th>張數</th><th>細節</th></tr>${[...playerIds(), ...Object.keys(byAuthor).filter(a => !playerIds().includes(a))].map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td><td>${byAuthor[id] ? `<button type="button" class="small ghost" style="white-space:nowrap" data-pp="${esc(id)}">${S.poolPeek === id ? '收起' : '看任務'}</button>` : ''}</td></tr>`).join('')}</table></div>
   ${poolPeekHTML(written)}
@@ -3057,7 +3061,7 @@ function updatePredPips(uid, val) {
   if (el) el.innerHTML = pipsHTML(val);
 }
 function clearPredDrafts() { Object.keys(S.d).forEach(k => { if (k.startsWith('g:')) delete S.d[k]; }); }
-function predClosed() { return !!(S.results && S.results.published) || (!S.cfg.predOpen && !!(S.myPred || (S.cfg.bags && Object.keys(S.cfg.bags).length) || S.cfg.revealAcc)); }
+function predClosed() { return !!(S.results && S.results.published) || (!S.cfg.predOpen && !!(S.cfg.predDone || S.myPred || (S.cfg.bags && Object.keys(S.cfg.bags).length) || S.cfg.revealAcc)); }
 function renderPredForm() {
   const el = $('#p-form'); if (!S.me) { setHTML(el, ''); return; }
   if (!joined()) { setHTML(el, '<p class="note">先加入遊戲才能預言。</p>'); return; }
@@ -3068,6 +3072,8 @@ function renderPredForm() {
   const locked = !!S.myPred && !S.predEdit;
   const dis = !(open && !locked);
   if (!others.length) { setHTML(el, '<p class="note">等其他玩家加入後才能預言。</p>'); return; }
+  // Closed without a sent prediction: do not show the typed numbers, they were never sent (drafts stay, in case the host reopens).
+  if (!open && !S.myPred && predClosed()) { setHTML(el, S.predReady ? '<p class="pub-warn">⚠️ 預言已截止，你沒有送出預言，所以沒有預言獎勵。</p>' : ''); return; }
   const strip = `<div class="f-strip" aria-label="布袋加累積成功減未完成加任務王，完全猜中加1皮斯"><span class="fp">👜布袋</span>+<span class="fp ok">📸累積</span>−<span class="fp ng">✗失敗</span>+<span class="fp gd">👑王</span><span class="ftgt">🎯 命中 +1 <img src="img/piece.webp" alt=""></span></div>`;
   const stMsg = open ? '' : predClosed()
     ? '<p class="note">🔒 預言已截止，無法修改。</p>'
@@ -3116,10 +3122,9 @@ function resultChart(rows) {
 
 function renderPSteps() {
   const pub = !!(S.results && S.results.published);
-  const bags = S.cfg.bags && Object.keys(S.cfg.bags).length;
   const st = {
     p: S.cfg.predOpen && !pub ? 'on' : predClosed() ? 'done' : 'todo',
-    s: (pub || S.cfg.revealAcc) ? 'done' : (!S.cfg.predOpen && (S.myPred || bags)) ? 'on' : 'todo',
+    s: (pub || S.cfg.revealAcc) ? 'done' : predClosed() ? 'on' : 'todo',
     a: pub ? 'done' : S.cfg.revealAcc ? 'on' : 'todo',
     r: pub ? 'on' : 'todo'
   };
@@ -3141,6 +3146,32 @@ function accBonus() {
   const a = {};
   if (S.reveal) (S.reveal.tasks || []).forEach(t => { if (t.ok === true) a[t.uid] = (a[t.uid] || 0) + 1; });
   return a;
+}
+// accumulated tasks reported done but not on the judging list yet (finished after the host revealed it)
+function lateAcc() {
+  const has = new Set(((S.reveal && S.reveal.tasks) || []).map(t => t.uid + '/' + t.hid)), out = [];
+  for (const uid of playerIds()) {
+    const sm = S.sums[uid]; if (!sm || Number(sm.round || 0) !== round() || Number(sm.epoch || 0) !== epoch()) continue;
+    for (const c of sm.cards || []) if (c.type === 'acc' && c.status === 'done' && !has.has(uid + '/' + c.id)) out.push(uid + '/' + c.id);
+  }
+  return out;
+}
+// collect finished accumulated tasks and publish their photos; `keep` skips photos that are already public
+async function doneAccTasks(keep) {
+  const r = round(), tasks = [];
+  for (const uid of playerIds()) {
+    const ts = (await S.db.collection('acct/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}))
+      .filter(t => t.status === 'done' && Number(t.round || 0) === r);
+    if (!ts.length) continue;
+    const ps = (await S.db.collection('accph/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}));
+    for (const t of ts) {
+      const ids = [];
+      for (const ph of ps.filter(x => x.task === t.id)) { const pid = uid + '_' + ph.id; if (!(keep && S.revealPh[pid])) await S.db.doc('reveal_ph/' + pid).set({img: ph.img}); ids.push(pid); }
+      const old = ((S.reveal && S.reveal.tasks) || []).find(o => o.uid === uid && (o.hid === t.id || (!o.hid && o.text === t.text)));
+      tasks.push({uid, hid: t.id, text: t.text, photos: ids, ...(old && old.ok !== undefined ? {ok: old.ok} : {})});
+    }
+  }
+  return tasks;
 }
 function missionStats(ids) {
   const acc = accBonus(), st = {};
@@ -3173,6 +3204,34 @@ function compute(bags, adj) {
   return rows;
 }
 
+const bagVal = v => v !== undefined && v !== '' && Number(v) >= 0 ? Math.floor(Number(v)) : undefined;
+const adjVal = v => v !== undefined && v !== '' && Number(v) ? Math.trunc(Number(v)) : undefined;
+// must: blocks publishing. warn: listed on the confirm step.
+function pubCheck() {
+  const ids = playerIds(), bags = S.previewBags || {}, adj = S.previewAdj || {}, must = [], warn = [];
+  const names = xs => xs.map(nameOf).join('、'), noBag = ids.filter(id => bags[id] === undefined), noPred = ids.filter(id => !S.allPreds[id]);
+  if (ids.some(id => ('b:' + id in S.d && bagVal(S.d['b:' + id]) !== bags[id]) || ('j:' + id in S.d && adjVal(S.d['j:' + id]) !== adj[id]))) must.push('布袋或調整改過了，請先按儲存再公布。');
+  else if (noBag.length) must.push(`還沒填布袋：${names(noBag)}。填好並儲存才能公布，沒有皮斯就填 0。`);
+  const st = missionStats(ids), silent = ids.filter(id => !st[id].reported);
+  if (silent.length) warn.push(`還沒收到任務回報：${names(silent)}`);
+  if (S.cfg.predOpen) warn.push('預言還沒截止');
+  if (noPred.length) warn.push(`沒送出預言：${names(noPred)}`);
+  const late = lateAcc().length, pend = ((S.reveal && S.reveal.tasks) || []).filter(t => t.ok === undefined).length;
+  if (!S.cfg.revealAcc && (late || pend)) warn.push('累積任務還沒公開判定，會算失敗');
+  else {
+    if (late) warn.push(`有 ${late} 張剛完成的累積任務還沒加入判定，會算失敗`);
+    if (pend) warn.push(`有 ${pend} 張累積任務待判定，會算失敗`);
+  }
+  return {must, warn};
+}
+function pubHTML() {
+  const {must, warn} = pubCheck();
+  if (must.length) return must.map(m => `<p class="pub-warn">⚠️ ${esc(m)}</p>`).join('') + '<div class="row"><button type="button" class="gold-btn" id="h-pub" disabled>🏆 公布結果</button></div>';
+  if (!S.pubArm) return '<div class="row"><button type="button" class="gold-btn" id="h-pub">🏆 公布結果</button></div>';
+  return `${warn.length ? `<p class="pub-warn">⚠️ 還沒做完：</p><ul class="pub-warn">${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}<p class="note">公布後，大家會馬上看到名次。</p>
+  <div class="row"><button type="button" class="gold-btn" id="h-pub">確定公布</button><button type="button" class="ghost" id="h-pub-no">先不要</button></div>`;
+}
+
 function renderPHost() {
   const el = $('#p-host'); el.hidden = !S.owner; if (!S.owner) return;
   const ids = playerIds(), bags = S.cfg.bags || {}, pub = S.results && S.results.published;
@@ -3182,23 +3241,24 @@ function renderPHost() {
   <p class="note">取消公布後可以修改資料。改好後按「儲存布袋並計算」看最新結果，再按「公布結果」。</p>`); return; }
   setHTML(el, `<h3>主持人面板：結算</h3>
   <p class="note">只有你看得到這塊，預言內容在公布前不會顯示。</p>
-  <div class="row"><button type="button" id="h-pred">${S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
+  <div class="row"><button type="button" id="h-pred" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
   <p>已送出預言：${ids.filter(id => S.allPreds[id]).map(id => esc(nameOf(id))).join('、') || '還沒有人'}</p>
+  ${S.cfg.predOpen && ids.some(id => !S.allPreds[id]) ? `<p>還沒送出：${ids.filter(id => !S.allPreds[id]).map(id => esc(nameOf(id))).join('、')}</p>` : ''}
   <h3 style="margin-top:16px">布袋中的皮斯結算</h3>
   <p class="note">預言截止後，打開每個人的布袋，輸入皮斯數。</p>
   <div class="tw"><table><tr><th>玩家</th><th>布袋皮斯數</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="bag" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="b:${esc(id)}" data-def="${esc(bags[id] ?? '')}" aria-label="${esc(nameOf(id))} 的布袋皮斯數"></td></tr>`).join('')}</table></div>
-  <div class="row"><button type="button" id="h-calc">儲存布袋並計算</button></div>
+  <div class="row"><button type="button" id="h-calc" ${cfgWait()}>儲存布袋並計算</button></div>
   <h3 style="margin-top:16px">秘密任務結算：累積任務</h3>
   <p class="note">按下公開後，大家可以看到完成累積任務的照片並一起判定成功或失敗。</p>
   ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>${n ? '<div class="row"><button type="button" class="judge-all">一鍵結算任務（待判定都算失敗）</button></div>' : ''}`; })() : ''}
-  <div class="row"><button type="button" id="h-reveal" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
+  <div class="row"><button type="button" id="h-reveal" ${S.revealing ? 'disabled' : cfgWait()}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
   <h3 style="margin-top:16px">未完成扣分、任務王與手動調整</h3>
   ${(() => { const st = missionStats(ids), adj = S.cfg.adj || {};
     return `<div class="tw"><table><tr><th>玩家</th><th>完成</th><th>扣分</th><th>任務王</th><th>調整</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}${st[id].reported ? '' : ' <span class="tag">未回報</span>'}</td><td>${esc(st[id].done)}</td><td>${st[id].extraFail ? '−' + esc(st[id].extraFail) : '0'}</td><td>+${esc(st[id].king)}</td><td><input class="adj" type="number" inputmode="numeric" step="1" data-uid="${esc(id)}" data-k="j:${esc(id)}" data-def="${esc(adj[id] ?? '')}" aria-label="${esc(nameOf(id))} 的手動調整"></td></tr>`).join('')}</table></div>`; })()}
-  <div class="row"><button type="button" id="h-adj">儲存調整並計算</button></div>
+  <div class="row"><button type="button" id="h-adj" ${cfgWait()}>儲存調整並計算</button></div>
   <h3 style="margin-top:16px">結算預覽</h3>
   <div id="h-prev">${S.preview ? resultTable(S.preview) : ''}</div>
-  <div class="row">${S.preview ? '<button type="button" class="gold-btn" id="h-pub">🏆 公布結果</button>' : ''}</div>`);
+  ${S.preview ? pubHTML() : ''}`);
 }
 
 /* ---------- Celebrate, Memory Cards & Award Stage ---------- */
@@ -3442,6 +3502,14 @@ function renderAward() {
 async function act(fn) {
   S.acting = (S.acting || 0) + 1;  // read by testAs
   try { await fn(); } catch (e) { console.error(e); fail(e); } finally { S.acting--; }
+}
+
+// Write only the changed settings, and only once the saved ones have loaded: a full set() from a not-yet-loaded S.cfg would wipe the game.
+async function saveCfg(patch) {
+  if (!S.cfgReady) { alertBox('資料還在載入，請稍等一下再按。'); return false; }
+  const ref = S.db.doc('config/game');
+  await (S.cfgExists ? ref.update(patch) : ref.set(patch));
+  return true;
 }
 
 async function draw() {
@@ -3734,7 +3802,7 @@ document.addEventListener('click', e => {
       .catch(e => { console.error(e); if (e && e.code === 'permission-denied' && !S.owner) alertBox('主持人已經關閉編輯，沒有存到。'); else fail(e); })
       .finally(() => { S.introBusy = null; renderIntro(); });
   }
-  else if (id === 'h-intro' && S.owner) act(() => S.db.doc('config/game').set({...S.cfg, introOpen: !S.cfg.introOpen}));
+  else if (id === 'h-intro' && S.owner) act(() => saveCfg({introOpen: !S.cfg.introOpen}));
   else if (ds.wtype) {
     S.d.wtype = ds.wtype === 'acc' ? 'acc' : 'now';
     renderWrite();
@@ -3763,11 +3831,11 @@ document.addEventListener('click', e => {
   else if (id === 'd-draw') act(draw);
   else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
   else if (id === 'h-reset') {
-    if (S.factoryBusy) return;
+    if (S.factoryBusy || S.revealing || !S.cfgReady) return;
     if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
-    S.resetting = true; renderMHost();
+    S.resetting = true; S.pubArm = false; renderMHost();
     act(async () => {
-      await S.db.doc('config/game').set({...S.cfg, round: round() + 1, resetting: true});
+      await saveCfg({round: round() + 1, resetting: true});
       await new Promise(r => setTimeout(r, 1500));
       const pool = (await S.db.collection('pool').get()).docs.map(d => ({id: d.id, ...d.data()}));
       for (const p of pool) {
@@ -3780,10 +3848,9 @@ document.addEventListener('click', e => {
       for (const uid of playerIds()) { try { await S.db.doc('acct/' + uid + '/sum/s').delete(); } catch (e) { console.warn(e); } }
       for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
       await S.db.doc('config/reveal').delete();
-      const g0 = await S.db.doc('config/game').get();
-      await S.db.doc('config/game').set({...(g0.exists ? g0.data() : {}), revealAcc: false});
+      await saveCfg({revealAcc: false});
     }).finally(async () => {
-      try { const g = await S.db.doc('config/game').get(); await S.db.doc('config/game').set({...(g.exists ? g.data() : {}), resetting: false}); } catch (e) { console.error(e); }
+      try { await saveCfg({resetting: false}); } catch (e) { console.error(e); }
     }).finally(() => { S.resetting = false; S.resetArm = false; renderMHost(); });
   }
   else if (id === 'h-reset-no') { S.resetArm = false; renderMHost(); }
@@ -3857,31 +3924,31 @@ document.addEventListener('click', e => {
     S.delPhArm = null; act(() => S.db.doc('accph/' + S.me + '/items/' + ds.delPh).delete());
   }
   else if (id === 'h-reveal') {
-    if (S.revealing) return;
+    if (S.revealing || !S.cfgReady) return;
     S.revealing = true; renderPHost();
     act(async () => {
-      if (S.cfg.revealAcc) { await S.db.doc('config/game').set({...S.cfg, revealAcc: false}); return; }
-      const r = round(), tasks = [];
+      if (S.cfg.revealAcc) { await saveCfg({revealAcc: false}); return; }
       for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
-      for (const uid of playerIds()) {
-        const ts = (await S.db.collection('acct/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}))
-          .filter(t => t.status === 'done' && Number(t.round || 0) === r);
-        if (!ts.length) continue;
-        const ps = (await S.db.collection('accph/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}));
-        for (const t of ts) {
-          const ids = [];
-          for (const ph of ps.filter(x => x.task === t.id)) { const pid = uid + '_' + ph.id; await S.db.doc('reveal_ph/' + pid).set({img: ph.img}); ids.push(pid); }
-          const old = ((S.reveal && S.reveal.tasks) || []).find(o => o.uid === uid && (o.hid === t.id || (!o.hid && o.text === t.text)));
-          tasks.push({uid, hid: t.id, text: t.text, photos: ids, ...(old && old.ok !== undefined ? {ok: old.ok} : {})});
-        }
-      }
-      await S.db.doc('config/reveal').set({tasks, at: Date.now()});
-      await S.db.doc('config/game').set({...S.cfg, revealAcc: true});
-    }).finally(() => { S.revealing = false; renderPHost(); });
+      await S.db.doc('config/reveal').set({tasks: await doneAccTasks(), at: Date.now()});
+      await saveCfg({revealAcc: true});
+    }).finally(() => { S.revealing = false; renderAcc(); renderPHost(); });
   }
-  else if (id === 'h-write') act(() => S.db.doc('config/game').set({...S.cfg, writeOpen: !S.cfg.writeOpen}));
-  else if (id === 'h-draw') act(() => S.db.doc('config/game').set({...S.cfg, drawOpen: !S.cfg.drawOpen}));
-  else if (id === 'h-pred') act(() => S.db.doc('config/game').set({...S.cfg, predOpen: !S.cfg.predOpen}));
+  else if (id === 'acc-late' && S.owner) {
+    if (S.revealing || !S.reveal) return;
+    S.revealing = true; renderAcc(); renderPHost();
+    act(async () => {
+      const late = lateAcc().length, now = await doneAccTasks(true), key = t => t.uid + '/' + t.hid;
+      const fresh = new Map(now.map(t => [key(t), t])), cur = (S.reveal && S.reveal.tasks) || [], has = new Set(cur.map(key));
+      const add = now.filter(t => !has.has(key(t)));
+      // cards stay in place with their verdicts: new photos are filled in, new cards go to the end
+      const tasks = [...cur.map(t => fresh.has(key(t)) ? {...t, photos: fresh.get(key(t)).photos} : t), ...add];
+      if (JSON.stringify(tasks) !== JSON.stringify(cur)) await S.db.doc('config/reveal').set({...S.reveal, tasks});
+      if (late && !add.length) alertBox('還沒收到剛完成的任務，請稍後再按一次。');
+    }).finally(() => { S.revealing = false; renderAcc(); renderPHost(); });
+  }
+  else if (id === 'h-write') act(() => saveCfg({writeOpen: !S.cfg.writeOpen}));
+  else if (id === 'h-draw') act(() => saveCfg({drawOpen: !S.cfg.drawOpen}));
+  else if (id === 'h-pred') act(() => saveCfg(S.cfg.predOpen ? {predOpen: false, predDone: true} : {predOpen: true}));
   else if (id === 'ex-add') {
     const text = $('#ex-text').value.trim(); if (!text) return;
     act(async () => { await S.db.collection('pool').add({text, type: $('#ex-type').value, author: S.me, ex: true, taken: false, at: Date.now()}); delete S.d.extext; $('#ex-text') && ($('#ex-text').value = ''); });
@@ -3920,15 +3987,20 @@ document.addEventListener('click', e => {
     const f = S.predEdit ? $('#p-form .pin') : $('#p-edit'); if (f) f.focus();
   }
   else if (id === 'h-calc' || id === 'h-adj') {
+    if (!S.cfgReady) return;
     const bags = {}, adj = {};
-    $$('#p-host .bag').forEach(i => { if (i.value !== '' && Number(i.value) >= 0) bags[i.dataset.uid] = Math.floor(Number(i.value)); });
-    $$('#p-host .adj').forEach(i => { if (i.value !== '' && Number(i.value)) adj[i.dataset.uid] = Math.trunc(Number(i.value)); });
+    $$('#p-host .bag').forEach(i => { const v = bagVal(i.value); if (v !== undefined) bags[i.dataset.uid] = v; });
+    $$('#p-host .adj').forEach(i => { const v = adjVal(i.value); if (v !== undefined) adj[i.dataset.uid] = v; });
+    S.pubArm = false;
     S.preview = compute(bags, adj); S.previewBags = bags; S.previewAdj = adj;
-    act(() => S.db.doc('config/game').set({...S.cfg, bags, adj}));
+    act(() => saveCfg({bags, adj}));
     document.activeElement && document.activeElement.blur();
     renderPHost();
   }
   else if (id === 'h-pub') {
+    if (pubCheck().must.length) { S.pubArm = false; renderPHost(); return; }
+    if (!S.pubArm) { S.pubArm = true; renderPHost(); return; }
+    S.pubArm = false;
     const rows = compute(S.previewBags || {}, S.previewAdj), guesses = {};
     playerIds().forEach(u => { if (S.allPreds[u]) guesses[u] = S.allPreds[u].g || {}; });
     act(() => S.db.doc('config/results').set({published: true, rows, guesses, at: Date.now()}));
@@ -3939,6 +4011,7 @@ document.addEventListener('click', e => {
   }
   else if (id === 'res-view') { S.resChart = !S.resChart; S.resAnim = S.resChart; renderAward(); const b = $('#res-view'); if (b) b.focus({preventScroll: true}); }
   else if (id === 'h-unpub-no') { S.unpubArm = false; renderPHost(); }
+  else if (id === 'h-pub-no') { S.pubArm = false; renderPHost(); }
 });
 
 /* ---------- 分帳 ---------- */
@@ -4261,7 +4334,7 @@ async function init() {
     renderAll();
   }, err);
   db.doc('config/game').onSnapshot(s => {
-    S.cfg = s.exists ? {...s.data()} : {}; S.cfgPending = !!s.metadata.hasPendingWrites;
+    S.cfg = s.exists ? {...s.data()} : {}; S.cfgExists = s.exists; S.cfgPending = !!s.metadata.hasPendingWrites;
     if (!s.metadata.fromCache) S.cfgReady = true;
     const pk = JSON.stringify([S.cfg.round || 0, S.cfg.epoch || 0, !!S.cfg.writeOpen, !!S.cfg.drawOpen, !!S.cfg.resetting, !!S.cfg.predOpen, !!S.cfg.revealAcc]);
     if (pk !== UI.phaseKey) { UI.phaseKey = pk; UI.manualStep = {}; }
@@ -4280,7 +4353,7 @@ async function init() {
   if (S.me) {
     db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); cleanStale(); syncSum(); }, err);
     db.collection('accph/' + S.me + '/items').onSnapshot(s => { S.myPh = s.docs.map(d => ({id: d.id, ...d.data()})); renderHand(); }, err);
-    db.doc('predictions/' + S.me).onSnapshot(s => { S.myPredRaw = s.exists ? s.data() : null; syncPreds(); renderPredForm(); renderPSteps(); }, err);
+    db.doc('predictions/' + S.me).onSnapshot(s => { S.myPredRaw = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.predReady = true; syncPreds(); renderPredForm(); renderPSteps(); }, err);
   }
   if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); }, err);
 }
