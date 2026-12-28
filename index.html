@@ -1737,7 +1737,7 @@ function route() {
   closeMem();
   closeStory();
   closeExtraReveal();
-  closeSplitForm(); SP.arm = null; renderSplit();
+  closeSplitForm(); SP.arm = null; SP.wipe = 0; SP.wiped = []; renderSplit();
   if (S.rPwArm || S.rUnbindArm || S.rDelArm) { S.rPwArm = S.rUnbindArm = S.rDelArm = null; renderRoster(); }
   if (S.voidArm) { S.voidArm = null; renderHand(); }
   if (S.judgeAllArm) { S.judgeAllArm = false; renderAcc(); renderPHost(); }
@@ -4118,7 +4118,7 @@ const SPM = (() => {
 })();
 /* split-math:end */
 const SP_MAX = 9999999, SP_IDS = ['jack', 'tina', 'ariel', 'kevin', 'ching'];  // fixed five, same keys as img/avatar and firestore.rules
-const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null};  // arm: the repayment waiting for a second tap
+const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null, wipe: 0, wiped: []};  // arm: the repayment waiting for a second tap; wipe: when 刪除所有紀錄 was pressed; wiped: deleted by a wipe that did not finish
 const spPid = k => rosterIds().find(id => playerKey(S.roster[id].name) === k);
 const spName = k => { const p = spPid(k), c = CARDS.find(x => x.key === k); return p ? S.roster[p].name : c ? c.name : k; };
 const spMe = () => { const k = S.me && S.roster[S.me] ? playerKey(S.roster[S.me].name) : ''; return SP_IDS.includes(k) ? k : null; };
@@ -4140,7 +4140,13 @@ function renderSplit() {
   const ex = list.filter(t => t.k === 'e'), tot = ex.reduce((a, t) => a + t.amt, 0), mine = ex.reduce((a, t) => a + (t.s[me] || 0), 0);
   setHTML(el, `<div class="card sp-sum"><div class="note">${!me ? '全部花費' : v > 0 ? '你可以收回' : v < 0 ? '你還要付' : '你的帳'}</div><div class="big sp-n ${v > 0 ? 'sp-pos' : v < 0 ? 'sp-neg' : ''}">${!me ? spM(tot) : v ? spM(v) : '剛好打平'}</div>${me ? `<div class="sub"><span>全部花費 <b class="sp-n">${spM(tot)}</b></span><span>你的份 <b class="sp-n">${spM(mine)}</b></span></div>` : ''}</div>
   <div class="sp-seg"><button type="button" data-sp="tab" data-v="list" class="${SP.tab === 'list' ? 'on' : ''}" aria-pressed="${SP.tab === 'list'}">帳目</button><button type="button" data-sp="tab" data-v="pay" class="${SP.tab === 'pay' ? 'on' : ''}" aria-pressed="${SP.tab === 'pay'}">結算</button></div>
-  ${SP.tab === 'list' ? spListHTML(list, me) : spPayHTML(list, bal, me)}`);
+  ${SP.tab === 'list' ? spListHTML(list, me) : spPayHTML(list, bal, me)}${S.owner ? spWipeHTML(list.length) : ''}`);
+}
+function spWipeHTML(n) {
+  if (!n) SP.wipe = 0;
+  return `<div class="host"><h3>主持人</h3>` + (SP.wipe
+    ? `<div class="card warn-box"><p><b>會刪除全部 ${n} 筆支出和還款，5 個人的帳都會歸零。</b></p><div class="row"><button type="button" data-sp="wipeGo" ${SP.busy ? 'disabled' : ''}>${SP.busy ? '刪除中…' : '是否真的要刪除？'}</button><button type="button" class="ghost" data-sp="wipeNo" ${SP.busy ? 'disabled' : ''}>取消</button></div></div>`
+    : `<button type="button" class="ghost" data-sp="wipe" style="width:100%;color:#ff94a4" ${n && !SP.busy ? '' : 'disabled'}>刪除所有紀錄</button>`) + '</div>';
 }
 function spListHTML(list, me) {
   if (!list.length) return '<div class="status">還沒有帳目。誰先付了錢，就按「記一筆」。</div>';
@@ -4183,6 +4189,30 @@ async function spDrop(id, msg) {
   if (await spWrite(id, {...spDoc(t), del: true})) spToast(msg, () => spWrite(id, {...spDoc(t), del: false}));
 }
 
+// host only: marks every entry as deleted. Only these fields are written, so an edit that lands meanwhile is kept
+async function markSplit(list, del) {  // returns the entries that failed
+  SP.busy = true; renderSplit(); spCheck();
+  const res = await Promise.all(list.map(t => S.db.doc('split/' + t.id).update({del, up: t.up, who: S.me || 'host'}).then(() => null, e => { console.error(e); return t; })));
+  SP.busy = false; SP.wipe = 0; renderSplit(); spCheck();
+  return res.filter(Boolean);
+}
+async function wipeSplit() {
+  if (!S.owner || !SP.wipe || SP.busy) return;
+  if (Date.now() - SP.wipe < 800) return;  // the confirm button scrolls under the finger: a double tap must not count as the answer
+  const list = spList().map(t => ({id: t.id, up: Math.max(Date.now(), t.up + 1)}));
+  const bad = await markSplit(list, true), done = [...SP.wiped, ...list.filter(t => !bad.includes(t))];
+  SP.wiped = bad.length ? done : [];  // so one 復原 after the next press brings back both parts
+  spToast(bad.length ? `有 ${bad.length} 筆沒刪掉，請再按一次` : `${list.length} 筆都刪掉了`, done.length ? () => unwipeSplit(done) : null);
+}
+async function unwipeSplit(list) {
+  // only the ones nobody has touched since
+  const back = list.filter(t => (S.split.find(x => x.id === t.id) || {}).up === t.up).map(t => ({id: t.id, up: t.up + 1}));
+  const bad = await markSplit(back, false);
+  if (bad.length) spToast(`有 ${bad.length} 筆沒復原`, () => unwipeSplit(bad.map(t => ({id: t.id, up: t.up - 1}))));
+  else spToast(back.length ? `${back.length} 筆都復原了` : '沒有可以復原的帳目');
+  SP.wiped = [];
+}
+
 /* 記帳表單 */
 function openSplitForm(k, t) {
   const me = spMe();
@@ -4201,6 +4231,7 @@ function openSplitForm(k, t) {
     ${F.up ? `<p class="note" style="margin-top:12px">最後由${esc(S.roster[t.who] ? S.roster[t.who].name : '主持人')}在 ${new Date(t.up).toLocaleString('zh-TW', {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false})} 存的</p><button type="button" class="ghost" data-sp="del" id="spf-del" style="width:100%;color:#ff94a4">刪除這一筆</button>` : ''}</div>
   <div class="spf-ft"><div class="spf-kp">${['7', '8', '9', '⌫', '4', '5', '6', '+', '1', '2', '3', '−', '清除', '0', '00', '×'].map(c => `<button type="button" data-sp="key" data-v="${c}"${/\d/.test(c) ? '' : ' class="o"'}${c === '清除' ? ' style="font-size:15px"' : ''}>${c}</button>`).join('')}</div><button type="button" class="gold-btn" data-sp="save" id="spf-save"></button></div></div>`;
   $('#sp-form').hidden = false; $('#sp-toast').hidden = true; syncShowOpen();
+  if (SP.wipe) { SP.wipe = 0; renderSplit(); }
   spDraw();
   const f = !F.up && $('#spf-title'); if (f) f.focus(); else $('.spf-amt').focus({preventScroll: true});
 }
@@ -4282,7 +4313,8 @@ async function copySplit() {
   try { await navigator.clipboard.writeText(text); spToast('複製好了，可以貼到群組'); } catch (e) { console.warn(e); spToast('這個瀏覽器不能複製，請改用截圖'); }
 }
 const SP_ACT = {
-  tab: v => { SP.tab = v; SP.arm = null; renderSplit(); }, add: () => openSplitForm('e'), addT: () => openSplitForm('t'),
+  wipe: () => { SP.wipe = Date.now(); $('#sp-toast').hidden = true; SP.undo = null; renderSplit(); const b = $('[data-sp="wipeNo"]'); if (b) { b.focus({preventScroll: true}); b.scrollIntoView({block: 'center'}); } }, wipeNo: () => { SP.wipe = 0; renderSplit(); }, wipeGo: wipeSplit,
+  tab: v => { SP.tab = v; SP.arm = null; SP.wipe = 0; renderSplit(); }, add: () => openSplitForm('e'), addT: () => openSplitForm('t'),
   edit: v => { const t = spList().find(x => x.id === v); if (t) openSplitForm(t.k, t); },
   close: () => { if (!SP.busy) closeSplitForm(); }, copy: copySplit, undo: () => { if (SP.busy) return; const u = SP.undo; $('#sp-toast').hidden = true; SP.undo = null; if (u) u(); },
   paid: async v => {
