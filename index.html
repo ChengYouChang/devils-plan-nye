@@ -1708,6 +1708,7 @@ function clearAwardTimers() {
   UI.awardTimers.forEach(clearTimeout);
   UI.awardTimers = [];
 }
+const setPen = txt => $$('.pen-who').forEach(e => { e.textContent = txt; });
 
 /* ---------- Router ---------- */
 function scrollToGame(idx, smooth) {
@@ -2922,6 +2923,7 @@ function setDrawer(open) {
   const d = $('#drawer'), bd = $('#drawer-bd');
   if (d) { d.setAttribute('aria-hidden', !open); d.classList.remove('dragging'); d.style.transform = ''; }
   if (bd) { bd.classList.remove('dragging'); bd.style.opacity = ''; }
+  if (!open && S.voidArm) { S.voidArm = null; renderHand(); }
 }
 
 function renderHand() {
@@ -3308,7 +3310,6 @@ function playAwardReveal() {
   clearAwardTimers();
   if (document.body.dataset.v !== 'award') return;
   const st = $('#a-body .stage'); if (!st) return;
-  const setPen = txt => $$('.pen-who').forEach(e => { e.textContent = txt; });
   UI.awardPlayed = String((S.results && S.results.at) || 'pub');
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     st.classList.remove('rv-hide');
@@ -3495,7 +3496,6 @@ function renderAward() {
   const el = $('#a-body');
   renderMem();
   const pub = !!(S.results && S.results.published);
-  const setPen = txt => $$('.pen-who').forEach(e => { e.textContent = txt; });
   if (!pub) {
     clearAwardTimers();
     UI.awardPlayed = null;
@@ -3513,8 +3513,6 @@ function renderAward() {
   const pen = ranks.length > 1 ? at(last) : [];
   const penTxt = pen.length ? pen.map(r => nameOf(r.uid)).join('、') : '最後一名';
   UI.penText = penTxt;
-  const curStage = $('#a-body .stage');
-  if (!(curStage && curStage.classList.contains('rv-hide'))) setPen(penTxt);
   const ground = pen.length ? `<div class="ground" role="group" aria-label="懲罰：${pen.map(r => esc(nameOf(r.uid))).join('、')}">${pen.map(r => `<div class="gw">${avImg(r.uid, 'cav')}<span class="tear" aria-hidden="true">💧</span><span class="tear b" aria-hidden="true">💧</span><span class="sob" aria-hidden="true">😭</span></div><span class="gn">${esc(nameOf(r.uid))}</span>`).join('')}<span class="gl">懲罰</span></div>` : '';
   const html = `<div class="stage"><div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>${ground}</div>
   <div class="rv-detail"><div class="rv-head"><h3>結算明細</h3><button type="button" class="small ghost" id="res-view">${S.resChart ? '看明細卡片' : '看堆疊長條圖'}</button></div>
@@ -3524,6 +3522,8 @@ function renderAward() {
   renderBestEffect(true);
   const sig = String((S.results && S.results.at) || 'pub');
   if (document.body.dataset.v === 'award' && UI.awardPlayed !== sig) playAwardReveal();
+  const st = $('#a-body .stage');
+  if (!(st && st.classList.contains('rv-hide'))) setPen(penTxt);
 }
 
 /* ---------- Actions ---------- */
