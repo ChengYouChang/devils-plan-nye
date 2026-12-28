@@ -923,8 +923,8 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
 .spf-kp button{min-height:45px;padding:0;font-size:21px;background:rgba(255,255,255,.08);border:0;box-shadow:none}
 .spf-kp .o{color:var(--gold);background:rgba(245,197,66,.12)}
 .spf.typing .spf-kp{display:none}
-#sp-toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:72;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 8px 6px 16px;min-height:48px;border-radius:14px;background:#f6f3fc;color:#160d2c;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
-#sp-toast button{background:none;border:0;box-shadow:none;color:#5a28c7;text-decoration:underline;padding:0 10px}
+#sp-toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:72;width:max-content;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 8px 6px 16px;min-height:48px;border-radius:14px;background:#f6f3fc;color:#160d2c;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
+#sp-toast button{background:none;border:0;box-shadow:none;color:#5a28c7;text-decoration:underline;padding:0 10px;flex:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
   .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
@@ -3944,7 +3944,7 @@ const SPM = (() => {
 })();
 /* split-math:end */
 const SP_MAX = 9999999, SP_IDS = ['jack', 'tina', 'ariel', 'kevin', 'ching'];  // fixed five, same keys as img/avatar and firestore.rules
-const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null};
+const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null};  // arm: the repayment waiting for a second tap
 const spPid = k => rosterIds().find(id => playerKey(S.roster[id].name) === k);
 const spName = k => { const p = spPid(k), c = CARDS.find(x => x.key === k); return p ? S.roster[p].name : c ? c.name : k; };
 const spMe = () => { const k = S.me && S.roster[S.me] ? playerKey(S.roster[S.me].name) : ''; return SP_IDS.includes(k) ? k : null; };
@@ -3954,6 +3954,7 @@ const spM = v => '$' + Math.abs(v).toLocaleString('en-US');
 const spList = () => (S.split || []).filter(t => !t.del).sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at);
 const spToday = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
 const spDay = s => { const [y, m, d] = s.split('-').map(Number); return (s === spToday() ? '今天 ' : '') + `${m}/${d}（${'日一二三四五六'[new Date(y, m - 1, d).getDay()]}）`; };
+const spKey = x => x.from + '|' + x.to + '|' + x.amt;
 const spId = () => Date.now().toString(36) + genPw();
 
 function renderSplit() {
@@ -3981,7 +3982,7 @@ function spPayHTML(list, bal, me) {
   const z = SPM.settle(bal), mx = Math.max(1, ...Object.values(bal).map(Math.abs)), isMe = x => x.from === me || x.to === me;
   z.sort((a, b) => isMe(b) - isMe(a));
   return `<div class="sp-day">${z.length ? `轉 ${z.length} 次就結清` : list.length ? '全部結清了' : '還沒有帳可以算'}</div>` +
-    z.map(x => `<div class="sp-pay${isMe(x) ? ' me' : ''}"><div class="g"><div class="who">${spAv(x.from, 's')}${esc(spName(x.from))}<small>付給</small>${spAv(x.to, 's')}${esc(spName(x.to))}</div><span class="sp-n">${spM(x.amt)}</span></div><button type="button" class="small" data-sp="paid" data-v="${x.from}|${x.to}|${x.amt}" ${SP.busy ? 'disabled' : ''}>已付清</button></div>`).join('') +
+    z.map(x => `<div class="sp-pay${isMe(x) ? ' me' : ''}"><div class="g"><div class="who">${spAv(x.from, 's')}${esc(spName(x.from))}<small>付給</small>${spAv(x.to, 's')}${esc(spName(x.to))}</div><span class="sp-n">${spM(x.amt)}</span></div><button type="button" class="small${SP.arm === spKey(x) ? ' gold-btn' : ''}" data-sp="paid" data-v="${spKey(x)}" ${SP.busy ? 'disabled' : ''}>${SP.arm === spKey(x) ? '確定付清？' : '已付清'}</button></div>`).join('') +
     `<div class="row" style="margin-top:14px">${list.length ? '<button type="button" class="ghost" data-sp="copy" style="flex:1">複製結算文字</button>' : ''}<button type="button" class="ghost" data-sp="addT" style="flex:1">記一筆還款</button></div>
     <div class="sp-day">每個人的帳</div>` +
     SP_IDS.map(k => { const v = bal[k]; return `<div class="sp-bal">${spAv(k, 's')}<span>${esc(spName(k))}</span><span class="t"><i style="width:${Math.abs(v) / mx * 50}%;${v > 0 ? 'left' : 'right'}:50%;background:${v > 0 ? 'var(--ok)' : 'var(--now)'}"></i></span><span class="sp-n ${v > 0 ? 'sp-pos' : v < 0 ? 'sp-neg' : ''}">${v > 0 ? '收 ' + spM(v) : v < 0 ? '付 ' + spM(v) : '打平'}</span></div>`; }).join('');
@@ -4010,7 +4011,7 @@ async function spDrop(id, msg) {
 /* 記帳表單 */
 function openSplitForm(k, t) {
   const me = spMe();
-  SP.F = t ? {k: t.k, id: t.id, up: t.up, at: t.at, x: String(t.amt), title: t.title, by: t.by, date: t.date, mode: t.mode, w: Object.fromEntries(Object.entries(t.w || {}).map(([i, v]) => [i, v < 0 ? null : v])), to: t.k === 't' ? Object.keys(t.s)[0] : null}
+  SP.F = t ? {k: t.k, id: t.id, up: t.up, at: t.at, x: String(t.amt), title: t.title, by: t.by, date: t.date, mode: t.mode, w: Object.fromEntries(Object.entries(t.w || {}).map(([i, v]) => [i, v < 0 ? null : Number(v) || 0])), to: t.k === 't' ? Object.keys(t.s)[0] : null}
     : {k, id: spId(), up: 0, at: Date.now(), x: '', title: '', by: me, date: spToday(), mode: 'eq', w: k === 'e' ? Object.fromEntries(SP_IDS.map(i => [i, 1])) : {}, to: null};
   const F = SP.F, T = F.k === 't';
   if ($('#sp-form').hidden) SP.from = document.activeElement;
@@ -4035,6 +4036,7 @@ function closeSplitForm() {
 }
 function spDraw(keepRows) {
   const F = SP.F; if (!F) return;
+  const act0 = document.activeElement, fs = act0 && act0.closest('#sp-form') && act0.dataset.sp;
   const chips = (a, on) => SP_IDS.map(k => `<button type="button" data-sp="${a}" data-v="${k}" class="${on(k) ? 'on' : ''}" aria-pressed="${on(k)}" style="${spStyle(k)}">${spAv(k)}${esc(spName(k))}</button>`).join('');
   setHTML($('#spf-by'), chips('by', k => F.by === k));
   setHTML($('#spf-in'), F.k === 't' ? chips('to', k => F.to === k) : chips('in', k => k in F.w));
@@ -4042,9 +4044,10 @@ function spDraw(keepRows) {
     $('#spf-all').textContent = Object.keys(F.w).length === SP_IDS.length ? '全部取消' : '全選';
     setHTML($('#spf-mode'), [['eq', '平分'], ['wt', '照份數'], ['ex', '指定金額']].map(([v, n]) => `<button type="button" data-sp="mode" data-v="${v}" class="${F.mode === v ? 'on' : ''}" aria-pressed="${F.mode === v}">${n}</button>`).join(''));
     if (!keepRows) $('#spf-rows').innerHTML = F.mode === 'eq' ? '' : SP_IDS.filter(k => k in F.w).map(k => `<div class="spf-r">${spAv(k, 's')}<b>${esc(spName(k))}</b>${F.mode === 'wt'
-      ? `<span class="stepper"><button type="button" class="st-btn" data-sp="dn" data-v="${k}" aria-label="${esc(spName(k))} 少一份">−</button><span class="q sp-n" data-q="${k}">${F.w[k]}</span><button type="button" class="st-btn" data-sp="up" data-v="${k}" aria-label="${esc(spName(k))} 多一份">+</button></span><span class="v sp-n" data-share="${k}"></span>`
-      : `<input type="text" inputmode="numeric" maxlength="7" autocomplete="off" data-spx="${k}" data-share="${k}" value="${F.w[k] === null ? '' : F.w[k]}" aria-label="${esc(spName(k))} 的金額">`}</div>`).join('');
+      ? `<span class="stepper"><button type="button" class="st-btn" data-sp="dn" data-v="${k}" aria-label="${esc(spName(k))} 少一份">−</button><span class="q sp-n" data-q="${k}">${esc(F.w[k])}</span><button type="button" class="st-btn" data-sp="up" data-v="${k}" aria-label="${esc(spName(k))} 多一份">+</button></span><span class="v sp-n" data-share="${k}"></span>`
+      : `<input type="text" inputmode="numeric" maxlength="7" autocomplete="off" data-spx="${k}" data-share="${k}" value="${F.w[k] === null ? '' : esc(F.w[k])}" aria-label="${esc(spName(k))} 的金額">`}</div>`).join('');
   }
+  if (fs && !act0.isConnected) { const n = $(`#sp-form [data-sp="${fs}"][data-v="${act0.dataset.v}"]`); if (n) n.focus({preventScroll: true}); }
   spCheck();
 }
 function spResult() {
@@ -4071,7 +4074,7 @@ function spCheck() {
   if (!h.dataset.hold) { h.textContent = m; h.classList.toggle('bad', !!bad); }
   b.disabled = !!r.err || SP.busy;
   b.textContent = SP.busy ? '儲存中…' : r.err ? ({title: '先輸入名稱', amt: '先輸入金額', by: '先選誰付的', to: '先選付給誰'}[r.err] || '還不能儲存') : `儲存 ${spM(r.amt)}`;
-  const d = $('#spf-del'); if (d) d.disabled = SP.busy;
+  $$('#sp-form .spf-bd input,#sp-form .spf-bd button,#sp-form .spf-kp button').forEach(e => { e.disabled = SP.busy; });
 }
 async function saveSplit(force) {
   const F = SP.F; if (!F || SP.busy) return;
@@ -4082,7 +4085,7 @@ async function saveSplit(force) {
     h.innerHTML = `有人剛剛${cur.del ? '刪掉' : '改過'}這一筆。<span class="row"><button type="button" class="small ghost" data-sp="latest">${cur.del ? '不改了' : '看最新的'}</button><button type="button" class="small ghost" data-sp="force">用我的存</button></span>`;
     h.scrollIntoView({block: 'center'}); return;
   }
-  const doc = {k: F.k, title: F.k === 't' ? '還款' : F.title.trim(), amt: r.amt, by: F.by, date: F.date, mode: F.mode, s: r.s, w: Object.fromEntries(Object.entries(F.w).map(([i, v]) => [i, v === null ? -1 : v])), at: F.at, del: false};
+  const doc = {k: F.k, title: F.k === 't' ? '還款' : [...F.title.trim()].slice(0, 30).join(''), amt: r.amt, by: F.by, date: F.date, mode: F.mode, s: r.s, w: Object.fromEntries(Object.entries(F.w).map(([i, v]) => [i, v === null ? -1 : v])), at: F.at, del: false};
   if (!await spWrite(F.id, doc)) return;
   if (SP.F === F) closeSplitForm();
   if (F.up) spToast('改好了'); else spToast('記好了', () => spDrop(F.id, '取消這一筆了'));
@@ -4103,10 +4106,16 @@ async function copySplit() {
   try { await navigator.clipboard.writeText(text); spToast('複製好了，可以貼到群組'); } catch (e) { console.warn(e); spToast('這個瀏覽器不能複製，請改用截圖'); }
 }
 const SP_ACT = {
-  tab: v => { SP.tab = v; renderSplit(); }, add: () => openSplitForm('e'), addT: () => openSplitForm('t'),
+  tab: v => { SP.tab = v; SP.arm = null; renderSplit(); }, add: () => openSplitForm('e'), addT: () => openSplitForm('t'),
   edit: v => { const t = spList().find(x => x.id === v); if (t) openSplitForm(t.k, t); },
-  close: () => { if (!SP.busy) closeSplitForm(); }, copy: copySplit, undo: () => { const u = SP.undo; $('#sp-toast').hidden = true; SP.undo = null; if (u) u(); },
-  paid: async v => { const [from, to, a] = v.split('|'), id = spId(), amt = Number(a); if (await spWrite(id, {k: 't', title: '還款', amt, by: from, date: spToday(), mode: 'eq', s: {[to]: amt}, w: {}, at: Date.now(), del: false})) spToast(`${spName(from)} 付給 ${spName(to)} ${spM(amt)}`, () => spDrop(id, '取消這筆還款了')); },
+  close: () => { if (!SP.busy) closeSplitForm(); }, copy: copySplit, undo: () => { if (SP.busy) return; const u = SP.undo; $('#sp-toast').hidden = true; SP.undo = null; if (u) u(); },
+  paid: async v => {
+    if (SP.arm !== v) { SP.arm = v; renderSplit(); return; }
+    SP.arm = null;
+    // both people may press at once: the same transfer on the same books gets the same id, so it is stored once
+    const [from, to, a] = v.split('|'), amt = Number(a), id = 'p-' + [from, to, a, Math.max(0, ...S.split.map(t => t.up))].join('-');
+    if (await spWrite(id, {k: 't', title: '還款', amt, by: from, date: spToday(), mode: 'eq', s: {[to]: amt}, w: {}, at: Date.now(), del: false})) spToast(`${spName(from)} 付給 ${spName(to)} ${spM(amt)}`, () => spDrop(id, '取消這筆還款了'));
+  },
   kp: () => { spPad(true); $('.spf-amt').focus({preventScroll: true}); }, key: spType,
   by: v => { SP.F.by = v; spDraw(true); }, to: v => { SP.F.to = v; spDraw(true); },
   in: v => { const F = SP.F; if (v in F.w) delete F.w[v]; else F.w[v] = F.mode === 'ex' ? null : 1; spDraw(); },
