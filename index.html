@@ -2409,7 +2409,7 @@ function testNote() {
   if (!canTest()) return '';
   const now = testingAs(), b = S.binds[S.uid], stale = !now && S.me && b && b.pid === S.me && S.secrets[S.me];
   const st = S.testBusy ? '切換中…' : now ? `現在扮演：<b>${esc(nameOf(now))}</b>。` : stale ? `<b>${esc(nameOf(S.me))}</b> 的密碼換過了，請再按一次「用這位玩家測試」。` : S.me ? '' : '現在沒有扮演玩家。';
-  return `<p class="note"><b>測試用：</b>按「用這位玩家測試」，這一頁就會變成那位玩家，也會看到他的秘密任務。用主持人帳號登入的其他裝置也會跟著換，測完請切回自己。${st}</p>`;
+  return `<p class="note"><b>測試用：</b>按「用這位玩家測試」，這一頁就會變成那位玩家，也會看到他的秘密任務。用主持人帳號登入的其他裝置，重新整理後也會跟著換，測完請切回自己。${st}</p>`;
 }
 function testBtn(id) {
   if (!canTest()) return '';
