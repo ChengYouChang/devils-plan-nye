@@ -938,6 +938,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
 .spf-ps button.on .sp-av{opacity:1;filter:none}
 .spf-r{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line)}.spf-r>b{flex:1}
 .spf-r input{width:112px;text-align:right}.spf-r .st-btn{width:44px;height:44px;min-height:44px}.spf-r .q{width:26px;text-align:center}.spf-r .v{width:74px;text-align:right}
+.spf-dr{justify-content:flex-start;gap:10px}#spf-save:disabled{opacity:.75}
 .spf-hint{min-height:20px;margin:8px 0 0;font-size:13px;color:var(--mute)}.spf-hint.bad{color:#ff94a4;font-weight:700}
 .spf-ft{padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .spf-ft>button{width:100%;min-height:52px;font-size:17px}
@@ -4214,7 +4215,7 @@ function openSplitForm(k, t) {
   const F = SP.F, T = F.k === 't';
   if ($('#sp-form').hidden) SP.from = document.activeElement;
   $('#sp-form').innerHTML = `<div class="spf${F.up || !T ? ' typing' : ''}"><div class="spf-hd"><span>${F.up ? '修改' : '新增'}${T ? '還款' : '支出'}</span><button type="button" data-sp="close" aria-label="關閉">✕</button></div>
-  <div class="spf-bd">${d ? '<div class="spf-lb"><span>上次還沒存的內容</span><button type="button" data-sp="fresh">重新填</button></div>' : ''}${T ? '' : `<input id="spf-title" type="text" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="買了什麼？例如：芋圓" aria-label="名稱" value="${esc(F.title)}">`}
+  <div class="spf-bd">${d ? `<div class="spf-lb spf-dr"><span>上次還沒存的內容${d.date === spToday() ? '' : '（' + spDay(d.date) + '）'}</span><button type="button" data-sp="fresh">重新填</button></div>` : ''}${T ? '' : `<input id="spf-title" type="text" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="買了什麼？例如：芋圓" aria-label="名稱" value="${esc(F.title)}">`}
     <button type="button" class="spf-amt" data-sp="kp" aria-label="輸入金額"><span>NT$</span><b id="spf-x"></b><span id="spf-eq"></span></button>
     <div class="spf-lb"><span>${T ? '誰付的' : '誰先付'}</span></div><div class="spf-ps" id="spf-by"></div>
     <div class="spf-lb"><span>${T ? '付給誰' : '分給誰（點一下可以拿掉）'}</span>${T ? '' : '<button type="button" data-sp="all" id="spf-all"></button>'}</div><div class="spf-ps" id="spf-in"></div>
@@ -4273,6 +4274,7 @@ function spCheck() {
   let m = bad;
   if (!bad && p.s && F.mode === 'eq') { const e = Object.entries(p.s), lo = Math.min(...e.map(q => q[1])), up = e.filter(q => q[1] > lo).map(q => spName(q[0])); m = `每人 ${spM(lo)}` + (up.length ? `，${up.join('、')}多 $1` : ''); }
   else if (!bad && F.k === 'e' && F.mode === 'ex') m = '沒填的人會平分剩下的金額';
+  if (F.twinOk && (r.err || F.twinOk !== spTwinKey(F, r.amt))) F.twinOk = null;
   const twin = !r.err && F.twinOk === spTwinKey(F, r.amt) ? spTwin(F, r.amt) : null;
   if (twin) m = `${spDay(twin.date)}已經有「${twin.title}」${spM(twin.amt)}，${spName(twin.by)} 先付。是同一筆嗎？`;
   if (!h.dataset.hold) { h.textContent = m; h.classList.toggle('bad', !!(bad || twin)); }
@@ -4325,7 +4327,10 @@ const SP_ACT = {
     SP.arm = null;
     // both people may press at once: the same transfer on the same books gets the same id, so it is stored once
     const [from, to, a] = v.split('|'), amt = Number(a), id = 'p-' + [from, to, a, S.split.reduce((n, t) => n + t.up, 0)].join('-');  // every write raises the sum
-    if (await spWrite(id, {k: 't', title: '還款', amt, by: from, date: spToday(), mode: 'eq', s: {[to]: amt}, w: {}, at: Date.now(), del: false})) spToast(`${spName(from)} 付給 ${spName(to)} ${spM(amt)}`, () => spDrop(id, '取消這筆還款了'));
+    if (await spWrite(id, {k: 't', title: '還款', amt, by: from, date: spToday(), mode: 'eq', s: {[to]: amt}, w: {}, at: Date.now(), del: false})) {
+      const q = SP.draft.t; if (q && q.by === from && q.to === to && SPM.calc(q.x) === amt) delete SP.draft.t;  // the same repayment, half typed in the form
+      spToast(`${spName(from)} 付給 ${spName(to)} ${spM(amt)}`, () => spDrop(id, '取消這筆還款了'));
+    }
   },
   kp: () => { spPad(true); $('.spf-amt').focus({preventScroll: true}); }, key: spType,
   by: v => { SP.F.by = v; spDraw(true); }, to: v => { SP.F.to = v; spDraw(true); },
