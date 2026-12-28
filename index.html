@@ -455,7 +455,7 @@ body.drawer-open{overflow:hidden}
 #m-hand .gal figure{background:#fff;border-color:#cfc6df}
 #m-hand .gal figcaption{color:#5b5470}
 #m-hand .task.done,#m-hand .task.void{background:#a59eb3;box-shadow:none;border-top-color:#77708a;opacity:1}
-#m-hand .got{margin:6px 0 0;font-weight:900;color:#5a2fc0}
+#m-hand .got{margin:6px 0 0;font-weight:900;color:#2e2939}
 #m-hand .task.done .tx,#m-hand .task.void .tx{color:#2e2939;font-weight:400;text-decoration:line-through}
 #m-hand .task.done .tag,#m-hand .task.void .tag,#m-hand .task.done .note,#m-hand .task.void .note{color:#2e2939;border-color:#6b6480}
 .pub-warn{margin:12px 0 0;color:#ff94a4;font-size:14px;font-weight:700}
@@ -2334,17 +2334,17 @@ document.addEventListener('change', e => {
   const t = S.hand.find(h => h.id === task);
   S.uploading = task; renderHand();
   act(async () => {
-    const bad = []; let sent = 0;  // one unreadable photo must not stop the ones after it
+    const bad = [], nth = () => `你選的第 ${bad.join('、')} 張讀不到或太大，沒有上傳`; let sent = 0;  // one unreadable photo must not stop the ones after it
     for (const [i, f] of files.entries()) {
       const img = await resizePhoto(f).catch(e => { console.warn(e); return null; });
       if (!img) { bad.push(i + 1); continue; }
       try { await S.db.collection('accph/' + S.me + '/items').add({task, img, round: Number((t && t.round) || 0), at: Date.now()}); sent++; }
       catch (e) {
         if (!sent || e.code === 'permission-denied') throw e;
-        console.error(e); alertBox(`只傳好 ${sent} 張，從你選的第 ${i + 1} 張開始沒傳到，請再選一次。`); return;
+        console.error(e); alertBox(`只傳好 ${sent} 張，從你選的第 ${i + 1} 張開始沒傳到，請再選一次。${bad.length ? nth() + '。' : ''}`); return;
       }
     }
-    if (bad.length) alertBox(files.length === 1 ? '這張照片讀不到或太大，沒有上傳。可以把照片截圖，再傳截圖。' : `你選的第 ${bad.join('、')} 張讀不到或太大，沒有上傳${sent ? `，其他 ${sent} 張都傳好了` : ''}。可以把照片截圖，再傳截圖。`);
+    if (bad.length) alertBox(files.length === 1 ? '這張照片讀不到或太大，沒有上傳。可以把照片截圖，再傳截圖。' : `${nth()}${sent ? `，其他 ${sent} 張都傳好了` : ''}。可以把照片截圖，再傳截圖。`);
   }).finally(() => { S.uploading = false; renderHand(); });
 });
 document.addEventListener('keydown', e => {
@@ -3079,7 +3079,7 @@ function updatePredPips(uid, val) {
   const el = document.querySelector(`[data-pips="${CSS.escape(uid)}"]`);
   if (el) el.innerHTML = pipsHTML(val);
 }
-function disarmPred() { if (S.predArm) { S.predArm = null; renderPredForm(); } }  // predArm: players left blank, while the form asks whether to send anyway
+function disarmPred() { if (S.predArm) { S.predArm = null; renderPredFoot(); } }  // predArm: players left blank, while the form asks whether to send anyway
 function clearPredDrafts() { Object.keys(S.d).forEach(k => { if (k.startsWith('g:')) delete S.d[k]; }); }
 function predClosed() { return !!(S.results && S.results.published) || (!S.cfg.predOpen && !!(S.cfg.predDone || S.myPred || (S.cfg.bags && Object.keys(S.cfg.bags).length) || S.cfg.revealAcc)); }
 function renderPredForm() {
@@ -3107,12 +3107,20 @@ function renderPredForm() {
       <div class="p-pips" data-pips="${esc(id)}">${pipsHTML(g[id] ?? '')}</div>
     </div>`;
   }).join('')}</div>`;
+  setHTML(el, strip + stMsg + cards + '<div id="p-foot"></div>');
+  renderPredFoot();
+  others.forEach(id => { const dk = 'g:' + id; updatePredPips(id, dk in S.d ? S.d[dk] : (g[id] ?? '')); });
+}
+// the button row has its own box, so changing it never rebuilds the number field someone is typing in
+function renderPredFoot() {
+  const el = $('#p-foot'); if (!el) return;
+  const others = playerIds().filter(id => id !== S.me), g = (S.myPred && S.myPred.g) || {};
+  const open = !!S.cfg.predOpen && !(S.results && S.results.published), locked = !!S.myPred && !S.predEdit;
   const doneCnt = others.filter(id => g[id] !== undefined).length;
-  setHTML(el, strip + stMsg + cards +
-    (S.predArm ? `<p class="pub-warn">還有 ${S.predArm.length} 位沒填：${S.predArm.map(id => esc(nameOf(id))).join('、')}。沒填的就沒有機會猜中。</p>` : '') +
+  setHTML(el,
+    (S.predArm ? `<p class="pub-warn">預言還沒送出。還有 ${S.predArm.length} 位沒填：${S.predArm.map(id => esc(nameOf(id))).join('、')}。沒填的就沒有機會猜中。</p>` : '') +
     (open ? `<div class="row"><button type="button" class="gold-btn" id="p-save" style="flex:1" ${locked || S.predSaving ? 'disabled' : ''}>${S.predSaving ? '封印中…' : S.predArm ? '確定送出預言？' : '🔮 送出預言'}</button>${locked ? '<button type="button" class="ghost" id="p-edit">修改</button>' : S.myPred ? '<button type="button" class="ghost" id="p-cancel">取消修改</button>' : ''}</div>` : '') +
     (S.myPred ? `<span class="lock-pill">${locked ? '🔒 已封印' : '✏️ 修改中'} ${doneCnt}/${others.length} 位</span>` : ''));
-  others.forEach(id => { const dk = 'g:' + id; updatePredPips(id, dk in S.d ? S.d[dk] : (g[id] ?? '')); });
 }
 
 function avImg(uid, cls) { const nm = nameOf(uid); return `<img class="${cls}" src="${esc(avatarOf(nm))}" alt="" width="64" height="64" loading="lazy">`; }
@@ -3540,6 +3548,7 @@ function renderAward() {
   const sig = String((S.results && S.results.at) || 'pub');
   if (document.body.dataset.v === 'award' && UI.awardPlayed !== sig) playAwardReveal();
   const st = $('#a-body .stage');
+  if (document.body.dataset.v === 'award' && !(st && st.classList.contains('rv-hide'))) UI.penSeen = sig;  // redrawn in the middle of the reveal: everything is on screen now
   if (!(st && st.classList.contains('rv-hide'))) setPen(UI.penSeen === sig ? penTxt : '最後一名');  // the lobby shows the name only after this phone has watched the reveal
 }
 
@@ -4031,7 +4040,7 @@ document.addEventListener('click', e => {
     $$('#p-form .pin').forEach(i => { if (i.value !== '' && Number(i.value) >= 0) g[i.dataset.uid] = Math.floor(Number(i.value)); });
     if (S.predSaving) return;
     const blank = playerIds().filter(id => id !== S.me && g[id] === undefined);
-    if (blank.length && !S.predArm) { S.predArm = blank; renderPredForm(); return; }
+    if (blank.length && !(S.predArm && blank.every(id => S.predArm.includes(id)))) { S.predArm = blank; renderPredFoot(); $('#p-save').scrollIntoView({block: 'center'}); return; }
     S.predArm = null; S.predSaving = true; renderPredForm();
     act(async () => { await S.db.doc('predictions/' + S.me).set({g, epoch: epoch(), predVer: predVer(), at: Date.now()}); S.predEdit = false; clearPredDrafts(); }).finally(() => { S.predSaving = false; renderPredForm(); const b = $('#p-edit'); if (b && !S.predEdit) b.focus(); });
   }
