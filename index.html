@@ -2576,10 +2576,11 @@ const FACTORY = {
 };
 const FACTORY_DONE_ALL = '重置好了。新密碼在上面的玩家名單，請重新傳給大家。';
 try { if (sessionStorage.getItem('factoryDone')) { sessionStorage.removeItem('factoryDone'); S.factoryMsg = FACTORY_DONE_ALL; } } catch (e) {}
+const resetStuck = () => !!(S.cfg.resetting || S.cfg.resetFailed) && !S.factoryBusy;
 function renderFHost() {
   const el = $('#h-factory-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
   const busy = S.factoryBusy, arm = S.factoryArm;
-  const msg = S.factoryMsg || ((S.cfg.resetting || S.cfg.resetFailed) && !busy && !S.resetting ? '上次重置沒有跑完，請再按一次重置。' : '');
+  const msg = S.factoryMsg || (resetStuck() ? '上次重置沒有跑完，請再按一次重置。' : '');
   setHTML(el, `<h3>主持人：重置</h3>
   <p class="note"><b>重置遊戲：</b>刪除任務、照片、預言和結算。留言、密碼和手機綁定都不變。</p>
   <p class="note"><b>重置遊戲和玩家：</b>除了上面那些，還會刪除留言、解綁所有手機，並幫每位玩家換新密碼。</p>
@@ -2849,7 +2850,7 @@ function renderDraw() {
   let h = `<div class="draw-vis${S.busy ? ' drawing' : ''}"><div class="pool-b">${poolIcon}<div><b>${left}</b><small>任務池剩餘</small></div></div><div class="h-slots" aria-label="目前已抽 ${n} 張">${slots}</div></div>`;
   if (!joined()) h += '<p class="note">先加入遊戲才能抽任務。</p>';
   else if (!S.cfg.drawOpen) h += '<p class="note">⏳ 等待主持人開放抽任務。</p>';
-  else if (S.cfg.resetting) h += '<p class="note">⏳ 主持人正在重置任務，請稍等。</p>';
+  else if (S.cfg.resetting) h += '<p class="note">⏳ 主持人正在重置，請稍等。</p>';
   else if (!S.poolReady) h += '<p class="note">讀取任務池中…</p>';
   else if (!left) h += '<p class="note">任務池已經抽完了。</p>';
   else if (n < 2) h += `<div class="row"><button type="button" class="gold-btn" id="d-draw" style="flex:1">🎲 抽第 ${n + 1} 張任務</button></div>`;
@@ -2926,6 +2927,7 @@ function setDrawer(open) {
   if (!open && S.voidArm) { S.voidArm = null; renderHand(); }
 }
 
+const judged = t => t.type === 'acc' && judgeOf(S.me, t.id) !== undefined;
 function renderHand() {
   renderDrawerBtn();
   const sumEl = $('#m-hand-sum'), el = $('#m-hand');
@@ -2955,7 +2957,7 @@ function renderHand() {
     return `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
       ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中・任務失敗</span>' : ''}
       <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
-      <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${t.status === 'active'
+      <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${judged(t) ? '<span class="note">主持人已判定，不能再改。</span>' : t.status === 'active'
         ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">✓ 完成了</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">${S.voidArm === t.id ? '確定被猜中？' : '被猜中了'}</button>${S.voidArm === t.id ? '<button type="button" class="small ghost" data-void-no="1">先不要</button>' : ''}`
         : `<button type="button" class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
       ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`;
@@ -2994,7 +2996,7 @@ function hostHandsHTML() {
     if (!S.hhReady) h += '<p class="note">讀取中…</p>';
     else if (!ts.length) h += `<p class="note">${esc(nameOf(sel))} 目前沒有任務。</p>`;
     else h += ts.map(t => `<div class="task ${['done', 'void'].includes(t.status) ? t.status : ''}">
-      <span class="tag">第 ${esc(t.n)} 張</span><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag">${ST_LABEL[t.status] || esc(t.status)}</span>
+      <span class="tag">第 ${esc(t.n)} 張</span><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag">${ST_LABEL[t.status] || esc(t.status)}</span>${t.type === 'acc' && judgeOf(sel, t.id) !== undefined ? '<span class="tag">已判定，計分看判定</span>' : ''}
       ${HOST_SEE_TEXT ? `<div class="tx" style="margin-top:6px">${esc(t.text)}</div>` : ''}
       <div class="row">${['active', 'done', 'void'].filter(st => st !== t.status).map(st => `<button type="button" class="small ghost" data-hs="${esc(t.id)}" data-hs-st="${st}">改成${ST_LABEL[st]}</button>`).join('')}
       <button type="button" class="small ghost" data-hdel="${esc(t.id)}">${S.hdelArm === t.id ? '確定刪除？' : '刪除'}</button></div></div>`).join('');
@@ -3043,7 +3045,7 @@ function renderMHost() {
   setHTML(el, `<h3>主持人面板：秘密任務</h3>
   <p class="note">只有你看得到這塊。玩家寫的任務內容預設不顯示。</p>
   <div class="row"><button type="button" id="h-write" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : S.cfg.writeOpen ? '關閉寫任務' : '開放寫任務'}</button><button type="button" id="h-draw" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : S.cfg.drawOpen ? '關閉抽任務' : '開放抽任務'}</button></div>
-  <div class="row"><button type="button" class="ghost" id="h-reset" ${S.resetting ? 'disabled' : cfgWait()}>${S.resetting ? '重置中…' : S.resetArm ? '確定重置？玩家寫的任務和抽到的任務都會刪除' : '重置任務'}</button>${S.resetArm && !S.resetting ? '<button type="button" class="ghost" id="h-reset-no">取消</button>' : ''}</div>
+  ${resetStuck() ? '<p class="pub-warn">⚠️ 上次重置沒有跑完，請到大廳的「主持人：重置」再按一次。</p>' : ''}
   <details class="tg" id="h-pool" ${S.poolOpen ? 'open' : ''}><summary>任務池：範例 ${ex.length} 張、玩家 ${written.length} 張，已抽走 ${S.pool.filter(p => p.taken).length} 張</summary>
   <div class="tw"><table><tr><th>玩家</th><th>張數</th><th>細節</th></tr>${[...playerIds(), ...Object.keys(byAuthor).filter(a => !playerIds().includes(a))].map(id => `<tr><td>${esc(nameOf(id))}</td><td>${byAuthor[id] || 0}</td><td>${byAuthor[id] ? `<button type="button" class="small ghost" style="white-space:nowrap" data-pp="${esc(id)}">${S.poolPeek === id ? '收起' : '看任務'}</button>` : ''}</td></tr>`).join('')}</table></div>
   ${poolPeekHTML(written)}
@@ -3163,12 +3165,12 @@ function lateAcc() {
   }
   return out;
 }
-// collect finished accumulated tasks and publish their photos; `keep` skips photos that are already public
+// collect finished (or already judged) accumulated tasks and publish their photos; `keep` skips photos that are already public
 async function doneAccTasks(keep) {
   const r = round(), tasks = [];
   for (const uid of playerIds()) {
     const ts = (await S.db.collection('acct/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}))
-      .filter(t => t.status === 'done' && Number(t.round || 0) === r);
+      .filter(t => (t.status === 'done' || judgeOf(uid, t.id) !== undefined) && Number(t.round || 0) === r);
     if (!ts.length) continue;
     const ps = (await S.db.collection('accph/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}));
     for (const t of ts) {
@@ -3180,23 +3182,24 @@ async function doneAccTasks(keep) {
   }
   return tasks;
 }
+// the host's verdict on an accumulated task: true, false, or undefined while there is none
+function judgeOf(uid, hid) {
+  const t = ((S.reveal && S.reveal.tasks) || []).find(x => x.uid === uid && x.hid === hid);
+  return t ? t.ok : undefined;
+}
 function missionStats(ids) {
   const acc = accBonus(), st = {};
-  const judgeOf = (uid, hid) => {
-    const t = ((S.reveal && S.reveal.tasks) || []).find(x => x.uid === uid && x.hid === hid);
-    return t ? t.ok : undefined;
-  };
   for (const uid of ids) {
     const sm = S.sums[uid];
     const cards = sm && Number(sm.round || 0) === round() && Number(sm.epoch || 0) === epoch() ? (sm.cards || []) : [];
     const nowDone = cards.filter(c => c.type !== 'acc' && c.status === 'done').length;
     let pending = 0, confirmedFail = 0;
     for (const c of cards) {
-      if (c.status === 'void') confirmedFail++;
-      else if (c.type === 'acc') {
-        if (c.status !== 'done') confirmedFail++;
-        else { const j = judgeOf(uid, c.id); if (j === false) confirmedFail++; else if (j !== true) pending++; }
-      } else if (c.status !== 'done') confirmedFail++;
+      // once judged, only the verdict counts, whatever the card's status says afterwards
+      const j = c.type === 'acc' ? judgeOf(uid, c.id) : undefined;
+      if (j === true) continue;
+      if (j === undefined && c.type === 'acc' && c.status === 'done') pending++;
+      else if (j === false || c.status !== 'done') confirmedFail++;
     }
     st[uid] = {acc: acc[uid] || 0, done: nowDone + (acc[uid] || 0), pending, confirmedFail, extraFail: confirmedFail + pending, king: 0, reported: !!cards.length || !!(sm && Number(sm.round || 0) === round())};
   }
@@ -3584,7 +3587,7 @@ async function draw() {
 // The host cannot delete predictions (rules); bumping predVer / epoch makes them stale, and each player's page deletes its own.
 async function factoryReset(mode) {
   if (S.factoryBusy || !S.cfgReady) return;
-  if (S.resetting || S.revealing) { S.factoryMsg = '另一個動作還在進行，請稍後再試。'; renderFHost(); return; }
+  if (S.revealing) { S.factoryMsg = '另一個動作還在進行，請稍後再試。'; renderFHost(); return; }
   const all = mode === 'all', db = S.db, cfg = db.doc('config/game');
   // offline reads resolve with an empty cached list: treat that as a failure, not as "nothing to delete"
   const list = async path => { const s = await db.collection(path).get(); if (s.metadata.fromCache) throw new Error('offline'); return s.docs; };
@@ -3652,6 +3655,17 @@ async function resizePhoto(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 
+/* ---------- Double-Tap Guard ---------- */
+// A second tap that asks 「確定…？」 shows up where the first tap landed, so a fast double tap would answer it.
+// Every button whose text starts with 確定 ignores taps for 0.8 s after the last tap on any button. New confirm buttons: start the text with 確定.
+let lastTap = -1e9;
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button'), now = performance.now();
+  if (!b) return;
+  if (now - lastTap < 800 && b.textContent.trim().startsWith('確定')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  lastTap = now;
+}, true);
+
 /* ---------- Delegated Click Handlers ---------- */
 document.addEventListener('click', e => {
   // Links or elements that open Story Theater
@@ -3695,7 +3709,7 @@ document.addEventListener('click', e => {
   if (id === 'ig-close') { closeGuide(); return; }
   if (id === 'ig-open') { showGuide(); return; }
   if (t.classList.contains('gate-re')) {
-    if (S.factoryBusy || S.resetting || S.revealing) alertBox('主持人的動作還在進行，請等它跑完。'); else location.reload();  // a reload would cut it off halfway
+    if (S.factoryBusy || S.revealing) alertBox('主持人的動作還在進行，請等它跑完。'); else location.reload();  // a reload would cut it off halfway
     return;
   }
   if (ds.ac) { UI.accuse = 'idle'; renderStory(); requestAnimationFrame(() => { UI.accuse = ds.ac; renderStory(); }); return; }
@@ -3866,30 +3880,6 @@ document.addEventListener('click', e => {
   }
   else if (id === 'd-draw') act(draw);
   else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
-  else if (id === 'h-reset') {
-    if (S.factoryBusy || S.revealing || !S.cfgReady) return;
-    if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
-    S.resetting = true; S.pubArm = false; renderMHost();
-    act(async () => {
-      await saveCfg({round: round() + 1, resetting: true});
-      await new Promise(r => setTimeout(r, 1500));
-      const pool = (await S.db.collection('pool').get()).docs.map(d => ({id: d.id, ...d.data()}));
-      for (const p of pool) {
-        if (!p.ex) await S.db.doc('pool/' + p.id).delete();
-        else if (p.taken) await S.db.doc('pool/' + p.id).update({taken: false});
-      }
-      for (const uid of playerIds()) for (const c of ['acct', 'accph']) {
-        for (const d of (await S.db.collection(c + '/' + uid + '/items').get()).docs) await S.db.doc(c + '/' + uid + '/items/' + d.id).delete();
-      }
-      for (const uid of playerIds()) { try { await S.db.doc('acct/' + uid + '/sum/s').delete(); } catch (e) { console.warn(e); } }
-      for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
-      await S.db.doc('config/reveal').delete();
-      await saveCfg({revealAcc: false});
-    }).finally(async () => {
-      try { await saveCfg({resetting: false}); } catch (e) { console.error(e); }
-    }).finally(() => { S.resetting = false; S.resetArm = false; renderMHost(); });
-  }
-  else if (id === 'h-reset-no') { S.resetArm = false; renderMHost(); }
   else if (id === 'h-factory-no') { S.factoryArm = null; renderFHost(); }
   else if (ds.factory && S.owner) { S.factoryArm = ds.factory; S.factoryMsg = ''; renderFHost(); }
   else if (ds.factoryGo && S.owner) factoryReset(ds.factoryGo);
@@ -3906,6 +3896,7 @@ document.addEventListener('click', e => {
   }
   else if (ds.hdel && S.owner && S.hhPid) {
     if (S.hdelArm !== ds.hdel) { S.hdelArm = ds.hdel; renderMHost(); return; }
+    if (S.revealing) { alertBox('累積任務還在處理，請稍後再刪。'); return; }  // it could put the deleted task back on the list
     S.hdelArm = null;
     const pid = S.hhPid, t = (S.hhTasks || []).find(x => x.id === ds.hdel); if (!t) return;
     act(async () => {
@@ -3920,6 +3911,7 @@ document.addEventListener('click', e => {
       try { await hostWriteSum(pid, rest); } catch (e) { console.warn(e); warn = true; }
       if (t.type === 'acc') {
         try { await S.db.doc('acct/' + pid + '/items/' + t.id).delete(); } catch (e) { console.warn(e); warn = true; }
+        if (((S.reveal && S.reveal.tasks) || []).some(x => x.uid === pid && x.hid === t.id)) try { await S.db.doc('config/reveal').set({...S.reveal, tasks: S.reveal.tasks.filter(x => !(x.uid === pid && x.hid === t.id))}); } catch (e) { console.warn(e); warn = true; }
         try { for (const d of (await S.db.collection('accph/' + pid + '/items').get()).docs) if (d.data().task === t.id) await S.db.doc('accph/' + pid + '/items/' + d.id).delete(); } catch (e) { console.warn(e); warn = true; }
       }
       const i = t.id.lastIndexOf('_r'), ref = S.db.doc('pool/' + (i > 0 ? t.id.slice(0, i) : t.id));
@@ -4425,7 +4417,7 @@ async function init() {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolLoaded = true; S.poolReady = !s.metadata.fromCache;
     renderEx(); renderWrite(); renderDraw(); renderMHost(); renderFHost();
   }, err);
-  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); if (S.owner) renderPHost(); }, err);
+  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); renderHand(); if (S.owner) renderPHost(); }, err);
   db.collection('reveal_ph').onSnapshot(s => { S.revealPh = {}; s.docs.forEach(d => S.revealPh[d.id] = d.data().img); renderAcc(); }, err);
   if (S.me) {
     db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); cleanStale(); syncSum(); }, err);
