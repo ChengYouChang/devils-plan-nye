@@ -2965,7 +2965,7 @@ function renderAcc() {
   const pend = ts.filter(t => t.ok === undefined).length;
   const canJudge = S.owner && !(S.results && S.results.published);
   const late = canJudge ? lateAcc().length : 0;
-  setHTML(el, (late ? `<div class="row"><button type="button" class="ghost" id="acc-late" style="flex:1" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : `＋ 加入剛完成的 ${late} 張任務`}</button></div>` : '') + (canJudge && pend ? `<div class="row"><button type="button" class="judge-all" style="flex:1">一鍵結算任務（${pend} 張待判定都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><div class="acc-hd">${avImg(t.uid, 'acc-av')}<b>${esc(nameOf(t.uid))}</b><span class="tag acc">累積</span>${J(t)}</div>
+  setHTML(el, (canJudge ? `<div class="row"><button type="button" class="ghost" id="acc-late" style="flex:1" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : late ? `＋ 加入剛完成的 ${late} 張任務` : '更新任務和照片'}</button></div>` : '') + (canJudge && pend ? `<div class="row"><button type="button" class="judge-all" style="flex:1">一鍵結算任務（${pend} 張待判定都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><div class="acc-hd">${avImg(t.uid, 'acc-av')}<b>${esc(nameOf(t.uid))}</b><span class="tag acc">累積</span>${J(t)}</div>
     <div class="tx" style="margin-top:6px;font-weight:700">${esc(t.text)}</div>
     <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
     ${canJudge ? `<div class="row"><button type="button" class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">✓ 任務成功</button><button type="button" class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">✗ 任務失敗</button></div>` : ''}</div>`).join('')
@@ -3156,17 +3156,17 @@ function lateAcc() {
   }
   return out;
 }
-// collect finished accumulated tasks and publish their photos; `only` limits it to these 'uid/task' keys
-async function doneAccTasks(only) {
+// collect finished accumulated tasks and publish their photos; `keep` skips photos that are already public
+async function doneAccTasks(keep) {
   const r = round(), tasks = [];
   for (const uid of playerIds()) {
     const ts = (await S.db.collection('acct/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}))
-      .filter(t => t.status === 'done' && Number(t.round || 0) === r && (!only || only.has(uid + '/' + t.id)));
+      .filter(t => t.status === 'done' && Number(t.round || 0) === r);
     if (!ts.length) continue;
     const ps = (await S.db.collection('accph/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}));
     for (const t of ts) {
       const ids = [];
-      for (const ph of ps.filter(x => x.task === t.id)) { const pid = uid + '_' + ph.id; await S.db.doc('reveal_ph/' + pid).set({img: ph.img}); ids.push(pid); }
+      for (const ph of ps.filter(x => x.task === t.id)) { const pid = uid + '_' + ph.id; if (!(keep && S.revealPh[pid])) await S.db.doc('reveal_ph/' + pid).set({img: ph.img}); ids.push(pid); }
       const old = ((S.reveal && S.reveal.tasks) || []).find(o => o.uid === uid && (o.hid === t.id || (!o.hid && o.text === t.text)));
       tasks.push({uid, hid: t.id, text: t.text, photos: ids, ...(old && old.ok !== undefined ? {ok: old.ok} : {})});
     }
@@ -3212,6 +3212,8 @@ function pubCheck() {
   const names = xs => xs.map(nameOf).join('、'), noBag = ids.filter(id => bags[id] === undefined), noPred = ids.filter(id => !S.allPreds[id]);
   if (ids.some(id => ('b:' + id in S.d && bagVal(S.d['b:' + id]) !== bags[id]) || ('j:' + id in S.d && adjVal(S.d['j:' + id]) !== adj[id]))) must.push('布袋或調整改過了，請先按儲存再公布。');
   else if (noBag.length) must.push(`還沒填布袋：${names(noBag)}。填好並儲存才能公布，沒有皮斯就填 0。`);
+  const st = missionStats(ids), silent = ids.filter(id => !st[id].reported);
+  if (silent.length) warn.push(`還沒收到任務回報：${names(silent)}`);
   if (S.cfg.predOpen) warn.push('預言還沒截止');
   if (noPred.length) warn.push(`沒送出預言：${names(noPred)}`);
   const late = lateAcc().length, pend = ((S.reveal && S.reveal.tasks) || []).filter(t => t.ok === undefined).length;
@@ -3831,7 +3833,7 @@ document.addEventListener('click', e => {
   else if (id === 'h-reset') {
     if (S.factoryBusy || !S.cfgReady) return;
     if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
-    S.resetting = true; renderMHost();
+    S.resetting = true; S.pubArm = false; renderMHost();
     act(async () => {
       await saveCfg({round: round() + 1, resetting: true});
       await new Promise(r => setTimeout(r, 1500));
@@ -3929,15 +3931,19 @@ document.addEventListener('click', e => {
       for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
       await S.db.doc('config/reveal').set({tasks: await doneAccTasks(), at: Date.now()});
       await saveCfg({revealAcc: true});
-    }).finally(() => { S.revealing = false; renderPHost(); });
+    }).finally(() => { S.revealing = false; renderAcc(); renderPHost(); });
   }
   else if (id === 'acc-late' && S.owner) {
     if (S.revealing || !S.reveal) return;
     S.revealing = true; renderAcc(); renderPHost();
     act(async () => {
-      const add = await doneAccTasks(new Set(lateAcc()));
-      if (!add.length) { alertBox('還沒收到這張任務，請稍後再按一次。'); return; }
-      await S.db.doc('config/reveal').set({...S.reveal, tasks: [...(S.reveal.tasks || []), ...add]});  // append only: verdicts already given stay as they are
+      const late = lateAcc().length, now = await doneAccTasks(true), key = t => t.uid + '/' + t.hid;
+      const fresh = new Map(now.map(t => [key(t), t])), cur = (S.reveal && S.reveal.tasks) || [], has = new Set(cur.map(key));
+      const add = now.filter(t => !has.has(key(t)));
+      // cards stay in place with their verdicts: new photos are filled in, new cards go to the end
+      const tasks = [...cur.map(t => fresh.has(key(t)) ? {...t, photos: fresh.get(key(t)).photos} : t), ...add];
+      if (JSON.stringify(tasks) !== JSON.stringify(cur)) await S.db.doc('config/reveal').set({...S.reveal, tasks});
+      if (late && !add.length) alertBox('還沒收到剛完成的任務，請稍後再按一次。');
     }).finally(() => { S.revealing = false; renderAcc(); renderPHost(); });
   }
   else if (id === 'h-write') act(() => saveCfg({writeOpen: !S.cfg.writeOpen}));
