@@ -2395,8 +2395,10 @@ function renderHostLogin() {
     else setHTML(el, '這個 Google 帳號不是主持人。<button type="button" class="small ghost" data-host="out">登出</button>');
   });
 }
-/* ---------- 測試用：主持人扮演玩家（跨年前把 TEST_SWITCH 改成 false） ---------- */
-// Points this page's own bind at the chosen player, using the password the host can already read. Other phones are untouched.
+/* ---------- 測試用：主持人扮演玩家 ---------- */
+// 跨年前：先切回主持人自己的玩家（或按「停止扮演」），再把 TEST_SWITCH 改成 false。改成 false 不會還原最後扮演的玩家。
+// Points the host's own bind at the chosen player, using the password the host can already read. Players' phones are untouched,
+// but every device signed in with the host's Google account shares that bind.
 const TEST_SWITCH = true;
 const canTest = () => TEST_SWITCH && S.owner;
 const testingAs = () => {  // null when the bind no longer matches the player's password
@@ -2405,18 +2407,19 @@ const testingAs = () => {  // null when the bind no longer matches the player's 
 };
 function testNote() {
   if (!canTest()) return '';
-  const now = testingAs();
-  return `<p class="note"><b>測試用：</b>按「用這位玩家測試」，這一頁就會變成那位玩家，也會看到他的秘密任務。${now ? `現在扮演：<b>${esc(nameOf(now))}</b>。` : '現在沒有扮演玩家。'}</p>`;
+  const now = testingAs(), b = S.binds[S.uid], stale = !now && S.me && b && b.pid === S.me && S.secrets[S.me];
+  const st = S.testBusy ? '切換中…' : now ? `現在扮演：<b>${esc(nameOf(now))}</b>。` : stale ? `<b>${esc(nameOf(S.me))}</b> 的密碼換過了，請再按一次「用這位玩家測試」。` : S.me ? '' : '現在沒有扮演玩家。';
+  return `<p class="note"><b>測試用：</b>按「用這位玩家測試」，這一頁就會變成那位玩家，也會看到他的秘密任務。用主持人帳號登入的其他裝置也會跟著換，測完請切回自己。${st}</p>`;
 }
 function testBtn(id) {
   if (!canTest()) return '';
   const on = testingAs() === id, dis = S.testBusy ? ' disabled' : '';
-  return `<button type="button" class="small${on ? '' : ' ghost'}" data-test-as="${on ? '' : esc(id)}"${dis}>${on ? '停止扮演' : '用這位玩家測試'}</button> `;
+  return `<button type="button" class="small${on ? '' : ' ghost'}" style="white-space:nowrap" data-test-as="${on ? '' : esc(id)}"${dis}>${on ? '停止扮演' : '用這位玩家測試'}</button> `;
 }
 async function testAs(pid) {  // '' = back to no player
   if (!canTest() || S.testBusy) return;
   // the reload below would cut these off halfway
-  if (S.busy || S.uploading || S.gbBusy || S.predSaving || S.introBusy || S.rAdding || S.resetting || S.revealing || S.factoryBusy || S.cfg.resetting) { alertBox('另一個動作還在進行，請稍後再試。'); return; }
+  if (S.acting || S.introBusy || S.factoryBusy || S.cfg.resetting) { alertBox('另一個動作還在進行，請稍後再試。'); return; }
   S.testBusy = true; renderRoster();
   try {
     const mine = S.db.doc('bind/' + S.uid);
@@ -2429,6 +2432,8 @@ async function testAs(pid) {  // '' = back to no player
   } catch (e) { console.error(e); S.testBusy = false; renderRoster(); alertBox('切換沒有成功，請再按一次。'); }
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-test-as]'); if (b) testAs(b.dataset.testAs); });
+// nothing new may start between the press and the reload
+['click', 'change'].forEach(type => document.addEventListener(type, e => { if (S.testBusy) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
 /* ---------- 測試用結束 ---------- */
 function renderRoster() {
   renderHostLogin();
@@ -3299,7 +3304,10 @@ function renderAward() {
 }
 
 /* ---------- Actions ---------- */
-async function act(fn) { try { await fn(); } catch (e) { console.error(e); fail(e); } }
+async function act(fn) {
+  S.acting = (S.acting || 0) + 1;  // read by testAs
+  try { await fn(); } catch (e) { console.error(e); fail(e); } finally { S.acting--; }
+}
 
 async function draw() {
   if (S.busy) return;
