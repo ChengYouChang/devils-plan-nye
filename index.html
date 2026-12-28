@@ -2412,10 +2412,12 @@ const FACTORY = {
   game: {name: '重置遊戲', del: '所有任務、照片、預言、結算', keep: '留言、密碼、手機綁定、玩家名單、顏色、人物介紹、範例任務'},
   all: {name: '重置遊戲和玩家', del: '所有任務、照片、預言、結算、留言、手機綁定、舊密碼', keep: '玩家名單、顏色、人物介紹、範例任務'}
 };
+const FACTORY_DONE_ALL = '重置好了。新密碼在上面的玩家名單，請重新傳給大家。';
+try { if (sessionStorage.getItem('factoryDone')) { sessionStorage.removeItem('factoryDone'); S.factoryMsg = FACTORY_DONE_ALL; } } catch (e) {}
 function renderFHost() {
   const el = $('#h-factory-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
   const busy = S.factoryBusy, arm = S.factoryArm;
-  const msg = S.factoryMsg || (S.cfg.resetting && !busy && !S.resetting ? '上次重置沒有跑完，請再按一次重置。' : '');
+  const msg = S.factoryMsg || ((S.cfg.resetting || S.cfg.resetFailed) && !busy && !S.resetting ? '上次重置沒有跑完，請再按一次重置。' : '');
   setHTML(el, `<h3>主持人：重置</h3>
   <p class="note"><b>重置遊戲：</b>刪除任務、照片、預言和結算。留言、密碼和手機綁定都不變。</p>
   <p class="note"><b>重置遊戲和玩家：</b>除了上面那些，還會刪除留言、解綁所有手機，並幫每位玩家換新密碼。</p>
@@ -3307,20 +3309,23 @@ async function draw() {
 // mode 'game': wipe the game, keep messages, passwords and bound phones. mode 'all': also wipe those.
 // The host cannot delete predictions (rules); bumping predVer / epoch makes them stale, and each player's page deletes its own.
 async function factoryReset(mode) {
-  if (S.factoryBusy || S.resetting || !S.cfgReady) return;
+  if (S.factoryBusy || !S.cfgReady) return;
+  if (S.resetting || S.revealing) { S.factoryMsg = '另一個動作還在進行，請稍後再試。'; renderFHost(); return; }
   const all = mode === 'all', db = S.db, cfg = db.doc('config/game');
-  const wipe = async path => { for (const d of (await db.collection(path).get()).docs) await db.doc(path + '/' + d.id).delete(); };
+  // offline reads resolve with an empty cached list: treat that as a failure, not as "nothing to delete"
+  const list = async path => { const s = await db.collection(path).get(); if (s.metadata.fromCache) throw new Error('offline'); return s.docs; };
+  const wipe = async path => { for (const d of await list(path)) await db.doc(path + '/' + d.id).delete(); };
   const next = {round: round() + 1, epoch: epoch() + (all ? 1 : 0), predVer: predVer() + 1};
   let ok = true, own = false;
   S.factoryBusy = mode; S.factoryArm = null; S.factoryMsg = ''; renderFHost();
   try {
     await cfg.set({...next, resetting: true});
     await new Promise(r => setTimeout(r, 1500));
-    const pids = (await db.collection('roster').get()).docs.map(d => d.id);
+    const pids = (await list('roster')).map(d => d.id);
     if (all) {
       // new passwords first: from here on no player page can write, so nothing comes back after the wipe
       for (const pid of pids) await db.doc('secrets/' + pid).set({pw: genPw()});
-      for (const d of (await db.collection('bind').get()).docs) {
+      for (const d of await list('bind')) {
         if (d.id === S.uid) own = true;  // this page reloads when its own binding goes, so that one is last
         else await db.doc('bind/' + d.id).delete();
       }
@@ -3331,7 +3336,7 @@ async function factoryReset(mode) {
       await wipe('accph/' + uid + '/items');
       await db.doc('acct/' + uid + '/sum/s').delete();
     }
-    for (const d of (await db.collection('pool').get()).docs) {
+    for (const d of await list('pool')) {
       const p = d.data();
       if (!p.ex) await db.doc('pool/' + d.id).delete();
       else if (p.taken) await db.doc('pool/' + d.id).update({taken: false});
@@ -3343,11 +3348,15 @@ async function factoryReset(mode) {
   } catch (e) { console.error(e); ok = false; }
   S.preview = null; S.previewBags = null; S.previewAdj = null; S.d = {};
   try {
-    await cfg.set({...next, resetting: false});
-    if (ok && own) { await db.doc('bind/' + S.uid).delete(); location.reload(); return; }
+    await cfg.set({...next, resetting: false, ...(ok ? {} : {resetFailed: true})});
+    if (ok && own) {
+      await db.doc('bind/' + S.uid).delete();
+      try { sessionStorage.setItem('factoryDone', '1'); } catch (e) {}  // show the result after the reload
+      location.reload(); return;
+    }
   } catch (e) { console.error(e); ok = false; }
   S.factoryBusy = null;
-  S.factoryMsg = !ok ? `${FACTORY[mode].name}沒有跑完，請再按一次。` : all ? '重置好了。新密碼在上面的玩家名單，請重新傳給大家。' : '重置好了，可以開始新的一局。';
+  S.factoryMsg = !ok ? `${FACTORY[mode].name}沒有跑完，請再按一次。` : all ? FACTORY_DONE_ALL : '重置好了，可以開始新的一局。';
   renderAll();
 }
 
