@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#07050e">
 <title>跨年夜 魔鬼的計謀</title>
 <link rel="icon" type="image/webp" href="img/piece.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="魔鬼的計謀">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -875,7 +878,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 <body class="locked">
 
 <!-- GLOBAL ALERT TOAST -->
-<div id="gate-toast" role="alert" hidden><span id="gate-toast-msg"></span><button type="button" id="gate-toast-x" aria-label="關閉訊息">✕</button></div>
+<div id="gate-toast" role="alert" hidden><span id="gate-toast-msg"></span><button type="button" class="small gate-re" hidden>重新整理</button><button type="button" id="gate-toast-x" aria-label="關閉訊息">✕</button></div>
 
 <!-- OFFLINE LOCK -->
 <div id="net-lock" role="alertdialog" aria-modal="true" aria-labelledby="net-lock-t" aria-describedby="net-lock-d" hidden><div class="nl-box"><div class="nl-spin" aria-hidden="true"></div><b id="net-lock-t">網路不穩</b><p id="net-lock-d">正在重新連線，連上後會自動恢復。<br>請先不要關掉網頁。</p><button type="button" id="net-reload" class="small" hidden>重新整理</button></div></div>
@@ -889,6 +892,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   <div class="in" hidden>
     <h1>魔鬼的計謀</h1>
     <div class="status gate" hidden></div>
+    <button type="button" class="small gate-re" style="display:flex;margin:12px auto 0" hidden>重新整理</button>
     <div class="card joinbox" hidden></div>
     <p class="note host-login" style="margin-top:24px;text-align:center"></p>
   </div>
@@ -2271,6 +2275,7 @@ const trickle = setInterval(() => { const b = $('#load-bar'); if (!b || b.classL
 const gate = msg => {
   prog(100);
   $$('.gate').forEach(e => { e.textContent = msg; e.hidden = !msg; });
+  $$('.gate-re').forEach(e => { e.hidden = !/重新整理/.test(msg || ''); });  // an installed app on iPhone has no browser refresh
   renderJoin();
   const gt = $('#gate-toast'), gm = $('#gate-toast-msg');
   if (gt && gm) { gm.textContent = msg || ''; gt.hidden = !msg || !$('#who-gate').hidden; }
@@ -2619,7 +2624,7 @@ function renderJoin() {
     if (S.who && S.roster[S.who]) h += `<div class="row"><input class="who-pw" data-k="whopw" value="${esc(S.d.whopw || '')}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="${esc(S.roster[S.who].name)} 的密碼" aria-label="密碼"><button type="button" class="who-bind gold-btn" ${S.binding ? 'disabled' : ''}>${S.binding ? '確認中…' : '進入'}</button></div>`;
   }
   if (S.whoMsg) h += `<p style="color:#ff94a4;font-weight:700">${esc(S.whoMsg)}</p>`;
-  h += '<p class="note" style="margin-top:10px">提示：請用 Safari 打開再「加入主畫面」，不要在 LINE 內建瀏覽器裡玩。</p>';
+  h += '<p class="note" style="margin-top:10px">提示：iPhone 請先用 Safari「加入主畫面」，再從桌面圖示打開、輸入密碼。不要在 LINE 內建瀏覽器裡玩。</p>';
   boxes.forEach(b => { b.hidden = false; setHTML(b, h); });
 }
 
@@ -3461,6 +3466,7 @@ document.addEventListener('click', e => {
   // Story modal controls
   if (id === 'st-close') { closeStory(); return; }
   if (id === 'gate-toast-x') { gate(''); return; }
+  if (t.classList.contains('gate-re')) { location.reload(); return; }
   if (ds.ac) { UI.accuse = 'idle'; renderStory(); requestAnimationFrame(() => { UI.accuse = ds.ac; renderStory(); }); return; }
   if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
   if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderPredGuide(); if (UI.storyOpen) renderStory(); return; }
