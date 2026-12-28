@@ -2395,6 +2395,41 @@ function renderHostLogin() {
     else setHTML(el, '這個 Google 帳號不是主持人。<button type="button" class="small ghost" data-host="out">登出</button>');
   });
 }
+/* ---------- 測試用：主持人扮演玩家（跨年前把 TEST_SWITCH 改成 false） ---------- */
+// Points this page's own bind at the chosen player, using the password the host can already read. Other phones are untouched.
+const TEST_SWITCH = true;
+const canTest = () => TEST_SWITCH && S.owner;
+const testingAs = () => {  // null when the bind no longer matches the player's password
+  const b = S.binds[S.uid];
+  return b && b.pid === S.me && b.pw === (S.secrets[b.pid] || {}).pw ? S.me : null;
+};
+function testNote() {
+  if (!canTest()) return '';
+  const now = testingAs();
+  return `<p class="note"><b>測試用：</b>按「用這位玩家測試」，這一頁就會變成那位玩家，也會看到他的秘密任務。${now ? `現在扮演：<b>${esc(nameOf(now))}</b>。` : '現在沒有扮演玩家。'}</p>`;
+}
+function testBtn(id) {
+  if (!canTest()) return '';
+  const on = testingAs() === id, dis = S.testBusy ? ' disabled' : '';
+  return `<button type="button" class="small${on ? '' : ' ghost'}" data-test-as="${on ? '' : esc(id)}"${dis}>${on ? '停止扮演' : '用這位玩家測試'}</button> `;
+}
+async function testAs(pid) {  // '' = back to no player
+  if (!canTest() || S.testBusy) return;
+  // the reload below would cut these off halfway
+  if (S.busy || S.uploading || S.gbBusy || S.predSaving || S.introBusy || S.rAdding || S.resetting || S.revealing || S.factoryBusy || S.cfg.resetting) { alertBox('另一個動作還在進行，請稍後再試。'); return; }
+  S.testBusy = true; renderRoster();
+  try {
+    const mine = S.db.doc('bind/' + S.uid);
+    if (pid) {
+      const sec = await S.db.doc('secrets/' + pid).get();
+      await mine.set({pid, pw: sec.data().pw, at: Date.now()});
+    } else await mine.delete();
+    try { localStorage.removeItem('extraGoldState'); } catch (e) {}  // the only per-player leftover that survives a reload
+    location.reload();
+  } catch (e) { console.error(e); S.testBusy = false; renderRoster(); alertBox('切換沒有成功，請再按一次。'); }
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-test-as]'); if (b) testAs(b.dataset.testAs); });
+/* ---------- 測試用結束 ---------- */
 function renderRoster() {
   renderHostLogin();
   const el = $('#h-roster-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
@@ -2404,7 +2439,7 @@ function renderRoster() {
   const cOpts = cur => '<option value="">未設</option>' + COLOR_KEYS.map(k => `<option value="${k}"${cur === k ? ' selected' : ''}>${COLORS[k].emoji} ${COLORS[k].label}</option>`).join('');
   setHTML(el, `<h3>主持人：玩家名單與密碼</h3>
   <p class="note">只有你看得到這塊。把密碼私下傳給每位玩家，並可指定每位玩家的代表色（留言板會用顏色區分）。${myb}</p>
-  <div class="tw"><table><tr><th>玩家</th><th>顏色</th><th>密碼</th><th>手機</th><th></th></tr>${ids.map(id => `<tr><td>${esc(S.roster[id].name)}</td><td><select class="r-csel" data-r-color="${esc(id)}" aria-label="${esc(S.roster[id].name)} 的代表色">${cOpts(colorOf(id))}</select></td><td><code>${esc((S.secrets[id] || {}).pw || '')}</code></td><td>${cnt[id] || 0}</td><td><button type="button" class="small ghost" data-r-pw="${esc(id)}">換密碼</button> <button type="button" class="small ghost" data-r-unbind="${esc(id)}">解綁</button> <button type="button" class="small ghost" data-r-del="${esc(id)}">${S.rDelArm === id ? '確定刪除？' : '刪除'}</button></td></tr>`).join('')}</table></div>
+  ${testNote()}<div class="tw"><table><tr><th>玩家</th><th>顏色</th><th>密碼</th><th>手機</th><th></th></tr>${ids.map(id => `<tr><td>${esc(S.roster[id].name)}</td><td><select class="r-csel" data-r-color="${esc(id)}" aria-label="${esc(S.roster[id].name)} 的代表色">${cOpts(colorOf(id))}</select></td><td><code>${esc((S.secrets[id] || {}).pw || '')}</code></td><td>${cnt[id] || 0}</td><td>${testBtn(id)}<button type="button" class="small ghost" data-r-pw="${esc(id)}">換密碼</button> <button type="button" class="small ghost" data-r-unbind="${esc(id)}">解綁</button> <button type="button" class="small ghost" data-r-del="${esc(id)}">${S.rDelArm === id ? '確定刪除？' : '刪除'}</button></td></tr>`).join('')}</table></div>
   <div class="row"><input id="r-name" data-k="rname" value="${esc(S.d.rname || '')}" maxlength="12" placeholder="玩家名字" aria-label="玩家名字"><button type="button" id="r-add">新增玩家</button></div>
   <div class="row" style="margin-top:12px"><button type="button" class="small ghost" data-host="out">主持人登出</button></div>`);
 }
@@ -3791,7 +3826,7 @@ async function init() {
     }
   }
   prog(80);
-  db.doc('bind/' + S.uid).onSnapshot(s => { if (S.me && !s.exists && !s.metadata.fromCache && !S.factoryBusy) location.reload(); }, e => console.warn(e));
+  db.doc('bind/' + S.uid).onSnapshot(s => { if (S.me && !s.exists && !s.metadata.fromCache && !S.factoryBusy && !S.testBusy) location.reload(); }, e => console.warn(e));
   db.collection('roster').onSnapshot(s => {
     netSnap(s);
     S.roster = {}; s.docs.forEach(d => S.roster[d.id] = d.data());
