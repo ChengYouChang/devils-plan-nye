@@ -965,8 +965,8 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <div class="ig-hd"><img src="img/icon-192.png" alt="" width="192" height="192"><div><h2 id="ig-t">iPhone 先加到桌面</h2><p>加好後從桌面圖示打開，再登入。</p></div></div>
     <ol>
       <li><span class="ig-n">1</span><div><b>用 Safari 打開這個網頁</b><small id="ig-safari">已經在 Safari 裡，就看下一步。</small><span id="ig-inapp" hidden><small>你現在是在 LINE 裡打開的，要先換到 Safari。沒反應的話，複製網址貼到 Safari。</small><a class="btn small gold-btn ig-line" href="./?openExternalBrowser=1">換到 Safari 打開</a></span></div><span class="ig-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2 13.6 13.6 8.2 15.8 10.4 10.4Z"/></svg></span></li>
-      <li><span class="ig-n">2</span><div><b>按「⋯」，再按「分享」</b><small>沒看到「⋯」，就直接按右邊這個分享鈕。</small></div><span class="ig-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5 12 2.7l4 3.8M8 10H5.5v11h13V10H16"/></svg></span></li>
-      <li><span class="ig-n">3</span><div><b>往下滑，按「加入主畫面」</b></div><span class="ig-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li>
+      <li><span class="ig-n">2</span><div><b>按「⋯」，再按「分享」</b><small>沒看到「⋯」，就在 Safari 找長這樣的分享鈕。</small></div><span class="ig-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5 12 2.7l4 3.8M8 10H5.5v11h13V10H16"/></svg></span></li>
+      <li><span class="ig-n">3</span><div><b>往下滑，按「加入主畫面」</b><small>找不到的話，滑到最底按「編輯動作」加進來。</small></div><span class="ig-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li>
       <li><span class="ig-n">4</span><div><b>按「加入」</b><small>看到「打開為網頁 App」，先確認有開啟。</small></div><span class="ig-i" style="color:#30b158" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="6" fill="currentColor"/><circle cx="16.5" cy="12" r="4.4" fill="#fff" stroke="none"/></svg></span></li>
       <li><span class="ig-n">5</span><div><b>回到桌面，點這個圖示打開</b><small>選你的名字、輸入密碼，就可以玩了。</small></div><span class="ig-i" aria-hidden="true"><img src="img/icon-192.png" alt="" width="192" height="192"></span></li>
     </ol>
@@ -2722,7 +2722,10 @@ function closeGuide() {
   $('#ios-guide').hidden = true; guideSeen = true;
   try { localStorage.setItem('iosGuideSeen', '1'); } catch (e) {}
 }
-if (new URLSearchParams(location.search).has('guide')) showGuide();  // ?guide opens it on any device, to look at it or to send it to a friend
+{ // ?guide opens it on any device, to look at it or to send it to a friend; taken out of the address so a reload doesn't bring it back
+  const q = new URLSearchParams(location.search);
+  if (q.has('guide')) { q.delete('guide'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); showGuide(); }
+}
 
 function renderJoin() {
   const open = !!(S.me || S.owner) && $('#load-bar').classList.contains('done');
