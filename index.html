@@ -3334,11 +3334,10 @@ function playAwardReveal() {
   clearAwardTimers();
   if (document.body.dataset.v !== 'award') return;
   const st = $('#a-body .stage'); if (!st) return;
-  const sig = UI.awardPlayed = String((S.results && S.results.at) || 'pub');
-  const showPen = () => { UI.penSeen = sig; setPen(UI.penText || '最後一名'); };
+  UI.awardPlayed = String((S.results && S.results.at) || 'pub');
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     st.classList.remove('rv-hide');
-    showPen();
+    setPen(UI.penText || '最後一名');
     try { celebrate(); } catch (e) { console.warn(e); }
     return;
   }
@@ -3353,7 +3352,7 @@ function playAwardReveal() {
   if (p2 && p2.querySelector('.nm')) steps.push(() => p2.classList.add('rv-show'));
   else if (p2) p2.classList.add('rv-show');
   if (p1) steps.push(() => { p1.classList.add('rv-show'); try { celebrate(); } catch (e) { console.warn(e); } });
-  const finish = () => { if (g) g.classList.add('rv-show'); st.classList.remove('rv-hide'); showPen(); };
+  const finish = () => { if (g) g.classList.add('rv-show'); st.classList.remove('rv-hide'); setPen(UI.penText || '最後一名'); };
   steps.push(finish);
   steps.forEach((fn, i) => UI.awardTimers.push(setTimeout(fn, 260 + i * 880)));
 }
@@ -3548,8 +3547,7 @@ function renderAward() {
   const sig = String((S.results && S.results.at) || 'pub');
   if (document.body.dataset.v === 'award' && UI.awardPlayed !== sig) playAwardReveal();
   const st = $('#a-body .stage');
-  if (document.body.dataset.v === 'award' && !(st && st.classList.contains('rv-hide'))) UI.penSeen = sig;  // redrawn in the middle of the reveal: everything is on screen now
-  if (!(st && st.classList.contains('rv-hide'))) setPen(UI.penSeen === sig ? penTxt : '最後一名');  // the lobby shows the name only after this phone has watched the reveal
+  if (!(st && st.classList.contains('rv-hide'))) setPen(penTxt);
 }
 
 /* ---------- Actions ---------- */
