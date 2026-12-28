@@ -743,6 +743,7 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .ground .gl{display:block;font-size:11px;font-weight:700;color:#ff94a4}
 .stage.rv-hide .p,.stage.rv-hide .ground{opacity:0;transform:translateY(22px)}
 .stage .rv-show{opacity:1!important;transform:none!important}
+.stage.rv-hide ~ .rv-detail{display:none}
 
 .rv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
 .rv-head h3{margin:0}
@@ -1736,6 +1737,9 @@ function route() {
   closeStory();
   closeExtraReveal();
   closeSplitForm(); SP.arm = null; renderSplit();
+  if (S.rPwArm || S.rUnbindArm || S.rDelArm) { S.rPwArm = S.rUnbindArm = S.rDelArm = null; renderRoster(); }
+  if (S.voidArm) { S.voidArm = null; renderHand(); }
+  if (S.judgeAllArm) { S.judgeAllArm = false; renderAcc(); renderPHost(); }
   const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
   if (v !== 'award') { clearAwardTimers(); UI.awardPlayed = null; }
   if (v !== 'home') {
@@ -2561,7 +2565,7 @@ function renderRoster() {
   const cOpts = cur => '<option value="">未設</option>' + COLOR_KEYS.map(k => `<option value="${k}"${cur === k ? ' selected' : ''}>${COLORS[k].emoji} ${COLORS[k].label}</option>`).join('');
   setHTML(el, `<h3>主持人：玩家名單與密碼</h3>
   <p class="note">只有你看得到這塊。把密碼私下傳給每位玩家，並可指定每位玩家的代表色（留言板會用顏色區分）。${myb}</p>
-  ${testNote()}<div class="tw"><table><tr><th>玩家</th><th>顏色</th><th>密碼</th><th>手機</th><th></th></tr>${ids.map(id => `<tr><td>${esc(S.roster[id].name)}</td><td><select class="r-csel" data-r-color="${esc(id)}" aria-label="${esc(S.roster[id].name)} 的代表色">${cOpts(colorOf(id))}</select></td><td><code>${esc((S.secrets[id] || {}).pw || '')}</code></td><td>${cnt[id] || 0}</td><td>${testBtn(id)}<button type="button" class="small ghost" data-r-pw="${esc(id)}">換密碼</button> <button type="button" class="small ghost" data-r-unbind="${esc(id)}">解綁</button> <button type="button" class="small ghost" data-r-del="${esc(id)}">${S.rDelArm === id ? '確定刪除？' : '刪除'}</button></td></tr>`).join('')}</table></div>
+  ${testNote()}<div class="tw"><table><tr><th>玩家</th><th>顏色</th><th>密碼</th><th>手機</th><th></th></tr>${ids.map(id => `<tr><td>${esc(S.roster[id].name)}</td><td><select class="r-csel" data-r-color="${esc(id)}" aria-label="${esc(S.roster[id].name)} 的代表色">${cOpts(colorOf(id))}</select></td><td><code>${esc((S.secrets[id] || {}).pw || '')}</code></td><td>${cnt[id] || 0}</td><td>${testBtn(id)}<button type="button" class="small ghost" data-r-pw="${esc(id)}">${S.rPwArm === id ? '確定換密碼？' : '換密碼'}</button> <button type="button" class="small ghost" data-r-unbind="${esc(id)}">${S.rUnbindArm === id ? '確定解綁？' : '解綁'}</button> <button type="button" class="small ghost" style="margin-left:10px;color:#ff94a4" data-r-del="${esc(id)}">${S.rDelArm === id ? '確定刪除？' : '刪除'}</button></td></tr>`).join('')}</table></div>
   <div class="row"><input id="r-name" data-k="rname" value="${esc(S.d.rname || '')}" maxlength="12" placeholder="玩家名字" aria-label="玩家名字"><button type="button" id="r-add">新增玩家</button></div>
   <div class="row" style="margin-top:12px"><button type="button" class="small ghost" data-host="out">主持人登出</button></div>`);
 }
@@ -2950,7 +2954,7 @@ function renderHand() {
       ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中・任務失敗</span>' : ''}
       <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
       <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${t.status === 'active'
-        ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">✓ 完成了</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">被猜中了</button>`
+        ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">✓ 完成了</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">${S.voidArm === t.id ? '確定被猜中？' : '被猜中了'}</button>${S.voidArm === t.id ? '<button type="button" class="small ghost" data-void-no="1">先不要</button>' : ''}`
         : `<button type="button" class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
       ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`;
   }).join('') + '<p class="d-warn">提醒：任務若未完成或失敗，結算扣 −1 皮斯！</p>');
@@ -2965,11 +2969,12 @@ function renderAcc() {
   const pend = ts.filter(t => t.ok === undefined).length;
   const canJudge = S.owner && !(S.results && S.results.published);
   const late = canJudge ? lateAcc().length : 0;
-  setHTML(el, (canJudge ? `<div class="row"><button type="button" class="ghost" id="acc-late" style="flex:1" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : late ? `＋ 加入剛完成的 ${late} 張任務` : '更新任務和照片'}</button></div>` : '') + (canJudge && pend ? `<div class="row"><button type="button" class="judge-all" style="flex:1">一鍵結算任務（${pend} 張待判定都算失敗）</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><div class="acc-hd">${avImg(t.uid, 'acc-av')}<b>${esc(nameOf(t.uid))}</b><span class="tag acc">累積</span>${J(t)}</div>
+  const judgeAllBtn = canJudge && pend ? `<div class="row" style="margin-top:10px"><button type="button" class="ghost judge-all" style="flex:1">${S.judgeAllArm ? `確定把 ${pend} 張待判定都算失敗？` : `一鍵結算任務（${pend} 張待判定都算失敗）`}</button>${S.judgeAllArm ? '<button type="button" class="ghost" data-judge-all-no="1">先不要</button>' : ''}</div>` : '';
+  setHTML(el, (canJudge ? `<div class="row"><button type="button" class="ghost" id="acc-late" style="flex:1" ${S.revealing ? 'disabled' : ''}>${S.revealing ? '處理中…' : late ? `＋ 加入剛完成的 ${late} 張任務` : '更新任務和照片'}</button></div>` : '') + (ts.length ? ts.map((t, i) => `<div class="task"><div class="acc-hd">${avImg(t.uid, 'acc-av')}<b>${esc(nameOf(t.uid))}</b><span class="tag acc">累積</span>${J(t)}</div>
     <div class="tx" style="margin-top:6px;font-weight:700">${esc(t.text)}</div>
     <div class="gal">${(t.photos || []).map(id => S.revealPh[id] ? `<figure><img alt="${esc(t.text)}" src="${esc(photoSrc(S.revealPh[id]))}"></figure>` : '').join('')}</div>
     ${canJudge ? `<div class="row"><button type="button" class="small${t.ok === true ? '' : ' ghost'}" data-judge="${i}:1">✓ 任務成功</button><button type="button" class="small${t.ok === false ? '' : ' ghost'}" data-judge="${i}:0">✗ 任務失敗</button></div>` : ''}</div>`).join('')
-    : '<p class="note">這一輪沒有人完成累積任務。</p>'));
+    : '<p class="note">這一輪沒有人完成累積任務。</p>') + judgeAllBtn);
 }
 
 /* ---------- Host Mission Controls ---------- */
@@ -3175,13 +3180,23 @@ async function doneAccTasks(keep) {
 }
 function missionStats(ids) {
   const acc = accBonus(), st = {};
-  const okHid = (uid, hid) => ((S.reveal && S.reveal.tasks) || []).some(t => t.uid === uid && t.hid === hid && t.ok === true);
+  const judgeOf = (uid, hid) => {
+    const t = ((S.reveal && S.reveal.tasks) || []).find(x => x.uid === uid && x.hid === hid);
+    return t ? t.ok : undefined;
+  };
   for (const uid of ids) {
     const sm = S.sums[uid];
     const cards = sm && Number(sm.round || 0) === round() && Number(sm.epoch || 0) === epoch() ? (sm.cards || []) : [];
     const nowDone = cards.filter(c => c.type !== 'acc' && c.status === 'done').length;
-    const extraFail = cards.filter(c => c.status === 'void' || !(c.type === 'acc' ? okHid(uid, c.id) : c.status === 'done')).length;
-    st[uid] = {acc: acc[uid] || 0, done: nowDone + (acc[uid] || 0), extraFail, king: 0, reported: !!cards.length || !!(sm && Number(sm.round || 0) === round())};
+    let pending = 0, confirmedFail = 0;
+    for (const c of cards) {
+      if (c.status === 'void') confirmedFail++;
+      else if (c.type === 'acc') {
+        if (c.status !== 'done') confirmedFail++;
+        else { const j = judgeOf(uid, c.id); if (j === false) confirmedFail++; else if (j !== true) pending++; }
+      } else if (c.status !== 'done') confirmedFail++;
+    }
+    st[uid] = {acc: acc[uid] || 0, done: nowDone + (acc[uid] || 0), pending, confirmedFail, extraFail: confirmedFail + pending, king: 0, reported: !!cards.length || !!(sm && Number(sm.round || 0) === round())};
   }
   const max = Math.max(0, ...ids.map(id => st[id].done));
   const top = ids.filter(id => st[id].done === max);
@@ -3250,15 +3265,22 @@ function renderPHost() {
   <div class="row"><button type="button" id="h-calc" ${cfgWait()}>儲存布袋並計算</button></div>
   <h3 style="margin-top:16px">秘密任務結算：累積任務</h3>
   <p class="note">按下公開後，大家可以看到完成累積任務的照片並一起判定成功或失敗。</p>
-  ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>${n ? '<div class="row"><button type="button" class="judge-all">一鍵結算任務（待判定都算失敗）</button></div>' : ''}`; })() : ''}
+  ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>${n ? `<div class="row"><button type="button" class="ghost judge-all">${S.judgeAllArm ? `確定把 ${n} 張待判定都算失敗？` : '一鍵結算任務（待判定都算失敗）'}</button>${S.judgeAllArm ? '<button type="button" class="ghost" data-judge-all-no="1">先不要</button>' : ''}</div>` : ''}`; })() : ''}
   <div class="row"><button type="button" id="h-reveal" ${S.revealing ? 'disabled' : cfgWait()}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
   <h3 style="margin-top:16px">未完成扣分、任務王與手動調整</h3>
-  ${(() => { const st = missionStats(ids), adj = S.cfg.adj || {};
-    return `<div class="tw"><table><tr><th>玩家</th><th>完成</th><th>扣分</th><th>任務王</th><th>調整</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}${st[id].reported ? '' : ' <span class="tag">未回報</span>'}</td><td>${esc(st[id].done)}</td><td>${st[id].extraFail ? '−' + esc(st[id].extraFail) : '0'}</td><td>+${esc(st[id].king)}</td><td><input class="adj" type="number" inputmode="numeric" step="1" data-uid="${esc(id)}" data-k="j:${esc(id)}" data-def="${esc(adj[id] ?? '')}" aria-label="${esc(nameOf(id))} 的手動調整"></td></tr>`).join('')}</table></div>`; })()}
+  ${(() => { const st = missionStats(ids), adj = S.cfg.adj || {}, anyPend = ids.some(id => st[id].pending > 0);
+    return `<div class="tw"><table><tr><th>玩家</th><th>完成</th><th>扣分</th><th>任務王</th><th>調整</th></tr>${ids.map(id => {
+      const s = st[id];
+      const doneTxt = esc(s.done) + (s.pending ? ` <span class="tag">待判定 ${esc(s.pending)}</span>` : '');
+      const failTxt = s.confirmedFail ? '−' + esc(s.confirmedFail) + (s.pending ? ' <span class="note">＋待判定</span>' : '') : s.pending ? '<span class="note">待判定</span>' : '0';
+      const kingTxt = anyPend ? '<span class="note">待判定</span>' : '+' + esc(s.king);
+      return `<tr><td>${esc(nameOf(id))}${s.reported ? '' : ' <span class="tag">未回報</span>'}</td><td>${doneTxt}</td><td>${failTxt}</td><td>${kingTxt}</td><td><input class="adj" type="number" inputmode="numeric" step="1" data-uid="${esc(id)}" data-k="j:${esc(id)}" data-def="${esc(adj[id] ?? '')}" aria-label="${esc(nameOf(id))} 的手動調整"></td></tr>`;
+    }).join('')}</table></div>${anyPend ? '<p class="note">有累積任務還沒判定，待判定的不先扣分，任務王也等判定完才算。</p>' : ''}
   <div class="row"><button type="button" id="h-adj" ${cfgWait()}>儲存調整並計算</button></div>
   <h3 style="margin-top:16px">結算預覽</h3>
+  ${S.preview && anyPend ? '<p class="note">還有累積任務待判定，下面預覽先以失敗試算，判定完會自動更新。</p>' : ''}
   <div id="h-prev">${S.preview ? resultTable(S.preview) : ''}</div>
-  ${S.preview ? pubHTML() : ''}`);
+  ${S.preview ? pubHTML() : ''}`; })()}`);
 }
 
 /* ---------- Celebrate, Memory Cards & Award Stage ---------- */
@@ -3286,13 +3308,16 @@ function playAwardReveal() {
   clearAwardTimers();
   if (document.body.dataset.v !== 'award') return;
   const st = $('#a-body .stage'); if (!st) return;
+  const setPen = txt => $$('.pen-who').forEach(e => { e.textContent = txt; });
   UI.awardPlayed = String((S.results && S.results.at) || 'pub');
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     st.classList.remove('rv-hide');
+    setPen(UI.penText || '最後一名');
     try { celebrate(); } catch (e) { console.warn(e); }
     return;
   }
   st.classList.add('rv-hide');
+  setPen('最後一名');
   st.querySelectorAll('.rv-show').forEach(el => el.classList.remove('rv-show'));
   void st.offsetWidth;
   const p3 = st.querySelector('.p3'), p2 = st.querySelector('.p2'), p1 = st.querySelector('.p1'), g = st.querySelector('.ground');
@@ -3302,8 +3327,8 @@ function playAwardReveal() {
   if (p2 && p2.querySelector('.nm')) steps.push(() => p2.classList.add('rv-show'));
   else if (p2) p2.classList.add('rv-show');
   if (p1) steps.push(() => { p1.classList.add('rv-show'); try { celebrate(); } catch (e) { console.warn(e); } });
-  if (g) steps.push(() => { g.classList.add('rv-show'); st.classList.remove('rv-hide'); });
-  else steps.push(() => { st.classList.remove('rv-hide'); });
+  const finish = () => { if (g) g.classList.add('rv-show'); st.classList.remove('rv-hide'); setPen(UI.penText || '最後一名'); };
+  steps.push(finish);
   steps.forEach((fn, i) => UI.awardTimers.push(setTimeout(fn, 260 + i * 880)));
 }
 function memTasks() {
@@ -3486,11 +3511,14 @@ function renderAward() {
   const spot = (i, cls) => { const k = ranks[i]; if (k === undefined || (ranks.length > 1 && k === last)) return `<div class="p ${cls}"></div>`;
     const rs = at(k); return `<div class="p ${cls}">${cls === 'p1' ? '<div class="crw" aria-hidden="true">👑</div>' : ''}<div class="avs${rs.length > 1 ? ' many' : ''}">${rs.map(r => avImg(r.uid, 'pav')).join('')}</div><div class="rk">${esc(k)}</div><div class="nm">${rs.map(r => esc(nameOf(r.uid))).join('<br>')}</div><div style="font-size:13px;color:var(--gold);font-weight:900">${esc(rs[0].total)} 枚</div></div>`; };
   const pen = ranks.length > 1 ? at(last) : [];
-  setPen(pen.length ? pen.map(r => nameOf(r.uid)).join('、') : '最後一名');
+  const penTxt = pen.length ? pen.map(r => nameOf(r.uid)).join('、') : '最後一名';
+  UI.penText = penTxt;
+  const curStage = $('#a-body .stage');
+  if (!(curStage && curStage.classList.contains('rv-hide'))) setPen(penTxt);
   const ground = pen.length ? `<div class="ground" role="group" aria-label="懲罰：${pen.map(r => esc(nameOf(r.uid))).join('、')}">${pen.map(r => `<div class="gw">${avImg(r.uid, 'cav')}<span class="tear" aria-hidden="true">💧</span><span class="tear b" aria-hidden="true">💧</span><span class="sob" aria-hidden="true">😭</span></div><span class="gn">${esc(nameOf(r.uid))}</span>`).join('')}<span class="gl">懲罰</span></div>` : '';
   const html = `<div class="stage"><div class="podium">${spot(1, 'p2')}${spot(0, 'p1')}${spot(2, 'p3')}</div>${ground}</div>
-  <div class="rv-head"><h3>結算明細</h3><button type="button" class="small ghost" id="res-view">${S.resChart ? '看明細卡片' : '看堆疊長條圖'}</button></div>
-  ${S.resChart ? resultChart(rows) : resultTable(rows)}`;
+  <div class="rv-detail"><div class="rv-head"><h3>結算明細</h3><button type="button" class="small ghost" id="res-view">${S.resChart ? '看明細卡片' : '看堆疊長條圖'}</button></div>
+  ${S.resChart ? resultChart(rows) : resultTable(rows)}</div>`;
   if (el._h !== html) clearAwardTimers();
   setHTML(el, html);
   renderBestEffect(true);
@@ -3767,12 +3795,20 @@ document.addEventListener('click', e => {
       delete S.d.rname; $('#r-name') && ($('#r-name').value = '');
     }).finally(() => { S.rAdding = false; });
   }
-  else if (ds.rPw && S.owner) act(() => S.db.doc('secrets/' + ds.rPw).set({pw: genPw()}));
-  else if (ds.rUnbind && S.owner) act(async () => {
-    for (const [uid, b] of Object.entries(S.binds)) if (b.pid === ds.rUnbind) await S.db.doc('bind/' + uid).delete();
-  });
+  else if (ds.rPw && S.owner) {
+    if (S.rPwArm !== ds.rPw) { S.rPwArm = ds.rPw; S.rUnbindArm = S.rDelArm = null; renderRoster(); return; }
+    S.rPwArm = null;
+    act(() => S.db.doc('secrets/' + ds.rPw).set({pw: genPw()}));
+  }
+  else if (ds.rUnbind && S.owner) {
+    if (S.rUnbindArm !== ds.rUnbind) { S.rUnbindArm = ds.rUnbind; S.rPwArm = S.rDelArm = null; renderRoster(); return; }
+    S.rUnbindArm = null;
+    act(async () => {
+      for (const [uid, b] of Object.entries(S.binds)) if (b.pid === ds.rUnbind) await S.db.doc('bind/' + uid).delete();
+    });
+  }
   else if (ds.rDel && S.owner) {
-    if (S.rDelArm !== ds.rDel) { S.rDelArm = ds.rDel; renderRoster(); return; }
+    if (S.rDelArm !== ds.rDel) { S.rDelArm = ds.rDel; S.rPwArm = S.rUnbindArm = null; renderRoster(); return; }
     S.rDelArm = null;
     act(async () => {
       for (const [uid, b] of Object.entries(S.binds)) if (b.pid === ds.rDel) await S.db.doc('bind/' + uid).delete();
@@ -3891,7 +3927,10 @@ document.addEventListener('click', e => {
       if (warn) alertBox('任務已刪除，但有部分資料沒清乾淨（例如任務池沒放回）。請重新整理後再確認一次。');
     });
   }
+  else if (ds.voidNo) { S.voidArm = null; renderHand(); }
   else if (ds.st) {
+    if (ds.st === 'void' && S.voidArm !== ds.id) { S.voidArm = ds.id; renderHand(); return; }
+    S.voidArm = null;
     const isDone = ds.st === 'done', rect = isDone ? t.getBoundingClientRect() : null;
     act(async () => {
       await S.db.doc('data/users/' + S.me + '/' + ds.id).update({status: ds.st, upDone: false});
@@ -3909,13 +3948,17 @@ document.addEventListener('click', e => {
   else if (ds.updone) act(() => S.db.doc('data/users/' + S.me + '/' + ds.updone).update({upDone: true}));
   else if (ds.upedit) act(() => S.db.doc('data/users/' + S.me + '/' + ds.upedit).update({upDone: false}));
   else if (S.results && S.results.published && (ds.judge !== undefined || t.classList.contains('judge-all') || ['h-reveal', 'h-pred', 'h-calc', 'h-adj', 'h-pub', 'p-save', 'p-edit'].includes(id))) { /* 結果已公布：全部鎖定 */ }
+  else if (ds.judgeAllNo) { S.judgeAllArm = false; renderAcc(); renderPHost(); }
   else if (ds.judge !== undefined && S.owner) {
+    S.judgeAllArm = false;
     const [i, v] = ds.judge.split(':'), ts = ((S.reveal && S.reveal.tasks) || []).map(x => ({...x}));
     if (!ts[+i]) return;
     ts[+i].ok = v === '1';
     act(() => S.db.doc('config/reveal').set({...S.reveal, tasks: ts}));
   }
   else if (t.classList.contains('judge-all') && S.owner && S.reveal) {
+    if (!S.judgeAllArm) { S.judgeAllArm = true; renderAcc(); renderPHost(); return; }
+    S.judgeAllArm = false;
     const ts = (S.reveal.tasks || []).map(x => x.ok === undefined ? {...x, ok: false} : {...x});
     act(() => S.db.doc('config/reveal').set({...S.reveal, tasks: ts}));
   }
@@ -3925,6 +3968,7 @@ document.addEventListener('click', e => {
   }
   else if (id === 'h-reveal') {
     if (S.revealing || !S.cfgReady) return;
+    S.judgeAllArm = false;
     S.revealing = true; renderPHost();
     act(async () => {
       if (S.cfg.revealAcc) { await saveCfg({revealAcc: false}); return; }
@@ -3935,6 +3979,7 @@ document.addEventListener('click', e => {
   }
   else if (id === 'acc-late' && S.owner) {
     if (S.revealing || !S.reveal) return;
+    S.judgeAllArm = false;
     S.revealing = true; renderAcc(); renderPHost();
     act(async () => {
       const late = lateAcc().length, now = await doneAccTasks(true), key = t => t.uid + '/' + t.hid;
