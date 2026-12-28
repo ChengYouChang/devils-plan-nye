@@ -2312,14 +2312,16 @@ const nameOf = id => (S.roster[id] && S.roster[id].name) || (S.players[id] && S.
 const joined = () => !!S.players[S.me] && Number(S.players[S.me].epoch || 0) === epoch();
 const round = () => Number(S.cfg.round || 0);
 const epoch = () => Number(S.cfg.epoch || 0);
+const predVer = () => Number(S.cfg.predVer || 0);  // 重置遊戲 bumps this instead of epoch: old predictions go stale, players and messages stay
 
 function syncPreds() {
-  const fresh = d => d && Number(d.epoch || 0) === epoch();
+  const fresh = d => d && Number(d.epoch || 0) === epoch() && Number(d.predVer || 0) === predVer();
+  const game = epoch() + ':' + predVer();
   S.myPred = fresh(S.myPredRaw) ? S.myPredRaw : null;
   S.allPreds = {};
   for (const [k, v] of Object.entries(S.allPredsRaw || {})) if (fresh(v)) S.allPreds[k] = v;
-  if (S.cfgReady && S.seenEpoch !== undefined && S.seenEpoch !== epoch()) { S.d = {}; S.preview = null; S.previewBags = null; }
-  if (S.cfgReady) S.seenEpoch = epoch();
+  if (S.cfgReady && S.seenGame !== undefined && S.seenGame !== game) { S.d = {}; S.preview = null; S.previewBags = null; }
+  if (S.cfgReady) S.seenGame = game;
   const mine = S.me && S.players[S.me];
   if (S.cfgReady && mine && Number(mine.epoch || 0) !== epoch() && !S.plCleaning) {
     S.plCleaning = true;
@@ -2406,11 +2408,24 @@ function renderRoster() {
   <div class="row"><input id="r-name" data-k="rname" value="${esc(S.d.rname || '')}" maxlength="12" placeholder="玩家名字" aria-label="玩家名字"><button type="button" id="r-add">新增玩家</button></div>
   <div class="row" style="margin-top:12px"><button type="button" class="small ghost" data-host="out">主持人登出</button></div>`);
 }
+const FACTORY = {
+  game: {name: '重置遊戲', del: '所有任務、照片、預言、結算', keep: '留言、密碼、手機綁定、玩家名單、顏色、人物介紹、範例任務'},
+  all: {name: '重置遊戲和玩家', del: '所有任務、照片、預言、結算、留言、手機綁定、舊密碼', keep: '玩家名單、顏色、人物介紹、範例任務'}
+};
+const FACTORY_DONE_ALL = '重置好了。新密碼在上面的玩家名單，請重新傳給大家。';
+try { if (sessionStorage.getItem('factoryDone')) { sessionStorage.removeItem('factoryDone'); S.factoryMsg = FACTORY_DONE_ALL; } } catch (e) {}
 function renderFHost() {
   const el = $('#h-factory-box'); if (!el) return; el.hidden = !S.owner; if (!S.owner) return;
-  setHTML(el, `<h3>主持人：清除所有資料</h3>
-  <p class="note">清除後回到原廠設定：玩家任務、照片、留言、預言、結算全部刪除，任務池保留目前 ${S.pool.filter(p => p.ex).length} 張範例任務，所有開關關閉。玩家名單、顏色和人物介紹保留。</p>
-  <div class="row"><button type="button" class="ghost" id="h-factory" ${S.factoryBusy ? 'disabled' : ''}>${S.factoryBusy ? '清除中…' : S.factoryArm ? '確定清除所有資料？無法復原' : '清除所有資料'}</button>${S.factoryArm && !S.factoryBusy ? '<button type="button" class="ghost" id="h-factory-no">取消</button>' : ''}</div>`);
+  const busy = S.factoryBusy, arm = S.factoryArm;
+  const msg = S.factoryMsg || ((S.cfg.resetting || S.cfg.resetFailed) && !busy && !S.resetting ? '上次重置沒有跑完，請再按一次重置。' : '');
+  setHTML(el, `<h3>主持人：重置</h3>
+  <p class="note"><b>重置遊戲：</b>刪除任務、照片、預言和結算。留言、密碼和手機綁定都不變。</p>
+  <p class="note"><b>重置遊戲和玩家：</b>除了上面那些，還會刪除留言、解綁所有手機，並幫每位玩家換新密碼。</p>
+  <p class="note">兩種都會關閉所有開關，並保留玩家名單、顏色、人物介紹和目前 ${S.pool.filter(p => p.ex).length} 張範例任務。</p>
+  ${busy ? `<p><b>${FACTORY[busy].name}中，請先不要關掉這一頁…</b></p>`
+    : arm ? `<div class="card warn-box"><p><b>確定要${FACTORY[arm].name}嗎？無法復原。</b></p><p class="note">會刪除：${FACTORY[arm].del}。<br>會保留：${FACTORY[arm].keep}。${arm === 'all' ? '<br>每位玩家都要用新密碼重新登入' + (S.me ? '，你這支手機也是' : '') + '。新密碼會出現在上面的玩家名單。' : ''}</p><div class="row"><button type="button" data-factory-go="${arm}">確定${FACTORY[arm].name}</button><button type="button" class="ghost" id="h-factory-no">取消</button></div></div>`
+    : `<div class="row">${Object.keys(FACTORY).map(k => `<button type="button" class="ghost" data-factory="${k}">${FACTORY[k].name}</button>`).join('')}</div>`}
+  ${msg && !busy ? `<p class="note" role="status"><b>${msg}</b></p>` : ''}`);
 }
 
 /* ---------- Bottom Tab Indicators ---------- */
@@ -2547,7 +2562,7 @@ function renderJoin() {
   $$('.joinbox').forEach(b => { if (!boxes.includes(b)) b.hidden = true; });
   if (S.me) {
     boxes.forEach(b => b.hidden = true);
-    if (S.cfgReady && S.playersReady && !joined() && !S.joining) {
+    if (S.cfgReady && S.playersReady && !joined() && !S.joining && S.factoryBusy !== 'all') {
       S.joining = true;
       S.db.doc('players/' + S.me).set({name: nameOf(S.me), epoch: epoch(), at: Date.now()})
         .catch(e => console.error(e)).finally(() => { S.joining = false; });
@@ -3290,6 +3305,61 @@ async function draw() {
   }
 }
 
+/* ---------- Host Resets ---------- */
+// mode 'game': wipe the game, keep messages, passwords and bound phones. mode 'all': also wipe those.
+// The host cannot delete predictions (rules); bumping predVer / epoch makes them stale, and each player's page deletes its own.
+async function factoryReset(mode) {
+  if (S.factoryBusy || !S.cfgReady) return;
+  if (S.resetting || S.revealing) { S.factoryMsg = '另一個動作還在進行，請稍後再試。'; renderFHost(); return; }
+  const all = mode === 'all', db = S.db, cfg = db.doc('config/game');
+  // offline reads resolve with an empty cached list: treat that as a failure, not as "nothing to delete"
+  const list = async path => { const s = await db.collection(path).get(); if (s.metadata.fromCache) throw new Error('offline'); return s.docs; };
+  const wipe = async path => { for (const d of await list(path)) await db.doc(path + '/' + d.id).delete(); };
+  const next = {round: round() + 1, epoch: epoch() + (all ? 1 : 0), predVer: predVer() + 1};
+  let ok = true, own = false;
+  S.factoryBusy = mode; S.factoryArm = null; S.factoryMsg = ''; renderFHost();
+  try {
+    await cfg.set({...next, resetting: true});
+    await new Promise(r => setTimeout(r, 1500));
+    const pids = (await list('roster')).map(d => d.id);
+    if (all) {
+      // new passwords first: from here on no player page can write, so nothing comes back after the wipe
+      for (const pid of pids) await db.doc('secrets/' + pid).set({pw: genPw()});
+      for (const d of await list('bind')) {
+        if (d.id === S.uid) own = true;  // this page reloads when its own binding goes, so that one is last
+        else await db.doc('bind/' + d.id).delete();
+      }
+    }
+    for (const uid of new Set([...pids, ...Object.keys(S.players)])) {
+      await wipe('data/users/' + uid);
+      await wipe('acct/' + uid + '/items');
+      await wipe('accph/' + uid + '/items');
+      await db.doc('acct/' + uid + '/sum/s').delete();
+    }
+    for (const d of await list('pool')) {
+      const p = d.data();
+      if (!p.ex) await db.doc('pool/' + d.id).delete();
+      else if (p.taken) await db.doc('pool/' + d.id).update({taken: false});
+    }
+    await wipe('reveal_ph');
+    await db.doc('config/reveal').delete();
+    await db.doc('config/results').delete();
+    if (all) await wipe('players');  // messages live in these docs
+  } catch (e) { console.error(e); ok = false; }
+  S.preview = null; S.previewBags = null; S.previewAdj = null; S.d = {};
+  try {
+    await cfg.set({...next, resetting: false, ...(ok ? {} : {resetFailed: true})});
+    if (ok && own) {
+      await db.doc('bind/' + S.uid).delete();
+      try { sessionStorage.setItem('factoryDone', '1'); } catch (e) {}  // show the result after the reload
+      location.reload(); return;
+    }
+  } catch (e) { console.error(e); ok = false; }
+  S.factoryBusy = null;
+  S.factoryMsg = !ok ? `${FACTORY[mode].name}沒有跑完，請再按一次。` : all ? FACTORY_DONE_ALL : '重置好了，可以開始新的一局。';
+  renderAll();
+}
+
 async function resizePhoto(file) {
   const url = URL.createObjectURL(file);
   try {
@@ -3360,7 +3430,7 @@ document.addEventListener('click', e => {
   if (ds.gbSend) {
     const k = ds.gbSend;
     if (!S.me || !CARDS.some(c => c.key === k) || S.gbBusy) return;
-    if (!S.cfgReady || !S.playersReady || S.joining) { alertBox('資料同步中，請稍後再試。'); return; }
+    if (!S.cfgReady || !S.playersReady || S.joining || S.factoryBusy) { alertBox('資料同步中，請稍後再試。'); return; }
     const form = t.closest('.gb-form');
     const inp = form && form.querySelector('.gb-in');
     const txt = ((inp && inp.value) || '').trim();
@@ -3509,6 +3579,7 @@ document.addEventListener('click', e => {
   else if (id === 'd-draw') act(draw);
   else if (id === 'd-extra') { if (!S.extraArm) { S.extraArm = true; renderDraw(); } else act(draw); }
   else if (id === 'h-reset') {
+    if (S.factoryBusy) return;
     if (!S.resetArm) { S.resetArm = true; renderMHost(); return; }
     S.resetting = true; renderMHost();
     act(async () => {
@@ -3532,36 +3603,9 @@ document.addEventListener('click', e => {
     }).finally(() => { S.resetting = false; S.resetArm = false; renderMHost(); });
   }
   else if (id === 'h-reset-no') { S.resetArm = false; renderMHost(); }
-  else if (id === 'h-factory-no') { S.factoryArm = false; renderFHost(); }
-  else if (id === 'h-factory' && S.owner) {
-    if (S.factoryBusy) return;
-    if (!S.factoryArm) { S.factoryArm = true; renderFHost(); return; }
-    S.factoryBusy = true; renderFHost();
-    const r1 = round() + 1, e1 = epoch() + 1;
-    const uids = new Set(Object.keys(S.players));
-    act(async () => {
-      await S.db.doc('config/game').set({round: r1, epoch: e1, resetting: true});
-      await new Promise(r => setTimeout(r, 1500));
-      for (const id of Object.keys(S.roster)) uids.add(id);
-      for (const uid of uids) for (const c of ['acct', 'accph']) {
-        for (const d of (await S.db.collection(c + '/' + uid + '/items').get()).docs) await S.db.doc(c + '/' + uid + '/items/' + d.id).delete();
-      }
-      for (const uid of uids) { try { await S.db.doc('acct/' + uid + '/sum/s').delete(); } catch (e) { console.warn(e); } }
-      for (const d of (await S.db.collection('pool').get()).docs) {
-        const p = d.data();
-        if (!p.ex) await S.db.doc('pool/' + d.id).delete();
-        else if (p.taken) await S.db.doc('pool/' + d.id).update({taken: false});
-      }
-      for (const d of (await S.db.collection('reveal_ph').get()).docs) await S.db.doc('reveal_ph/' + d.id).delete();
-      await S.db.doc('config/reveal').delete();
-      await S.db.doc('config/results').delete();
-      for (const d of (await S.db.collection('players').get()).docs) { try { await S.db.doc('players/' + d.id).delete(); } catch (e) { console.warn(e); } }
-    }).finally(async () => {
-      S.preview = null; S.previewBags = null; S.previewAdj = null; S.d = {};
-      try { await S.db.doc('config/game').set({round: r1, epoch: e1, resetting: false}); } catch (e) { console.error(e); }
-      S.factoryBusy = false; S.factoryArm = false; renderAll();
-    });
-  }
+  else if (id === 'h-factory-no') { S.factoryArm = null; renderFHost(); }
+  else if (ds.factory && S.owner) { S.factoryArm = ds.factory; S.factoryMsg = ''; renderFHost(); }
+  else if (ds.factoryGo && S.owner) factoryReset(ds.factoryGo);
   else if (id === 'd-cancel') { S.extraArm = false; renderDraw(); }
   else if (ds.hh !== undefined && S.owner) { watchHostHand(S.hhPid === ds.hh ? null : ds.hh); renderMHost(); }
   else if (ds.hs && S.owner && S.hhPid) {
@@ -3685,7 +3729,7 @@ document.addEventListener('click', e => {
     $$('#p-form .pin').forEach(i => { if (i.value !== '' && Number(i.value) >= 0) g[i.dataset.uid] = Math.floor(Number(i.value)); });
     if (S.predSaving) return;
     S.predSaving = true; renderPredForm();
-    act(async () => { await S.db.doc('predictions/' + S.me).set({g, epoch: epoch(), at: Date.now()}); S.predEdit = false; clearPredDrafts(); }).finally(() => { S.predSaving = false; renderPredForm(); const b = $('#p-edit'); if (b && !S.predEdit) b.focus(); });
+    act(async () => { await S.db.doc('predictions/' + S.me).set({g, epoch: epoch(), predVer: predVer(), at: Date.now()}); S.predEdit = false; clearPredDrafts(); }).finally(() => { S.predSaving = false; renderPredForm(); const b = $('#p-edit'); if (b && !S.predEdit) b.focus(); });
   }
   else if (id === 'p-edit' || id === 'p-cancel') {
     S.predEdit = id === 'p-edit'; clearPredDrafts(); renderPredForm();
@@ -3747,7 +3791,7 @@ async function init() {
     }
   }
   prog(80);
-  db.doc('bind/' + S.uid).onSnapshot(s => { if (S.me && !s.exists && !s.metadata.fromCache) location.reload(); }, e => console.warn(e));
+  db.doc('bind/' + S.uid).onSnapshot(s => { if (S.me && !s.exists && !s.metadata.fromCache && !S.factoryBusy) location.reload(); }, e => console.warn(e));
   db.collection('roster').onSnapshot(s => {
     netSnap(s);
     S.roster = {}; s.docs.forEach(d => S.roster[d.id] = d.data());
