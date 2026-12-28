@@ -4110,7 +4110,7 @@ const SPM = (() => {
 })();
 /* split-math:end */
 const SP_MAX = 9999999, SP_IDS = ['jack', 'tina', 'ariel', 'kevin', 'ching'];  // fixed five, same keys as img/avatar and firestore.rules
-const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null, wipe: 0, wiped: []};  // arm: the repayment waiting for a second tap; wipe: when 刪除所有紀錄 was pressed; wiped: deleted by a wipe that did not finish
+const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null, wipe: 0, wiped: [], draft: {}};  // draft: a new entry closed before it was saved, by kind; arm: the repayment waiting for a second tap; wipe: when 刪除所有紀錄 was pressed; wiped: deleted by a wipe that did not finish
 const spPid = k => rosterIds().find(id => playerKey(S.roster[id].name) === k);
 const spName = k => { const p = spPid(k), c = CARDS.find(x => x.key === k); return p ? S.roster[p].name : c ? c.name : k; };
 const spMe = () => { const k = S.me && S.roster[S.me] ? playerKey(S.roster[S.me].name) : ''; return SP_IDS.includes(k) ? k : null; };
@@ -4207,13 +4207,14 @@ async function unwipeSplit(list) {
 
 /* 記帳表單 */
 function openSplitForm(k, t) {
-  const me = spMe();
+  const me = spMe(), d = !t && SP.draft[k];
+  if (d) delete SP.draft[k];  // closing the form puts it back
   SP.F = t ? {k: t.k, id: t.id, up: t.up, at: t.at, x: String(t.amt), title: t.title, by: t.by, date: t.date, mode: t.mode, w: Object.fromEntries(Object.entries(t.w || {}).map(([i, v]) => [i, v < 0 ? null : Number(v) || 0])), to: t.k === 't' ? Object.keys(t.s)[0] : null}
-    : {k, id: spId(), up: 0, at: Date.now(), x: '', title: '', by: me, date: spToday(), mode: 'eq', w: k === 'e' ? Object.fromEntries(SP_IDS.map(i => [i, 1])) : {}, to: null};
+    : d || {k, id: spId(), up: 0, at: Date.now(), x: '', title: '', by: me, date: spToday(), mode: 'eq', w: k === 'e' ? Object.fromEntries(SP_IDS.map(i => [i, 1])) : {}, to: null};
   const F = SP.F, T = F.k === 't';
   if ($('#sp-form').hidden) SP.from = document.activeElement;
   $('#sp-form').innerHTML = `<div class="spf${F.up || !T ? ' typing' : ''}"><div class="spf-hd"><span>${F.up ? '修改' : '新增'}${T ? '還款' : '支出'}</span><button type="button" data-sp="close" aria-label="關閉">✕</button></div>
-  <div class="spf-bd">${T ? '' : `<input id="spf-title" type="text" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="買了什麼？例如：芋圓" aria-label="名稱" value="${esc(F.title)}">`}
+  <div class="spf-bd">${d ? '<div class="spf-lb"><span>上次還沒存的內容</span><button type="button" data-sp="fresh">重新填</button></div>' : ''}${T ? '' : `<input id="spf-title" type="text" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="買了什麼？例如：芋圓" aria-label="名稱" value="${esc(F.title)}">`}
     <button type="button" class="spf-amt" data-sp="kp" aria-label="輸入金額"><span>NT$</span><b id="spf-x"></b><span id="spf-eq"></span></button>
     <div class="spf-lb"><span>${T ? '誰付的' : '誰先付'}</span></div><div class="spf-ps" id="spf-by"></div>
     <div class="spf-lb"><span>${T ? '付給誰' : '分給誰（點一下可以拿掉）'}</span>${T ? '' : '<button type="button" data-sp="all" id="spf-all"></button>'}</div><div class="spf-ps" id="spf-in"></div>
@@ -4225,12 +4226,15 @@ function openSplitForm(k, t) {
   $('#sp-form').hidden = false; $('#sp-toast').hidden = true; syncShowOpen();
   if (SP.wipe) { SP.wipe = 0; renderSplit(); }
   spDraw();
-  const f = !F.up && $('#spf-title'); if (f) f.focus(); else $('.spf-amt').focus({preventScroll: true});
+  const f = !F.up && !d && $('#spf-title'); if (f) f.focus(); else $('.spf-amt').focus({preventScroll: true});
 }
-function closeSplitForm() {
-  const el = $('#sp-form'); if (!el || el.hidden) return;
+function closeSplitForm() {  // the back button closes it too; returns true when there was something to keep
+  const el = $('#sp-form'); if (!el || el.hidden) return false;
+  const F = SP.F, keep = !F.up && !F.done && !!(F.x || F.to || F.title.trim());
+  if (keep) SP.draft[F.k] = F;
   el.hidden = true; el.innerHTML = ''; SP.F = null; syncShowOpen();
   const f = SP.from; SP.from = null; if (f && f.isConnected) f.focus({preventScroll: true});
+  return keep;
 }
 function spDraw(keepRows) {
   const F = SP.F; if (!F) return;
@@ -4269,14 +4273,20 @@ function spCheck() {
   let m = bad;
   if (!bad && p.s && F.mode === 'eq') { const e = Object.entries(p.s), lo = Math.min(...e.map(q => q[1])), up = e.filter(q => q[1] > lo).map(q => spName(q[0])); m = `每人 ${spM(lo)}` + (up.length ? `，${up.join('、')}多 $1` : ''); }
   else if (!bad && F.k === 'e' && F.mode === 'ex') m = '沒填的人會平分剩下的金額';
-  if (!h.dataset.hold) { h.textContent = m; h.classList.toggle('bad', !!bad); }
+  const twin = !r.err && F.twinOk === spTwinKey(F, r.amt) ? spTwin(F, r.amt) : null;
+  if (twin) m = `${spDay(twin.date)}已經有「${twin.title}」${spM(twin.amt)}，${spName(twin.by)} 先付。是同一筆嗎？`;
+  if (!h.dataset.hold) { h.textContent = m; h.classList.toggle('bad', !!(bad || twin)); }
   b.disabled = !!r.err || SP.busy;
-  b.textContent = SP.busy ? '儲存中…' : r.err ? ({title: '先輸入名稱', amt: '先輸入金額', by: '先選誰付的', to: '先選付給誰'}[r.err] || '還不能儲存') : `儲存 ${spM(r.amt)}`;
+  b.textContent = SP.busy ? '儲存中…' : r.err ? ({title: '先輸入名稱', amt: F.x ? '金額要大於 0' : '先輸入金額', by: '先選誰付的', to: '先選付給誰'}[r.err] || bad || '還不能儲存') : twin ? `確定要再記一筆 ${spM(r.amt)}` : `儲存 ${spM(r.amt)}`;
   $$('#sp-form .spf-bd input,#sp-form .spf-bd button,#sp-form .spf-kp button').forEach(e => { e.disabled = SP.busy; });
 }
+// a new expense that looks like one already in the book: same day, same amount
+const spTwin = (F, amt) => F.k === 'e' && !F.up ? spList().find(t => t.k === 'e' && t.id !== F.id && t.date === F.date && t.amt === amt) : null;
+const spTwinKey = (F, amt) => F.date + '|' + amt;  // changing the day or the amount asks again
 async function saveSplit(force) {
   const F = SP.F; if (!F || SP.busy) return;
   const r = spResult(); if (r.err) return;
+  if (spTwin(F, r.amt) && F.twinOk !== spTwinKey(F, r.amt)) { F.twinOk = spTwinKey(F, r.amt); spCheck(); $('#spf-hint').scrollIntoView({block: 'center'}); return; }
   const cur = (S.split || []).find(t => t.id === F.id);
   if (F.up && !force && cur && cur.up !== F.up) {
     const h = $('#spf-hint'); h.dataset.hold = '1'; h.classList.add('bad');
@@ -4285,6 +4295,7 @@ async function saveSplit(force) {
   }
   const doc = {k: F.k, title: F.k === 't' ? '還款' : F.title.trim().slice(0, 30).replace(/[\ud800-\udbff]$/, ''), amt: r.amt, by: F.by, date: F.date, mode: F.mode, s: r.s, w: Object.fromEntries(Object.entries(F.w).map(([i, v]) => [i, v === null ? -1 : v])), at: F.at, del: false};
   if (!await spWrite(F.id, doc)) return;
+  F.done = true; if (SP.draft[F.k] === F) delete SP.draft[F.k];  // closed with the back button while it was being saved
   if (SP.F === F) closeSplitForm();
   if (F.up) spToast('改好了'); else spToast('記好了', () => spDrop(F.id, '取消這一筆了'));
 }
@@ -4308,7 +4319,7 @@ const SP_ACT = {
   wipe: () => { SP.wipe = Date.now(); $('#sp-toast').hidden = true; SP.undo = null; renderSplit(); const b = $('[data-sp="wipeNo"]'); if (b) { b.focus({preventScroll: true}); b.scrollIntoView({block: 'center'}); } }, wipeNo: () => { SP.wipe = 0; renderSplit(); }, wipeGo: wipeSplit,
   tab: v => { SP.tab = v; SP.arm = null; SP.wipe = 0; renderSplit(); }, add: () => openSplitForm('e'), addT: () => openSplitForm('t'),
   edit: v => { const t = spList().find(x => x.id === v); if (t) openSplitForm(t.k, t); },
-  close: () => { if (!SP.busy) closeSplitForm(); }, copy: copySplit, undo: () => { if (SP.busy) return; const u = SP.undo; $('#sp-toast').hidden = true; SP.undo = null; if (u) u(); },
+  close: () => { if (!SP.busy && closeSplitForm()) spToast('還沒存，下次打開可以接著填'); }, fresh: () => { const k = SP.F.k; SP.F.done = true; openSplitForm(k); }, copy: copySplit, undo: () => { if (SP.busy) return; const u = SP.undo; $('#sp-toast').hidden = true; SP.undo = null; if (u) u(); },
   paid: async v => {
     if (SP.arm !== v) { SP.arm = v; renderSplit(); return; }
     SP.arm = null;
