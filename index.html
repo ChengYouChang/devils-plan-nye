@@ -1699,7 +1699,7 @@ function route() {
   closeMem();
   closeStory();
   closeExtraReveal();
-  closeSplitForm();
+  closeSplitForm(); SP.arm = null; renderSplit();
   const sc = document.getElementById('show-card'); if (sc && !sc.hidden) hideCard();
   if (v !== 'award') { clearAwardTimers(); UI.awardPlayed = null; }
   if (v !== 'home') {
@@ -3981,6 +3981,7 @@ function spListHTML(list, me) {
 function spPayHTML(list, bal, me) {
   const z = SPM.settle(bal), mx = Math.max(1, ...Object.values(bal).map(Math.abs)), isMe = x => x.from === me || x.to === me;
   z.sort((a, b) => isMe(b) - isMe(a));
+  if (!z.some(x => spKey(x) === SP.arm)) SP.arm = null;
   return `<div class="sp-day">${z.length ? `轉 ${z.length} 次就結清` : list.length ? '全部結清了' : '還沒有帳可以算'}</div>` +
     z.map(x => `<div class="sp-pay${isMe(x) ? ' me' : ''}"><div class="g"><div class="who">${spAv(x.from, 's')}${esc(spName(x.from))}<small>付給</small>${spAv(x.to, 's')}${esc(spName(x.to))}</div><span class="sp-n">${spM(x.amt)}</span></div><button type="button" class="small${SP.arm === spKey(x) ? ' gold-btn' : ''}" data-sp="paid" data-v="${spKey(x)}" ${SP.busy ? 'disabled' : ''}>${SP.arm === spKey(x) ? '確定付清？' : '已付清'}</button></div>`).join('') +
     `<div class="row" style="margin-top:14px">${list.length ? '<button type="button" class="ghost" data-sp="copy" style="flex:1">複製結算文字</button>' : ''}<button type="button" class="ghost" data-sp="addT" style="flex:1">記一筆還款</button></div>
@@ -4085,12 +4086,13 @@ async function saveSplit(force) {
     h.innerHTML = `有人剛剛${cur.del ? '刪掉' : '改過'}這一筆。<span class="row"><button type="button" class="small ghost" data-sp="latest">${cur.del ? '不改了' : '看最新的'}</button><button type="button" class="small ghost" data-sp="force">用我的存</button></span>`;
     h.scrollIntoView({block: 'center'}); return;
   }
-  const doc = {k: F.k, title: F.k === 't' ? '還款' : [...F.title.trim()].slice(0, 30).join(''), amt: r.amt, by: F.by, date: F.date, mode: F.mode, s: r.s, w: Object.fromEntries(Object.entries(F.w).map(([i, v]) => [i, v === null ? -1 : v])), at: F.at, del: false};
+  const doc = {k: F.k, title: F.k === 't' ? '還款' : F.title.trim().slice(0, 30).replace(/[\ud800-\udbff]$/, ''), amt: r.amt, by: F.by, date: F.date, mode: F.mode, s: r.s, w: Object.fromEntries(Object.entries(F.w).map(([i, v]) => [i, v === null ? -1 : v])), at: F.at, del: false};
   if (!await spWrite(F.id, doc)) return;
   if (SP.F === F) closeSplitForm();
   if (F.up) spToast('改好了'); else spToast('記好了', () => spDrop(F.id, '取消這一筆了'));
 }
 function spType(c) {
+  if (SP.busy) return;
   const F = SP.F; let x = F.x;
   if (c === '⌫') x = x.slice(0, -1);
   else if (c === '清除') x = '';
@@ -4113,7 +4115,7 @@ const SP_ACT = {
     if (SP.arm !== v) { SP.arm = v; renderSplit(); return; }
     SP.arm = null;
     // both people may press at once: the same transfer on the same books gets the same id, so it is stored once
-    const [from, to, a] = v.split('|'), amt = Number(a), id = 'p-' + [from, to, a, Math.max(0, ...S.split.map(t => t.up))].join('-');
+    const [from, to, a] = v.split('|'), amt = Number(a), id = 'p-' + [from, to, a, S.split.reduce((n, t) => n + t.up, 0)].join('-');  // every write raises the sum
     if (await spWrite(id, {k: 't', title: '還款', amt, by: from, date: spToday(), mode: 'eq', s: {[to]: amt}, w: {}, at: Date.now(), del: false})) spToast(`${spName(from)} 付給 ${spName(to)} ${spM(amt)}`, () => spDrop(id, '取消這筆還款了'));
   },
   kp: () => { spPad(true); $('.spf-amt').focus({preventScroll: true}); }, key: spType,
