@@ -2957,9 +2957,9 @@ function renderHand() {
     return `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
       ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中・任務失敗</span>' : ''}
       <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
-      <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${t.status === 'active'
+      <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${judged(t) ? '<span class="note">主持人已判定，不能再改。</span>' : t.status === 'active'
         ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">✓ 完成了</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">${S.voidArm === t.id ? '確定被猜中？' : '被猜中了'}</button>${S.voidArm === t.id ? '<button type="button" class="small ghost" data-void-no="1">先不要</button>' : ''}`
-        : judged(t) ? '<span class="note">主持人已判定，不能再改。</span>' : `<button type="button" class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
+        : `<button type="button" class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
       ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`;
   }).join('') + '<p class="d-warn">提醒：任務若未完成或失敗，結算扣 −1 皮斯！</p>');
 }
@@ -3165,12 +3165,12 @@ function lateAcc() {
   }
   return out;
 }
-// collect finished accumulated tasks and publish their photos; `keep` skips photos that are already public
+// collect finished (or already judged) accumulated tasks and publish their photos; `keep` skips photos that are already public
 async function doneAccTasks(keep) {
   const r = round(), tasks = [];
   for (const uid of playerIds()) {
     const ts = (await S.db.collection('acct/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}))
-      .filter(t => t.status === 'done' && Number(t.round || 0) === r);
+      .filter(t => (t.status === 'done' || judgeOf(uid, t.id) !== undefined) && Number(t.round || 0) === r);
     if (!ts.length) continue;
     const ps = (await S.db.collection('accph/' + uid + '/items').get()).docs.map(d => ({id: d.id, ...d.data()}));
     for (const t of ts) {
@@ -3657,12 +3657,12 @@ async function resizePhoto(file) {
 
 /* ---------- Double-Tap Guard ---------- */
 // A second tap that asks 「確定…？」 shows up where the first tap landed, so a fast double tap would answer it.
-// Every button whose text starts with 確定 ignores taps for 0.8 s after the last button that was pressed. New confirm buttons: start the text with 確定.
-let lastTap = 0;
+// Every button whose text starts with 確定 ignores taps for 0.8 s after the last tap on any button. New confirm buttons: start the text with 確定.
+let lastTap = -1e9;
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('button'), now = Date.now();
+  const b = e.target.closest && e.target.closest('button'), now = performance.now();
   if (!b) return;
-  if (now - lastTap < 800 && b.textContent.trim().startsWith('確定')) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (now - lastTap < 800 && b.textContent.trim().startsWith('確定')) { e.preventDefault(); e.stopImmediatePropagation(); }
   lastTap = now;
 }, true);
 
@@ -3910,6 +3910,7 @@ document.addEventListener('click', e => {
       try { await hostWriteSum(pid, rest); } catch (e) { console.warn(e); warn = true; }
       if (t.type === 'acc') {
         try { await S.db.doc('acct/' + pid + '/items/' + t.id).delete(); } catch (e) { console.warn(e); warn = true; }
+        if (judgeOf(pid, t.id) !== undefined) try { await S.db.doc('config/reveal').set({...S.reveal, tasks: S.reveal.tasks.filter(x => !(x.uid === pid && x.hid === t.id))}); } catch (e) { console.warn(e); warn = true; }
         try { for (const d of (await S.db.collection('accph/' + pid + '/items').get()).docs) if (d.data().task === t.id) await S.db.doc('accph/' + pid + '/items/' + d.id).delete(); } catch (e) { console.warn(e); warn = true; }
       }
       const i = t.id.lastIndexOf('_r'), ref = S.db.doc('pool/' + (i > 0 ? t.id.slice(0, i) : t.id));
