@@ -3896,6 +3896,7 @@ document.addEventListener('click', e => {
   }
   else if (ds.hdel && S.owner && S.hhPid) {
     if (S.hdelArm !== ds.hdel) { S.hdelArm = ds.hdel; renderMHost(); return; }
+    if (S.revealing) { alertBox('累積任務還在處理，請稍後再刪。'); return; }  // it could put the deleted task back on the list
     S.hdelArm = null;
     const pid = S.hhPid, t = (S.hhTasks || []).find(x => x.id === ds.hdel); if (!t) return;
     act(async () => {
@@ -3910,7 +3911,7 @@ document.addEventListener('click', e => {
       try { await hostWriteSum(pid, rest); } catch (e) { console.warn(e); warn = true; }
       if (t.type === 'acc') {
         try { await S.db.doc('acct/' + pid + '/items/' + t.id).delete(); } catch (e) { console.warn(e); warn = true; }
-        if (judgeOf(pid, t.id) !== undefined) try { await S.db.doc('config/reveal').set({...S.reveal, tasks: S.reveal.tasks.filter(x => !(x.uid === pid && x.hid === t.id))}); } catch (e) { console.warn(e); warn = true; }
+        if (((S.reveal && S.reveal.tasks) || []).some(x => x.uid === pid && x.hid === t.id)) try { await S.db.doc('config/reveal').set({...S.reveal, tasks: S.reveal.tasks.filter(x => !(x.uid === pid && x.hid === t.id))}); } catch (e) { console.warn(e); warn = true; }
         try { for (const d of (await S.db.collection('accph/' + pid + '/items').get()).docs) if (d.data().task === t.id) await S.db.doc('accph/' + pid + '/items/' + d.id).delete(); } catch (e) { console.warn(e); warn = true; }
       }
       const i = t.id.lastIndexOf('_r'), ref = S.db.doc('pool/' + (i > 0 ? t.id.slice(0, i) : t.id));
