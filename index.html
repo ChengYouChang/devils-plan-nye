@@ -2624,7 +2624,7 @@ function renderJoin() {
     if (S.who && S.roster[S.who]) h += `<div class="row"><input class="who-pw" data-k="whopw" value="${esc(S.d.whopw || '')}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="${esc(S.roster[S.who].name)} 的密碼" aria-label="密碼"><button type="button" class="who-bind gold-btn" ${S.binding ? 'disabled' : ''}>${S.binding ? '確認中…' : '進入'}</button></div>`;
   }
   if (S.whoMsg) h += `<p style="color:#ff94a4;font-weight:700">${esc(S.whoMsg)}</p>`;
-  h += '<p class="note" style="margin-top:10px">提示：iPhone 請先用 Safari「加入主畫面」，再從桌面圖示打開、輸入密碼。不要在 LINE 內建瀏覽器裡玩。</p>';
+  if (!navigator.standalone && !matchMedia('(display-mode: standalone)').matches) h += '<p class="note" style="margin-top:10px">提示：iPhone 請先用 Safari「加入主畫面」，再從桌面圖示打開、輸入密碼。不要在 LINE 內建瀏覽器裡玩。</p>';
   boxes.forEach(b => { b.hidden = false; setHTML(b, h); });
 }
 
@@ -3466,7 +3466,10 @@ document.addEventListener('click', e => {
   // Story modal controls
   if (id === 'st-close') { closeStory(); return; }
   if (id === 'gate-toast-x') { gate(''); return; }
-  if (t.classList.contains('gate-re')) { location.reload(); return; }
+  if (t.classList.contains('gate-re')) {
+    if (S.factoryBusy || S.resetting || S.revealing) alertBox('主持人的動作還在進行，請等它跑完。'); else location.reload();  // a reload would cut it off halfway
+    return;
+  }
   if (ds.ac) { UI.accuse = 'idle'; renderStory(); requestAnimationFrame(() => { UI.accuse = ds.ac; renderStory(); }); return; }
   if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
   if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderPredGuide(); if (UI.storyOpen) renderStory(); return; }
