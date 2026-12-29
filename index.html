@@ -390,6 +390,9 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .mf-card.acc{border-top-color:var(--acc);color:#2563eb}
 .mf-card.til-l{transform:rotate(-8deg)}.mf-card.til-r{transform:rotate(7deg)}
 .mf-card.plus{background:rgba(168,116,255,.12);border:1.5px dashed var(--red);border-top-width:1.5px;color:var(--red);box-shadow:none}
+.mf-tx{align-content:center;justify-items:start;gap:3.5px;padding:0 4px}
+.mf-tx i{width:100%;height:2.5px;border-radius:9px;background:#5b5470;transform-origin:left;animation:s2Line 3.2s ease-out infinite backwards}
+.mf-tx i:nth-child(2){animation-delay:.3s}.mf-tx i:nth-child(3){width:60%;animation-delay:.6s}
 .mf-pen{font-size:19px;margin-left:-4px;animation:mfWrite 2.2s ease-in-out infinite}
 @keyframes mfWrite{0%,100%{transform:translate(0,0) rotate(0deg)}40%{transform:translate(-4px,3px) rotate(-14deg)}70%{transform:translate(2px,-2px) rotate(6deg)}}
 .mf-drop-cards{position:absolute;top:1px;display:flex;gap:5px}
@@ -1087,7 +1090,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
 #sp-toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 34px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:72;width:max-content;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 8px 6px 16px;min-height:48px;border-radius:14px;background:#f6f3fc;color:#160d2c;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
 #sp-toast button{background:none;border:0;box-shadow:none;color:#5a28c7;text-decoration:underline;padding:0 10px;flex:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,#st-body *,#st-body ::after,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,#st-body *,#st-body ::after,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-pen,.mf-tx i,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
   .ex-aura,.ex-rays,.ex-pull-stage,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
@@ -1418,8 +1421,8 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <span class="mf-go" aria-hidden="true">›</span>
         <span class="mf-stage" aria-hidden="true">
           <span class="mf-slips">
-            <span class="mf-card til-l">⚡</span>
-            <span class="mf-card acc til-r">📸</span>
+            <span class="mf-card mf-tx til-l"><i></i><i></i><i></i></span>
+            <span class="mf-card acc mf-tx til-r"><i></i><i></i><i></i></span>
             <span class="mf-pen">✍️</span>
           </span>
         </span>
