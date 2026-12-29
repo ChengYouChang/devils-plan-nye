@@ -3906,12 +3906,13 @@ async function resizePhoto(file) {
 /* ---------- Double-Tap Guard ---------- */
 // A second tap that asks 「確定…？」 shows up where the first tap landed, so a fast double tap would answer it.
 // Every button whose text starts with 確定 ignores taps for 0.8 s after the last tap on any button. New confirm buttons: start the text with 確定.
+// 改回進行中 ignores them too: it can land where 完成了 was, and would undo it.
 // Opening 我的任務 puts buttons under the finger too, so the drawer's contents ignore taps for 0.6 s after that.
 let lastTap = -1e9, handAt = -1e9;
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button'), now = performance.now();
   if (!b) return;
-  if (now - lastTap < 800 && b.textContent.trim().startsWith('確定')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  if (now - lastTap < 800 && (b.dataset.st === 'active' || b.textContent.trim().startsWith('確定'))) { e.preventDefault(); e.stopImmediatePropagation(); }
   else if (now - handAt < 600 && b.closest('#drawer .db')) { e.preventDefault(); e.stopImmediatePropagation(); }
   else if (b.dataset.drawer) handAt = now;
   lastTap = now;
