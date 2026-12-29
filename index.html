@@ -2787,17 +2787,17 @@ function nowState() {
 function nowMissing() {  // host only: who is still holding up the open stage
   const c = S.cfg, ids = playerIds(), who = f => ids.filter(f).map(nameOf).join('、');
   if (!S.owner || (S.results && S.results.published)) return '';
-  if (c.predOpen) { const w = who(id => !S.allPreds[id]); return w && '還沒送預言：' + w; }
+  if (c.predOpen) { const w = S.allPredsRaw && who(id => !S.allPreds[id]); return w ? '還沒送預言：' + w : ''; }
   if (predClosed()) return '';
   const w = c.writeOpen && who(id => S.pool.filter(p => !p.ex && p.author === id).length < 2);
   if (w) return '還沒寫滿 2 張：' + w;
   const drew = id => { const sm = S.sums[id]; return sm && Number(sm.round || 0) === round() && Number(sm.epoch || 0) === epoch() ? (sm.cards || []).length : 0; };
-  const d = c.drawOpen && who(id => drew(id) < 2);
+  const d = c.drawOpen && ids.every(id => id in S.sums) && who(id => drew(id) < 2);
   return d ? '還沒抽滿 2 張：' + d : '';
 }
 function renderNow() {
   const el = $('#now-box'); if (!el) return;
-  const ready = S.me && S.cfgReady && S.poolReady && S.handReady && S.predReady && !S.cfg.resetting;
+  const ready = S.me && S.cfgReady && S.resReady && S.poolReady && S.handReady && S.predReady && !S.cfg.resetting;
   const s = ready ? nowState() : null, miss = ready ? nowMissing() : '';
   setHTML(el, s ? `<div class="now-bar"><span class="nb"><small>現在</small><b>${s.t}</b><i>${s.d}</i>${miss ? `<i class="miss">${esc(miss)}</i>` : ''}</span>${s.to[0] === '#'
     ? `<a class="btn gold-btn" href="${s.to}">${s.go} ›</a>` : `<button type="button" class="gold-btn" ${s.to === 'drawer' ? 'data-drawer="open"' : 'data-story="0"'}>${s.go} ›</button>`}</div>` : '');
@@ -2807,7 +2807,7 @@ function renderNow() {
     if (on) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current');
   });
 }
-// The open step moves to the top of its page. It stays there until the player leaves the page, so nothing jumps while they read.
+// The open step moves to the top of its page. It stays there until the player leaves the page, so closing a step moves nothing.
 function syncAct(v, want) {
   const e = $(`[data-view="${v}"]`); if (!e) return;
   if (want) e.classList.add('act'); else if (document.body.dataset.v !== v) e.classList.remove('act');
@@ -3354,7 +3354,7 @@ function resultTable(rows) {
 }
 
 function resultChart(rows) {
-  const K = [['bag', '布袋'], ['acc', '累積任務'], ['king', '任務王'], ['adj', '調整'], ['bonus', '預言獎勵']];
+  const K = [['bag', '布袋'], ['acc', '累積任務'], ['king', '任務王'], ['adj', '調整'], ['bonus', '預言']];
   const pos = r => K.map(([k]) => Math.max(0, Number(r[k]) || 0));
   const neg = r => (Number(r.extra) || 0) + Math.max(0, -(Number(r.adj) || 0));
   const max = Math.max(1, ...rows.map(r => pos(r).reduce((a, b) => a + b, 0)));
@@ -3911,11 +3911,14 @@ async function resizePhoto(file) {
 /* ---------- Double-Tap Guard ---------- */
 // A second tap that asks 「確定…？」 shows up where the first tap landed, so a fast double tap would answer it.
 // Every button whose text starts with 確定 ignores taps for 0.8 s after the last tap on any button. New confirm buttons: start the text with 確定.
-let lastTap = -1e9;
+// Opening 我的任務 or uncovering the cards moves buttons under the finger too, so the cards ignore taps for 0.6 s after that.
+let lastTap = -1e9, handAt = -1e9;
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button'), now = performance.now();
   if (!b) return;
   if (now - lastTap < 800 && b.textContent.trim().startsWith('確定')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  else if (now - handAt < 600 && b.closest('#m-hand')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  else if (b.dataset.peek || b.dataset.drawer) handAt = now;
   lastTap = now;
 }, true);
 
@@ -4685,7 +4688,7 @@ async function init() {
     if (pk !== UI.phaseKey) { UI.phaseKey = pk; UI.manualStep = {}; }
     syncPreds(); renderAll(); cleanStale(); syncSum();
   }, err);
-  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; renderAll(); }, err);
+  db.doc('config/results').onSnapshot(s => { S.results = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.resReady = true; renderAll(); }, err);
   db.collection('intro').onSnapshot(s => { S.intro = {}; s.docs.forEach(d => S.intro[d.id] = d.data()); S.introReady = true; renderIntro(); }, e => console.warn(e));
   // its own error handler: a problem here must not block or reload the game
   db.collection('split').onSnapshot(s => { S.split = s.docs.map(d => ({id: d.id, ...d.data()})); S.splitErr = false; renderSplit(); }, e => { console.warn(e); S.splitErr = true; renderSplit(); });
