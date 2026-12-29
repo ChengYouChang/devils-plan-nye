@@ -396,10 +396,11 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .mf-tx i:nth-child(2){animation-delay:.3s}.mf-tx i:nth-child(3){width:60%;animation-delay:.6s}
 .mf-pen{font-size:19px;margin-left:-4px;animation:mfWrite 2.2s ease-in-out infinite}
 @keyframes mfWrite{0%,100%{transform:translate(0,0) rotate(0deg)}40%{transform:translate(-4px,3px) rotate(-14deg)}70%{transform:translate(2px,-2px) rotate(6deg)}}
-.mf-drop-cards{position:absolute;top:1px;display:flex;gap:5px}
-.mf-drop-cards .mf-card{width:19px;height:24px;border-top-width:4px;animation:dropBag 2.5s ease-in-out infinite}
-.mf-drop-cards .mf-card:nth-child(2){animation-delay:.45s}
-.mf-pool{margin-top:26px;display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:999px;background:#261550;border:1.5px solid var(--red);font-size:11.5px;font-weight:900;color:#e5d8ff;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.mf-drop-cards{position:absolute;top:1px;display:flex;gap:4px}
+.mf-drop-cards .mf-card{width:17px;height:21px;border-top-width:4px;--dx:10px;animation:mfIn 2.6s ease-in infinite backwards}
+.mf-drop-cards .mf-card:nth-child(2){--dx:-10px;animation-delay:.45s}
+@keyframes mfIn{0%{transform:translateY(-10px);opacity:0}14%,34%{transform:none;opacity:1}66%{transform:translate(var(--dx),20px) scale(.7);opacity:1}76%,100%{transform:translate(var(--dx),30px) scale(.6);opacity:0}}
+.mf-box{position:absolute;bottom:3px;height:30px;width:auto;filter:brightness(1.7) drop-shadow(0 0 4px rgba(168,116,255,.9))}
 .mf-draw-cards{display:flex;align-items:center;gap:5px;animation:mfFloat 2.4s ease-in-out infinite}
 @keyframes mfFloat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
 .mf-win{display:flex;align-items:center;gap:9px}
@@ -1439,7 +1440,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
             <span class="mf-card"></span>
             <span class="mf-card acc"></span>
           </span>
-          <span class="mf-pool">任務池</span>
+          <img class="mf-box" src="img/pool-box.webp" alt="" width="540" height="774">
         </span>
         <b>丟進任務池</b>
         <small>混入公開範例</small>
