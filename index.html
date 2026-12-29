@@ -150,9 +150,7 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 @media(min-width:560px){.banner{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,#000 78%,transparent);mask-composite:intersect}}
 
 .hero-dock{margin-top:-10px;position:relative;z-index:3}
-.hero-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.hero-sub{font-size:12.5px;color:var(--mute);margin:0;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.hero-sub img{height:17px;width:auto}
+.hero-meta{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
 .story-cta{flex:none;padding:7px 12px;min-height:36px;border-radius:999px;font-size:12px;font-weight:900;background:linear-gradient(135deg,rgba(245,197,66,.22),rgba(168,116,255,.26));border:1px solid rgba(245,197,66,.55);color:#fff2bd;box-shadow:0 4px 16px rgba(245,197,66,.18)}
 
 /* Compact 4-Phase Journey Strip */
@@ -306,6 +304,7 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 /* ---------- SUB-VIEW HEADER & PHASE STEPPER ---------- */
 .v-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 12px}
 .v-head-actions{display:flex;gap:6px;flex:none}
+.v-sub{margin:-6px 0 14px;font-size:15px;color:var(--ink)}
 .pill-btn{padding:7px 12px;min-height:36px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(245,197,66,.15);border:1px solid rgba(245,197,66,.48);color:#fff2bd}
 .pill-btn.soft{background:rgba(168,116,255,.15);border-color:rgba(168,116,255,.45);color:#e4d6ff}
 
@@ -323,6 +322,10 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .step[data-st="todo"]{opacity:.62}
 .step[data-st="done"]{border-color:rgba(74,222,128,.32)}
 .step.closed>:not(.sh){display:none}
+.step{scroll-margin-top:env(safe-area-inset-top)}
+.step:focus{outline:none}
+.step.hit{animation:stepHit 1.5s ease-out}
+@keyframes stepHit{0%,45%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,66,.55)}}
 .sh{display:flex;align-items:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sh-ic{position:relative;width:42px;height:42px;border-radius:12px;background:#0a0616;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;font-size:20px}
 .sh-ic .bn{position:absolute;left:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--pri);color:#fff;font:900 11px/20px var(--font);text-align:center}
@@ -377,11 +380,12 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 
 /* Mission Flowchart (Main-Theme Animated Bento) & Example Slips */
 .mf-flow{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:4px 2px;margin:4px 0 16px}
-.mf-tile{position:relative;background:linear-gradient(160deg,rgba(27,18,52,.95),rgba(12,8,24,.96));border:1px solid var(--line);border-radius:16px;padding:13px 8px 11px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mf-tile{position:relative;background:linear-gradient(160deg,rgba(27,18,52,.95),rgba(12,8,24,.96));border:1px solid var(--line2);border-radius:16px;padding:13px 8px 11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;width:100%}
+.mf-go{position:absolute;top:5px;right:10px;color:var(--gold);font-size:20px;line-height:24px}
 .mf-n{position:absolute;top:7px;left:7px;width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,#7d49f0,#5a28c7);border:1px solid rgba(203,174,255,.45);color:#fff;font:900 11px/19px var(--font);text-align:center}
 .mf-stage{height:56px;width:100%;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:5px;overflow:hidden}
 .mf-tile b{font-size:13.5px;line-height:1.3;color:#fff}
-.mf-tile small{font-size:11.5px;color:var(--mute);margin-top:2px;line-height:1.3}
+.mf-tile small{font-size:11.5px;font-weight:400;color:var(--mute);margin-top:2px;line-height:1.3}
 .mf-ar{display:grid;place-items:center;color:var(--gold);font-size:16px;font-weight:900;line-height:1;filter:drop-shadow(0 0 6px rgba(245,197,66,.55));animation:mfPulse 2.2s ease-in-out infinite}
 .mf-ar.down{grid-column:3;height:20px;animation-delay:.4s}
 .mf-ar.left{animation-delay:.8s}
@@ -896,9 +900,10 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 /* ---------- 分帳 ---------- */
-.sp-hud{position:absolute;z-index:4;top:calc(12px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:flex-end;pointer-events:none}
-.sp-hud a{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:999px;background:rgba(11,7,22,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,197,66,.6);box-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff2bd;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap}
+.sp-hud{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:flex-end;pointer-events:none}
+.sp-hud a{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:999px;background:rgba(11,7,22,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,197,66,.6);box-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff2bd;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap}
 .sp-hud a:active{transform:scale(.97)}
+[data-view="home"] .sec,[data-view="home"] .host{scroll-margin-top:calc(40px + env(safe-area-inset-top))}  /* jumps stop below the floating 分帳 tag */
 .sp-hud svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [data-view="split"]{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom))}
 .sp-hud b{font-size:15px}.sp-hud b:empty{display:none}
@@ -1017,11 +1022,8 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
 
     <div class="shell hero-dock">
       <div class="hero-meta">
-        <p class="hero-sub">5 人不淘汰・狂搶 <img src="img/piece.webp" alt="皮斯" width="48" height="101"> <b>皮斯</b></p>
-        <div class="v-head-actions">
-          <button type="button" class="host-jump" data-scroll-to="h-roster-box" hidden>👑 控台</button>
-          <button type="button" class="story-cta" data-story="0">🎬 30秒圖解</button>
-        </div>
+        <button type="button" class="host-jump" data-scroll-to="h-roster-box" hidden>👑 控台</button>
+        <button type="button" class="story-cta" data-story="0">🎬 30秒圖解</button>
       </div>
 
       <!-- 4-Step Quick Journey -->
@@ -1285,63 +1287,67 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <div class="card joinbox" hidden></div>
 
     <!-- 4-Step Animated Mission Flowchart (Matches Main Bento Theme) -->
-    <div id="m-flow" class="mf-flow" role="list" aria-label="秘密任務流程：1 寫 2 張以上任務，2 丟進任務池，3 隨機抽 2 張，4 完成拿 1 皮斯">
-      <div class="mf-tile" role="listitem">
+    <div id="m-flow" class="mf-flow" role="group" aria-label="秘密任務流程，點一格跳到那一區">
+      <button type="button" class="mf-tile" data-jump-step="step-w" data-jump-top aria-label="1 寫 2 張以上任務，跳到寫任務">
         <span class="mf-n" aria-hidden="true">1</span>
-        <div class="mf-stage" aria-hidden="true">
-          <div class="mf-slips">
+        <span class="mf-go" aria-hidden="true">›</span>
+        <span class="mf-stage" aria-hidden="true">
+          <span class="mf-slips">
             <span class="mf-card til-l">⚡</span>
             <span class="mf-card acc til-r">📸</span>
             <span class="mf-pen">✍️</span>
-          </div>
-        </div>
+          </span>
+        </span>
         <b>寫 2 張以上任務</b>
         <small>紅即時・藍累積</small>
-      </div>
+      </button>
 
       <span class="mf-ar" aria-hidden="true">→</span>
 
-      <div class="mf-tile" role="listitem">
+      <button type="button" class="mf-tile" data-jump-step="step-w" data-jump-top aria-label="2 丟進任務池，跳到寫任務">
         <span class="mf-n" aria-hidden="true">2</span>
-        <div class="mf-stage" aria-hidden="true">
-          <div class="mf-drop-cards">
+        <span class="mf-go" aria-hidden="true">›</span>
+        <span class="mf-stage" aria-hidden="true">
+          <span class="mf-drop-cards">
             <span class="mf-card"></span>
             <span class="mf-card acc"></span>
-          </div>
-          <div class="mf-pool">任務池</div>
-        </div>
+          </span>
+          <span class="mf-pool">任務池</span>
+        </span>
         <b>丟進任務池</b>
         <small>混入公開範例</small>
-      </div>
+      </button>
 
       <span class="mf-ar down" aria-hidden="true">↓</span>
 
-      <div class="mf-tile" role="listitem" style="grid-column:1">
+      <button type="button" class="mf-tile" data-jump-step="step-h" data-jump-top aria-label="4 完成拿 1 皮斯，跳到完成任務" style="grid-column:1">
         <span class="mf-n" aria-hidden="true">4</span>
-        <div class="mf-stage" aria-hidden="true">
-          <div class="mf-win">
+        <span class="mf-go" aria-hidden="true">›</span>
+        <span class="mf-stage" aria-hidden="true">
+          <span class="mf-win">
             <span class="mf-card">✓</span>
             <img src="img/piece.webp" alt="" width="48" height="101">
-          </div>
-        </div>
+          </span>
+        </span>
         <b>完成拿 1 皮斯</b>
         <small>沒完成結算 −1</small>
-      </div>
+      </button>
 
       <span class="mf-ar left" aria-hidden="true">←</span>
 
-      <div class="mf-tile" role="listitem">
+      <button type="button" class="mf-tile" data-jump-step="step-d" data-jump-top aria-label="3 隨機抽 2 張，跳到抽任務">
         <span class="mf-n" aria-hidden="true">3</span>
-        <div class="mf-stage" aria-hidden="true">
-          <div class="mf-draw-cards">
+        <span class="mf-go" aria-hidden="true">›</span>
+        <span class="mf-stage" aria-hidden="true">
+          <span class="mf-draw-cards">
             <span class="mf-card til-l">?</span>
             <span class="mf-card acc til-r">?</span>
             <span class="mf-card plus">+</span>
-          </div>
-        </div>
+          </span>
+        </span>
         <b>隨機抽 2 張</b>
         <small>想衝分隨時加抽</small>
-      </div>
+      </button>
     </div>
 
     <!-- 3-Stage Phase Stepper -->
@@ -1409,6 +1415,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <button type="button" class="host-jump" data-scroll-to="p-host" hidden>👑 控台</button>
       </div>
     </div>
+    <p class="v-sub">猜猜看大家最終會拿到多少皮斯</p>
 
     <div class="status gate" hidden></div>
     <div class="card joinbox" hidden></div>
@@ -3813,7 +3820,11 @@ document.addEventListener('click', e => {
   // Stepper Pill Jump
   if (ds.jumpStep) {
     const sid = ds.jumpStep, el = document.getElementById(sid);
-    if (el) { UI.manualStep[sid] = true; el.classList.remove('closed'); el.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+    if (!el) return;
+    UI.manualStep[sid] = true; el.classList.remove('closed');
+    const top = ds.jumpTop !== undefined;  // the flow diagram is far above its sections: bring the section to the top and light it up
+    if (top) { el.tabIndex = -1; el.focus({preventScroll: true}); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+    el.scrollIntoView({behavior: 'smooth', block: top ? 'start' : 'nearest'});
     return;
   }
 
