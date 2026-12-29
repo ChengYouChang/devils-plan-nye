@@ -390,6 +390,10 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .mf-card.acc{border-top-color:var(--acc);color:#2563eb}
 .mf-card.til-l{transform:rotate(-8deg)}.mf-card.til-r{transform:rotate(7deg)}
 .mf-card.plus{background:rgba(168,116,255,.12);border:1.5px dashed var(--red);border-top-width:1.5px;color:var(--red);box-shadow:none}
+.mf-tx{align-content:center;justify-items:start;gap:3.5px;padding:0 4px}
+/* s2Line is shared with slide 2 of the rule explainer */
+.mf-tx i{width:100%;height:2.5px;border-radius:9px;background:#5b5470;transform-origin:left;animation:s2Line 3.2s ease-out infinite backwards}
+.mf-tx i:nth-child(2){animation-delay:.3s}.mf-tx i:nth-child(3){width:60%;animation-delay:.6s}
 .mf-pen{font-size:19px;margin-left:-4px;animation:mfWrite 2.2s ease-in-out infinite}
 @keyframes mfWrite{0%,100%{transform:translate(0,0) rotate(0deg)}40%{transform:translate(-4px,3px) rotate(-14deg)}70%{transform:translate(2px,-2px) rotate(6deg)}}
 .mf-drop-cards{position:absolute;top:1px;display:flex;gap:5px}
@@ -566,6 +570,7 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .st-body>*{flex:none}.st-body>.st-grow{flex:1 0 auto}
 .st-h{text-align:center}
 .st-h h2{font-size:max(20px,calc(var(--u)*2.75));line-height:1.22;color:#fff}
+.st-h h2.st-1l{font-size:max(20px,calc(var(--u)*2.6));white-space:nowrap}
 .st-h h2 em{display:block;font-style:normal;color:var(--gold);font-size:.76em;line-height:1.3;margin-top:.1em}
 .st-h p{font-size:max(13px,calc(var(--u)*1.45));color:#cfc6e2;margin:.2em 0 0;line-height:1.4}
 .st-tap-hint{padding-top:6px;text-align:center;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em;flex:none;pointer-events:none;user-select:none}
@@ -684,8 +689,7 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .s3-o p{margin:0;font-size:max(13px,calc(var(--u)*1.4));line-height:1.45;color:#e6def5}
 
 /* 4: the mission king race */
-.s4-eg{position:absolute;left:calc(var(--u)*1.1);top:calc(var(--u)*.8);font-size:max(12px,calc(var(--u)*1.25));font-weight:700;color:var(--mute)}
-.s4-r{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*.5);align-items:end;padding:calc(var(--u)*.7) calc(var(--u)*.7) calc(var(--u)*.6);border-radius:18px;background:radial-gradient(60% 60% at 50% 100%,rgba(115,66,223,.35),transparent 75%),rgba(12,7,26,.75);border:1px solid var(--line2);text-align:center}
+.s4-r{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*.5);align-items:end;padding:calc(var(--u)*.7) calc(var(--u)*.7) calc(var(--u)*.6);border-radius:18px;background:radial-gradient(60% 60% at 50% 100%,rgba(115,66,223,.35),transparent 75%),rgba(12,7,26,.75);border:1px solid var(--line2);text-align:center}
 .s4-c{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.35);font-weight:900;font-size:max(13px,calc(var(--u)*1.35))}
 .s4-c .st-av{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8)}
 .s4-c .st-slip{width:calc(var(--u)*5);height:calc(var(--u)*3.05 + var(--x)*.22);border-top-width:calc(var(--u)*.45);font-size:calc(var(--u)*1.2);animation:s4Card .4s cubic-bezier(.2,1.4,.4,1) var(--d) backwards}
@@ -1087,7 +1091,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
 #sp-toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 34px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:72;width:max-content;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 8px 6px 16px;min-height:48px;border-radius:14px;background:#f6f3fc;color:#160d2c;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
 #sp-toast button{background:none;border:0;box-shadow:none;color:#5a28c7;text-decoration:underline;padding:0 10px;flex:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,#st-body *,#st-body ::after,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,#st-body *,#st-body ::after,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-pen,.mf-tx i,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
   .ex-aura,.ex-rays,.ex-pull-stage,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
@@ -1418,8 +1422,8 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <span class="mf-go" aria-hidden="true">›</span>
         <span class="mf-stage" aria-hidden="true">
           <span class="mf-slips">
-            <span class="mf-card til-l">⚡</span>
-            <span class="mf-card acc til-r">📸</span>
+            <span class="mf-card mf-tx til-l"><i></i><i></i><i></i></span>
+            <span class="mf-card acc mf-tx til-r"><i></i><i></i><i></i></span>
             <span class="mf-pen">✍️</span>
           </span>
         </span>
@@ -1961,9 +1965,9 @@ const STORY = [
   ['秘密任務', () => `
     <div class="st-h"><h2>秘密任務<span class="sr"> - </span><em>寫任務，抽任務，完成任務拿皮斯！</em></h2></div>
     <div class="s2-flow">
-      <div><div class="s2-v" aria-hidden="true"><span class="st-slip s2-tx"><i></i><i></i><i></i></span><span class="st-slip acc s2-tx"><i></i><i></i><i></i></span><span class="s2-pen">✍️</span></div><b>寫 2 張以上</b><small>丟進任務池混合</small></div>
+      <div><div class="s2-v" aria-hidden="true"><span class="st-slip s2-tx"><i></i><i></i><i></i></span><span class="st-slip acc s2-tx"><i></i><i></i><i></i></span><span class="s2-pen">✍️</span></div><b>寫任務</b><small>丟進任務池混合</small></div>
       <span class="s2-ar" aria-hidden="true">→</span>
-      <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box.webp" alt=""></div><b>抽 2 張</b><small>內容別讓人知道</small></div>
+      <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box.webp" alt=""></div><b>抽任務</b><small>內容別讓人知道</small></div>
       <span class="s2-ar" aria-hidden="true">→</span>
       <div><div class="s2-v" aria-hidden="true"><span class="s2-ok">✅</span>${ST_PC}</div><b>完成任務</b><small>每張拿 1 皮斯</small></div>
     </div>
@@ -1989,7 +1993,7 @@ const STORY = [
     </div>
     <div class="st-warn">⚠️ 沒完成或失敗的任務，結算每張扣 −1 皮斯！</div>`],
   ['質疑別人', () => `
-    <div class="st-h"><h2>隨時可以「質疑」<br>別人任務！</h2><p>覺得誰怪怪的就直接問，說對大意就算猜中</p></div>
+    <div class="st-h"><h2 class="st-1l">隨時可以「質疑」別人任務！</h2><p>覺得誰怪怪的就直接問，說對大意就算猜中</p></div>
     <div class="s3-sc st-grow">
       <div class="s3-l"><span>${stAv('kevin')}峻賢</span><div class="st-slip"><small>🤫 峻賢的秘密任務</small>讓小青跟我擊掌</div></div>
       <div class="s3-l"><div class="s3-bub st-pop">你的任務是不是<br>要跟我擊掌？</div><span>${stAv('ching')}小青</span></div>
@@ -2004,7 +2008,7 @@ const STORY = [
     </div>`],
   ['任務王', () => `
     <div class="st-h"><h2>完成最多任務的玩家<br>即為任務王！</h2></div>
-    <div class="s4-r st-grow"><small class="s4-eg">例：今晚完成的任務</small>${ST_KING.map(([k, n, c]) => `<div class="s4-c${c.length === 4 ? ' k' : ''}">${c.length === 4 ? `<span class="s4-win st-pop">+3${ST_PC}</span><span class="s4-cr" aria-hidden="true">👑</span>` : ''}${stAv(k)}${n}${[...c].map((x, i) => `<span class="st-slip${x === 'a' ? ' acc' : ''}" aria-hidden="true" style="--d:${.4 + (c.length - 1 - i) * .4}s">✓</span>`).join('')}<em>${c.length} 張</em></div>`).join('')}</div>
+    <div class="s4-r st-grow">${ST_KING.map(([k, n, c]) => `<div class="s4-c${c.length === 4 ? ' k' : ''}">${c.length === 4 ? `<span class="s4-win st-pop">+3${ST_PC}</span><span class="s4-cr" aria-hidden="true">👑</span>` : ''}${stAv(k)}${n}${[...c].map((x, i) => `<span class="st-slip${x === 'a' ? ' acc' : ''}" aria-hidden="true" style="--d:${.4 + (c.length - 1 - i) * .4}s">✓</span>`).join('')}<em>${c.length} 張</em></div>`).join('')}</div>
     <div class="s4-2">
       <div class="s4-k y"><div aria-hidden="true"><span>${stAv('tina')}<i>👑</i></span></div><b>只有一人最多</b><p>獨得 +3${ST_PC}</p></div>
       <div class="s4-k n"><div aria-hidden="true"><span>${stAv('tina')}<i>💔</i></span><span>${stAv('jack')}<i>💔</i></span></div><b>最多的人同分</b><p>都沒有 +3${ST_PC}</p></div>
