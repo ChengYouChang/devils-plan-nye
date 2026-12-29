@@ -144,6 +144,7 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .banner.go .bg{animation:bnBg 1.1s ease-out forwards}
 .banner.go .p{animation:bnP 1s cubic-bezier(.2,.7,.2,1) forwards}
 .banner.go .ttl{animation:bnT 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.banner.still img{animation-duration:.01s!important;animation-delay:0s!important}  /* back on the lobby: straight to the last frame */
 @keyframes bnBg{to{opacity:1}}
 @keyframes bnP{to{opacity:1;transform:none;filter:none}}
 @keyframes bnT{60%{filter:drop-shadow(0 0 20px rgba(215,180,255,.95))}to{opacity:1;transform:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.72))}}
@@ -156,6 +157,15 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
 .j-pill{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:12px;font-weight:700;text-align:center}
 .j-pill span{font-family:var(--font);font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.05em}
+.j-pill.on{border-color:var(--gold);background:linear-gradient(135deg,#6d3fe0,#42209a);box-shadow:0 0 14px rgba(168,116,255,.4)}
+.j-pill.ok{border-color:rgba(74,222,128,.45);background:rgba(20,60,38,.35)}.j-pill.ok span{color:#86efac}
+/* "now" bar: the current stage and what this player still has to do */
+.now-bar{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(245,197,66,.7);background:linear-gradient(135deg,rgba(76,40,160,.6),rgba(28,16,60,.96));box-shadow:0 0 22px rgba(245,197,66,.16)}
+.now-bar .nb{flex:1;min-width:0;overflow-wrap:anywhere}
+.now-bar small{display:block;font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.04em}
+.now-bar b{display:block;font-size:18px;line-height:1.3;color:#fff}
+.now-bar i{display:block;margin-top:1px;font-style:normal;font-size:13px;color:#d8cdf2}.now-bar i.miss{color:var(--gold)}
+.now-bar .btn,.now-bar button{flex:none;min-height:44px}
 
 /* ---------- 2x2 ANIMATED PIECE BENTO ---------- */
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -314,6 +324,10 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .pstep small{font-size:10px;opacity:.85;font-weight:700}
 .pstep[data-st="on"]{background:linear-gradient(135deg,rgba(125,73,240,.5),rgba(66,30,145,.8));border-color:var(--red);color:#fff;box-shadow:0 0 16px rgba(168,116,255,.35)}
 .pstep[data-st="done"]{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.4);color:#86efac}
+/* a step is open: it comes right after the stepper, the explanations go below the steps */
+[data-view].act:not([hidden])>.shell{display:flex;flex-direction:column}
+[data-view].act .step{order:1}[data-view].act .step[data-st="on"]{order:0}
+[data-view].act #m-ex-panel{order:2}[data-view].act #m-flow,[data-view].act #p-host{order:3}[data-view].act #m-host,[data-view].act #p-flow{order:4}
 
 /* Operation Steps */
 .step{border:1.5px solid var(--line);border-radius:18px;padding:15px;background:linear-gradient(165deg,rgba(25,16,49,.94),rgba(13,8,25,.98));margin-bottom:12px;transition:opacity .2s,border-color .2s}
@@ -464,6 +478,7 @@ body.drawer-open{overflow:hidden}
 #m-hand .gal figcaption{color:#5b5470}
 #m-hand .task.done,#m-hand .task.void{background:#a59eb3;box-shadow:none;border-top-color:#77708a;opacity:1}
 #m-hand .got{margin:6px 0 0;font-weight:900;color:#2e2939}
+#m-hand button.peek{display:block;width:100%;margin-top:8px;border:2px dashed #b9aed0;background:#ece6f7;color:#4a3a78;box-shadow:none}
 #m-hand .task.done .tx,#m-hand .task.void .tx{color:#2e2939;font-weight:400;text-decoration:line-through}
 #m-hand .task.done .tag,#m-hand .task.void .tag,#m-hand .task.done .note,#m-hand .task.void .note{color:#2e2939;border-color:#6b6480}
 .pub-warn{margin:12px 0 0;color:#ff94a4;font-size:14px;font-weight:700}
@@ -552,6 +567,8 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 @keyframes exGoldFoil{0%{transform:translateX(-70%) rotate(8deg)}100%{transform:translateX(70%) rotate(8deg)}}
 .ex-detail.gold .ex-rarity{background:linear-gradient(135deg,#2a1602,#593006);color:#ffe47a;border:1px solid #fff3b0;box-shadow:0 3px 12px rgba(120,66,0,.4)}
 .ex-detail.gold .ex-foot{color:#5e3908!important}
+.ex-detail.gold .tag{background:#c32540;border-color:transparent;color:#fff}.ex-detail.gold .tag.acc{background:#1f5fd0}
+#extra-reveal .dr-actions{min-height:44px}#extra-reveal:not(.zoomed) #ex-ok{display:none}  /* keep the card only after it is open */
 .ex-detail .ex-top,.ex-detail .ex-foot{position:relative;z-index:2}
 
 /* ---------- IG STORY RULE THEATER MODAL ----------
@@ -763,10 +780,10 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .s6-tie b{display:block;font-size:max(14px,calc(var(--u)*1.6))}
 
 /* 預言與結算: worked example on the page itself */
-.pf-eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
-.pf-pill{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-width:52px;text-align:center}
+.pf-eq{display:flex;align-items:center;justify-content:center;gap:4px}
+.pf-pill{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);flex:1;min-width:0;text-align:center}
 .pf-pill .pi{font-size:18px;line-height:1.1}
-.pf-pill b{font-size:11px;color:var(--ink)}
+.pf-pill b{font-size:12px;color:var(--ink);white-space:nowrap}
 .pf-pill.ok{border-color:rgba(74,144,255,.55);background:rgba(74,144,255,.12)}
 .pf-pill.ng{border-color:rgba(232,69,93,.55);background:rgba(232,69,93,.12)}
 .pf-pill.gd{border-color:rgba(245,197,66,.6);background:rgba(245,197,66,.14)}
@@ -873,7 +890,7 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .ground{width:clamp(64px,18vw,94px);text-align:center;padding-bottom:6px;transition:opacity .45s,transform .45s}
 .ground .gw{position:relative;display:inline-block;margin:2px 0}
 .ground .cav{width:clamp(40px,12vw,54px);height:clamp(40px,12vw,54px);border-radius:50%;object-fit:cover;border:3px solid var(--now);filter:grayscale(.45) brightness(.85)}
-.ground .sob{position:absolute;right:-8px;bottom:-4px;font-size:clamp(20px,6vw,26px);line-height:1}
+.ground .sob{position:absolute;right:-10px;top:-9px;font-size:clamp(20px,6vw,26px);line-height:1}
 .ground .tear{position:absolute;left:22%;top:52%;font-size:12px;line-height:1;animation:tear 1.6s ease-in infinite}
 .ground .tear.b{left:auto;right:22%;animation-delay:.8s}
 @keyframes tear{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
@@ -923,8 +940,8 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .mem .mt{display:flex;align-items:center;gap:6px;padding:8px 8px 2px;font-weight:700;font-size:13px}
 .mem .mt img{width:22px;height:22px;border-radius:50%;object-fit:cover}
 .mem .mx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 8px 10px;padding:0;max-height:calc(2*1.4em);font-size:12px;line-height:1.4;color:#3a3348}
-.mem .mini{position:absolute;top:6px;right:6px;width:44px;height:44px;pointer-events:none;transform:rotate(-12deg)}
-.mem.ng .mini{transform:rotate(10deg);opacity:.9}
+.mem .mini{position:absolute;top:6px;right:6px;width:62px;height:62px;padding:3px;border-radius:50%;background:rgba(255,253,247,.94);box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none;transform:rotate(-12deg)}
+.mem.ng .mini{transform:rotate(10deg)}
 #mem-card{position:fixed;inset:0;z-index:85;background:#05030a;display:flex;align-items:center;justify-content:center}
 #mem-card .mc{position:relative;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100%;display:flex;flex-direction:column;background:#fbf8ff;color:#1a1424;border-top:10px solid #3b82f6;overflow:hidden}
 #mem-card .mc.l1{background:#efe6ff}#mem-card .mc.ng{border-top-color:#8aa4d6}
@@ -949,7 +966,7 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .stamp{display:block;width:100%;height:auto;overflow:visible}
 .stamp text{font-family:var(--font);font-weight:900}
 .stamp.ok{color:#e5243b}.stamp.ng{color:#2f5fd0}
-#mem-card .st-w{position:absolute;z-index:3;right:5%;bottom:calc(clamp(52px,9vh,80px) + 1.5vh);width:min(40%,210px);pointer-events:none;mix-blend-mode:multiply}
+#mem-card .st-w{position:absolute;z-index:3;right:5%;bottom:calc(clamp(52px,9vh,80px) + 1.5vh);width:min(40%,210px);padding:7px;border-radius:50%;background:rgba(255,253,247,.92);box-shadow:0 3px 14px rgba(0,0,0,.35);pointer-events:none}
 #mem-card .st-w.ok{transform:rotate(-14deg);animation:stamp-ok .55s cubic-bezier(.2,1.6,.4,1) both}
 #mem-card .st-w.ng{right:7%;transform:rotate(11deg);opacity:.9;animation:stamp-ng 1.3s ease-out both}
 @keyframes stamp-ok{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}60%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
@@ -1163,6 +1180,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <a class="j-pill" href="#predict"><span>03</span>皮斯預言</a>
         <a class="j-pill" href="#award"><span>04</span>結算頒獎</a>
       </div>
+      <div id="now-box"></div>
     </div>
   </header>
 
@@ -1429,7 +1447,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
           </span>
         </span>
         <b>寫 2 張以上任務</b>
-        <small>紅即時・藍累積</small>
+        <small>紅立即・藍累積</small>
       </button>
 
       <button type="button" class="mf-tile" data-jump-step="step-w" data-jump-top aria-label="2 丟進任務池，跳到寫任務">
@@ -1551,15 +1569,15 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <div class="pbar c4" role="group" aria-label="結算階段">
       <button type="button" class="pstep" id="pb-p" data-jump-step="step-p">1. 寫預言<small>未開始</small></button>
       <button type="button" class="pstep" id="pb-s" data-jump-step="step-s">2. 開布袋<small>未開始</small></button>
-      <button type="button" class="pstep" id="pb-a" data-jump-step="step-a">3. 判任務<small>未開始</small></button>
-      <button type="button" class="pstep" id="pb-r" data-jump-step="step-r">4. 揭結果<small>未開始</small></button>
+      <button type="button" class="pstep" id="pb-a" data-jump-step="step-a">3. 判定任務<small>未開始</small></button>
+      <button type="button" class="pstep" id="pb-r" data-jump-step="step-r">4. 公布結果<small>未開始</small></button>
     </div>
 
     <!-- Step 1: Predict -->
     <div class="step" id="step-p" data-st="todo">
       <div class="sh" data-toggle-step="step-p">
         <span class="sh-ic" aria-hidden="true"><span class="bn">1</span>🔮</span>
-        <h3>寫下預言</h3>
+        <h3>寫預言</h3>
         <span class="st">未開始</span>
       </div>
       <div class="step-body" id="p-form"></div>
@@ -1569,7 +1587,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <div class="step" id="step-s" data-st="todo">
       <div class="sh" data-toggle-step="step-s">
         <span class="sh-ic" aria-hidden="true"><span class="bn">2</span>👜</span>
-        <h3>打開布袋</h3>
+        <h3>開布袋</h3>
         <span class="st">未開始</span>
       </div>
       <div class="step-body">
@@ -1581,7 +1599,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <div class="step" id="step-a" data-st="todo">
       <div class="sh" data-toggle-step="step-a">
         <span class="sh-ic" aria-hidden="true"><span class="bn">3</span>📸</span>
-        <h3>結算秘密任務</h3>
+        <h3>判定任務</h3>
         <span class="st">未開始</span>
       </div>
       <div class="step-body">
@@ -1599,7 +1617,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <div class="step" id="step-r" data-st="todo">
       <div class="sh" data-toggle-step="step-r">
         <span class="sh-ic" aria-hidden="true"><span class="bn">4</span>🏆</span>
-        <h3>結算結果</h3>
+        <h3>公布結果</h3>
         <span class="st">未開始</span>
       </div>
       <div class="step-body" id="p-res"></div>
@@ -1713,7 +1731,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     </a>
     <a class="tb-a" href="#mission" data-tab="mission">
       <span class="tb-ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><i class="tb-dot"></i></span>
-      <span>規則</span>
+      <span>任務</span>
     </a>
     <div class="tb-mid">
       <button type="button" id="drawer-btn" data-drawer="toggle" hidden aria-controls="drawer" aria-expanded="false" aria-label="打開我的任務">
@@ -1874,6 +1892,8 @@ function route() {
   $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
   if (v === 'split' && document.body.dataset.v !== v) SP.at = Date.now();
   document.body.dataset.v = v;
+  if (v !== 'mission') syncActM();
+  if (v !== 'predict') syncActP();
   const activeTab = v === 'players' || v === 'timer' || v === 'split' ? 'home' : v;
   $$('.tb-a').forEach(a => a.classList.toggle('on', a.dataset.tab === activeTab));
   setDrawer(false);
@@ -2627,7 +2647,7 @@ function watchSums() {
     S.sumUnsub[uid] = S.db.doc('acct/' + uid + '/sum/s').onSnapshot(s => {
       S.sums[uid] = s.exists ? s.data() : null;
       if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj);
-      renderAcc(); renderPHost();
+      renderAcc(); renderPHost(); renderNow();
     }, e => console.error(e));
   }
 }
@@ -2747,6 +2767,53 @@ function renderFHost() {
     : `<div class="row">${Object.keys(FACTORY).map(k => `<button type="button" class="ghost" data-factory="${k}">${FACTORY[k].name}</button>`).join('')}</div>`}
   ${msg && !busy ? `<p class="note" role="status"><b>${msg}</b></p>` : ''}`);
 }
+
+/* ---------- Lobby "now" bar: the stage the host opened and what this player still has to do ---------- */
+function nowState() {
+  const c = S.cfg, hand = curHand(), n = hand.length, act = hand.filter(t => t.status === 'active').length;
+  const wr = S.pool.filter(p => !p.ex && p.author === S.me).length, left = S.pool.some(p => !p.taken);
+  if (S.results && S.results.published) return {k: 4, t: '名次出爐', d: '去看誰拿走九族門票', go: '去頒獎台', to: '#award'};
+  if (c.predOpen) return {k: 3, t: '寫預言', d: S.myPred ? '你送出了，等主持人截止' : '你還沒送出', go: S.myPred ? '看預言' : '去寫', to: '#predict'};
+  if (c.revealAcc) return {k: 4, t: '判定任務', d: '一起看照片，決定成功或失敗', go: '去看', to: '#predict'};
+  if (predClosed()) return {k: 4, t: '開布袋', d: '打開布袋，由主持人輸入皮斯數', go: '看進度', to: '#predict'};
+  if (c.writeOpen && wr < 2) return {k: 1, t: '寫秘密任務', d: `你寫了 ${wr} 張，還差 ${2 - wr} 張`, go: '去寫', to: '#mission'};
+  if (c.drawOpen && n < 2 && left) return {k: 1, t: '抽秘密任務', d: `你抽了 ${n} 張，還差 ${2 - n} 張`, go: '去抽', to: '#mission'};
+  if (n) return {k: 2, t: '玩主遊戲，偷偷解任務', d: act ? `你還有 ${act} 張任務進行中` : '你的任務都處理完了', go: '看任務', to: 'drawer'};
+  if (c.writeOpen) return {k: 1, t: '寫秘密任務', d: `你寫了 ${wr} 張，可以再加`, go: '去寫', to: '#mission'};
+  if (c.drawOpen) return {k: 1, t: '抽秘密任務', d: '任務池已經抽完了，請找主持人', go: '看任務頁', to: '#mission'};
+  if (wr) return {k: 1, t: '等主持人開放抽任務', d: `你寫了 ${wr} 張`, go: '看任務頁', to: '#mission'};
+  return {k: 0, t: '等主持人開始', d: '先看 30 秒圖解', go: '看圖解', to: 'story'};
+}
+function nowMissing() {  // host only: who is still holding up the open stage
+  const c = S.cfg, ids = playerIds(), who = f => ids.filter(f).map(nameOf).join('、');
+  if (!S.owner || (S.results && S.results.published)) return '';
+  if (c.predOpen) { const w = who(id => !S.allPreds[id]); return w && '還沒送預言：' + w; }
+  if (predClosed()) return '';
+  const w = c.writeOpen && who(id => S.pool.filter(p => !p.ex && p.author === id).length < 2);
+  if (w) return '還沒寫滿 2 張：' + w;
+  const drew = id => { const sm = S.sums[id]; return sm && Number(sm.round || 0) === round() && Number(sm.epoch || 0) === epoch() ? (sm.cards || []).length : 0; };
+  const d = c.drawOpen && who(id => drew(id) < 2);
+  return d ? '還沒抽滿 2 張：' + d : '';
+}
+function renderNow() {
+  const el = $('#now-box'); if (!el) return;
+  const ready = S.me && S.cfgReady && S.poolReady && S.handReady && S.predReady && !S.cfg.resetting;
+  const s = ready ? nowState() : null, miss = ready ? nowMissing() : '';
+  setHTML(el, s ? `<div class="now-bar"><span class="nb"><small>現在</small><b>${s.t}</b><i>${s.d}</i>${miss ? `<i class="miss">${esc(miss)}</i>` : ''}</span>${s.to[0] === '#'
+    ? `<a class="btn gold-btn" href="${s.to}">${s.go} ›</a>` : `<button type="button" class="gold-btn" ${s.to === 'drawer' ? 'data-drawer="open"' : 'data-story="0"'}>${s.go} ›</button>`}</div>` : '');
+  $$('.j-pill').forEach((e, i) => {
+    const on = !!s && i + 1 === s.k;
+    e.classList.toggle('on', on); e.classList.toggle('ok', !!s && i + 1 < s.k);
+    if (on) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current');
+  });
+}
+// The open step moves to the top of its page. It stays there until the player leaves the page, so nothing jumps while they read.
+function syncAct(v, want) {
+  const e = $(`[data-view="${v}"]`); if (!e) return;
+  if (want) e.classList.add('act'); else if (document.body.dataset.v !== v) e.classList.remove('act');
+}
+function syncActM() { syncAct('mission', !!S.cfg.writeOpen || (!!S.cfg.drawOpen && !S.cfg.resetting && S.handReady && curHand().length < 2)); }
+function syncActP() { syncAct('predict', !!S.cfg.predOpen || predClosed() || !!S.cfg.revealAcc); }
 
 /* ---------- Bottom Tab Indicators ---------- */
 function renderTabDots() {
@@ -2869,7 +2936,7 @@ function alertBox(m) { gate(m); }
 
 /* ---------- Master Render ---------- */
 function renderAll() {
-  renderTabDots();
+  renderTabDots(); renderNow();
   renderJoin(); renderWrite(); renderEx(); renderDraw(); renderHand(); renderMHost(); renderAcc();
   renderPredForm(); renderResults(); renderPHost(); renderAward(); renderFHost(); renderRoster(); renderIntro(); renderSplit();
 }
@@ -2984,7 +3051,7 @@ function renderSteps() {
     d: S.cfg.drawOpen && !S.cfg.resetting ? 'on' : (drawn && !S.cfg.drawOpen) ? 'done' : 'todo',
     h: curHand().length ? 'on' : 'todo'
   };
-  applyStepStates(st);
+  applyStepStates(st); syncActM();
   // If nothing is active yet, keep step-w open so user sees status
   if (st.w !== 'on' && st.d !== 'on' && st.h !== 'on' && UI.manualStep['step-w'] === undefined) {
     const w = $('#step-w'); if (w) w.classList.remove('closed');
@@ -3077,6 +3144,7 @@ function showCard(t) {
 function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; syncShowOpen(); const f = S.showFrom; S.showFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
 function setDrawer(open) {
   document.body.classList.toggle('drawer-open', open);
+  if (!open && S.peek) { S.peek = false; renderHand(); }
   const b = $('#drawer-btn'); if (b) b.setAttribute('aria-expanded', open);
   const d = $('#drawer'), bd = $('#drawer-bd');
   if (d) { d.setAttribute('aria-hidden', !open); d.classList.remove('dragging'); d.style.transform = ''; }
@@ -3109,12 +3177,17 @@ function renderHand() {
   };
   const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
     <div class="row"><span class="tx">${esc(t.text)}</span><button type="button" class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
+  // opened next to other people: secret tasks stay covered until the player taps
+  const pub = !!(S.results && S.results.published), secret = t => !S.peek && !pub && (t.status === 'active' || (t.type === 'acc' && t.status === 'done'));
+  const cover = t => `<div class="task ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>${t.status === 'done' ? '<span class="tag x">已完成</span>' : ''}<button type="button" class="peek" data-peek="1">👀 點一下看任務</button></div>`;
   setHTML(el, hs.map(t => {
+    if (secret(t)) return cover(t);
     if (t.type === 'acc' && t.status === 'done' && t.upDone) return slim(t);
     return `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
       ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中・任務失敗</span>' : ''}
       <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
       ${t.type !== 'acc' && t.status === 'done' ? '<p class="got">記得拿 1 皮斯，放進你的布袋。</p>' : ''}
+      ${t.type === 'acc' && t.status === 'active' ? '<p class="note" style="margin:6px 0 0">📷 完成後可以上傳照片</p>' : ''}
       <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${judged(t) ? '<span class="note">主持人已判定，不能再改。</span>' : t.status === 'active'
         ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">✓ 完成了</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">${S.voidArm === t.id ? '確定被猜中？' : '被猜中了'}</button>${S.voidArm === t.id ? '<button type="button" class="small ghost" data-void-no="1">先不要</button>' : ''}`
         : `<button type="button" class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
@@ -3277,7 +3350,7 @@ function resultTable(rows) {
   const chip = (k, v, neg) => `<span class="ch${neg ? ' neg' : Number(v) ? ' pos' : ''}"><i>${k}</i>${v}</span>`;
   return `<div class="rcs">${rows.map(r => `<div class="rc${r.rank === 1 ? ' top' : ''}">
     <span class="r">${esc(r.rank)}</span>${avImg(r.uid, 'av')}<b class="n">${esc(nameOf(r.uid))}</b><span class="t">${esc(r.total)}<small> 枚</small></span>
-    <div class="chips">${chip('布袋', esc(r.bag))}${chip('累積任務', sg(r.acc))}${r.extra ? chip('未完成', '−' + esc(r.extra), true) : chip('未完成', '0')}${chip('任務王', sg(r.king))}${r.adj ? chip('調整', sg(r.adj), r.adj < 0) : ''}${chip('預言猜中', esc(r.hits))}${chip('預言獎勵', sg(r.bonus))}</div></div>`).join('')}</div>`;
+    <div class="chips">${chip('布袋', esc(r.bag))}${r.acc ? chip('累積任務', sg(r.acc)) : ''}${r.extra ? chip('未完成', '−' + esc(r.extra), true) : ''}${r.king ? chip('任務王', sg(r.king)) : ''}${r.adj ? chip('調整', sg(r.adj), r.adj < 0) : ''}${r.bonus ? chip('預言', sg(r.bonus)) : ''}</div></div>`).join('')}</div>`;
 }
 
 function resultChart(rows) {
@@ -3306,7 +3379,7 @@ function renderPSteps() {
     a: pub ? 'done' : S.cfg.revealAcc ? 'on' : 'todo',
     r: pub ? 'on' : 'todo'
   };
-  applyStepStates(st);
+  applyStepStates(st); syncActP();
   if (st.p !== 'on' && st.s !== 'on' && st.a !== 'on' && st.r !== 'on' && UI.manualStep['step-p'] === undefined) {
     const p = $('#step-p'); if (p) p.classList.remove('closed');
   }
@@ -3413,14 +3486,24 @@ function pubCheck() {
   }
   return {must, warn};
 }
-function pubHTML() {
+function pubHTML(isNext) {
   const {must, warn} = pubCheck();
-  if (must.length) return must.map(m => `<p class="pub-warn">⚠️ ${esc(m)}</p>`).join('') + '<div class="row"><button type="button" class="gold-btn" id="h-pub" disabled>🏆 公布結果</button></div>';
-  if (!S.pubArm) return '<div class="row"><button type="button" class="gold-btn" id="h-pub">🏆 公布結果</button></div>';
+  if (must.length) return must.map(m => `<p class="pub-warn">⚠️ ${esc(m)}</p>`).join('') + '<div class="row"><button type="button" class="ghost" id="h-pub" disabled>🏆 公布結果</button></div>';
+  if (!S.pubArm) return `<div class="row"><button type="button" class="${isNext ? 'gold-btn' : 'ghost'}" id="h-pub">🏆 公布結果</button></div>`;
   return `${warn.length ? `<p class="pub-warn">⚠️ 還沒做完：</p><ul class="pub-warn">${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}<p class="note">公布後，大家會馬上看到名次。</p>
   <div class="row"><button type="button" class="gold-btn" id="h-pub">確定公布</button><button type="button" class="ghost" id="h-pub-no">先不要</button></div>`;
 }
 
+// the one button the host should press next; '' while waiting for players or while judging tasks above the panel
+function hostNext(ids) {
+  const c = S.cfg, dirty = (k, saved, val) => ids.some(id => k + id in S.d && val(S.d[k + id]) !== saved[id]);
+  if (c.predOpen) return ids.every(id => S.allPreds[id]) ? 'h-pred' : '';
+  if (!predClosed()) return 'h-pred';
+  if (!S.preview || ids.some(id => (S.previewBags || {})[id] === undefined) || dirty('b:', S.previewBags, bagVal)) return 'h-calc';
+  if (dirty('j:', S.previewAdj || {}, adjVal)) return 'h-adj';
+  if (!c.revealAcc) return 'h-reveal';
+  return lateAcc().length || ((S.reveal && S.reveal.tasks) || []).some(t => t.ok === undefined) ? '' : 'h-pub';
+}
 function renderPHost() {
   const el = $('#p-host'); el.hidden = !S.owner; if (!S.owner) return;
   const ids = playerIds(), bags = S.cfg.bags || {}, pub = S.results && S.results.published;
@@ -3428,19 +3511,20 @@ function renderPHost() {
   <p>結果已公布，預言與結算都已鎖定。要修改資料，請先取消公布。</p>
   <div class="row"><button type="button" class="ghost" id="h-unpub">${S.unpubArm ? '確定取消公布？頒獎台會清空' : '取消公布'}</button>${S.unpubArm ? '<button type="button" class="ghost" id="h-unpub-no">不要</button>' : ''}</div>
   <p class="note">取消公布後可以修改資料。改好後按「儲存布袋並計算」看最新結果，再按「公布結果」。</p>`); return; }
+  const next = hostNext(ids), nx = id => id === next ? 'class="gold-btn"' : 'class="ghost"';
   setHTML(el, `<h3>主持人面板：結算</h3>
-  <p class="note">只有你看得到這塊，預言內容在公布前不會顯示。</p>
-  <div class="row"><button type="button" id="h-pred" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
+  <p class="note">只有你看得到這塊，預言內容在公布前不會顯示。金色按鈕是下一步。</p>
+  <div class="row"><button type="button" ${nx('h-pred')} id="h-pred" ${cfgWait()}>${!S.cfgReady ? '讀取中…' : S.cfg.predOpen ? '截止預言' : '開放預言'}</button></div>
   <p>已送出預言：${ids.filter(id => S.allPreds[id]).map(id => esc(nameOf(id))).join('、') || '還沒有人'}</p>
   ${S.cfg.predOpen && ids.some(id => !S.allPreds[id]) ? `<p>還沒送出：${ids.filter(id => !S.allPreds[id]).map(id => esc(nameOf(id))).join('、')}</p>` : ''}
   <h3 style="margin-top:16px">布袋中的皮斯結算</h3>
   <p class="note">預言截止後，打開每個人的布袋，輸入皮斯數。</p>
   <div class="tw"><table><tr><th>玩家</th><th>布袋皮斯數</th></tr>${ids.map(id => `<tr><td>${esc(nameOf(id))}</td><td><input class="bag" type="number" inputmode="numeric" min="0" step="1" data-uid="${esc(id)}" data-k="b:${esc(id)}" data-def="${esc(bags[id] ?? '')}" aria-label="${esc(nameOf(id))} 的布袋皮斯數"></td></tr>`).join('')}</table></div>
-  <div class="row"><button type="button" id="h-calc" ${cfgWait()}>儲存布袋並計算</button></div>
+  <div class="row"><button type="button" ${nx('h-calc')} id="h-calc" ${cfgWait()}>儲存布袋並計算</button></div>
   <h3 style="margin-top:16px">秘密任務結算：累積任務</h3>
   <p class="note">按下公開後，大家可以看到完成累積任務的照片並一起判定成功或失敗。</p>
   ${S.cfg.revealAcc && S.reveal ? (() => { const ts = S.reveal.tasks || [], n = ts.filter(t => t.ok === undefined).length; return `<p class="note">已判定 ${ts.length - n}/${ts.length} 張${n ? '，還有 ' + n + ' 張待判定' : ''}。</p>${n ? `<div class="row"><button type="button" class="ghost judge-all">${S.judgeAllArm ? `確定把 ${n} 張待判定都算失敗？` : '一鍵結算任務（待判定都算失敗）'}</button>${S.judgeAllArm ? '<button type="button" class="ghost" data-judge-all-no="1">先不要</button>' : ''}</div>` : ''}`; })() : ''}
-  <div class="row"><button type="button" id="h-reveal" ${S.revealing ? 'disabled' : cfgWait()}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
+  <div class="row"><button type="button" ${nx('h-reveal')} id="h-reveal" ${S.revealing ? 'disabled' : cfgWait()}>${S.revealing ? '處理中…' : S.cfg.revealAcc ? '隱藏累積任務' : '公開累積任務與照片'}</button></div>
   <h3 style="margin-top:16px">未完成扣分、任務王與手動調整</h3>
   ${(() => { const st = missionStats(ids), adj = S.cfg.adj || {}, anyPend = ids.some(id => st[id].pending > 0);
     return `<div class="tw"><table><tr><th>玩家</th><th>完成</th><th>扣分</th><th>任務王</th><th>調整</th></tr>${ids.map(id => {
@@ -3450,11 +3534,11 @@ function renderPHost() {
       const kingTxt = anyPend ? '<span class="note">待判定</span>' : '+' + esc(s.king);
       return `<tr><td>${esc(nameOf(id))}${s.reported ? '' : ' <span class="tag">未回報</span>'}</td><td>${doneTxt}</td><td>${failTxt}</td><td>${kingTxt}</td><td><input class="adj" type="number" inputmode="numeric" step="1" data-uid="${esc(id)}" data-k="j:${esc(id)}" data-def="${esc(adj[id] ?? '')}" aria-label="${esc(nameOf(id))} 的手動調整"></td></tr>`;
     }).join('')}</table></div>${anyPend ? '<p class="note">有累積任務還沒判定，待判定的不先扣分，任務王也等判定完才算。</p>' : ''}
-  <div class="row"><button type="button" id="h-adj" ${cfgWait()}>儲存調整並計算</button></div>
+  <div class="row"><button type="button" ${nx('h-adj')} id="h-adj" ${cfgWait()}>儲存調整並計算</button></div>
   <h3 style="margin-top:16px">結算預覽</h3>
   ${S.preview && anyPend ? '<p class="note">還有累積任務待判定，下面預覽先以失敗試算，判定完會自動更新。</p>' : ''}
   <div id="h-prev">${S.preview ? resultTable(S.preview) : ''}</div>
-  ${S.preview ? pubHTML() : ''}`; })()}`);
+  ${S.preview ? pubHTML(next === 'h-pub') : ''}`; })()}`);
 }
 
 /* ---------- Celebrate, Memory Cards & Award Stage ---------- */
@@ -3957,6 +4041,7 @@ document.addEventListener('click', e => {
     return;
   }
 
+  if (ds.peek) { S.peek = true; renderHand(); const b = $('#m-hand button'); if (b) b.focus({preventScroll: true}); return; }
   if (ds.drawer) { setDrawer(ds.drawer === 'open' ? true : ds.drawer === 'close' ? false : !document.body.classList.contains('drawer-open')); return; }
   if (ds.who !== undefined) { const box = t.closest('.joinbox'); S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = box && box.querySelector('.who-pw'); if (i) i.focus(); }
   else if (t.classList.contains('who-bind')) {
@@ -4606,16 +4691,16 @@ async function init() {
   db.collection('split').onSnapshot(s => { S.split = s.docs.map(d => ({id: d.id, ...d.data()})); S.splitErr = false; renderSplit(); }, e => { console.warn(e); S.splitErr = true; renderSplit(); });
   db.collection('pool').onSnapshot(s => {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolLoaded = true; S.poolReady = !s.metadata.fromCache;
-    renderEx(); renderWrite(); renderDraw(); renderMHost(); renderFHost();
+    renderEx(); renderWrite(); renderDraw(); renderMHost(); renderFHost(); renderNow();
   }, err);
   db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); renderHand(); if (S.owner) renderPHost(); }, err);
   db.collection('reveal_ph').onSnapshot(s => { S.revealPh = {}; s.docs.forEach(d => S.revealPh[d.id] = d.data().img); renderAcc(); }, err);
   if (S.me) {
-    db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); cleanStale(); syncSum(); }, err);
+    db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); renderNow(); cleanStale(); syncSum(); }, err);
     db.collection('accph/' + S.me + '/items').onSnapshot(s => { S.myPh = s.docs.map(d => ({id: d.id, ...d.data()})); renderHand(); }, err);
-    db.doc('predictions/' + S.me).onSnapshot(s => { S.myPredRaw = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.predReady = true; syncPreds(); renderPredForm(); renderPSteps(); }, err);
+    db.doc('predictions/' + S.me).onSnapshot(s => { S.myPredRaw = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.predReady = true; syncPreds(); renderPredForm(); renderPSteps(); renderNow(); }, err);
   }
-  if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); }, err);
+  if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); renderNow(); }, err);
 }
 addEventListener('hashchange', route);
 renderPredGuide();
@@ -4629,7 +4714,8 @@ var imgs=[].slice.call(b.querySelectorAll('img')),left=imgs.length,started=false
 function go(){if(started)return;started=true;b.classList.add('go');}
 imgs.forEach(function(i){if(i.complete)left--;else{i.addEventListener('load',function(){if(--left<=0)go();});i.addEventListener('error',function(){if(--left<=0)go();});}});
 if(left<=0)go();setTimeout(go,5000);
-b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');});
+addEventListener('hashchange',function(){if(started)b.classList.add('still');});
+b.addEventListener('click',function(){b.classList.remove('go','still');void b.offsetWidth;b.classList.add('go');});
 })();
 </script>
 <script>
