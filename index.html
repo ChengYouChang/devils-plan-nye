@@ -391,6 +391,7 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .mf-card.til-l{transform:rotate(-8deg)}.mf-card.til-r{transform:rotate(7deg)}
 .mf-card.plus{background:rgba(168,116,255,.12);border:1.5px dashed var(--red);border-top-width:1.5px;color:var(--red);box-shadow:none}
 .mf-tx{align-content:center;justify-items:start;gap:3.5px;padding:0 4px}
+/* s2Line is shared with slide 2 of the rule explainer */
 .mf-tx i{width:100%;height:2.5px;border-radius:9px;background:#5b5470;transform-origin:left;animation:s2Line 3.2s ease-out infinite backwards}
 .mf-tx i:nth-child(2){animation-delay:.3s}.mf-tx i:nth-child(3){width:60%;animation-delay:.6s}
 .mf-pen{font-size:19px;margin-left:-4px;animation:mfWrite 2.2s ease-in-out infinite}
@@ -1964,9 +1965,9 @@ const STORY = [
   ['秘密任務', () => `
     <div class="st-h"><h2>秘密任務<span class="sr"> - </span><em>寫任務，抽任務，完成任務拿皮斯！</em></h2></div>
     <div class="s2-flow">
-      <div><div class="s2-v" aria-hidden="true"><span class="st-slip s2-tx"><i></i><i></i><i></i></span><span class="st-slip acc s2-tx"><i></i><i></i><i></i></span><span class="s2-pen">✍️</span></div><b>寫 2 張以上</b><small>丟進任務池混合</small></div>
+      <div><div class="s2-v" aria-hidden="true"><span class="st-slip s2-tx"><i></i><i></i><i></i></span><span class="st-slip acc s2-tx"><i></i><i></i><i></i></span><span class="s2-pen">✍️</span></div><b>寫任務</b><small>丟進任務池混合</small></div>
       <span class="s2-ar" aria-hidden="true">→</span>
-      <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box.webp" alt=""></div><b>抽 2 張</b><small>內容別讓人知道</small></div>
+      <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box.webp" alt=""></div><b>抽任務</b><small>內容別讓人知道</small></div>
       <span class="s2-ar" aria-hidden="true">→</span>
       <div><div class="s2-v" aria-hidden="true"><span class="s2-ok">✅</span>${ST_PC}</div><b>完成任務</b><small>每張拿 1 皮斯</small></div>
     </div>
