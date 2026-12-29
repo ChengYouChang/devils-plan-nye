@@ -565,7 +565,8 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px;flex:none}
 .st-top span{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.08em}
 .st-close{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.1);border:0;font-size:16px}
-.st-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:calc(var(--u)*1.05);padding:2px 0 3px;font-size:max(12.5px,calc(var(--u)*1.35));line-height:1.35}
+.st-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.05);padding:2px 0 3px;font-size:max(12.5px,calc(var(--u)*1.35));line-height:1.35}
+.st-body::-webkit-scrollbar{display:none}  /* the entrance animation would flash one on computers */
 .st-body>*{flex:none}.st-body>.st-grow{flex:1 0 auto}
 .st-h{text-align:center}
 .st-h h2{font-size:max(20px,calc(var(--u)*2.75));line-height:1.22;color:#fff}
