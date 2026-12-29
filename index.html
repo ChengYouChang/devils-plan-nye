@@ -150,8 +150,7 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 @media(min-width:560px){.banner{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,#000 78%,transparent);mask-composite:intersect}}
 
 .hero-dock{margin-top:-10px;position:relative;z-index:3}
-.hero-meta{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
-.story-cta{flex:none;padding:7px 12px;min-height:36px;border-radius:999px;font-size:12px;font-weight:900;background:linear-gradient(135deg,rgba(245,197,66,.22),rgba(168,116,255,.26));border:1px solid rgba(245,197,66,.55);color:#fff2bd;box-shadow:0 4px 16px rgba(245,197,66,.18)}
+.hero-meta{display:flex;align-items:center;justify-content:center}
 
 /* Compact 4-Phase Journey Strip */
 .journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
@@ -554,86 +553,209 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 .ex-detail.gold .ex-foot{color:#5e3908!important}
 .ex-detail .ex-top,.ex-detail .ex-foot{position:relative;z-index:2}
 
-/* ---------- IG STORY RULE THEATER MODAL ---------- */
+/* ---------- IG STORY RULE THEATER MODAL ----------
+   --u is set by fitStory(): 1/39 of the frame's width or 1/74 of its height, whichever is smaller (10px on a 390x760 phone);
+   --x is the height left over on taller phones, shared out to the pictures.
+   Every resting style is the finished picture; animations only lead up to it, so reduced motion loses nothing. */
 #story-modal{position:fixed;inset:0;z-index:90;background:#070410;display:flex;align-items:center;justify-content:center}
-.st-frame{width:min(100vw,460px);height:100%;max-height:100vh;max-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(90% 45% at 50% 0%,rgba(109,54,214,.42),transparent 65%),linear-gradient(180deg,#150b2d,#080512);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.st-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px;flex:none}
+.st-frame{--u:10px;--x:0px;width:min(100vw,460px);height:100%;max-height:100vh;max-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(90% 45% at 50% 0%,rgba(109,54,214,.42),transparent 65%),linear-gradient(180deg,#150b2d,#080512);padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:6px;flex:none}
 .st-bar{height:3.5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .st-bar i{display:block;height:100%;background:var(--gold);transition:width .25s}
-.st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex:none}
+.st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px;flex:none}
 .st-top span{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.08em}
-.st-close{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.1);border:0;font-size:16px}
-.st-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:4px 0}
+.st-close{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.1);border:0;font-size:16px}
+.st-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:calc(var(--u)*1.05);padding:2px 0 3px;font-size:max(12.5px,calc(var(--u)*1.35));line-height:1.35}
+.st-body>*{flex:none}.st-body>.st-grow{flex:1 0 auto}
 .st-h{text-align:center}
-.st-h h2{font-size:23px;color:#fff;margin-bottom:4px}
-.st-h p{font-size:13px;color:var(--mute);margin:0}
-.st-tap-hint{padding-top:10px;text-align:center;font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.04em;flex:none;pointer-events:none;user-select:none}
-
-/* Story Interactive Widgets */
+.st-h h2{font-size:max(20px,calc(var(--u)*2.75));line-height:1.22;color:#fff}
+.st-h h2 em{display:block;font-style:normal;color:var(--gold);font-size:.76em;line-height:1.3;margin-top:.1em}
+.st-h p{font-size:max(13px,calc(var(--u)*1.45));color:#cfc6e2;margin:.2em 0 0;line-height:1.4}
+.st-tap-hint{padding-top:6px;text-align:center;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em;flex:none;pointer-events:none;user-select:none}
 .st-card{border-radius:16px;padding:14px;background:rgba(12,7,26,.88);border:1px solid var(--line2)}
-.st-hero-vis{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.st-avs{display:flex;align-items:center}
-.st-avs img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #2b1854;margin-left:-8px}
-.st-avs img:first-child{margin-left:0}
-.st-hero-arrow{color:var(--gold);font-weight:900;font-size:14px}
-.st-hero-pc{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:900;color:var(--gold)}
-.st-hero-pc img{height:24px;width:auto}
-.st-flow{display:grid;gap:8px}
-.st-frow{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.st-fic{position:relative;width:40px;height:40px;border-radius:12px;background:rgba(115,66,223,.24);border:1px solid rgba(168,116,255,.45);display:grid;place-items:center;font-size:20px;flex:none}
-.st-fnum{position:absolute;left:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:var(--pri);border:1.5px solid #140b2c;color:#fff;font:900 10px/16px var(--font);text-align:center}
-.st-frow>div{flex:1;min-width:0}
-.st-frow b{display:block;font-size:15px}
-.st-frow small{font-size:12px;color:var(--mute);display:block;line-height:1.35}
-.st-ftag{flex:none;font-size:11px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.35);color:var(--gold);white-space:nowrap}
+.st-av{border-radius:50%;object-fit:cover;border:2px solid var(--line2);display:block;flex:none}
+.st-pc{width:auto;display:inline-block;vertical-align:middle;flex:none}
+.st-slip{display:grid;place-items:center;text-align:center;border-radius:calc(var(--u)*.7);background:#f7f3fd;color:#1a132c;border-top:calc(var(--u)*.55) solid var(--now);font-weight:900;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.st-slip.acc{border-top-color:var(--acc)}
+.st-pop{animation:stPop .5s cubic-bezier(.2,1.5,.4,1) var(--d,0s) backwards}
+.st-in>*{animation:stRise .45s ease-out backwards}
+.st-in>:nth-child(2){animation-delay:.1s}.st-in>:nth-child(3){animation-delay:.2s}.st-in>:nth-child(4){animation-delay:.3s}.st-in>:nth-child(5){animation-delay:.4s}
+@keyframes stRise{from{opacity:0;transform:translateY(16px)}}
+@keyframes stPop{from{opacity:0;transform:scale(.3)}}
+@keyframes stBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7%)}}
 
-/* Story Slide 2: Now vs Acc demo */
-.st-dual{display:grid;gap:10px}
-.st-mode{border-radius:15px;padding:12px;border:1px solid var(--line)}
-.st-mode.now{background:linear-gradient(135deg,rgba(232,69,93,.2),rgba(14,8,28,.95));border-color:rgba(232,69,93,.5)}
-.st-mode.acc{background:linear-gradient(135deg,rgba(74,144,255,.2),rgba(14,8,28,.95));border-color:rgba(74,144,255,.5)}
-.st-sign{margin-top:8px;border-radius:10px;background:#fbf8ff;color:#1a132c;padding:10px;text-align:center;border-top:5px solid var(--now);font-weight:900;font-size:15px;animation:signTilt 3.2s ease-in-out infinite}
-@keyframes signTilt{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-2deg) scale(1.02)}}
-.st-cam{margin-top:8px;border-radius:10px;background:rgba(0,0,0,.4);border:1px solid rgba(74,144,255,.35);padding:10px;display:flex;align-items:center;gap:10px;font-size:13px}
-.st-shutter{width:38px;height:38px;border-radius:10px;background:rgba(74,144,255,.22);display:grid;place-items:center;font-size:20px;flex:none;animation:camFlash 2.6s ease-in-out infinite}
-@keyframes camFlash{0%,80%,100%{box-shadow:none}86%{box-shadow:0 0 22px #fff;background:#93c5fd}}
+/* 1: five players, then the 2x2 flow */
+.s1-top{padding:calc(var(--u)*1.1) calc(var(--u)*.8) calc(var(--u)*.9);border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.s1-row{display:flex;justify-content:space-around}
+.s1-row span{position:relative;padding-top:calc(var(--u)*1.2)}
+.s1-row .st-av{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4)}
+.s1-row i{position:absolute;right:calc(var(--u)*-.6);bottom:calc(var(--u)*-.3);font-style:normal;font-size:calc(var(--u)*2.1);line-height:1}
+.s1-row .st-pc{position:absolute;left:calc(50% - var(--u)*.6);top:0;height:calc(var(--u)*2.6);animation:s1Drop 2.6s ease-in calc(var(--i)*.38s) infinite backwards}
+@keyframes s1Drop{0%{transform:translateY(-70%) scale(1.1);opacity:0}14%{opacity:1}55%{transform:translate(80%,120%) scale(.8);opacity:1}68%,100%{transform:translate(110%,170%) scale(.3);opacity:0}}
+.s1-say{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.8);margin-top:calc(var(--u)*.9);font-weight:900;color:var(--gold);font-size:max(14px,calc(var(--u)*1.6));white-space:nowrap}
+.s1-say .st-pc{height:calc(var(--u)*2.6)}.s1-say span{font-size:calc(var(--u)*2.3);line-height:1}
+.s1-say small{font-size:max(12px,calc(var(--u)*1.25));color:#efe6ff;padding:2px 9px;border-radius:999px;background:rgba(168,116,255,.2);border:1px solid rgba(168,116,255,.5)}
+.s1-flow{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*1.7) minmax(0,1fr);grid-template-rows:1fr calc(var(--u)*1.7) 1fr;gap:2px}
+.s1-t{position:relative;padding:calc(var(--u)*.7) calc(var(--u)*.7) calc(var(--u)*.9);border-radius:16px;background:linear-gradient(160deg,rgba(38,25,73,.95),rgba(12,8,24,.96));border:1px solid var(--line2);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.s1-t::after{content:"";position:absolute;inset:-1px;border-radius:16px;border:2px solid var(--gold);opacity:0;pointer-events:none;animation:s1Hot 8s linear calc(1s + var(--i)*2s) infinite}
+@keyframes s1Hot{0%{opacity:0}4%,21%{opacity:1}27%,100%{opacity:0}}
+.s1-n{position:absolute;left:calc(var(--u)*.7);top:calc(var(--u)*.7);width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);border-radius:50%;background:linear-gradient(135deg,#7d49f0,#5a28c7);border:1px solid rgba(203,174,255,.45);color:#fff;font-weight:900;font-size:calc(var(--u)*1.35);display:grid;place-items:center}
+.s1-tag{position:absolute;right:calc(var(--u)*.7);top:calc(var(--u)*.7);font-size:max(11px,calc(var(--u)*1.15));font-weight:900;padding:2px 7px;border-radius:8px;background:#33260f;border:1px solid rgba(245,197,66,.45);color:var(--gold);white-space:nowrap;line-height:1.5;z-index:1}
+.s1-v{width:100%;height:calc(var(--u)*7.6 + var(--x)*.12);margin:calc(var(--u)*1.7) 0 calc(var(--u)*.4);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.5);font-size:calc(var(--u)*4.4);line-height:1}
+.s1-t b{font-size:max(15px,calc(var(--u)*1.95));line-height:1.3}
+.s1-t p{margin:3px 0 0;font-size:max(12px,calc(var(--u)*1.35));color:#cfc6e2;line-height:1.38}
+.s1-ar{display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:calc(var(--u)*1.7);line-height:1}
+.s1-v .st-slip{width:calc(var(--u)*4);height:calc(var(--u)*5.4);font-size:calc(var(--u)*2.1);color:#c62f45;animation:s1Slip 3.2s ease-in-out infinite}
+.s1-v .st-slip.acc{color:#2563eb;animation-delay:.4s}
+@keyframes s1Slip{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(6deg) translateY(-6%)}}
+.s1-spy{animation:s1Spy 3.2s ease-in-out infinite}
+@keyframes s1Spy{0%,100%{transform:translateX(-10%)}50%{transform:translateX(14%)}}
+.s1-v .gm{height:calc(var(--u)*6.8);width:auto;max-width:calc(var(--u)*4.9);object-fit:contain;border-radius:3px;animation:stBob 2.4s ease-in-out calc(var(--i)*.35s) infinite}
+.s1-num{position:relative;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:var(--gold-soft);border:2px solid var(--gold);color:var(--gold);font-weight:900;font-size:calc(var(--u)*2.6);display:grid;place-items:center}
+.s1-num i{grid-area:1/1;font-style:normal;animation:s1Num 3.6s steps(1) infinite}
+.s1-num i:nth-child(1),.s1-num i:nth-child(2){opacity:0}
+.s1-num i:nth-child(2){animation-delay:.6s}.s1-num i:nth-child(3){animation-name:s1Hit}
+@keyframes s1Num{0%{opacity:1}16.6%,100%{opacity:0}}
+@keyframes s1Hit{0%{opacity:0}33.3%,100%{opacity:1}}
+.s1-v small{font-size:.74em}
+.s1-cup{font-size:1.25em;animation:zapGlow 2.4s ease-in-out infinite}
 
-/* Story Slide 3: Interactive Accusation Theater */
-.ac-bub-wrap{display:flex;justify-content:flex-start;margin:12px 0 4px}
-.ac-bub{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:92%;padding:9px 13px;border-radius:14px 14px 14px 6px;background:linear-gradient(135deg,#2a1859,#1b103a);border:1.5px solid var(--red);color:#fff;font-size:13.5px;font-weight:900;line-height:1.35;box-shadow:0 6px 18px rgba(115,66,223,.32)}
-.ac-bub::after{content:"";position:absolute;left:28px;bottom:-8px;width:13px;height:13px;background:#1f1242;border-right:1.5px solid var(--red);border-bottom:1.5px solid var(--red);transform:rotate(45deg)}
-.ac-stage{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 4px;position:relative}
-.ac-p{display:flex;flex-direction:column;align-items:center;gap:4px;width:82px;text-align:center;z-index:2}
-.ac-p img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2.5px solid var(--line2);transition:border-color .25s,box-shadow .25s}
-.ac-p.gain img{border-color:#4ade80;box-shadow:0 0 18px rgba(74,222,128,.65)}
-.ac-p.lose img{border-color:var(--now);box-shadow:0 0 14px rgba(232,69,93,.5)}
-.ac-p b{font-size:13px}
-.ac-delta{font-size:12px;font-weight:900;min-height:18px}
-.ac-delta.up{color:#86efac}.ac-delta.dn{color:#ff94a4}
-.ac-lane{flex:1;position:relative;height:52px;display:grid;place-items:center}
-.ac-fly{position:absolute;height:36px;width:auto}
-.ac-fly.to-l{right:4px;animation:flyL 1.15s cubic-bezier(.2,.8,.3,1) forwards}
-.ac-fly.to-r{left:4px;animation:flyR 1.15s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes flyL{0%{transform:translate(0,0) scale(.8);opacity:0}18%{opacity:1}82%{transform:translate(-110px,-14px) scale(1.15);opacity:1}100%{transform:translate(-122px,0) scale(.7);opacity:0}}
-@keyframes flyR{0%{transform:translate(0,0) scale(.8);opacity:0}18%{opacity:1}82%{transform:translate(110px,-14px) scale(1.15);opacity:1}100%{transform:translate(122px,0) scale(.7);opacity:0}}
-.ac-slip{position:relative;border-radius:12px;background:#f3eefb;color:#1b1430;padding:12px;text-align:center;border-top:5px solid var(--now)}
-.ac-stamp{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;animation:slam .4s cubic-bezier(.2,1.5,.4,1) forwards}
-.ac-stamp.ng{background:rgba(232,69,93,.22)}
-.ac-stamp.ok{background:rgba(74,222,128,.16)}
-.ac-stamp span{padding:5px 12px;border-radius:8px;background:#fff;font-weight:900;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.ac-stamp.ng span{border:2.5px solid #dc2626;color:#dc2626;transform:rotate(-8deg)}
-.ac-stamp.ok span{border:2.5px solid #16a34a;color:#15803d;transform:rotate(-4deg)}
-@keyframes slam{0%{opacity:0;transform:scale(2)}70%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:scale(1)}}
+/* 2: write, draw, finish; then one example of each kind */
+.s2-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:calc(var(--u)*.3);padding:calc(var(--u)*.9) calc(var(--u)*.5);border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center}
+.s2-v{position:relative;height:calc(var(--u)*7 + var(--x)*.08);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.4);font-size:calc(var(--u)*2.8);line-height:1}
+.s2-v .st-slip{width:calc(var(--u)*3.2);height:calc(var(--u)*4.3);font-size:calc(var(--u)*1.7)}
+.s2-flow b{display:block;font-size:max(14px,calc(var(--u)*1.55));white-space:nowrap}
+.s2-flow small{display:block;font-size:max(11.5px,calc(var(--u)*1.18));color:#cfc6e2;white-space:nowrap}
+.s2-box{position:absolute;bottom:0;left:50%;height:calc(var(--u)*5.5 + var(--x)*.08);width:auto;transform:translateX(-50%);filter:brightness(1.7) drop-shadow(0 0 5px rgba(168,116,255,.9))}
+.s2-v .up{position:absolute;top:0;width:calc(var(--u)*2.3);height:calc(var(--u)*3);font-size:calc(var(--u)*1.3);border-top-width:calc(var(--u)*.4);animation:s2Up 3s ease-out infinite backwards}
+.s2-v .up{left:calc(50% - var(--u)*2.6)}.s2-v .up.acc{left:calc(50% + var(--u)*.3);animation-delay:.45s}
+@keyframes s2Up{0%{transform:translateY(95%) scale(.6);opacity:0}25%{opacity:1}45%,88%{transform:none;opacity:1}100%{transform:translateY(-20%);opacity:0}}
+.s2-pen{animation:mfWrite 2.2s ease-in-out infinite}
+.s2-ok{animation:zapGlow 2.1s ease-in-out infinite}
+.s2-v .st-pc{height:calc(var(--u)*4.6)}
+.s2-m{border-radius:16px;padding:calc(var(--u)*.8) calc(var(--u)*.9);display:flex;flex-direction:column;justify-content:space-evenly;gap:calc(var(--u)*.6)}
+.s2-m.now{background:linear-gradient(150deg,rgba(232,69,93,.26),rgba(14,8,28,.95) 75%);border:1px solid rgba(232,69,93,.55)}
+.s2-m.acc{background:linear-gradient(150deg,rgba(74,144,255,.26),rgba(14,8,28,.95) 75%);border:1px solid rgba(74,144,255,.55)}
+.s2-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:max(15px,calc(var(--u)*1.75));color:#fff}
+.s2-hd .pts{font-size:max(12.5px,calc(var(--u)*1.35));line-height:1.75}
+.s2-3{display:grid;grid-template-columns:1fr auto 1.12fr auto 1.12fr;align-items:center;gap:calc(var(--u)*.4);text-align:center}
+.s2-3 small{display:block;margin-top:calc(var(--u)*.5);font-size:max(12px,calc(var(--u)*1.25));font-weight:700;color:#e6def5;line-height:1.3}
+.s2-ar{color:var(--gold);font-weight:900;font-size:calc(var(--u)*1.7)}
+.s2-s{height:calc(var(--u)*8.6 + var(--x)*.26);display:flex;align-items:center;justify-content:center;position:relative}
+.s2-s>.st-slip{width:100%;height:100%;padding:0 4px;font-size:max(13px,calc(var(--u)*1.6))}
+.s2-clap .st-av{width:calc(var(--u)*5);height:calc(var(--u)*5);margin-top:calc(var(--u)*1.4)}
+.s2-clap .l{animation:s2L 1.5s ease-in-out infinite}.s2-clap .r{animation:s2R 1.5s ease-in-out infinite}
+.s2-clap span{position:absolute;top:0;left:50%;font-size:calc(var(--u)*2.3);line-height:1;margin-left:calc(var(--u)*-1.15);animation:s2Hit 1.5s ease-in-out infinite}
+@keyframes s2L{0%,100%{transform:translateX(-14%)}50%{transform:translateX(6%)}}
+@keyframes s2R{0%,100%{transform:translateX(14%)}50%{transform:translateX(-6%)}}
+@keyframes s2Hit{0%,30%,100%{transform:scale(.5);opacity:0}50%,70%{transform:scale(1.15);opacity:1}}
+.s2-ph{width:100%;height:78%;border-radius:calc(var(--u)*.9);border:calc(var(--u)*.35) solid #4a3c6e;background:#f7f3fd;color:#c62f45;font-weight:900;font-size:max(12.5px,calc(var(--u)*1.55));line-height:1.25;display:grid;place-items:center;animation:s2Turn 4s cubic-bezier(.3,1.3,.5,1) infinite}
+@keyframes s2Turn{0%,8%{transform:rotate(-90deg) scale(.6)}26%,94%{transform:none}100%{transform:rotate(-90deg) scale(.6)}}
+.s2-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.4);width:100%;height:100%}
+.s2-shots span{border-radius:calc(var(--u)*.5);background:#dfe9ff;display:grid;place-items:center;font-size:calc(var(--u)*1.9);line-height:1;animation:s2Shot 5s ease-out calc(var(--i)*.55s) infinite backwards}
+.s2-shots span:last-child{background:rgba(74,144,255,.3);animation:none}
+@keyframes s2Shot{0%{opacity:0;transform:scale(1.5)}6%{opacity:1;transform:scale(1)}52%{opacity:1;transform:none}56%,100%{opacity:1}}
+.s2-jd{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.5);width:100%;height:78%;border-radius:calc(var(--u)*.9);background:rgba(245,197,66,.14);border:1.5px solid rgba(245,197,66,.6);font-size:calc(var(--u)*2.4);line-height:1}
+.s2-jd .st-pc{height:calc(var(--u)*4)}
+.st-warn{padding:calc(var(--u)*.8) 8px;border:1px dashed rgba(232,69,93,.7);border-radius:12px;color:#ffa3b1;font-size:max(13px,calc(var(--u)*1.4));font-weight:700;text-align:center}
 
-/* Story Slide 4: Mission King */
-.kg-stage{display:flex;justify-content:center;gap:28px;padding:24px 0 12px}
-.kg-p{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
-.kg-p img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2.5px solid var(--line2);transition:all .25s}
-.kg-p.crown img{border-color:var(--gold);box-shadow:0 0 20px rgba(245,197,66,.65)}
-.kg-p .cr{position:absolute;top:-26px;font-size:26px;transition:transform .25s,opacity .25s}
-.kg-p.tie .cr{opacity:.45;transform:rotate(18deg) scale(.85);filter:grayscale(.8)}
+/* 3: a challenge and its two outcomes */
+.s3-sc{border-radius:18px;padding:calc(var(--u)*1.1);background:rgba(12,7,26,.75);border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:space-evenly;gap:calc(var(--u)*.9)}
+.s3-l{display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.s3-l>span{flex:none;text-align:center;font-weight:900;font-size:max(13px,calc(var(--u)*1.35))}
+.s3-l .st-av{width:calc(var(--u)*7.6 + var(--x)*.12);height:calc(var(--u)*7.6 + var(--x)*.12);margin:0 auto 3px}
+.s3-l .st-slip{flex:1;align-self:stretch;align-content:center;padding:calc(var(--u)*.7);font-size:max(17px,calc(var(--u)*2.3));animation:s3Peek 5s ease-in-out infinite;transform:rotate(-2deg)}
+.s3-l .st-slip small{color:#c62f45;font-size:max(12px,calc(var(--u)*1.2))}
+@keyframes s3Peek{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1.5deg) translateY(-4%)}}
+.s3-bub{position:relative;flex:1;padding:calc(var(--u)*1.2) calc(var(--u)*1.1);border-radius:18px;background:linear-gradient(135deg,#3a2378,#221349);border:2px solid var(--red);color:#fff;font-size:max(15px,calc(var(--u)*2));font-weight:900;line-height:1.35;--d:.6s}
+.s3-bub::after{content:"";position:absolute;right:-9px;top:calc(50% - 8px);width:14px;height:14px;background:#221349;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:rotate(45deg)}
+.s3-2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.9)}
+.s3-o{border-radius:18px;padding:calc(var(--u)*1) calc(var(--u)*.7);text-align:center;display:flex;flex-direction:column;justify-content:space-evenly;gap:calc(var(--u)*.6)}
+.s3-o.ok{background:linear-gradient(180deg,rgba(74,222,128,.2),rgba(12,8,24,.95) 70%);border:1px solid rgba(74,222,128,.55)}
+.s3-o.ng{background:linear-gradient(180deg,rgba(232,69,93,.22),rgba(12,8,24,.95) 70%);border:1px solid rgba(232,69,93,.55)}
+.s3-o h3{margin:0;font-size:max(16px,calc(var(--u)*2.1))}.s3-o.ok h3{color:#86efac}.s3-o.ng h3{color:#ff94a4}
+.s3-ln{position:relative;display:flex;justify-content:space-between;align-items:center;text-align:center;font-weight:900;font-size:max(13px,calc(var(--u)*1.45))}
+.s3-ln .st-av{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);margin:0 auto 2px}
+.s3-ln .up,.s3-ln .dn{font-size:1.45em;line-height:1.2}.s3-ln .up{color:#86efac}.s3-ln .dn{color:#ff94a4}
+.s3-ln>.st-pc{position:absolute;left:calc(50% - var(--u)*.9);top:calc(var(--u)*.6);height:calc(var(--u)*3.8);animation:s3L 2.4s ease-in-out infinite}
+.s3-o.ng .s3-ln>.st-pc{animation-name:s3R}
+@keyframes s3L{0%,8%{transform:translateX(calc(var(--u)*3.6)) scale(.6);opacity:0}25%{opacity:1}72%{opacity:1}92%,100%{transform:translateX(calc(var(--u)*-3.6)) scale(.6);opacity:0}}
+@keyframes s3R{0%,8%{transform:translateX(calc(var(--u)*-3.6)) scale(.6);opacity:0}25%{opacity:1}72%{opacity:1}92%,100%{transform:translateX(calc(var(--u)*3.6)) scale(.6);opacity:0}}
+.s3-o p{margin:0;font-size:max(13px,calc(var(--u)*1.4));line-height:1.45;color:#e6def5}
 
-/* Story Slide 5: Illustrated Prediction Formula & Example */
+/* 4: the mission king race */
+.s4-r{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*.5);align-items:end;padding:calc(var(--u)*.7) calc(var(--u)*.7) calc(var(--u)*.6);border-radius:18px;background:radial-gradient(60% 60% at 50% 100%,rgba(115,66,223,.35),transparent 75%),rgba(12,7,26,.75);border:1px solid var(--line2);text-align:center}
+.s4-c{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.35);font-weight:900;font-size:max(13px,calc(var(--u)*1.35))}
+.s4-c .st-av{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8)}
+.s4-c .st-slip{width:calc(var(--u)*5);height:calc(var(--u)*3.05 + var(--x)*.22);border-top-width:calc(var(--u)*.45);font-size:calc(var(--u)*1.2);animation:s4Card .4s cubic-bezier(.2,1.4,.4,1) var(--d) backwards}
+@keyframes s4Card{from{opacity:0;transform:translateY(-120%)}}
+.s4-c em{font-style:normal;color:#cfc6e2}.s4-c.k em{color:var(--gold);font-size:1.2em;line-height:1.1}
+.s4-c.k .st-av{border-color:var(--gold);box-shadow:0 0 20px rgba(245,197,66,.65)}
+.s4-win{color:var(--gold);white-space:nowrap;font-size:max(16px,calc(var(--u)*2.2));line-height:1.2;--d:2.5s}
+.s4-cr{font-size:calc(var(--u)*3.6);line-height:.85;margin-bottom:calc(var(--u)*-.75);z-index:1;animation:s4Crown .7s cubic-bezier(.3,1.5,.5,1) 2s backwards}
+@keyframes s4Crown{from{opacity:0;transform:translateY(-140%) rotate(-30deg)}}
+.s4-2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.9)}
+.s4-k{border-radius:16px;padding:calc(var(--u)*.7) 6px;text-align:center}
+.s4-k.y{background:var(--gold-soft);border:1px solid rgba(245,197,66,.6)}.s4-k.n{background:var(--now-soft);border:1px solid rgba(232,69,93,.55)}
+.s4-k div{display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*.6);height:calc(var(--u)*5.3);margin-bottom:calc(var(--u)*.4)}
+.s4-k .st-av{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}
+.s4-k div span{position:relative}
+.s4-k i{position:absolute;left:0;right:0;top:calc(var(--u)*-1.6);font-style:normal;font-size:calc(var(--u)*2.2);line-height:1;animation:stBob 1.8s ease-in-out infinite}
+.s4-k.n .st-av{filter:grayscale(.7)}
+.s4-k b{display:block;font-size:max(15px,calc(var(--u)*1.65))}.s4-k.y p{color:var(--gold)}.s4-k.n p{color:#ff94a4}
+.s4-k p{margin:0;font-weight:900;font-size:max(13px,calc(var(--u)*1.45))}
+.s4-ls{display:grid;gap:calc(var(--u)*.6);padding:calc(var(--u)*.9) calc(var(--u)*1.2);border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:max(13px,calc(var(--u)*1.42))}
+.s4-ls div{display:flex;align-items:center;gap:calc(var(--u)*1)}.s4-ls i{font-style:normal;flex:none;width:1.6em;text-align:center;font-size:1.35em;line-height:1}
+
+/* 5: predictions, checked one by one */
+.s5-t{border-radius:18px;padding:calc(var(--u)*.9) calc(var(--u)*1);background:rgba(12,7,26,.8);border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*.6)}
+.s5-r{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;align-items:center;text-align:center;gap:6px;font-weight:900}
+.s5-r.hd{font-size:max(12px,calc(var(--u)*1.25));color:var(--mute)}
+.s5-r:not(.hd){flex:1;padding:calc(var(--u)*.45) calc(var(--u)*.7);border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.s5-r{position:relative}
+.s5-r.ok::after{content:"";position:absolute;inset:-1px;border-radius:14px;border:1px solid rgba(74,222,128,.6);background:rgba(74,222,128,.1);pointer-events:none;animation:s5On .3s var(--d) backwards}  /* lights up with the answer, not before it */
+@keyframes s5On{from{opacity:0}}
+.s5-w{display:flex;align-items:center;gap:calc(var(--u)*.7);font-size:max(14px,calc(var(--u)*1.5))}
+.s5-w .st-av{width:calc(var(--u)*4);height:calc(var(--u)*4)}
+.s5-r>b{font-size:max(20px,calc(var(--u)*2.5));line-height:1.1}
+.s5-q{display:grid}.s5-q>*{grid-area:1/1}
+.s5-q i{font-style:normal;opacity:0;color:var(--dim);animation:s5Out .3s var(--d) backwards}
+@keyframes s5Out{from{opacity:1}}
+.s5-q span{color:var(--gold)}
+.s5-x{font-size:max(14px,calc(var(--u)*1.55));white-space:nowrap}
+.s5-r.ok .s5-x{color:#86efac}.s5-r.no .s5-x{color:#ff94a4}
+.s5-x .st-pc{height:calc(var(--u)*2.6);margin-left:3px}
+.s5-sum{text-align:center;font-weight:900;color:#1a1102;background:linear-gradient(135deg,#f8d15c,#d19617);border-radius:12px;padding:calc(var(--u)*.7);font-size:max(16px,calc(var(--u)*1.9));line-height:1.3;--d:4.2s}
+.s5-f{border-radius:16px;padding:calc(var(--u)*.9) calc(var(--u)*.6);background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center}
+.s5-f>b{font-size:max(14px,calc(var(--u)*1.55))}
+.s5-eq{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.35);margin:calc(var(--u)*.7) 0}
+.s5-eq .pf-pill{flex:1;min-width:0;padding:calc(var(--u)*.6) 2px;--d:calc(.6s + var(--i)*.25s)}
+.s5-eq .pi{font-size:calc(var(--u)*2.2)}.s5-eq .pf-pill b{font-size:max(12px,calc(var(--u)*1.2));white-space:nowrap}
+.s5-eq em{font-style:normal;font-weight:900;font-size:max(15px,calc(var(--u)*1.7));line-height:1.2}
+.s5-f p{margin:0;color:#cfc6e2;font-size:max(12px,calc(var(--u)*1.25))}
+
+/* 6: prize and penalty */
+.s6-p{position:relative;overflow:hidden;border-radius:20px;padding:calc(var(--u)*1.4);display:grid;grid-template-columns:calc(var(--u)*13.6) minmax(0,1fr);align-items:center;gap:calc(var(--u)*1.4)}
+.s6-p.win{background:radial-gradient(70% 90% at 20% 50%,rgba(245,197,66,.34),transparent 75%),linear-gradient(155deg,rgba(122,90,16,.55),rgba(30,16,60,.95));border:1.5px solid rgba(245,197,66,.65)}
+.s6-p.lose{background:radial-gradient(70% 90% at 20% 50%,rgba(232,69,93,.3),transparent 75%),linear-gradient(155deg,rgba(100,22,44,.5),rgba(24,11,36,.95));border:1.5px solid rgba(232,69,93,.55)}
+.s6-av{position:relative;width:calc(var(--u)*12);height:calc(var(--u)*12);margin:0 auto}
+.s6-who{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:3px solid var(--gold);background:#1b1037;display:grid;place-items:center;font-weight:900;color:var(--gold);font-size:calc(var(--u)*5);line-height:1}
+.lose .s6-who{border-color:var(--now);color:#ff94a4}
+.s6-who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:s6Who 2.5s steps(1) calc(var(--i)*.5s) infinite}
+@keyframes s6Who{0%{opacity:1}20%,100%{opacity:0}}
+.s6-top{position:absolute;left:0;right:0;top:calc(var(--u)*-2.9);text-align:center;font-size:calc(var(--u)*4.4);line-height:1;animation:stBob 1.8s ease-in-out infinite}
+.s6-it{position:absolute;right:calc(var(--u)*-1.6);bottom:calc(var(--u)*-1);font-size:calc(var(--u)*5);line-height:1;animation:s6Wag 1.6s ease-in-out infinite}
+@keyframes s6Wag{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.s6-p h3{margin:0 0 .15em;font-size:max(20px,calc(var(--u)*2.7))}.win h3{color:var(--gold)}.lose h3{color:#ff94a4}
+.s6-p strong{display:block;color:#fff;font-size:max(19px,calc(var(--u)*2.7));line-height:1.25;font-weight:900}
+.s6-p p{margin:.4em 0 0;color:#e6def5;font-size:max(13px,calc(var(--u)*1.45))}
+.s6-cf{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;opacity:0;animation:s6Cf 3.4s linear calc(var(--i)*-.47s) infinite}
+@keyframes s6Cf{0%{transform:none;opacity:0}8%{opacity:1}85%{opacity:.9}100%{transform:translateY(calc(var(--u)*30)) rotate(560deg);opacity:0}}
+.s6-tie{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.9);text-align:center}
+.s6-tie div{border-radius:14px;padding:calc(var(--u)*1) 4px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cfc6e2;font-size:max(12.5px,calc(var(--u)*1.35))}
+.s6-tie b{display:block;font-size:max(14px,calc(var(--u)*1.6))}
+
+/* 預言與結算: worked example on the page itself */
 .pf-eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
 .pf-pill{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-width:52px;text-align:center}
 .pf-pill .pi{font-size:18px;line-height:1.1}
@@ -900,9 +1022,11 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 /* ---------- 分帳 ---------- */
-.sp-hud{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:flex-end;pointer-events:none}
-.sp-hud a{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:999px;background:rgba(11,7,22,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,197,66,.6);box-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff2bd;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap}
+.sp-hud{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
+.sp-hud a,.sp-hud button{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:999px;background:rgba(11,7,22,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,197,66,.6);box-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff2bd;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap}
+.sp-hud button{padding:0 14px;gap:5px;transition:none}
 .sp-hud a:active{transform:scale(.97)}
+@media(max-width:375px){.sp-hud{gap:6px}.sp-hud a{padding:0 11px 0 8px;gap:5px}.sp-hud button{padding:0 10px}}
 [data-view="home"] .sec,[data-view="home"] .host{scroll-margin-top:calc(40px + env(safe-area-inset-top))}  /* jumps stop below the floating 分帳 tag */
 .sp-hud svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [data-view="split"]{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom))}
@@ -961,7 +1085,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
 #sp-toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 34px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:72;width:max-content;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 8px 6px 16px;min-height:48px;border-radius:14px;background:#f6f3fc;color:#160d2c;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
 #sp-toast button{background:none;border:0;box-shadow:none;color:#5a28c7;text-decoration:underline;padding:0 10px;flex:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
-  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
+  .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,#st-body *,#st-body ::after,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
   .banner img{opacity:1!important;transform:none!important;filter:none!important}
   .ex-aura,.ex-rays,.ex-pull-stage,#drawer,#drawer-bd,#load-bar i,#t-ring{transition:none!important}
 }
@@ -1018,12 +1142,11 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
       <img class="ttl" src="img/title.webp" alt="" style="left:10.35%;top:51.37%;width:79%;animation-delay:3.6s">
     </div>
     <h1 class="sr">跨年夜 魔鬼的計謀</h1>
-    <div class="shell sp-hud"><a href="#split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>分帳</span><b id="sp-mini"></b></a></div>
+    <div class="shell sp-hud"><button type="button" class="story-cta" data-story="0">🎬 30秒圖解</button><a href="#split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>分帳</span><b id="sp-mini"></b></a></div>
 
     <div class="shell hero-dock">
       <div class="hero-meta">
         <button type="button" class="host-jump" data-scroll-to="h-roster-box" hidden>👑 控台</button>
-        <button type="button" class="story-cta" data-story="0">🎬 30秒圖解</button>
       </div>
 
       <!-- 4-Step Quick Journey -->
@@ -1647,7 +1770,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
       <span id="st-kicker">30 秒看懂規則</span>
       <button type="button" class="st-close" id="st-close" aria-label="關閉圖解">✕</button>
     </div>
-    <div class="st-body" id="st-body"></div>
+    <div class="st-body st-in" id="st-body"></div>
     <div class="st-tap-hint" id="st-tap-hint" aria-hidden="true">點右側下一張 ›</div>
   </div>
 </div>
@@ -1705,7 +1828,7 @@ const TYPE = {now: '立即任務', acc: '累積任務'};
 
 /* ---------- UI state (Story Theater, Carousel, Draw Modal) ---------- */
 const UI = {
-  storyOpen: false, storyIdx: 0, accuse: 'idle', kingTie: false,
+  storyOpen: false, storyIdx: 0,
   predEx: 'hit',
   gameIdx: 0, danyMode: 'sub',
   manualStep: {}, phaseKey: null,
@@ -1809,138 +1932,154 @@ function focusCastCard(k) {
 }
 
 /* ---------- IG Story Rule Theater ---------- */
+const STORY_N = 6;
+const stAv = k => `<img class="st-av" src="img/avatar/${k}.webp" alt="">`;
+const ST_PC = '<img class="st-pc" src="img/piece.webp" alt="皮斯">';
+// the king example: cards finished by each player, n = 立即任務, a = 累積任務
+const ST_KING = [['jack', '承祐', 'na'], ['tina', '庭儀', 'nan'], ['kevin', '峻賢', 'nnan'], ['ariel', '瑞兒', 'n'], ['ching', '小青', 'an']];
+// the prediction example: guess, real number
+const ST_PRED = [['jack', '承祐', 8, 9], ['tina', '庭儀', 5, 5], ['ariel', '瑞兒', 4, 7], ['kevin', '峻賢', 6, 6]];
+const ST_FACES = ['jack', 'tina', 'ariel', 'kevin', 'ching'];
+const storyWho = o => ST_FACES.map((k, i) => `<img src="img/avatar/${k}.webp" alt="" style="--i:${(i + o) % 5}">`).join('');  // o: offset, so the two circles never show the same face
+const STORY = [
+  ['今晚怎麼玩', () => `
+    <div class="st-h"><h2>5 人不淘汰，狂搶皮斯！</h2><p>所有皮斯藏進自己布袋，誰最多誰贏九族門票</p></div>
+    <div class="s1-top" aria-hidden="true">
+      <div class="s1-row">${ST_FACES.map((k, i) => `<span style="--i:${i}">${stAv(k)}<i>👜</i>${ST_PC}</span>`).join('')}</div>
+      <div class="s1-say"><small>皮斯＝今晚的分數</small>${ST_PC}狂搶皮斯 → <span>🏆</span></div>
+    </div>
+    <div class="s1-flow st-grow">
+      <div class="s1-t" style="--i:0"><span class="s1-n">1</span><span class="s1-tag" aria-hidden="true">⚡📸</span>
+        <div class="s1-v" aria-hidden="true"><span class="st-slip">⚡</span><span class="s1-spy">🕵️</span><span class="st-slip acc">📸</span></div>
+        <b>秘密任務</b><p>寫 2 張進池 → 抽 2 張偷偷執行，防別人猜中</p></div>
+      <span class="s1-ar" aria-hidden="true">→</span>
+      <div class="s1-t" style="--i:1"><span class="s1-n">2</span><span class="s1-tag">3 局</span>
+        <div class="s1-v" aria-hidden="true"><img class="gm" src="img/game-scout.webp" alt="" style="--i:0"><img class="gm" src="img/game-dany.webp" alt="" style="--i:1"><img class="gm" src="img/game-flip7.webp" alt="" style="--i:2"></div>
+        <b>三個主遊戲</b><p>Scout・達尼・Flip 7，每款都能花 1 皮斯開大招</p></div>
+      <div class="s1-t" style="--i:3;grid-area:3/1"><span class="s1-n">4</span><span class="s1-tag" aria-hidden="true">🎟️🧥</span>
+        <div class="s1-v" aria-hidden="true"><small>🎟️</small><span class="s1-cup">🏆</span><small>🧥</small></div>
+        <b>結算與獎懲</b><p>公開累積任務照片、揭曉頒獎台與九族獎懲</p></div>
+      <span class="s1-ar" aria-hidden="true" style="grid-area:2/3">↓</span>
+      <span class="s1-ar" aria-hidden="true" style="grid-area:3/2">←</span>
+      <div class="s1-t" style="--i:2;grid-area:3/3"><span class="s1-n">3</span><span class="s1-tag">🎯 +1</span>
+        <div class="s1-v" aria-hidden="true"><span>🔮</span><span class="s1-num"><i>4</i><i>7</i><i>6</i></span></div>
+        <b>皮斯預言</b><p>開布袋前先猜每人最終皮斯數，完全命中 +1</p></div>
+    </div>`],
+  ['秘密任務', () => `
+    <div class="st-h"><h2>秘密任務<span class="sr"> - </span><em>寫任務，抽任務，完成任務拿皮斯！</em></h2></div>
+    <div class="s2-flow">
+      <div><div class="s2-v" aria-hidden="true"><span class="st-slip">⚡</span><span class="s2-pen">✍️</span></div><b>寫 2 張以上</b><small>丟進任務池混合</small></div>
+      <span class="s2-ar" aria-hidden="true">→</span>
+      <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box.webp" alt=""></div><b>抽 2 張</b><small>內容別讓人知道</small></div>
+      <span class="s2-ar" aria-hidden="true">→</span>
+      <div><div class="s2-v" aria-hidden="true"><span class="s2-ok">✅</span>${ST_PC}</div><b>完成任務</b><small>每張拿 1 皮斯</small></div>
+    </div>
+    <div class="s2-m now st-grow">
+      <div class="s2-hd"><span>⚡ 立即任務</span><span class="pts gold">達成馬上領 +1</span></div>
+      <div class="s2-3">
+        <div><div class="s2-s"><div class="st-slip">讓小青<br>跟我擊掌</div></div><small>抽到任務</small></div>
+        <span class="s2-ar" aria-hidden="true">›</span>
+        <div><div class="s2-s s2-clap" aria-hidden="true"><img class="st-av l" src="img/avatar/kevin.webp" alt=""><img class="st-av r" src="img/avatar/ching.webp" alt=""><span>🙌</span></div><small>想辦法達成</small></div>
+        <span class="s2-ar" aria-hidden="true">›</span>
+        <div><div class="s2-s"><div class="s2-ph">我完成<br>任務了！</div></div><small>橫舉手機秀字卡</small></div>
+      </div>
+    </div>
+    <div class="s2-m acc st-grow">
+      <div class="s2-hd"><span>📸 累積任務</span><span class="pts gold">結算判定 +1</span></div>
+      <div class="s2-3">
+        <div><div class="s2-s"><div class="st-slip acc">拍到 5 張<br>腳掌照片</div></div><small>抽到任務</small></div>
+        <span class="s2-ar" aria-hidden="true">›</span>
+        <div><div class="s2-s"><div class="s2-shots" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<span style="--i:${i}">🦶</span>`).join('')}<span>📷</span></div></div><small>整晚暗中拍照上傳</small></div>
+        <span class="s2-ar" aria-hidden="true">›</span>
+        <div><div class="s2-s"><div class="s2-jd" aria-hidden="true">👥 ${ST_PC}</div></div><small>最後公開一起判定</small></div>
+      </div>
+    </div>
+    <div class="st-warn">⚠️ 沒完成或失敗的任務，結算每張扣 −1 皮斯！</div>`],
+  ['質疑別人', () => `
+    <div class="st-h"><h2>隨時可以「質疑」<br>別人任務！</h2><p>覺得誰怪怪的就直接問，說對大意就算猜中</p></div>
+    <div class="s3-sc st-grow">
+      <div class="s3-l"><span>${stAv('kevin')}峻賢</span><div class="st-slip"><small>🤫 峻賢的秘密任務</small>讓小青跟我擊掌</div></div>
+      <div class="s3-l"><div class="s3-bub st-pop">你的任務是不是<br>要跟我擊掌？</div><span>${stAv('ching')}小青</span></div>
+    </div>
+    <div class="s3-2 st-grow">
+      <div class="s3-o ok"><h3>✓ 猜中大意</h3>
+        <div class="s3-ln"><span>${stAv('ching')}小青<br><span class="up">+1</span></span>${ST_PC}<span>${stAv('kevin')}峻賢<br><span class="dn">−1</span></span></div>
+        <p>峻賢給小青 1 皮斯<br><b>任務失敗，結算再 −1</b></p></div>
+      <div class="s3-o ng"><h3>✗ 猜錯了</h3>
+        <div class="s3-ln"><span>${stAv('ching')}小青<br><span class="dn">−1</span></span>${ST_PC}<span>${stAv('kevin')}峻賢<br><span class="up">+1</span></span></div>
+        <p>小青給峻賢 1 皮斯<br><b>任務繼續有效</b></p></div>
+    </div>`],
+  ['任務王', () => `
+    <div class="st-h"><h2>完成最多任務的玩家<br>即為任務王！</h2></div>
+    <div class="s4-r st-grow">${ST_KING.map(([k, n, c]) => `<div class="s4-c${c.length === 4 ? ' k' : ''}">${c.length === 4 ? `<span class="s4-win st-pop">+3 皮斯</span><span class="s4-cr" aria-hidden="true">👑</span>` : ''}${stAv(k)}${n}${[...c].map((x, i) => `<span class="st-slip${x === 'a' ? ' acc' : ''}" aria-hidden="true" style="--d:${.4 + (c.length - 1 - i) * .4}s">✓</span>`).join('')}<em>${c.length} 張</em></div>`).join('')}</div>
+    <div class="s4-2">
+      <div class="s4-k y"><div aria-hidden="true"><span>${stAv('kevin')}<i>👑</i></span></div><b>只有一人最多</b><p>獨得 +3 皮斯</p></div>
+      <div class="s4-k n"><div aria-hidden="true"><span>${stAv('kevin')}<i>💔</i></span><span>${stAv('tina')}<i>💔</i></span></div><b>最多的人同分</b><p>都沒有 +3</p></div>
+    </div>
+    <div class="s4-ls">
+      <div><i aria-hidden="true">✅</i><span>立即、累積任務都算，<b>成功的才算</b></span></div>
+      <div><i aria-hidden="true">➕</i><span><b>隨時可以加抽</b>，但沒完成一樣每張 <span class="pts neg">−1</span></span></div>
+    </div>`],
+  ['皮斯預言', () => `
+    <div class="st-h"><h2>最後的逆轉勝<span class="sr"> - </span><em>預言別人的皮斯，猜對拿獎勵</em></h2><p>開布袋前，先猜其他 4 人最後各有幾枚</p></div>
+    <div class="s5-t st-grow">
+      <div class="s5-r hd"><span>例：小青猜大家</span><span>預言</span><span>實際</span><span>結果</span></div>
+      ${ST_PRED.map(([k, n, g, r], i) => { const d = `--d:${(1 + i * .8).toFixed(1)}s`, ok = g === r; return `<div class="s5-r ${ok ? 'ok' : 'no'}" style="${d}"><span class="s5-w">${stAv(k)}${n}</span><b>${g}</b><b class="s5-q"><i aria-hidden="true">?</i><span class="st-pop">${r}</span></b><span class="s5-x st-pop">${ok ? '命中 +1' : Math.abs(g - r) === 1 ? '差 1 不算' : '沒中'}</span></div>`; }).join('')}
+      <div class="s5-sum st-pop">命中 ${ST_PRED.filter(p => p[2] === p[3]).length} 人，小青多拿 ${ST_PRED.filter(p => p[2] === p[3]).length} 皮斯！</div>
+    </div>
+    <div class="s5-f">
+      <b>要猜的數字怎麼算？以峻賢為例</b>
+      <div class="s5-eq">
+        <span class="pf-pill st-pop" style="--i:0"><span class="pi">👜</span><b>布袋</b><em>7</em></span><span class="pf-op">+</span>
+        <span class="pf-pill ok st-pop" style="--i:1"><span class="pi">📸</span><b>累積</b><em>1</em></span><span class="pf-op">−</span>
+        <span class="pf-pill ng st-pop" style="--i:2"><span class="pi">✗</span><b>失敗</b><em>2</em></span><span class="pf-op">+</span>
+        <span class="pf-pill gd st-pop" style="--i:3"><span class="pi">👑</span><b>任務王</b><em>0</em></span><span class="pf-op">=</span>
+        <span class="pf-pill gd st-pop" style="--i:4"><span class="pi">🎯</span><b>實際</b><em>6</em></span>
+      </div>
+      <p>最低 0 枚，<b>不含</b>預言猜中的獎勵</p>
+    </div>`],
+  ['最終獎懲', () => `
+    <div class="st-h"><h2>跨年前揭曉：<br>九族文化村獎懲</h2><p>努力談判、偷解任務、精準預言吧！</p></div>
+    <div class="s6-p win st-grow">${['#f5c542', '#a874ff', '#4ade80', '#e8455d', '#4a90ff', '#f5c542', '#fff'].map((c, i) => `<i class="s6-cf" aria-hidden="true" style="--i:${i};left:${6 + i * 14}%;background:${c}"></i>`).join('')}
+      <div class="s6-av" aria-hidden="true"><div class="s6-who">?${storyWho(0)}</div><span class="s6-top">👑</span><span class="s6-it">🎟️</span></div>
+      <div><h3>第一名</h3><strong>九族文化村<br>門票免費</strong><p>由其他人分擔！</p></div>
+    </div>
+    <div class="s6-p lose st-grow">
+      <div class="s6-av" aria-hidden="true"><div class="s6-who">?${storyWho(2)}</div><span class="s6-top">😭</span><span class="s6-it">🧥</span></div>
+      <div><h3>最後一名</h3><strong>去九族<br>穿醜衣服</strong><p>衣服由其他人決定！</p></div>
+    </div>
+    <div class="s6-tie"><div>第一名同分<b>✊ 猜拳決生死</b></div><div>最後一名同分<b>🧥 一起穿醜衣受罰</b></div></div>`]
+];
 function renderStory() {
-  const idx = UI.storyIdx;
-  const total = 6;
+  const idx = UI.storyIdx, total = STORY_N;
   const bars = $('#st-bars');
   if (bars) bars.innerHTML = Array.from({length: total}, (_, i) => `<span class="st-bar"><i style="width:${i <= idx ? '100%' : '0%'}"></i></span>`).join('');
-  const kickers = [
-    '1 / 6 • 今晚怎麼玩',
-    '2 / 6 • 秘密任務雙類型',
-    '3 / 6 • 互動質疑劇場',
-    '4 / 6 • 加抽與任務王',
-    '5 / 6 • 皮斯預言怎麼算',
-    '6 / 6 • 最終獎懲'
-  ];
-  $('#st-kicker').textContent = kickers[idx];
+  $('#st-kicker').textContent = `${idx + 1} / ${total} • ${STORY[idx][0]}`;
   const th = $('#st-tap-hint');
   if (th) th.textContent = idx === 0 ? '點右側下一張 ›' : idx === total - 1 ? '‹ 點左側上一張　•　點右側開始遊戲 ›' : '‹ 點左側上一張　•　點右側下一張 ›';
-
   const body = $('#st-body');
-  if (idx === 0) {
-    body.innerHTML = `
-      <div class="st-h"><h2>5 人不淘汰，狂搶皮斯！</h2><p>所有皮斯藏進自己布袋，誰最多誰贏九族門票</p></div>
-      <div class="st-hero-vis" aria-hidden="true">
-        <div class="st-avs">
-          <img src="img/avatar/jack.webp" alt="">
-          <img src="img/avatar/tina.webp" alt="">
-          <img src="img/avatar/ariel.webp" alt="">
-          <img src="img/avatar/kevin.webp" alt="">
-          <img src="img/avatar/ching.webp" alt="">
-        </div>
-        <span class="st-hero-arrow">→</span>
-        <span class="st-hero-pc"><img src="img/piece.webp" alt="">狂搶皮斯</span>
-        <span class="st-hero-arrow">→</span>
-        <span style="font-size:22px;line-height:1">🏆</span>
-      </div>
-      <div class="st-flow">
-        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">1</span>🕵️</span><div><b>秘密任務</b><small>寫 2 張進池 → 抽 2 張偷偷執行，防別人猜中</small></div><span class="st-ftag">⚡📸</span></div>
-        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">2</span>🎲</span><div><b>三個主遊戲</b><small>Scout・達尼・Flip 7，每款都能花 1 皮斯開大招</small></div><span class="st-ftag">3 局</span></div>
-        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">3</span>🔮</span><div><b>皮斯預言</b><small>開布袋前先猜每人最終皮斯數，完全命中 +1</small></div><span class="st-ftag">🎯 +1</span></div>
-        <div class="st-frow"><span class="st-fic" aria-hidden="true"><span class="st-fnum">4</span>🏆</span><div><b>結算與獎懲</b><small>公開累積任務照片、揭曉頒獎台與九族獎懲</small></div><span class="st-ftag">🎟️🧥</span></div>
-      </div>`;
-  } else if (idx === 1) {
-    body.innerHTML = `
-      <div class="st-h"><h2>寫 2 張、抽 2 張，紅藍這樣玩</h2><p>池內還有公開範例任務，隨時可加抽衝皮斯</p></div>
-      <div class="st-dual">
-        <div class="st-mode now">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag now" style="margin:0">⚡ 立即任務</span><span class="pts gold">達成馬上領 +1</span></div>
-          <div class="st-sign">📱 橫舉手機秀大字卡：「我完成任務了！」<div style="font-size:12px;color:#5b5470;font-weight:700;margin-top:2px">例：讓小青跟我擊掌</div></div>
-        </div>
-        <div class="st-mode acc">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag acc" style="margin:0">📸 累積任務</span><span class="pts gold">結算判定 +1</span></div>
-          <div class="st-cam"><span class="st-shutter" aria-hidden="true">📷</span><div><b>暗中拍照上傳證據</b><div class="note">最後統一公開討論！例：拍到 5 張腳掌照片</div></div></div>
-        </div>
-      </div>
-      <div class="d-warn" style="margin-top:0">⚠️ 沒完成或失敗的任務，結算每張扣 −1 皮斯！</div>`;
-  } else if (idx === 2) {
-    const a = UI.accuse;
-    body.innerHTML = `
-      <div class="st-h"><h2>隨時可以「質疑」別人任務！</h2><p>說對大意就算猜中，點下面兩顆鈕看皮斯怎麼飛 👇</p></div>
-      <div class="st-card">
-        <div class="ac-slip">
-          <div style="font-size:11px;font-weight:900;color:#c62f45">峻賢的秘密任務卡</div>
-          <div style="font-size:16px;font-weight:900;margin-top:2px">讓小青跟我擊掌</div>
-          ${a === 'hit' ? '<div class="ac-stamp ng"><span>✗ 任務失敗・結算再 −1</span></div>' : ''}
-          ${a === 'miss' ? '<div class="ac-stamp ok"><span>🛡️ 猜錯！任務繼續有效</span></div>' : ''}
-        </div>
-        <div class="ac-bub-wrap">
-          <div class="ac-bub"><span aria-hidden="true">💬</span><span>你的任務是不是要跟我擊掌？</span></div>
-        </div>
-        <div class="ac-stage">
-          <div class="ac-p${a === 'hit' ? ' gain' : a === 'miss' ? ' lose' : ''}">
-            <img src="img/avatar/ching.webp" alt="小青">
-            <b>小青(質疑)</b>
-            <span class="ac-delta ${a === 'hit' ? 'up' : a === 'miss' ? 'dn' : ''}">${a === 'hit' ? '+1 皮斯!' : a === 'miss' ? '−1 給對方' : ''}</span>
-          </div>
-          <div class="ac-lane">
-            ${a === 'hit' ? '<img class="ac-fly to-l" src="img/piece.webp" alt="">' : ''}
-            ${a === 'miss' ? '<img class="ac-fly to-r" src="img/piece.webp" alt="">' : ''}
-            ${a === 'idle' ? '<span class="tag">👇 點結果演練</span>' : ''}
-          </div>
-          <div class="ac-p${a === 'miss' ? ' gain' : a === 'hit' ? ' lose' : ''}">
-            <img src="img/avatar/kevin.webp" alt="峻賢">
-            <b>峻賢(目標)</b>
-            <span class="ac-delta ${a === 'miss' ? 'up' : a === 'hit' ? 'dn' : ''}">${a === 'hit' ? '−1 給對方' : a === 'miss' ? '+1 皮斯!' : ''}</span>
-          </div>
-        </div>
-      </div>
-      <div class="row" style="margin:0">
-        <button type="button" class="${a === 'hit' ? '' : 'ghost'}" data-ac="hit" style="flex:1">✓ 猜中大意！</button>
-        <button type="button" class="${a === 'miss' ? '' : 'ghost'}" data-ac="miss" style="flex:1">✗ 猜錯了！</button>
-      </div>`;
-  } else if (idx === 3) {
-    const tie = UI.kingTie;
-    body.innerHTML = `
-      <div class="st-h"><h2>任務王 👑 必須「唯一最多」</h2><p>點下面切換，一秒記住同分規則</p></div>
-      <div class="dn-seg" style="margin:0">
-        <button type="button" class="${!tie ? 'on gold-tab' : ''}" data-kg="0">👑 唯一一人領先</button>
-        <button type="button" class="${tie ? 'on' : ''}" data-kg="1">⚖️ 兩人同分並列</button>
-      </div>
-      <div class="st-card" style="text-align:center">
-        <div class="kg-stage">
-          <div class="kg-p ${tie ? 'tie' : 'crown'}"><span class="cr">${tie ? '💔' : '👑'}</span><img src="img/avatar/kevin.webp" alt="峻賢"><b>峻賢：4 張</b></div>
-          <div class="kg-p ${tie ? 'tie' : ''}">${tie ? '<span class="cr">💔</span>' : ''}<img src="img/avatar/tina.webp" alt="庭儀"><b>庭儀：${tie ? '4' : '3'} 張</b></div>
-        </div>
-        <div style="padding:10px;border-radius:12px;background:${tie ? 'var(--now-soft)' : 'var(--gold-soft)'};color:${tie ? '#ff94a4' : 'var(--gold)'};font-weight:900;font-size:15px">
-          ${tie ? '平手並列 → 全部不拿 +3 皮斯！' : '唯一最多 → 峻賢獨得 +3 皮斯！'}
-        </div>
-      </div>
-      <div class="st-card" style="display:flex;align-items:center;gap:10px;padding:11px 13px">
-        <span style="font-size:22px">➕</span>
-        <div style="font-size:13px"><b>加抽任務</b>：隨時可加抽拉開差距，但加抽的沒完成一樣每張扣 <span class="pts neg">−1</span>！</div>
-      </div>`;
-  } else if (idx === 4) {
-    body.innerHTML = predGuideHTML(false);
-  } else {
-    body.innerHTML = `
-      <div class="st-h"><h2>跨年前揭曉：九族文化村獎懲</h2><p>努力談判、偷解任務、精準預言吧！</p></div>
-      <div class="vs-grid">
-        <div class="vs-card win" style="padding:18px 14px"><span class="vs-ic">👑</span><h3>第一名</h3><p>九族文化村<b>門票免費</b>，由其他人分擔！</p></div>
-        <div class="vs-card lose" style="padding:18px 14px"><span class="vs-ic">😭</span><h3>最後一名</h3><p>去九族穿<b>醜衣服</b>，衣服由其他人決定！</p></div>
-      </div>
-      <div class="st-card" style="text-align:center;font-size:13px;color:var(--mute)">
-        第一名同分 ➔ 猜拳決生死<br>最後一名同分 ➔ 一起穿醜衣受罰
-      </div>`;
-  }
+  body.innerHTML = STORY[idx][1]();
+  body.scrollTop = 0;
 }
-function predGuideHTML(inPage) {
+// one slide forward or back; past the last one closes
+function stepStory(d) {
+  const n = UI.storyIdx + d;
+  if (n < 0) return;
+  if (n >= STORY_N) { closeStory(); return; }
+  UI.storyIdx = n; renderStory();
+}
+// scale the slides to the space the phone really gives us
+function fitStory() {
+  const f = $('#st-frame'); if (!f || !f.clientHeight) return;
+  const cs = getComputedStyle(f), h = f.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const u = Math.max(7, Math.min(13, f.clientWidth / 39, h / 74));
+  f.style.setProperty('--u', u.toFixed(2) + 'px');
+  f.style.setProperty('--x', Math.max(0, Math.min(130, h - u * 74)).toFixed(1) + 'px');
+}
+function predGuideHTML() {
   const hit = UI.predEx !== 'miss';
-  const hd = inPage
-    ? '<div class="st-h"><h3>皮斯預言：要猜的數字怎麼算？</h3><p>先寫預言 → 開布袋 → 算任務（<b>不含</b>預言 +1 獎勵）</p></div>'
-    : '<div class="st-h"><h2>皮斯預言：要猜的數字怎麼算？</h2><p>先寫預言 → 開布袋 → 算任務（<b>不含</b>預言 +1 獎勵）</p></div>';
   return `
-    ${hd}
+    <div class="st-h"><h3>皮斯預言：要猜的數字怎麼算？</h3><p>先寫預言 → 開布袋 → 算任務（<b>不含</b>預言 +1 獎勵）</p></div>
     <div class="st-card" style="padding:12px 10px">
       <div class="pf-eq" aria-label="布袋加累積成功減未完成加任務王等於預言目標數字">
         <span class="pf-pill"><span class="pi">👜</span><b>布袋</b></span>
@@ -1979,18 +2118,17 @@ function predGuideHTML(inPage) {
 }
 function renderPredGuide() {
   const el = $('#p-flow');
-  if (el) el.innerHTML = predGuideHTML(true);
+  if (el) el.innerHTML = predGuideHTML();
 }
 function openStory(startIdx) {
   UI.storyFrom = document.activeElement;
-  UI.storyIdx = Number.isInteger(startIdx) ? Math.max(0, Math.min(5, startIdx)) : 0;
-  UI.accuse = 'idle';
-  UI.predEx = 'hit';
+  UI.storyIdx = Number.isInteger(startIdx) ? Math.max(0, Math.min(STORY_N - 1, startIdx)) : 0;
   UI.storyOpen = true;
   setDrawer(false);
-  renderStory();
   const m = $('#story-modal');
   m.hidden = false;
+  fitStory();
+  renderStory();
   syncShowOpen();
   $('#st-close').focus({preventScroll: true});
 }
@@ -2012,8 +2150,7 @@ function closeStory() {
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       swipedAt = Date.now();
-      if (dx < 0) { if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); } else closeStory(); }
-      else if (dx > 0 && UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); }
+      stepStory(dx < 0 ? 1 : -1);
     }
   }, {passive: true});
   f.addEventListener('click', e => {
@@ -2021,13 +2158,9 @@ function closeStory() {
     if (e.target.closest('button, a, input, select, textarea')) return;
     const r = f.getBoundingClientRect();
     const relX = (e.clientX - r.left) / (r.width || 1);
-    if (relX < 0.42) {
-      if (UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); }
-    } else {
-      if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); }
-      else closeStory();
-    }
+    stepStory(relX < 0.42 ? -1 : 1);
   });
+  window.addEventListener('resize', fitStory);
 })();
 
 /* ---------- Ballot Box Pull-Up & Gold Rarity Draw Modal ---------- */
@@ -2367,8 +2500,8 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if (UI.storyOpen) {
     if (e.key === 'Escape') closeStory();
-    else if (e.key === 'ArrowRight') { if (UI.storyIdx < 5) { UI.storyIdx++; UI.accuse = 'idle'; renderStory(); } else closeStory(); }
-    else if (e.key === 'ArrowLeft' && UI.storyIdx > 0) { UI.storyIdx--; UI.accuse = 'idle'; renderStory(); }
+    else if (e.key === 'ArrowRight') stepStory(1);
+    else if (e.key === 'ArrowLeft') stepStory(-1);
     return;
   }
   if (!$('#extra-reveal').hidden) {
@@ -3750,9 +3883,7 @@ document.addEventListener('click', e => {
     if (S.factoryBusy || S.revealing) alertBox('主持人的動作還在進行，請等它跑完。'); else location.reload();  // a reload would cut it off halfway
     return;
   }
-  if (ds.ac) { UI.accuse = 'idle'; renderStory(); requestAnimationFrame(() => { UI.accuse = ds.ac; renderStory(); }); return; }
-  if (ds.kg !== undefined) { UI.kingTie = ds.kg === '1'; renderStory(); return; }
-  if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderPredGuide(); if (UI.storyOpen) renderStory(); return; }
+  if (ds.pex) { UI.predEx = ds.pex === 'miss' ? 'miss' : 'hit'; renderPredGuide(); return; }
 
   // Ballot Box Pull-Up draw controls
   if (id === 'ex-open-now') { completeExtraPull(); return; }
