@@ -478,7 +478,6 @@ body.drawer-open{overflow:hidden}
 #m-hand .gal figcaption{color:#5b5470}
 #m-hand .task.done,#m-hand .task.void{background:#a59eb3;box-shadow:none;border-top-color:#77708a;opacity:1}
 #m-hand .got{margin:6px 0 0;font-weight:900;color:#2e2939}
-#m-hand button.peek{display:block;width:100%;margin-top:8px;border:2px dashed #b9aed0;background:#ece6f7;color:#4a3a78;box-shadow:none}
 #m-hand .task.done .tx,#m-hand .task.void .tx{color:#2e2939;font-weight:400;text-decoration:line-through}
 #m-hand .task.done .tag,#m-hand .task.void .tag,#m-hand .task.done .note,#m-hand .task.void .note{color:#2e2939;border-color:#6b6480}
 .pub-warn{margin:12px 0 0;color:#ff94a4;font-size:14px;font-weight:700}
@@ -1458,7 +1457,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
             <span class="mf-card"></span>
             <span class="mf-card acc"></span>
           </span>
-          <img class="mf-box" src="img/pool-box.webp" alt="" width="540" height="774">
+          <img class="mf-box" src="img/pool-box-cards.webp" alt="" width="540" height="774">
         </span>
         <b>丟進任務池</b>
         <small>混入公開範例</small>
@@ -1802,7 +1801,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <div class="ex-burst" aria-hidden="true"></div>
     <div class="ex-pull-stage" id="ex-pull-stage" role="button" tabindex="0" aria-label="往上滑動從投票箱抽出一張任務卡">
       <div class="ex-chest" id="ex-box">
-        <img class="ex-chest-img ex-chest-back" src="img/pool-box.webp" alt="魔鬼的計謀 任務投票箱" width="540" height="774">
+        <img class="ex-chest-img ex-chest-back" src="img/pool-box-cards.webp" alt="魔鬼的計謀 任務投票箱" width="540" height="774">
         <div class="ex-slot-clip">
           <div class="ex-slip" id="ex-slip">
             <div class="ex-slip-in">
@@ -1814,7 +1813,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
             </div>
           </div>
         </div>
-        <img class="ex-chest-img ex-chest-front" src="img/pool-box.webp" alt="" aria-hidden="true" width="540" height="774">
+        <img class="ex-chest-img ex-chest-front" src="img/pool-box-cards.webp" alt="" aria-hidden="true" width="540" height="774">
         <span class="ex-slot-glow" aria-hidden="true"></span>
       </div>
     </div>
@@ -1988,7 +1987,7 @@ const STORY = [
     <div class="s2-flow">
       <div><div class="s2-v" aria-hidden="true"><span class="st-slip s2-tx"><i></i><i></i><i></i></span><span class="st-slip acc s2-tx"><i></i><i></i><i></i></span><span class="s2-pen">✍️</span></div><b>寫任務</b><small>丟進任務池混合</small></div>
       <span class="s2-ar" aria-hidden="true">→</span>
-      <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box.webp" alt=""></div><b>抽任務</b><small>內容別讓人知道</small></div>
+      <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box-cards.webp" alt=""></div><b>抽任務</b><small>內容別讓人知道</small></div>
       <span class="s2-ar" aria-hidden="true">→</span>
       <div><div class="s2-v" aria-hidden="true"><span class="s2-ok">✅</span>${ST_PC}</div><b>完成任務</b><small>每張拿 1 皮斯</small></div>
     </div>
@@ -2353,11 +2352,11 @@ function playTossAnim(type, text) {
   el.innerHTML = `<div class="tf-box-w">
       <span class="tf-sp s1">✨</span><span class="tf-sp s2">✨</span><span class="tf-sp s3">★</span><span class="tf-sp s4">★</span>
       <div class="tf-box">
-        <img class="tf-box-img tf-box-back" src="img/pool-box.webp" alt="" width="540" height="774">
+        <img class="tf-box-img tf-box-back" src="img/pool-box-cards.webp" alt="" width="540" height="774">
         <div class="tf-slot-clip">
           <div class="tf-card${isAcc ? ' acc' : ''}">${isAcc ? '📸 ' : '⚡ '}${esc(snippet)}</div>
         </div>
-        <img class="tf-box-img tf-box-front" src="img/pool-box.webp" alt="" width="540" height="774">
+        <img class="tf-box-img tf-box-front" src="img/pool-box-cards.webp" alt="" width="540" height="774">
         <span class="tf-slot-glow"></span>
       </div>
     </div>
@@ -2495,6 +2494,7 @@ function setHTML(el, html) {
   el.querySelectorAll('[data-k]').forEach(i => { const k = i.dataset.k; if (k in S.d) i.value = S.d[k]; else if (i.dataset.def !== undefined) i.value = i.dataset.def; });
   if (fk) { const n = el.querySelector(`[data-k="${CSS.escape(fk)}"]`); if (n) { n.focus(); if (sel) try { n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
 }
+function pickPhotos(task) { if (S.uploading) return; S.upTask = task; const f = $('#ph-file'); f.value = ''; f.click(); }
 document.addEventListener('change', e => {
   if (e.target.id !== 'ph-file' || !S.upTask) return;
   const files = [...e.target.files]; const task = S.upTask; S.upTask = null;
@@ -3070,7 +3070,7 @@ function renderDraw() {
     return t ? `<span class="h-slot got${t.type === 'acc' ? ' acc' : ''}${t.status !== 'active' ? ' done' : ''}" title="第 ${i + 1} 張">${t.status === 'done' ? '✓' : t.status === 'void' ? '✗' : '🕵️'}</span>`
       : `<span class="h-slot" aria-hidden="true">${i + 1}</span>`;
   }).join('') + (n >= 2 && left && S.cfg.drawOpen ? '<span class="h-slot plus" aria-hidden="true">+</span>' : '');
-  const poolIcon = '<img class="pool-ic" src="img/pool-box.webp" alt="" aria-hidden="true" width="540" height="774">';
+  const poolIcon = '<img class="pool-ic" src="img/pool-box-cards.webp" alt="" aria-hidden="true" width="540" height="774">';
   let h = `<div class="draw-vis${S.busy ? ' drawing' : ''}"><div class="pool-b">${poolIcon}<div><b>${left}</b><small>任務池剩餘</small></div></div><div class="h-slots" aria-label="目前已抽 ${n} 張">${slots}</div></div>`;
   if (!joined()) h += '<p class="note">先加入遊戲才能抽任務。</p>';
   else if (!S.cfg.drawOpen) h += '<p class="note">⏳ 等待主持人開放抽任務。</p>';
@@ -3144,7 +3144,6 @@ function showCard(t) {
 function hideCard() { const o = $('#show-card'); if (o) o.hidden = true; syncShowOpen(); const f = S.showFrom; S.showFrom = null; if (f && f.isConnected) f.focus({preventScroll: true}); }
 function setDrawer(open) {
   document.body.classList.toggle('drawer-open', open);
-  if (!open && S.peek) { S.peek = false; renderHand(); }
   const b = $('#drawer-btn'); if (b) b.setAttribute('aria-expanded', open);
   const d = $('#drawer'), bd = $('#drawer-bd');
   if (d) { d.setAttribute('aria-hidden', !open); d.classList.remove('dragging'); d.style.transform = ''; }
@@ -3171,27 +3170,23 @@ function renderHand() {
   const hs = [...cur].sort((a, b) => a.n - b.n);
   const up = t => {
     const ph = S.myPh.filter(p => p.task === t.id);
-    return `<div class="upbox"><p class="note">上傳完成這個任務的照片，可一次選多張。主持人公開前，其他人看不到。</p>
+    return `<div class="upbox"><p class="note">可一次選多張照片，傳完按「上傳完成」。主持人公開前，其他人看不到。</p>
     <div class="gal">${ph.map(p => `<figure><img alt="任務照片" src="${esc(photoSrc(p.img))}"><figcaption><button type="button" class="small ghost" data-del-ph="${esc(p.id)}">${S.delPhArm === p.id ? '確定刪除？' : '刪除'}</button></figcaption></figure>`).join('')}</div>
     <div class="row"><button type="button" class="small" data-up="${esc(t.id)}" ${S.uploading ? 'disabled' : ''}>${S.uploading === t.id ? '上傳中…' : '📷 上傳照片'}</button>${ph.length && S.uploading !== t.id ? `<button type="button" class="small" data-updone="${esc(t.id)}">上傳完成</button>` : ''}<span class="note">已上傳 ${ph.length} 張</span></div></div>`;
   };
   const slim = t => `<div class="task done slim ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span><span class="tag x">已完成</span><span class="tag">照片 ${S.myPh.filter(p => p.task === t.id).length} 張</span>
     <div class="row"><span class="tx">${esc(t.text)}</span><button type="button" class="small ghost" data-upedit="${esc(t.id)}">展開</button></div></div>`;
-  // opened next to other people: secret tasks stay covered until the player taps
-  const pub = !!(S.results && S.results.published), secret = t => !S.peek && !pub && (t.status === 'active' || (t.type === 'acc' && t.status === 'done'));
-  const cover = t => `<div class="task ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>${t.status === 'done' ? '<span class="tag x">已完成</span>' : ''}<button type="button" class="peek" data-peek="1">👀 點一下看任務</button></div>`;
   setHTML(el, hs.map(t => {
-    if (secret(t)) return cover(t);
     if (t.type === 'acc' && t.status === 'done' && t.upDone) return slim(t);
-    return `<div class="task ${['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
-      ${t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中・任務失敗</span>' : ''}
+    const wait = t.type === 'acc' && t.status === 'done';  // not crossed out until the player presses 上傳完成
+    return `<div class="task ${!wait && ['done','void'].includes(t.status) ? t.status : ''} ${t.type === 'acc' ? 'acc' : 'now'}"><span class="tag ${t.type === 'acc' ? 'acc' : 'now'}">${TYPE[t.type] || ''}</span>
+      ${wait && !judged(t) && !(S.results && S.results.published) ? `<span class="tag x">${S.myPh.some(p => p.task === t.id) ? '傳完請按「上傳完成」' : '待上傳照片'}</span>` : t.status === 'done' ? '<span class="tag x">已完成</span>' : t.status === 'void' ? '<span class="tag">被猜中・任務失敗</span>' : ''}
       <div class="tx" style="margin-top:6px">${esc(t.text)}</div>
       ${t.type !== 'acc' && t.status === 'done' ? '<p class="got">記得拿 1 皮斯，放進你的布袋。</p>' : ''}
-      ${t.type === 'acc' && t.status === 'active' ? '<p class="note" style="margin:6px 0 0">📷 完成後可以上傳照片</p>' : ''}
       <div class="row">${t.type !== 'acc' && t.status !== 'void' ? `<button type="button" class="small show-btn" data-show="${esc(t.id)}">📱 放大給大家看</button>` : ''}${judged(t) ? '<span class="note">主持人已判定，不能再改。</span>' : t.status === 'active'
-        ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">✓ 完成了</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">${S.voidArm === t.id ? '確定被猜中？' : '被猜中了'}</button>${S.voidArm === t.id ? '<button type="button" class="small ghost" data-void-no="1">先不要</button>' : ''}`
+        ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">${t.type === 'acc' ? '📷 完成了！上傳照片' : '✓ 完成了'}</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">${S.voidArm === t.id ? '確定被猜中？' : '被猜中了'}</button>${S.voidArm === t.id ? '<button type="button" class="small ghost" data-void-no="1">先不要</button>' : ''}`
         : `<button type="button" class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
-      ${t.type === 'acc' && t.status === 'done' ? up(t) : ''}</div>`;
+      ${wait ? up(t) : ''}</div>`;
   }).join('') + '<p class="d-warn">提醒：任務若未完成或失敗，結算扣 −1 皮斯！</p>');
 }
 
@@ -3911,14 +3906,14 @@ async function resizePhoto(file) {
 /* ---------- Double-Tap Guard ---------- */
 // A second tap that asks 「確定…？」 shows up where the first tap landed, so a fast double tap would answer it.
 // Every button whose text starts with 確定 ignores taps for 0.8 s after the last tap on any button. New confirm buttons: start the text with 確定.
-// Opening 我的任務 or uncovering the cards moves buttons under the finger too, so the drawer's contents ignore taps for 0.6 s after that.
+// Opening 我的任務 puts buttons under the finger too, so the drawer's contents ignore taps for 0.6 s after that.
 let lastTap = -1e9, handAt = -1e9;
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button'), now = performance.now();
   if (!b) return;
   if (now - lastTap < 800 && b.textContent.trim().startsWith('確定')) { e.preventDefault(); e.stopImmediatePropagation(); }
   else if (now - handAt < 600 && b.closest('#drawer .db')) { e.preventDefault(); e.stopImmediatePropagation(); }
-  else if (b.dataset.peek || b.dataset.drawer) handAt = now;
+  else if (b.dataset.drawer) handAt = now;
   lastTap = now;
 }, true);
 
@@ -4044,7 +4039,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  if (ds.peek) { S.peek = true; renderHand(); const b = $('#m-hand button'); if (b) b.focus({preventScroll: true}); return; }
   if (ds.drawer) { setDrawer(ds.drawer === 'open' ? true : ds.drawer === 'close' ? false : !document.body.classList.contains('drawer-open')); return; }
   if (ds.who !== undefined) { const box = t.closest('.joinbox'); S.who = ds.who; S.whoMsg = ''; renderJoin(); const i = box && box.querySelector('.who-pw'); if (i) i.focus(); }
   else if (t.classList.contains('who-bind')) {
@@ -4182,21 +4176,25 @@ document.addEventListener('click', e => {
   else if (ds.st) {
     if (ds.st === 'void' && S.voidArm !== ds.id) { S.voidArm = ds.id; renderHand(); return; }
     S.voidArm = null;
-    const isDone = ds.st === 'done', rect = isDone ? t.getBoundingClientRect() : null;
+    const tk = S.hand.find(h => h.id === ds.id), acc = !!tk && tk.type === 'acc';
+    const isDone = ds.st === 'done' && !acc, rect = isDone ? t.getBoundingClientRect() : null;  // an accumulated task celebrates at 上傳完成
     act(async () => {
       await S.db.doc('data/users/' + S.me + '/' + ds.id).update({status: ds.st, upDone: false});
-      const tk = S.hand.find(h => h.id === ds.id);
-      if (tk && tk.type === 'acc') await S.db.doc('acct/' + S.me + '/items/' + ds.id).set({text: tk.text, status: ds.st, round: Number(tk.round || 0), at: Date.now()});
+      if (acc) await S.db.doc('acct/' + S.me + '/items/' + ds.id).set({text: tk.text, status: ds.st, round: Number(tk.round || 0), at: Date.now()});
       if (isDone) try { burstConfetti(rect); } catch (e) { console.warn(e); }
     });
+    if (acc && ds.st === 'done') pickPhotos(ds.id);
   }
   else if (ds.mem !== undefined) openMem(+ds.mem);
   else if (id === 'mem-close') closeMem();
   else if (id === 'mem-lay') setMemLay((memLay() + 1) % MEM_LAYS.length);
   else if (ds.show) { const tk = curHand().find(h => h.id === ds.show); if (tk) showCard(tk); }
   else if (id === 'show-close') hideCard();
-  else if (ds.up) { if (S.uploading) return; S.upTask = ds.up; const f = $('#ph-file'); f.value = ''; f.click(); }
-  else if (ds.updone) act(() => S.db.doc('data/users/' + S.me + '/' + ds.updone).update({upDone: true}));
+  else if (ds.up) pickPhotos(ds.up);
+  else if (ds.updone) {
+    const rect = t.getBoundingClientRect();
+    act(async () => { await S.db.doc('data/users/' + S.me + '/' + ds.updone).update({upDone: true}); try { burstConfetti(rect); } catch (e) { console.warn(e); } });
+  }
   else if (ds.upedit) act(() => S.db.doc('data/users/' + S.me + '/' + ds.upedit).update({upDone: false}));
   else if (S.results && S.results.published && (ds.judge !== undefined || t.classList.contains('judge-all') || ['h-reveal', 'h-pred', 'h-calc', 'h-adj', 'h-pub', 'p-save', 'p-edit'].includes(id))) { /* 結果已公布：全部鎖定 */ }
   else if (ds.judgeAllNo) { S.judgeAllArm = false; renderAcc(); renderPHost(); }
