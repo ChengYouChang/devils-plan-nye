@@ -900,6 +900,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .sp-hud a{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:999px;background:rgba(11,7,22,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,197,66,.6);box-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff2bd;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap}
 .sp-hud a:active{transform:scale(.97)}
 .sp-hud svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-view="split"]{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom))}
 .sp-hud b{font-size:15px}.sp-hud b:empty{display:none}
 .sp-n{font-variant-numeric:tabular-nums;font-weight:900}
 .sp-pos{color:var(--ok)}.sp-neg{color:#ff94a4}
@@ -1740,6 +1741,7 @@ function route() {
   const h = location.hash.slice(1);
   const v = VIEWS.includes(h) ? h : h.startsWith('timer-') ? 'timer' : 'home';
   $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
+  if (v === 'split' && document.body.dataset.v !== v) SP.at = Date.now();
   document.body.dataset.v = v;
   const activeTab = v === 'players' || v === 'timer' || v === 'split' ? 'home' : v;
   $$('.tb-a').forEach(a => a.classList.toggle('on', a.dataset.tab === activeTab));
@@ -4141,7 +4143,7 @@ const SPM = (() => {
 })();
 /* split-math:end */
 const SP_MAX = 9999999, SP_IDS = ['jack', 'tina', 'ariel', 'kevin', 'ching'];  // fixed five, same keys as img/avatar and firestore.rules
-const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null, wipe: 0, wiped: [], draft: {}};  // draft: a new entry closed before it was saved, by kind; arm: the repayment waiting for a second tap; wipe: when 刪除所有紀錄 was pressed; wiped: deleted by a wipe that did not finish
+const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null, wipe: 0, wiped: [], draft: {}, at: 0};  // draft: a new entry closed before it was saved, by kind; arm: the repayment waiting for a second tap; wipe: when 刪除所有紀錄 was pressed; wiped: deleted by a wipe that did not finish; at: when the page was opened
 const spPid = k => rosterIds().find(id => playerKey(S.roster[id].name) === k);
 const spName = k => { const p = spPid(k), c = CARDS.find(x => x.key === k); return p ? S.roster[p].name : c ? c.name : k; };
 const spMe = () => { const k = S.me && S.roster[S.me] ? playerKey(S.roster[S.me].name) : ''; return SP_IDS.includes(k) ? k : null; };
@@ -4375,6 +4377,8 @@ const SP_ACT = {
 };
 function spStep(k, d) { const F = SP.F; F.w[k] = Math.min(20, Math.max(0, F.w[k] + d)); const q = $(`#sp-form [data-q="${k}"]`); if (q) q.textContent = F.w[k]; spCheck(); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sp]'); if (b && !b.disabled && SP_ACT[b.dataset.sp]) SP_ACT[b.dataset.sp](b.dataset.v); });
+// 回大廳 sits where the lobby chip was, so the second tap of a double tap must not go back
+$('[data-view="split"] .v-head a').addEventListener('click', e => { if (Date.now() - SP.at < 500) e.preventDefault(); });
 $('#sp-form').addEventListener('input', e => {
   const F = SP.F, t = e.target; if (!F) return;
   if (t.id === 'spf-title') F.title = t.value;
