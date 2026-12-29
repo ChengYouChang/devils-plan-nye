@@ -3823,7 +3823,7 @@ document.addEventListener('click', e => {
     if (!el) return;
     UI.manualStep[sid] = true; el.classList.remove('closed');
     const top = ds.jumpTop !== undefined;  // the flow diagram is far above its sections: bring the section to the top and light it up
-    if (top) { el.tabIndex = -1; el.focus({preventScroll: true}); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+    if (top) { el.tabIndex = -1; el.focus({preventScroll: true}); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); clearTimeout(el.hitT); el.hitT = setTimeout(() => el.classList.remove('hit'), 1600); }
     el.scrollIntoView({behavior: 'smooth', block: top ? 'start' : 'nearest'});
     return;
   }
