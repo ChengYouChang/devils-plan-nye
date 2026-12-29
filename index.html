@@ -122,11 +122,15 @@ body.show-open{overflow:hidden}
 
 /* Center Gold My-Missions FAB inside Tab Bar */
 .tb-mid{display:flex;flex-direction:column;align-items:center;margin-top:-22px}
-#drawer-btn{position:relative;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff4be,#f0b829 58%,#9e6909);border:2px solid #fff3c2;box-shadow:0 6px 22px rgba(245,197,66,.48),0 0 0 4px rgba(11,7,22,.9);display:grid;place-items:center}
+#drawer-btn,#sp-add{position:relative;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff4be,#f0b829 58%,#9e6909);border:2px solid #fff3c2;box-shadow:0 6px 22px rgba(245,197,66,.48),0 0 0 4px rgba(11,7,22,.9);display:grid;place-items:center}
 #drawer-btn svg{width:27px;height:27px;display:block;filter:drop-shadow(0 1px 1px rgba(255,244,190,.4))}
 #drawer-btn .cnt{position:absolute;top:-3px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e8455d;color:#fff;border:2px solid #0b0716;font:900 11px/17px var(--font);text-align:center}
 #drawer-btn .ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(245,197,66,.55);pointer-events:none;opacity:0}
 #drawer-btn.has-act .ring{animation:fabRing 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+/* on the 分帳 page the centre button is 記一筆 */
+#sp-add svg{width:28px;height:28px;stroke:#1c1102;fill:none;stroke-width:3;stroke-linecap:round}
+.tb-mid.tb-sp,body.sp-on .tb-mid{display:none}
+body.sp-on .tb-mid.tb-sp{display:flex}
 .tb-mid-lbl{font-size:11px;font-weight:900;color:var(--gold);margin-top:3px;line-height:1;white-space:nowrap}
 @keyframes fabRing{0%{transform:scale(.95);opacity:.75}75%{transform:scale(1.24);opacity:0}100%{opacity:0}}
 
@@ -892,22 +896,26 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 /* ---------- 分帳 ---------- */
-.sp-entry{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(245,197,66,.2),rgba(115,66,223,.24));border:1px solid rgba(245,197,66,.5);color:var(--ink);text-decoration:none}
-.sp-entry svg{width:26px;height:26px;flex:none;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sp-entry span{flex:1;font-size:13px;color:var(--mute);line-height:1.35}
-.sp-entry span b{display:block;font-size:16px}
-.sp-entry em{font-style:normal;font-weight:900;color:var(--gold);font-size:14px;white-space:nowrap}
-[data-view="split"]{padding-bottom:calc(var(--tab-h) + 110px + env(safe-area-inset-bottom))}
+.sp-hud{position:absolute;z-index:4;top:calc(12px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:flex-end;pointer-events:none}
+.sp-hud a{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:999px;background:rgba(11,7,22,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,197,66,.6);box-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff2bd;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap}
+.sp-hud a:active{transform:scale(.97)}
+.sp-hud svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-view="split"]{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom))}
+.sp-hud b{font-size:15px}.sp-hud b:empty{display:none}
 .sp-n{font-variant-numeric:tabular-nums;font-weight:900}
 .sp-pos{color:var(--ok)}.sp-neg{color:#ff94a4}
-.sp-sum{margin-top:0;text-align:center}
-.sp-sum .big{font-size:42px;line-height:1.15}
-.sp-sum .sub{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:13px;color:var(--mute)}
+.sp-sum{margin-top:0;padding:18px 16px 14px;text-align:center;border-color:rgba(245,197,66,.42);background:radial-gradient(90% 90% at 50% 0%,rgba(125,73,240,.5),transparent 70%),linear-gradient(160deg,rgba(28,19,52,.95),rgba(13,9,26,.98))}
+.sp-sum .big{font-size:46px;line-height:1.15}
+.sp-sum .sub{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.sp-sum .sub span+span{border-left:1px solid var(--line)}
+.sp-sum .sub b{display:block;font-size:17px;line-height:1.3}
 .sp-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;margin-top:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .sp-seg button{background:none;border:0;color:var(--mute);min-height:44px;padding:0 4px;box-shadow:none}
 .sp-seg button.on{background:var(--pri);color:#fff}
 .sp-day{font-size:14px;color:var(--mute);margin:18px 0 2px;font-weight:700}
+.sp-list{margin-top:6px;padding:2px 14px}
 button.sp-row{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:10px 0;min-height:66px;font-weight:400;color:var(--ink)}
+.sp-list .sp-row:last-child{border-bottom:0}
 .sp-row .g{flex:1}.sp-row .g b{display:block;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .sp-row small,.sp-pay small{font-size:13px;color:var(--mute);line-height:1.4}
 .sp-row .r{text-align:right;flex:none}.sp-row .r .sp-n{display:block;font-size:17px}
@@ -921,8 +929,6 @@ button.sp-row{display:flex;width:100%;align-items:center;gap:12px;text-align:lef
 .sp-bal .t{height:16px;position:relative;background:linear-gradient(var(--line2),var(--line2)) center/2px 100% no-repeat}
 .sp-bal .t i{position:absolute;top:0;bottom:0;border-radius:4px}
 .sp-bal .sp-n{text-align:right;font-size:15px}
-#sp-add{position:fixed;left:50%;bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:34;width:min(calc(100vw - 32px),528px);min-height:54px;font-size:18px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
-#sp-add:active{transform:translateX(-50%) scale(.98)}
 #sp-form{position:fixed;inset:0;z-index:70;background:rgba(3,2,8,.72);display:flex;align-items:flex-end;justify-content:center}
 .spf{width:100%;max-width:540px;max-height:96vh;max-height:96dvh;display:flex;flex-direction:column;background:linear-gradient(170deg,#1d1238,#0c0818);border:1px solid var(--line2);border-bottom:0;border-radius:20px 20px 0 0}
 .spf-hd{display:flex;align-items:center;padding:6px 8px 0 16px;font-weight:900;font-size:17px}.spf-hd span{flex:1}
@@ -947,7 +953,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
 .spf-kp button{min-height:45px;padding:0;font-size:21px;background:rgba(255,255,255,.08);border:0;box-shadow:none}
 .spf-kp .o{color:var(--gold);background:rgba(245,197,66,.12)}
 .spf.typing .spf-kp{display:none}
-#sp-toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:72;width:max-content;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 8px 6px 16px;min-height:48px;border-radius:14px;background:#f6f3fc;color:#160d2c;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
+#sp-toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 34px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:72;width:max-content;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:6px 8px 6px 16px;min-height:48px;border-radius:14px;background:#f6f3fc;color:#160d2c;font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.6)}
 #sp-toast button{background:none;border:0;box-shadow:none;color:#5a28c7;text-decoration:underline;padding:0 10px;flex:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
   .banner img,.anim-bag-pcs img,.b-skill-vis img,.b-bolt,.b-zero,.b-trade .tpc,.sc-hand,.dn-seize .cr-hit,.f7-runner,.f7-gate .pop img,.f7-fan i,.f7-3,.st-sign,.st-shutter,.ac-fly,.ac-stamp,#extra-reveal.is-gold.zoomed .ex-rays,#extra-reveal.popped .ex-burst,.ex-slip,.ex-slip-in::after,.ex-slip-chev,#extra-reveal.zoomed .ex-detail,.ex-detail.gold::before,#toss-fx,.tf-card,.tf-box,.tf-slot-glow,.tf-sp,.tf-lbl,.mf-ar,.mf-pen,.mf-drop-cards .mf-card,.mf-draw-cards,.mf-win img,.fx-msg,.ground .tear,.chart.anim .bar,#mem-card .st-w,#t-face.over,#drawer-btn.has-act .ring,.tb-a.live .tb-dot,.step[data-st="on"] .st::before,.draw-vis.drawing .h-slot{animation:none!important}
@@ -1007,6 +1013,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
       <img class="ttl" src="img/title.webp" alt="" style="left:10.35%;top:51.37%;width:79%;animation-delay:3.6s">
     </div>
     <h1 class="sr">跨年夜 魔鬼的計謀</h1>
+    <div class="shell sp-hud"><a href="#split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>分帳</span><b id="sp-mini"></b></a></div>
 
     <div class="shell hero-dock">
       <div class="hero-meta">
@@ -1024,7 +1031,6 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <a class="j-pill" href="#predict"><span>03</span>皮斯預言</a>
         <a class="j-pill" href="#award"><span>04</span>結算頒獎</a>
       </div>
-      <a class="sp-entry" href="#split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span><b>分帳</b>誰先付了錢，記在這裡</span><em id="sp-mini"></em></a>
     </div>
   </header>
 
@@ -1565,7 +1571,6 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     </div>
     <div id="sp-body"></div>
   </div>
-  <button type="button" class="gold-btn" id="sp-add" data-sp="add" hidden>＋ 記一筆</button>
 </div>
 
 <!-- ==================== BOTTOM THUMB NAVIGATION ==================== -->
@@ -1591,6 +1596,10 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <span class="cnt">0</span>
       </button>
       <span class="tb-mid-lbl" id="tb-mid-lbl" hidden>我的任務</span>
+    </div>
+    <div class="tb-mid tb-sp">
+      <button type="button" id="sp-add" data-sp="add" aria-label="記一筆"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <span class="tb-mid-lbl" aria-hidden="true">記一筆</span>
     </div>
     <a class="tb-a" href="#predict" data-tab="predict">
       <span class="tb-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><i class="tb-dot"></i></span>
@@ -1732,6 +1741,7 @@ function route() {
   const h = location.hash.slice(1);
   const v = VIEWS.includes(h) ? h : h.startsWith('timer-') ? 'timer' : 'home';
   $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
+  if (v === 'split' && document.body.dataset.v !== v) SP.at = Date.now();
   document.body.dataset.v = v;
   const activeTab = v === 'players' || v === 'timer' || v === 'split' ? 'home' : v;
   $$('.tb-a').forEach(a => a.classList.toggle('on', a.dataset.tab === activeTab));
@@ -4133,7 +4143,7 @@ const SPM = (() => {
 })();
 /* split-math:end */
 const SP_MAX = 9999999, SP_IDS = ['jack', 'tina', 'ariel', 'kevin', 'ching'];  // fixed five, same keys as img/avatar and firestore.rules
-const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null, wipe: 0, wiped: [], draft: {}};  // draft: a new entry closed before it was saved, by kind; arm: the repayment waiting for a second tap; wipe: when 刪除所有紀錄 was pressed; wiped: deleted by a wipe that did not finish
+const SP = {tab: 'list', F: null, busy: false, tt: 0, from: null, arm: null, wipe: 0, wiped: [], draft: {}, at: 0};  // draft: a new entry closed before it was saved, by kind; arm: the repayment waiting for a second tap; wipe: when 刪除所有紀錄 was pressed; wiped: deleted by a wipe that did not finish; at: when the page was opened
 const spPid = k => rosterIds().find(id => playerKey(S.roster[id].name) === k);
 const spName = k => { const p = spPid(k), c = CARDS.find(x => x.key === k); return p ? S.roster[p].name : c ? c.name : k; };
 const spMe = () => { const k = S.me && S.roster[S.me] ? playerKey(S.roster[S.me].name) : ''; return SP_IDS.includes(k) ? k : null; };
@@ -4147,10 +4157,11 @@ const spKey = x => x.from + '|' + x.to + '|' + x.amt;
 const spId = () => Date.now().toString(36) + genPw();
 
 function renderSplit() {
-  const mini = $('#sp-mini'), el = $('#sp-body'), add = $('#sp-add'); if (!el) return;
+  const mini = $('#sp-mini'), el = $('#sp-body'); if (!el) return;
   const ok = !!S.split && !S.splitErr, me = spMe(), list = spList(), bal = SPM.balances(SP_IDS, list), v = me ? bal[me] : 0;
   mini.textContent = !ok || !list.length || !me ? '' : v > 0 ? '可收 ' + spM(v) : v < 0 ? '要付 ' + spM(v) : '打平';
-  add.hidden = !ok;
+  mini.className = 'sp-n' + (v > 0 ? ' sp-pos' : v < 0 ? ' sp-neg' : '');
+  document.body.classList.toggle('sp-on', ok && document.body.dataset.v === 'split');
   if (!ok) { setHTML(el, `<div class="status">${S.splitErr ? '分帳讀不到資料，請重新整理。如果還是不行，請找主持人。' : '讀取中…'}</div>`); return; }
   const ex = list.filter(t => t.k === 'e'), tot = ex.reduce((a, t) => a + t.amt, 0), mine = ex.reduce((a, t) => a + (t.s[me] || 0), 0);
   setHTML(el, `<div class="card sp-sum"><div class="note">${!me ? '全部花費' : v > 0 ? '你可以收回' : v < 0 ? '你還要付' : '你的帳'}</div><div class="big sp-n ${v > 0 ? 'sp-pos' : v < 0 ? 'sp-neg' : ''}">${!me ? spM(tot) : v ? spM(v) : '剛好打平'}</div>${me ? `<div class="sub"><span>全部花費 <b class="sp-n">${spM(tot)}</b></span><span>你的份 <b class="sp-n">${spM(mine)}</b></span></div>` : ''}</div>
@@ -4167,11 +4178,11 @@ function spListHTML(list, me) {
   if (!list.length) return '<div class="status">還沒有帳目。誰先付了錢，就按「記一筆」。</div>';
   let day = '', h = '';
   for (const t of list) {
-    if (t.date !== day) h += `<div class="sp-day">${spDay(day = t.date)}</div>`;
+    if (t.date !== day) h += `${h && '</div>'}<div class="sp-day">${spDay(day = t.date)}</div><div class="card sp-list">`;
     const k = Object.keys(t.s).filter(i => t.s[i]), who = k.length === SP_IDS.length ? '大家分' : k.length === 1 ? '算 ' + spName(k[0]) + ' 的' : k.length + ' 人分';
     h += `<button type="button" class="sp-row" data-sp="edit" data-v="${esc(t.id)}">${spAv(t.by)}<span class="g"><b>${esc(t.title)}</b><small>${t.k === 't' ? `${esc(spName(t.by))} 付給 ${esc(spName(k[0]))}` : `${esc(spName(t.by))} 先付，${esc(who)}`}</small></span><span class="r"><span class="sp-n">${spM(t.amt)}</span>${t.k === 'e' && me ? `<small>${t.s[me] ? '你的份 ' + spM(t.s[me]) : '沒有你的份'}</small>` : ''}</span></button>`;
   }
-  return h;
+  return h + '</div>';
 }
 function spPayHTML(list, bal, me) {
   const z = SPM.settle(bal), mx = Math.max(1, ...Object.values(bal).map(Math.abs)), isMe = x => x.from === me || x.to === me;
@@ -4366,6 +4377,8 @@ const SP_ACT = {
 };
 function spStep(k, d) { const F = SP.F; F.w[k] = Math.min(20, Math.max(0, F.w[k] + d)); const q = $(`#sp-form [data-q="${k}"]`); if (q) q.textContent = F.w[k]; spCheck(); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sp]'); if (b && !b.disabled && SP_ACT[b.dataset.sp]) SP_ACT[b.dataset.sp](b.dataset.v); });
+// 回大廳 sits where the lobby chip was, so the second tap of a double tap must not go back
+$('[data-view="split"] .v-head a').addEventListener('click', e => { if (Date.now() - SP.at < 500) e.preventDefault(); });
 $('#sp-form').addEventListener('input', e => {
   const F = SP.F, t = e.target; if (!F) return;
   if (t.id === 'spf-title') F.title = t.value;
