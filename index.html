@@ -2652,10 +2652,12 @@ const COLORS = {
   brown: {label: '咖啡', emoji: '🟤', hex: '#b87442', bg: 'rgba(184,116,66,.28)', bd: '#d69560', tx: '#f8e3d0', ring: '#c47b45', glow: '0 0 0 2px rgba(214,149,96,.32),0 0 24px rgba(184,116,66,.78)'},
   black: {label: '灰',   emoji: '⚪', hex: '#aab1c0', bg: 'rgba(170,177,192,.22)', bd: '#c6ccd8', tx: '#eef0f5', ring: '#9aa2b2', glow: '0 0 0 2px rgba(214,219,230,.34),0 0 26px rgba(196,204,220,.85)'}  // shown as grey; the key stays black because the roster stores it
 };
+// messages keep the black this player had before the avatar ring turned grey
+const MSG_COLORS = {...COLORS, black: {label: '黑', hex: '#1c1926', bg: 'rgba(18,16,24,.94)', bd: '#948ca8', tx: '#f4f2f8'}};
 const COLOR_KEYS = ['red', 'blue', 'green', 'brown', 'black'];
 const colorOf = pid => { const k = pid && S.roster[pid] && S.roster[pid].color; return k && Object.prototype.hasOwnProperty.call(COLORS, k) ? k : ''; };
-const colorStyle = k => {
-  const c = k && COLORS[k];
+const colorStyle = (k, set = COLORS) => {
+  const c = k && set[k];
   return c ? `--p-hex:${c.hex};--p-bg:${c.bg};--p-bd:${c.bd};--p-tx:${c.tx}` : '--p-hex:#a874ff;--p-bg:rgba(168,116,255,.16);--p-bd:rgba(168,116,255,.5);--p-tx:#ece5ff';
 };
 const avatarRingStyle = pid => {
@@ -2886,9 +2888,9 @@ function renderGuestbook() {
     const chips = ms.length
       ? ms.map(m => {
           const ck = colorOf(m.from);
-          const cLbl = ck ? COLORS[ck].label + '色玩家' : '玩家';
+          const cLbl = ck ? MSG_COLORS[ck].label + '色玩家' : '玩家';
           const canDel = m.from === S.me || S.owner;
-          return `<span class="gb-chip" style="${colorStyle(ck)}" title="${esc(cLbl)}留言"><i class="p-dot" aria-hidden="true"></i><span>${esc(m.text)}</span>${canDel ? `<button type="button" class="gb-x" data-del-msg="${esc(m.from)}:${esc(m.id)}" aria-label="刪除留言">✕</button>` : ''}</span>`;
+          return `<span class="gb-chip" style="${colorStyle(ck, MSG_COLORS)}" title="${esc(cLbl)}留言"><i class="p-dot" aria-hidden="true"></i><span>${esc(m.text)}</span>${canDel ? `<button type="button" class="gb-x" data-del-msg="${esc(m.from)}:${esc(m.id)}" aria-label="刪除留言">✕</button>` : ''}</span>`;
         }).join('')
       : '<span class="note" style="font-size:12px">還沒有人留言，快留一句吧！</span>';
     const form = S.me
@@ -3724,7 +3726,7 @@ function renderBestEffect(pub) {
   const wall = wallMsgs.map((msg, i) => {
     const ck = colorOf(msg.from);
     const pref = winners.length > 1 ? `<small style="opacity:.78">${esc(msg.target)}：</small>` : '';
-    return `<span class="fx-msg" style="${colorStyle(ck)};animation-delay:${(i * -0.37).toFixed(2)}s"><i class="p-dot" aria-hidden="true"></i>${pref}${esc(msg.text)}</span>`;
+    return `<span class="fx-msg" style="${colorStyle(ck, MSG_COLORS)};animation-delay:${(i * -0.37).toFixed(2)}s"><i class="p-dot" aria-hidden="true"></i>${pref}${esc(msg.text)}</span>`;
   }).join('');
   setHTML(el, `<section class="fx-award" aria-label="特別隱藏獎項：最佳效果獎">
     <div class="fx-badge">🎭 隱藏特別獎・最佳效果獎</div>
