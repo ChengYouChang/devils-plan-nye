@@ -4801,7 +4801,7 @@ function renderScore() {
     const full = h.n.length === 7, open = can && (ed || !h.d), warn = FS.full ? '翻滿 7 張這回合就結束，不會有第 8 張' : open ? fsTwice(k, r) : '';
     $('#fs-in').classList.toggle('ro', !open);
     $('#fs-hd').className = 'fs-hd' + (ed ? ' ed' : '');
-    $('#fs-hd').textContent = `${ed ? '修改' : ''}第 ${r} 回合：` + (!can ? `${spName(k)} 的牌` : k === me ? '點你翻到的牌' : `幫 ${spName(k)} 點牌`);
+    $('#fs-hd').textContent = `${ed ? '修改' : ''}第 ${r} 回合：` + (!can ? `${spName(k)} 的牌` : !open ? (k === me ? '你完成了' : `${spName(k)} 完成了`) : k === me ? '點你翻到的牌' : `幫 ${spName(k)} 點牌`);
     $$('#fs-nums [data-fs="n"],#fs-mods button').forEach(b => {
       const v = b.dataset.v, on = b.dataset.fs === 'n' ? h.n.includes(Number(v)) : h.m.includes(v === 'x2' ? v : Number(v));
       b.setAttribute('aria-pressed', on); b.disabled = h.b;
