@@ -2650,14 +2650,14 @@ const COLORS = {
   blue:  {label: '藍',   emoji: '🔵', hex: '#3b82f6', bg: 'rgba(59,130,246,.22)', bd: '#60a5fa', tx: '#dbeafe', ring: '#3b82f6', glow: '0 0 0 2px rgba(96,165,250,.32),0 0 24px rgba(59,130,246,.78)'},
   green: {label: '綠',   emoji: '🟢', hex: '#22c55e', bg: 'rgba(34,197,94,.22)',  bd: '#4ade80', tx: '#dcfce7', ring: '#22c55e', glow: '0 0 0 2px rgba(74,222,128,.32),0 0 24px rgba(34,197,94,.75)'},
   brown: {label: '咖啡', emoji: '🟤', hex: '#b87442', bg: 'rgba(184,116,66,.28)', bd: '#d69560', tx: '#f8e3d0', ring: '#c47b45', glow: '0 0 0 2px rgba(214,149,96,.32),0 0 24px rgba(184,116,66,.78)'},
-  black: {label: '灰',   emoji: '⚪', hex: '#aab1c0', bg: 'rgba(170,177,192,.22)', bd: '#c6ccd8', tx: '#eef0f5', ring: '#9aa2b2', glow: '0 0 0 2px rgba(214,219,230,.34),0 0 26px rgba(196,204,220,.85)'}  // shown as grey; the key stays black because the roster stores it
+  black: {label: '黑',   emoji: '⚫', hex: '#1c1926', bg: 'rgba(18,16,24,.94)',   bd: '#948ca8', tx: '#f4f2f8', ring: '#0b0a10', glow: '0 0 0 2px rgba(255,255,255,.42),0 0 22px rgba(0,0,0,.95)'}
 };
-// messages keep the black this player had before the avatar ring turned grey
-const MSG_COLORS = {...COLORS, black: {label: '黑', hex: '#1c1926', bg: 'rgba(18,16,24,.94)', bd: '#948ca8', tx: '#f4f2f8'}};
+// 人物介紹 only: the black ring is too dark to see there, so it is drawn as a silver-grey glow
+const INTRO_BLACK = {ring: '#9aa2b2', glow: '0 0 0 2px rgba(214,219,230,.34),0 0 26px rgba(196,204,220,.85)'};
 const COLOR_KEYS = ['red', 'blue', 'green', 'brown', 'black'];
 const colorOf = pid => { const k = pid && S.roster[pid] && S.roster[pid].color; return k && Object.prototype.hasOwnProperty.call(COLORS, k) ? k : ''; };
-const colorStyle = (k, set = COLORS) => {
-  const c = k && set[k];
+const colorStyle = k => {
+  const c = k && COLORS[k];
   return c ? `--p-hex:${c.hex};--p-bg:${c.bg};--p-bd:${c.bd};--p-tx:${c.tx}` : '--p-hex:#a874ff;--p-bg:rgba(168,116,255,.16);--p-bd:rgba(168,116,255,.5);--p-tx:#ece5ff';
 };
 const avatarRingStyle = pid => {
@@ -2855,7 +2855,7 @@ function renderIntro() {
   }
   for (const c of CARDS) {
     const pid = m[c.key], v = introOf(c, pid);
-    const ck = colorOf(pid), col = ck && COLORS[ck];
+    const ck = colorOf(pid), col = ck === 'black' ? INTRO_BLACK : ck && COLORS[ck];
     if (c.img) {
       if (col) { c.img.style.setProperty('--p-ring', col.ring); c.img.style.setProperty('--p-glow', col.glow); }
       else { c.img.style.removeProperty('--p-ring'); c.img.style.removeProperty('--p-glow'); }
@@ -2888,9 +2888,9 @@ function renderGuestbook() {
     const chips = ms.length
       ? ms.map(m => {
           const ck = colorOf(m.from);
-          const cLbl = ck ? MSG_COLORS[ck].label + '色玩家' : '玩家';
+          const cLbl = ck ? COLORS[ck].label + '色玩家' : '玩家';
           const canDel = m.from === S.me || S.owner;
-          return `<span class="gb-chip" style="${colorStyle(ck, MSG_COLORS)}" title="${esc(cLbl)}留言"><i class="p-dot" aria-hidden="true"></i><span>${esc(m.text)}</span>${canDel ? `<button type="button" class="gb-x" data-del-msg="${esc(m.from)}:${esc(m.id)}" aria-label="刪除留言">✕</button>` : ''}</span>`;
+          return `<span class="gb-chip" style="${colorStyle(ck)}" title="${esc(cLbl)}留言"><i class="p-dot" aria-hidden="true"></i><span>${esc(m.text)}</span>${canDel ? `<button type="button" class="gb-x" data-del-msg="${esc(m.from)}:${esc(m.id)}" aria-label="刪除留言">✕</button>` : ''}</span>`;
         }).join('')
       : '<span class="note" style="font-size:12px">還沒有人留言，快留一句吧！</span>';
     const form = S.me
@@ -3726,7 +3726,7 @@ function renderBestEffect(pub) {
   const wall = wallMsgs.map((msg, i) => {
     const ck = colorOf(msg.from);
     const pref = winners.length > 1 ? `<small style="opacity:.78">${esc(msg.target)}：</small>` : '';
-    return `<span class="fx-msg" style="${colorStyle(ck, MSG_COLORS)};animation-delay:${(i * -0.37).toFixed(2)}s"><i class="p-dot" aria-hidden="true"></i>${pref}${esc(msg.text)}</span>`;
+    return `<span class="fx-msg" style="${colorStyle(ck)};animation-delay:${(i * -0.37).toFixed(2)}s"><i class="p-dot" aria-hidden="true"></i>${pref}${esc(msg.text)}</span>`;
   }).join('');
   setHTML(el, `<section class="fx-award" aria-label="特別隱藏獎項：最佳效果獎">
     <div class="fx-badge">🎭 隱藏特別獎・最佳效果獎</div>
