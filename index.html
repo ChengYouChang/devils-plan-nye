@@ -4718,7 +4718,7 @@ const fsPts = h => {
 const fsHas = h => h.b || h.n.length + h.m.length > 0;
 const fsGame = () => [epoch(), round(), Number(S.cfg.f7 || 0)].join('.');  // 重置遊戲 changes round, 全部歸零 changes f7: hands of another game no longer count
 const FS = {who: null, d: null, t: 0, ed: null, arm: '', full: false, at: -1e9, hold: 0, now: ''};
-// who: the player on show (null = me); d: my last taps {k, r, g, h}, kept until they are saved; t: timer of that save; ed: a finished round being corrected {r, h: {player: hand}}
+// who: the player on show (null = me); d: my last change {k, r, g, h, tap: a card and not 完成 or 改一下}, kept until they are saved; t: timer of that save; ed: a finished round being corrected {r, h: {player: hand}}
 // arm: the button waiting for a second tap; full: an eighth number card was tapped; at: last tap on a button that moves on; hold: taps before this time are ignored; now: game and round on show
 const fsKeys = () => { const a = SP_IDS.filter(spPid); return a.length ? a : SP_IDS; };
 const fsHand = (k, r) => {  // saved hand, cleaned: other phones may run an older page
@@ -4732,9 +4732,12 @@ const fsWho = () => FS.who && fsKeys().includes(FS.who) ? FS.who : spMe() || fsK
 const fsCan = k => S.owner || k === spMe();
 const fsShown = (k, r) => FS.ed && FS.ed.r === r && FS.ed.h[k] || fsHand(k, r);
 const fsReady = () => S.cfgReady && S.playersReady && !S.cfg.resetting && !S.factoryBusy && !S.joining;
-async function fsWrite(k, r, h) {
-  const pid = spPid(k), p = S.players[pid], v = {g: fsGame(), n: h.n, m: h.m, b: h.b, d: h.d}, ref = S.db.doc('players/' + pid);
-  if (p && Number(p.epoch || 0) === epoch()) await ref.update({['f7.r' + r]: v});  // one field only: messages and the other rounds stay as they are
+async function fsWrite(k, r, h, g, tap) {
+  const pid = spPid(k), p = S.players[pid], v = {g, n: h.n, m: h.m, b: h.b, d: h.d}, ref = S.db.doc('players/' + pid), f = 'f7.r' + r, old = p && p.f7 && p.f7['r' + r];
+  if (p && Number(p.epoch || 0) === epoch()) {  // only this round's field: messages and the other rounds stay as they are
+    // a card tap leaves d alone: the host may press 完成 for this player while the tap is on its way
+    await ref.update(tap && (!old || old.g === g) ? {[f + '.g']: g, [f + '.n']: h.n, [f + '.m']: h.m, [f + '.b']: h.b} : {[f]: v});
+  }
   else await ref.set({name: nameOf(pid), epoch: epoch(), at: Date.now(), f7: {['r' + r]: v}});  // has not opened the site in this game yet
 }
 function fsFlush() {  // save the last taps now
@@ -4742,12 +4745,12 @@ function fsFlush() {  // save the last taps now
   const x = FS.d; if (!x || x.busy) return;
   if (x.g !== fsGame() || !fsReady()) { FS.d = null; renderScore(); return; }
   x.busy = true;
-  fsWrite(x.k, x.r, x.h).then(() => { if (FS.d === x) FS.d = null; }, e => { if (FS.d === x) FS.d = null; console.error(e); alertBox('分數沒有存到，請再點一次。'); }).finally(renderScore);
+  fsWrite(x.k, x.r, x.h, x.g, x.tap).then(() => { if (FS.d === x) FS.d = null; }, e => { if (FS.d === x) FS.d = null; console.error(e); alertBox('分數沒有存到，請再點一次。'); }).finally(renderScore);
 }
-function fsPut(k, r, h, wait) {
+function fsPut(k, r, h, tap) {
   if (FS.d && (FS.d.k !== k || FS.d.r !== r)) fsFlush();
-  clearTimeout(FS.t); FS.d = {k, r, g: fsGame(), h};
-  if (wait) FS.t = setTimeout(fsFlush, 350); else fsFlush();
+  clearTimeout(FS.t); FS.d = {k, r, g: fsGame(), h, tap};
+  if (tap) FS.t = setTimeout(fsFlush, 350); else fsFlush();
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && FS.t) fsFlush(); });
 const fsMod = x => x === 'x2' ? '×2' : '＋' + x;
@@ -4773,8 +4776,9 @@ function fsTwice(who, r) {  // more of one card on the table than the deck holds
 function renderScore() {
   const ks = fsKeys(), cur = fsRound(), now = S.cfgReady && S.playersReady ? fsGame() + '/' + cur : '';
   if (FS.now && FS.now !== now) {  // everyone is done, or the host started over: a clean sheet, and a finger on its way down must not pick a card there
-    FS.who = null; FS.arm = ''; FS.full = false; FS.hold = Math.max(FS.hold, performance.now() + 700);
     if (FS.ed && FS.now.split('/')[0] !== fsGame()) FS.ed = null;
+    if (!FS.ed) { FS.who = null; FS.hold = Math.max(FS.hold, performance.now() + 700); }  // a correction stays open on the same player
+    FS.arm = ''; FS.full = false;
   }
   FS.now = now;
   if (document.body.dataset.v !== 'score') return;
@@ -4839,7 +4843,8 @@ const FS_ACT = {
     const ed = FS.ed, k = fsWho(), r = ed ? ed.r : fsRound(), h = fsShown(k, r);
     if (ed) {
       FS.ed = null; FS.who = null;
-      act(async () => { for (const [i, q] of Object.entries(ed.h)) await fsWrite(i, r, {...q, d: true}); }).finally(renderScore);
+      const g = fsGame();
+      act(async () => { for (const [i, q] of Object.entries(ed.h)) await fsWrite(i, r, {...q, d: true}, g); }).finally(renderScore);
       return;
     }
     if (!fsHas(h) && arm !== 'save') { FS.arm = 'save'; return; }
