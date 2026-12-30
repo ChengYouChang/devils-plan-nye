@@ -1036,18 +1036,28 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
   .players img{width:88px;height:88px}
 }
 /* ---------- FLIP 7 SCORE SHEET ---------- */
-.fs-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.fs-board button{position:relative;flex-direction:column;gap:3px;padding:9px 2px 7px;border-radius:14px;background:rgba(255,255,255,.04);border:1.5px solid var(--line);color:var(--ink);font-size:13px}
-.fs-board button.on{background:rgba(56,189,248,.16);border-color:#38bdf8;box-shadow:0 0 16px rgba(56,189,248,.35)}
-.fs-board .cr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:17px;line-height:1;filter:drop-shadow(0 0 5px rgba(245,197,66,.8))}
-.fs-board .tt{font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+/* top: my score, then the ranking and the rounds; the cards and buttons are fixed at the bottom, under the thumb */
+body[data-v="score"] [data-view="score"]{padding-bottom:calc(var(--pad,300px) + 14px)}
+.fs-me{margin-top:0;padding:10px 14px 12px;text-align:center;border-color:rgba(56,189,248,.45);background:radial-gradient(90% 100% at 50% 0%,rgba(56,189,248,.24),transparent 70%),linear-gradient(160deg,rgba(28,19,52,.95),rgba(13,9,26,.98))}
+.fs-me .big b{display:block;font-size:112px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fs-me .big span{display:block;margin-top:2px;font-size:16px;font-weight:700;color:#bfeaff;font-variant-numeric:tabular-nums}
+.fs-board{display:flex;flex-direction:column;margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fs-board button{justify-content:flex-start;gap:9px;min-height:44px;padding:3px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-size:16px}
+.fs-board button.me{background:rgba(56,189,248,.12)}
+.fs-board button.on{box-shadow:inset 0 0 0 2px #38bdf8}
+.fs-board .no{flex:none;width:22px;font-size:15px;color:var(--mute);text-align:center}
+.fs-board .nm{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-board .tt{flex:none;min-width:54px;text-align:right;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fs-chip{flex:none;text-align:center}
 .fs-chip{min-width:44px;padding:0 6px;border-radius:99px;font-size:12px;line-height:20px;background:rgba(255,255,255,.07);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fs-chip.ok::before{content:"✓ "}
 .fs-chip.in{background:rgba(56,189,248,.24);color:#d6f5ff}
 .fs-chip.f7{background:var(--gold);color:#1a1102}
 .fs-chip.bu{background:var(--now-soft);color:#ff94a4}
-.fs-hd{margin:14px 0 8px;font-size:15px;font-weight:700;text-align:center}
+.fs-hd{margin:0;font-size:15px;font-weight:700}
 .fs-hd.ed{color:var(--gold)}
+.fs-pad{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px max(20px,calc(8px + env(safe-area-inset-bottom)));background:rgba(11,7,22,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line2)}
+.fs-pad .in{max-width:528px;margin:0 auto}
 .fs-nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .fs-mods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
 /* coloured like the real cards, so a button is found by the card on the table: cream number cards, orange + cards. Dimmed = not in the hand */
@@ -1060,17 +1070,13 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .fs-mods button[aria-pressed="false"]{filter:brightness(.72) saturate(.9)}
 .fs-nums button[aria-pressed="true"],.fs-mods button[aria-pressed="true"]{transform:translateY(-3px);box-shadow:0 0 0 2.5px #fff,0 0 16px 3px rgba(255,214,90,.75)}
 .fs-nums button.clr{font-size:13px;letter-spacing:0;background:none;border:1px solid var(--line2);color:var(--ink)}
-.fs-calc{display:flex;align-items:center;gap:12px;min-height:84px;margin-top:10px;padding:9px 14px;border-radius:14px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3)}
-.fs-calc .g{flex:1}
-.fs-calc b{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
-.fs-calc small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.fs-calc{margin-top:4px;min-height:42px}
+.fs-calc b{display:block;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.fs-calc small{display:block;font-size:13px;line-height:1.45;color:var(--mute)}
 .fs-calc small.w{color:#ffc96b}
-#fs-pt{flex:none;min-width:58px;text-align:right;font-size:38px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .fs-ctl{display:flex;gap:8px;margin-top:8px}
-.fs-ctl button{flex:1 1 0}
+.fs-ctl button{flex:1 1 0;min-height:52px;font-size:17px}
 .fs-ctl .gold-btn{flex:1.8 1 0}
-.fs-wait{margin:10px 0 0;font-size:14px;line-height:1.5;text-align:center;color:var(--mute)}
-.fs-wait:empty{display:none}
 .ro .fs-nums button,.ro .fs-mods button{pointer-events:none}
 .ro .fs-nums .clr{visibility:hidden}
 #fs-bust[aria-pressed="true"]{background:var(--now);border-color:#ff94a4;color:#fff}
@@ -1087,6 +1093,24 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .fs-log i{font-style:normal;font-size:12px;color:var(--red)}
 .fs-log .bu{color:#ff94a4}.fs-log .f7{color:var(--gold)}
 #fs-zero{width:100%;margin-top:10px}
+@media(max-height:760px){
+  .fs-me .big b{font-size:84px}
+  .fs-board button{min-height:36px;padding:1px 12px}.fs-board .sp-av{width:28px;height:28px}.fs-board .tt{font-size:21px}
+  .fs-nums button{height:56px;font-size:26px}.fs-nums small{margin-top:4px}.fs-mods button{height:42px}
+}
+@media(max-height:700px){  /* small iPhone: number and sum side by side, so that the ranking stays above the cards */
+  [data-view="score"] .v-head{padding:8px 0 6px}
+  .fs-me{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:6px 14px;text-align:left}
+  .fs-me .fs-hd{grid-column:1/-1}
+  .fs-me .big{display:contents}
+  .fs-me .big b{grid-row:2/4;font-size:64px}.fs-me .big span{margin:0;font-size:14px}
+  .fs-calc{margin:0;min-height:38px}.fs-calc b,.fs-calc small{font-size:12px;line-height:1.35}
+  .fs-board{margin-top:6px}.fs-board button{min-height:29px;padding:0 12px;font-size:14px}.fs-board .sp-av{width:22px;height:22px}.fs-board .tt{font-size:18px}
+  .fs-pad{padding-top:7px;padding-bottom:max(10px,calc(4px + env(safe-area-inset-bottom)))}
+  .fs-nums{gap:5px}.fs-nums button{height:46px;font-size:22px}.fs-nums small{margin-top:2px;font-size:7px}.fs-mods{margin-top:5px}.fs-mods button{height:36px;font-size:17px}
+  .fs-ctl{margin-top:6px}.fs-ctl button{min-height:44px;font-size:15px}
+}
+@media(orientation:landscape) and (max-height:500px){.fs-pad{position:static;margin-top:14px}body[data-v="score"] [data-view="score"]{padding-bottom:14px}}
 /* ---------- 分帳 ---------- */
 .sp-hud{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
 .sp-hud a,.sp-hud button{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:999px;background:rgba(11,7,22,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,197,66,.6);box-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff2bd;text-decoration:none;font-size:13px;font-weight:900;white-space:nowrap}
@@ -1761,24 +1785,26 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
       <h2>Flip 7 計分器</h2>
       <a class="btn ghost small" href="#flip7">← 回 Flip 7</a>
     </div>
-    <div class="fs-board" id="fs-board" role="group" aria-label="選玩家"></div>
-    <div id="fs-over" class="card fs-over" hidden></div>
-    <div id="fs-in">
+    <div class="card fs-me" id="fs-me">
       <p class="fs-hd" id="fs-hd"></p>
+      <div class="big"><b id="fs-tot"></b><span id="fs-part"></span></div>
+      <div class="fs-calc" role="status" aria-live="polite"><b id="fs-ex"></b><small id="fs-note"></small></div>
+    </div>
+    <div class="fs-board" id="fs-board" role="group" aria-label="排行榜，點名字看牌"></div>
+    <div id="fs-over" class="card fs-over" hidden></div>
+    <div id="fs-log"></div>
+  </div>
+  <div class="fs-pad" id="fs-pad">
+    <div class="in">
       <div class="fs-nums" id="fs-nums" role="group" aria-label="數字牌"></div>
       <div class="fs-mods" id="fs-mods" role="group" aria-label="加分牌"></div>
-      <div class="fs-calc" role="status" aria-live="polite">
-        <div class="g"><b id="fs-ex"></b><small id="fs-note"></small></div>
-        <span id="fs-pt"></span>
-      </div>
-      <div class="fs-ctl" id="fs-ctl">
+      <div class="fs-ctl">
         <button type="button" class="ghost" id="fs-bust" data-fs="bust">💥 爆牌</button>
         <button type="button" class="ghost" id="fs-cancel" data-fs="cancel" hidden>不改了</button>
         <button type="button" class="gold-btn" id="fs-save" data-fs="save"></button>
+        <button type="button" class="ghost" id="fs-mine" data-fs="who" hidden>← 看我的分數</button>
       </div>
-      <p class="fs-wait" id="fs-wait"></p>
     </div>
-    <div id="fs-log"></div>
   </div>
 </div>
 
@@ -4783,17 +4809,19 @@ function renderScore() {
   FS.now = now;
   if (document.body.dataset.v !== 'score') return;
   const ed = FS.ed, r = ed ? ed.r : cur, k = fsWho(), h = fsShown(k, r), can = fsCan(k), me = spMe(), past = Array.from({length: cur - 1}, (_, i) => i + 1);
-  const tot = Object.fromEntries(ks.map(i => [i, past.reduce((a, q) => a + fsPts(fsShown(i, q)), 0)])), top = Math.max(...Object.values(tot));
-  const over = !ed && top >= FS_GOAL, miss = ks.filter(i => !fsHand(i, r).d);
+  // sum: finished rounds only, they decide the end; live: with the cards of the round being played, that is what everyone sees
+  const sum = Object.fromEntries(ks.map(i => [i, past.reduce((a, q) => a + fsPts(fsShown(i, q)), 0)])), live = Object.fromEntries(ks.map(i => [i, sum[i] + fsPts(fsHand(i, cur))]));
+  const over = !ed && Math.max(...Object.values(sum)) >= FS_GOAL, tot = over ? sum : live, top = Math.max(...Object.values(tot)), miss = ks.filter(i => !fsHand(i, r).d);
   $$('#fs-board button').forEach(b => {
     const i = b.dataset.v; b.hidden = !ks.includes(i); if (b.hidden) return;
     const q = fsShown(i, r), on = i === k, f7 = !q.b && q.n.length === 7;
-    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-    b.innerHTML = `${top > 0 && tot[i] === top ? '<span class="cr" aria-label="領先">👑</span>' : ''}${spAv(i)}<span>${esc(spName(i))}</span><b class="tt">${tot[i]}</b>`
-      + `<span class="fs-chip${q.b ? ' bu' : f7 ? ' f7' : fsHas(q) || q.d ? ' in' : ''}${q.d && !ed ? ' ok' : ''}">${q.b ? '爆牌' : fsHas(q) || q.d ? (ed ? '' : '+') + fsPts(q) : '翻牌中'}</span>`;
+    const no = ks.filter(j => tot[j] > tot[i]).length + 1;
+    b.classList.toggle('on', on && i !== me); b.classList.toggle('me', i === me); b.setAttribute('aria-pressed', on);
+    b.style.order = no;
+    b.innerHTML = `<span class="no">${top > 0 && no === 1 ? '👑' : no}</span>${spAv(i, 's')}<span class="nm">${esc(spName(i))}</span>`
+      + `<span class="fs-chip${q.b ? ' bu' : f7 ? ' f7' : fsHas(q) || q.d ? ' in' : ''}${q.d && !ed ? ' ok' : ''}">${q.b ? '爆牌' : fsHas(q) || q.d ? (ed ? '' : '+') + fsPts(q) : '翻牌中'}</span><b class="tt">${tot[i]}</b>`;
   });
-  $('#fs-board').style.gridTemplateColumns = `repeat(${ks.length},minmax(0,1fr))`;
-  $('#fs-board').hidden = $('#fs-in').hidden = over; $('#fs-over').hidden = !over;
+  $('#fs-board').hidden = $('#fs-me').hidden = $('#fs-pad').hidden = over; $('#fs-over').hidden = !over;
   if (over) {
     const lp = i => fsPts(fsHand(i, cur - 1)), rk = [...ks].sort((a, b) => tot[b] - tot[a] || lp(b) - lp(a));
     const same = rk.filter(i => tot[i] === top), win = same.filter(i => lp(i) === lp(rk[0]));
@@ -4803,29 +4831,34 @@ function renderScore() {
       + (S.owner ? `<button type="button" class="gold-btn" data-fs="zero">${FS.arm === 'zero' ? '確定重新開始？大家的分數都會清掉' : '開始新的一場'}</button>` : '');
   } else {
     const full = h.n.length === 7, open = can && (ed || !h.d), warn = FS.full ? '翻滿 7 張這回合就結束，不會有第 8 張' : open ? fsTwice(k, r) : '';
-    $('#fs-in').classList.toggle('ro', !open);
+    $('#fs-pad').classList.toggle('ro', !open);
     $('#fs-hd').className = 'fs-hd' + (ed ? ' ed' : '');
     $('#fs-hd').textContent = `${ed ? '修改' : ''}第 ${r} 回合：` + (!can ? `${spName(k)} 的牌` : !open ? (k === me ? '你完成了' : `${spName(k)} 完成了`) : k === me ? '點你翻到的牌' : `幫 ${spName(k)} 點牌`);
     $$('#fs-nums [data-fs="n"],#fs-mods button').forEach(b => {
       const v = b.dataset.v, on = b.dataset.fs === 'n' ? h.n.includes(Number(v)) : h.m.includes(v === 'x2' ? v : Number(v));
       b.setAttribute('aria-pressed', on); b.disabled = h.b;
     });
+    $('#fs-tot').textContent = tot[k];
+    $('#fs-part').textContent = ed ? `第 ${r} 回合 ${fsPts(h)} 分` : past.length ? `前面 ${sum[k]} ＋ 這回合 ${fsPts(h)}` : `這回合 ${fsPts(h)} 分`;
     $('#fs-ex').textContent = fsSum(h);
+    const wait = !ed && miss.length && fsHand(k, r).d ? `等 ${miss.map(spName).join('、')} 完成` + (S.owner ? '，點名字可幫他輸入' : '') : '';
     $('#fs-note').className = warn ? 'w' : '';
-    $('#fs-note').textContent = warn || (h.b ? '' : full ? '🎉 Flip 7！多 15 分，這回合結束' : fsHas(h) ? `數字牌 ${h.n.length}／7 張` : '數字牌相加，×2 只乘數字牌');
-    $('#fs-pt').textContent = fsPts(h);
+    $('#fs-note').textContent = warn || wait || (h.b ? '' : full ? '🎉 Flip 7！多 15 分，這回合結束' : fsHas(h) ? `數字牌 ${h.n.length}／7 張` : '數字牌相加，×2 只乘數字牌');
     const sv = $('#fs-save'), bu = $('#fs-bust');
-    $('#fs-ctl').hidden = !can; bu.hidden = !open; $('#fs-cancel').hidden = !ed;
+    sv.hidden = !can; bu.hidden = !open; $('#fs-cancel').hidden = !ed;
+    $('#fs-mine').hidden = can || !me; $('#fs-mine').dataset.v = me || '';
     bu.setAttribute('aria-pressed', h.b);
     sv.className = open ? 'gold-btn' : 'ghost'; sv.dataset.fs = open ? 'save' : 'undo';
     sv.textContent = ed ? '存好' : !open ? '改一下' : FS.arm === 'save' ? '確定這回合 0 分？' : '這回合完成';
-    $('#fs-wait').textContent = ed || !fsHand(k, r).d && can ? '' : miss.length ? `等 ${miss.map(spName).join('、')} 按「這回合完成」` + (S.owner ? '。可以點頭像幫他輸入。' : '') : '';
   }
   const cell = q => q.b ? '<span class="bu">爆</span>' : q.n.length === 7 ? `<span class="f7">${fsPts(q)}</span>` : fsPts(q), fix = S.owner || !!me && ks.includes(me);
   $('#fs-log').innerHTML = !past.length ? '' : `<div class="fs-log" style="--n:${ks.length}"><div class="h"><span>回合</span>${ks.map(i => `<span>${esc(spName(i))}</span>`).join('')}<span></span></div>`
     + past.map(q => `<button type="button" data-fs="edit" data-v="${q}" class="${ed && q === ed.r ? 'on' : ''}" aria-label="修改第 ${q} 回合"${fix ? '' : ' disabled'}><span>${q}</span>${ks.map(j => `<span>${cell(fsShown(j, q))}</span>`).join('')}<i>${fix ? '改' : ''}</i></button>`).reverse().join('') + '</div>'
     + (over || ed || !S.owner ? '' : `<button type="button" class="ghost small" id="fs-zero" data-fs="zero">${FS.arm === 'zero' ? '確定歸零？大家的分數都會清掉' : '全部歸零'}</button>`);
+  fsRoom();
 }
+function fsRoom() { $('[data-view="score"]').style.setProperty('--pad', $('#fs-pad').offsetHeight + 'px'); }  // the page ends above the fixed buttons
+addEventListener('resize', () => { if (document.body.dataset.v === 'score') fsRoom(); });
 const fsFlip = (a, x) => a.includes(x) ? a.filter(i => i !== x) : [...a, x];
 function fsTap(f) {  // change the hand on show
   const k = fsWho(), ed = FS.ed, r = ed ? ed.r : fsRound(), h = fsShown(k, r);
