@@ -2691,7 +2691,7 @@ function renderHostLogin() {
 // 跨年前：先切回主持人自己的玩家（或按「停止扮演」），再把 TEST_SWITCH 改成 false。改成 false 不會還原最後扮演的玩家。
 // Points the host's own bind at the chosen player, using the password the host can already read. Players' phones are untouched,
 // but every device signed in with the host's Google account shares that bind.
-const TEST_SWITCH = true;
+const TEST_SWITCH = false;
 const canTest = () => TEST_SWITCH && S.owner;
 const testingAs = () => {  // null when the bind no longer matches the player's password
   const b = S.binds[S.uid];
