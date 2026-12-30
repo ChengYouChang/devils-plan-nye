@@ -1042,6 +1042,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .fs-board .cr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:17px;line-height:1;filter:drop-shadow(0 0 5px rgba(245,197,66,.8))}
 .fs-board .tt{font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
 .fs-chip{min-width:44px;padding:0 6px;border-radius:99px;font-size:12px;line-height:20px;background:rgba(255,255,255,.07);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fs-chip.ok::before{content:"✓ "}
 .fs-chip.in{background:rgba(56,189,248,.24);color:#d6f5ff}
 .fs-chip.f7{background:var(--gold);color:#1a1102}
 .fs-chip.bu{background:var(--now-soft);color:#ff94a4}
@@ -1066,8 +1067,12 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .fs-calc small.w{color:#ffc96b}
 #fs-pt{flex:none;min-width:58px;text-align:right;font-size:38px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .fs-ctl{display:flex;gap:8px;margin-top:8px}
-.fs-ctl button{flex:1.5 1 0}
-.fs-ctl button.ghost:first-child{flex:1 1 0}
+.fs-ctl button{flex:1 1 0}
+.fs-ctl .gold-btn{flex:1.8 1 0}
+.fs-wait{margin:10px 0 0;font-size:14px;line-height:1.5;text-align:center;color:var(--mute)}
+.fs-wait:empty{display:none}
+.ro .fs-nums button,.ro .fs-mods button{pointer-events:none}
+.ro .fs-nums .clr{visibility:hidden}
 #fs-bust[aria-pressed="true"]{background:var(--now);border-color:#ff94a4;color:#fff}
 .fs-over{margin-top:0;text-align:center;border-color:rgba(245,197,66,.55);background:radial-gradient(90% 90% at 50% 0%,rgba(245,197,66,.22),transparent 70%),linear-gradient(160deg,rgba(28,19,52,.95),rgba(13,9,26,.98))}
 .fs-over h3{font-size:23px;color:var(--gold)}
@@ -1075,7 +1080,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .fs-over .rk span{flex:1}.fs-over .rk b{font-size:19px;font-variant-numeric:tabular-nums}
 .fs-over button{width:100%;margin-top:10px}
 .fs-log{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.fs-log button,.fs-log .h{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr)) 28px;gap:2px;align-items:center;width:100%;padding:0 6px;font-size:14px;text-align:center}
+.fs-log button,.fs-log .h{display:grid;grid-template-columns:40px repeat(var(--n,5),minmax(0,1fr)) 28px;gap:2px;align-items:center;width:100%;padding:0 6px;font-size:14px;text-align:center}
 .fs-log .h{padding:7px 6px;font-size:12px;color:var(--mute);background:rgba(255,255,255,.04)}
 .fs-log button{min-height:44px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font-variant-numeric:tabular-nums}
 .fs-log button.on{background:var(--gold-soft)}
@@ -1766,17 +1771,14 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <div class="g"><b id="fs-ex"></b><small id="fs-note"></small></div>
         <span id="fs-pt"></span>
       </div>
-      <div class="fs-ctl">
+      <div class="fs-ctl" id="fs-ctl">
         <button type="button" class="ghost" id="fs-bust" data-fs="bust">💥 爆牌</button>
-        <button type="button" id="fs-next" data-fs="next"></button>
-      </div>
-      <div class="fs-ctl">
         <button type="button" class="ghost" id="fs-cancel" data-fs="cancel" hidden>不改了</button>
-        <button type="button" id="fs-save" data-fs="save"></button>
+        <button type="button" class="gold-btn" id="fs-save" data-fs="save"></button>
       </div>
+      <p class="fs-wait" id="fs-wait"></p>
     </div>
     <div id="fs-log"></div>
-    <p class="note" id="fs-mem" style="margin-top:14px;text-align:center"></p>
   </div>
 </div>
 
@@ -1971,7 +1973,7 @@ function route() {
   closeStory();
   closeExtraReveal();
   closeSplitForm(); SP.arm = null; SP.wipe = 0; SP.wiped = []; renderSplit();
-  FS.arm = ''; if (v !== 'score') FS.ed = null; renderScore();
+  FS.arm = ''; if (v !== 'score') { fsFlush(); FS.ed = null; } renderScore();
   if (S.rPwArm || S.rUnbindArm || S.rDelArm) { S.rPwArm = S.rUnbindArm = S.rDelArm = null; renderRoster(); }
   if (S.voidArm) { S.voidArm = null; renderHand(); }
   if (S.judgeAllArm) { S.judgeAllArm = false; renderAcc(); renderPHost(); }
@@ -2648,7 +2650,7 @@ const gate = msg => {
 };
 /* ---------- Offline lock: cover the page and block input while the connection is down ---------- */
 const NET = {fc: false, off: false, watch: false, on: false, t: 0, rt: 0};
-const onTimer = () => /^#(timer-|score-flip7$)/.test(location.hash);  // the countdown timer and the Flip 7 score sheet are local only, keep them usable
+const onTimer = () => location.hash.slice(1).startsWith('timer-');  // the countdown timer is local only, keep it usable
 const netDown = () => NET.watch && (NET.off || NET.fc) && !onTimer();
 function showNet(on) {
   NET.on = on;
@@ -2822,8 +2824,8 @@ function renderRoster() {
   <div class="row" style="margin-top:12px"><button type="button" class="small ghost" data-host="out">主持人登出</button></div>`);
 }
 const FACTORY = {
-  game: {name: '重置遊戲', del: '所有任務、照片、預言、結算', keep: '留言、密碼、手機綁定、玩家名單、顏色、人物介紹、範例任務、分帳'},
-  all: {name: '重置遊戲和玩家', del: '所有任務、照片、預言、結算、留言、手機綁定、舊密碼', keep: '玩家名單、顏色、人物介紹、範例任務、分帳'}
+  game: {name: '重置遊戲', del: '所有任務、照片、預言、結算、Flip 7 分數', keep: '留言、密碼、手機綁定、玩家名單、顏色、人物介紹、範例任務、分帳'},
+  all: {name: '重置遊戲和玩家', del: '所有任務、照片、預言、結算、Flip 7 分數、留言、手機綁定、舊密碼', keep: '玩家名單、顏色、人物介紹、範例任務、分帳'}
 };
 const FACTORY_DONE_ALL = '重置好了。新密碼在上面的玩家名單，請重新傳給大家。';
 try { if (sessionStorage.getItem('factoryDone')) { sessionStorage.removeItem('factoryDone'); S.factoryMsg = FACTORY_DONE_ALL; } } catch (e) {}
@@ -4702,133 +4704,165 @@ function splitKey(e) {  // called by the page's keydown handler while the form i
   if (c) { e.preventDefault(); spType(c); }
 }
 
-/* ---------- Flip 7 score sheet: kept on this phone only, no Firestore ---------- */
+/* ---------- Flip 7 score sheet: every player types their own cards, everyone sees all scores live ---------- */
 // Official order (The Op Games): number cards, x2 doubles those only, then the + cards, then 15 for seven number cards. Bust = 0.
-// One round = {player: {n: number cards, m: + cards and 'x2', b: bust}}; a player who is not in it has not been entered and counts as 0.
-const FS_KEY = 'flip7:score', FS_GOAL = 200, FS_MODS = [2, 4, 6, 8, 10, 'x2'];
+// Stored in players/{pid}.f7.r1, r2, ... = {g: game, n: number cards, m: + cards and 'x2', b: bust, d: done}. A phone writes only its own player's
+// hand of one round, so phones never overwrite each other; the host may write anyone's. Round N is over once every player's rN is done.
+const FS_GOAL = 200, FS_MODS = [2, 4, 6, 8, 10, 'x2'];
 const FS_INK = ['#d8244e', '#b39a86', '#cfd80a', '#e0123a', '#1fb0c4', '#12a03c', '#a8178a', '#dd6a62', '#94d044', '#f5820f', '#e80f14', '#7c9ad6', '#8b7676'];  // the number's colour on the real card
 const FS_WORD = 'ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE'.split(' ');
 const fsPts = h => {
   if (!h || h.b) return 0;
   return h.n.reduce((a, x) => a + x, 0) * (h.m.includes('x2') ? 2 : 1) + h.m.reduce((a, x) => a + (x === 'x2' ? 0 : x), 0) + (h.n.length === 7 ? 15 : 0);
 };
-const fsHas = h => !!h && (h.b || h.n.length + h.m.length > 0);
-function fsClean(r) {  // what is read back from storage may be old or broken
-  const o = {};
-  for (const k of SP_IDS) {
-    const h = r && r[k]; if (!h || !Array.isArray(h.n) || !Array.isArray(h.m)) continue;
-    const c = {n: [...new Set(h.n)].filter(x => Number.isInteger(x) && x >= 0 && x <= 12).slice(0, 7), m: FS_MODS.filter(x => h.m.includes(x)), b: !!h.b};
-    if (fsHas(c)) o[k] = c;
-  }
-  return o;
+const fsHas = h => h.b || h.n.length + h.m.length > 0;
+const fsGame = () => [epoch(), round(), Number(S.cfg.f7 || 0)].join('.');  // 重置遊戲 changes round, 全部歸零 changes f7: hands of another game no longer count
+const FS = {who: null, d: null, t: 0, ed: null, arm: '', full: false, at: -1e9, hold: 0, now: ''};
+// who: the player on show (null = me); d: my last taps {k, r, g, h}, kept until they are saved; t: timer of that save; ed: a finished round being corrected {r, h: {player: hand}}
+// arm: the button waiting for a second tap; full: an eighth number card was tapped; at: last tap on a button that moves on; hold: taps before this time are ignored; now: game and round on show
+const fsKeys = () => { const a = SP_IDS.filter(spPid); return a.length ? a : SP_IDS; };
+const fsHand = (k, r) => {  // saved hand, cleaned: other phones may run an older page
+  if (FS.d && FS.d.k === k && FS.d.r === r && FS.d.g === fsGame()) return FS.d.h;
+  const p = S.players[spPid(k)], h = p && Number(p.epoch || 0) === epoch() && p.f7 && p.f7['r' + r];
+  if (!h || h.g !== fsGame() || !Array.isArray(h.n) || !Array.isArray(h.m)) return {n: [], m: [], b: false, d: false};
+  return {n: [...new Set(h.n)].filter(x => Number.isInteger(x) && x >= 0 && x <= 12).slice(0, 7), m: FS_MODS.filter(x => h.m.includes(x)), b: !!h.b, d: !!h.d};
+};
+const fsRound = () => { const ks = fsKeys(); let r = 1; while (r < 500 && ks.every(k => fsHand(k, r).d)) r++; return r; };  // the round being played
+const fsWho = () => FS.who && fsKeys().includes(FS.who) ? FS.who : spMe() || fsKeys()[0];
+const fsCan = k => S.owner || k === spMe();
+const fsShown = (k, r) => FS.ed && FS.ed.r === r && FS.ed.h[k] || fsHand(k, r);
+const fsReady = () => S.cfgReady && S.playersReady && !S.cfg.resetting && !S.factoryBusy && !S.joining;
+async function fsWrite(k, r, h) {
+  const pid = spPid(k), p = S.players[pid], v = {g: fsGame(), n: h.n, m: h.m, b: h.b, d: h.d}, ref = S.db.doc('players/' + pid);
+  if (p && Number(p.epoch || 0) === epoch()) await ref.update({['f7.r' + r]: v});  // one field only: messages and the other rounds stay as they are
+  else await ref.set({name: nameOf(pid), epoch: epoch(), at: Date.now(), f7: {['r' + r]: v}});  // has not opened the site in this game yet
 }
-const FS = {rounds: [], cur: {}, who: SP_IDS[0], ed: null, draft: {}, arm: '', full: false, mem: false, at: -1e9, hold: 0};  // ed: index of the round being corrected, in draft; arm: the button waiting for a second tap; full: an eighth number card was tapped; mem: storage does not work; at: last tap on a button that moves on; hold: taps before this time are ignored
-try {
-  const d = JSON.parse(localStorage.getItem(FS_KEY) || 'null');
-  if (d && Array.isArray(d.rounds)) { FS.rounds = d.rounds.map(fsClean); FS.cur = fsClean(d.cur); }
-} catch (e) { console.warn(e); }
-function fsStore() {
-  try { localStorage.setItem(FS_KEY, JSON.stringify({rounds: FS.rounds, cur: FS.cur})); FS.mem = false; } catch (e) { FS.mem = true; }
+function fsFlush() {  // save the last taps now
+  clearTimeout(FS.t); FS.t = 0;
+  const x = FS.d; if (!x || x.busy) return;
+  if (x.g !== fsGame() || !fsReady()) { FS.d = null; renderScore(); return; }
+  x.busy = true;
+  fsWrite(x.k, x.r, x.h).then(() => { if (FS.d === x) FS.d = null; }, e => { if (FS.d === x) FS.d = null; console.error(e); alertBox('分數沒有存到，請再點一次。'); }).finally(renderScore);
 }
-const fsHand = () => FS.ed === null ? FS.cur : FS.draft;
-const fsRounds = () => FS.rounds.map((r, i) => i === FS.ed ? FS.draft : r);
-const fsTotal = k => fsRounds().reduce((a, r) => a + fsPts(r[k]), 0);
-const fsAfter = k => { const i = SP_IDS.indexOf(k); return [...SP_IDS.slice(i + 1), ...SP_IDS.slice(0, i)]; };
+function fsPut(k, r, h, wait) {
+  if (FS.d && (FS.d.k !== k || FS.d.r !== r)) fsFlush();
+  clearTimeout(FS.t); FS.d = {k, r, g: fsGame(), h};
+  if (wait) FS.t = setTimeout(fsFlush, 350); else fsFlush();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && FS.t) fsFlush(); });
 const fsMod = x => x === 'x2' ? '×2' : '＋' + x;
 function fsSum(h) {  // the sum written out, for checking against the cards on the table
-  if (!fsHas(h)) return '還沒輸入';
+  if (!fsHas(h)) return h.d ? '這回合 0 分' : '還沒輸入';
   if (h.b) return '爆牌，這回合 0 分';
   const x2 = h.m.includes('x2'), n = h.n.join('＋') || '0';
   return (x2 ? (h.n.length > 1 ? `(${n})` : n) + '×2' : h.n.length ? n : '') + h.m.filter(x => x !== 'x2').map(fsMod).join('') + (h.n.length === 7 ? '＋15' : '');
 }
-function fsTwice(hand, who) {  // more of one card on the table than the deck holds: n copies of card n, one 0, one of each + card
-  const h = hand[who]; if (!fsHas(h) || h.b) return '';
-  const own = f => SP_IDS.filter(k => k !== who && hand[k] && !hand[k].b && f(hand[k]));
+function fsTwice(who, r) {  // more of one card on the table than the deck holds: n copies of card n, one 0, one of each + card
+  const h = fsShown(who, r); if (h.b) return '';
+  const own = f => fsKeys().filter(k => k !== who && !fsShown(k, r).b && f(fsShown(k, r)));
   for (const x of h.m) { const o = own(q => q.m.includes(x)); if (o.length) return `${fsMod(x)} 只有 1 張，${spName(o[0])} 也有`; }
   for (const x of h.n) { const o = own(q => q.n.includes(x)); if (o.length >= Math.max(1, x)) return `${x} 只有 ${Math.max(1, x)} 張，${o.map(spName).join('、')} 也有`; }
   return '';
 }
-(function fsKeys() {
+(function fsPads() {
   const b = (a, x, t, more) => `<button type="button" data-fs="${a}" data-v="${x}" aria-pressed="false" aria-label="${t}"${more}`;
   $('#fs-nums').innerHTML = FS_INK.map((c, i) => b('n', i, i, ` style="--c:${c}"><span>${i}</span><small>${FS_WORD[i]}</small></button>`)).join('') + '<button type="button" class="clr" data-fs="clear">清除</button>';
   $('#fs-mods').innerHTML = FS_MODS.map(x => { const t = x === 'x2' ? '×2' : '+' + x; return b('m', x, t, `><span>${t}</span></button>`); }).join('');
   $('#fs-board').innerHTML = SP_IDS.map(k => `<button type="button" data-fs="who" data-v="${k}"></button>`).join('');
 })();
 function renderScore() {
-  const hand = fsHand(), k = FS.who, h = hand[k], ed = FS.ed !== null, tot = Object.fromEntries(SP_IDS.map(i => [i, fsTotal(i)]));
-  const top = Math.max(...Object.values(tot)), over = !ed && top >= FS_GOAL, miss = SP_IDS.filter(i => !fsHas(hand[i])), no = ed ? FS.ed + 1 : FS.rounds.length + 1;
+  const ks = fsKeys(), cur = fsRound(), now = S.cfgReady && S.playersReady ? fsGame() + '/' + cur : '';
+  if (FS.now && FS.now !== now) {  // everyone is done, or the host started over: a clean sheet, and a finger on its way down must not pick a card there
+    FS.who = null; FS.arm = ''; FS.full = false; FS.hold = Math.max(FS.hold, performance.now() + 700);
+    if (FS.ed && FS.now.split('/')[0] !== fsGame()) FS.ed = null;
+  }
+  FS.now = now;
+  if (document.body.dataset.v !== 'score') return;
+  const ed = FS.ed, r = ed ? ed.r : cur, k = fsWho(), h = fsShown(k, r), can = fsCan(k), me = spMe(), past = Array.from({length: cur - 1}, (_, i) => i + 1);
+  const tot = Object.fromEntries(ks.map(i => [i, past.reduce((a, q) => a + fsPts(fsShown(i, q)), 0)])), top = Math.max(...Object.values(tot));
+  const over = !ed && top >= FS_GOAL, miss = ks.filter(i => !fsHand(i, r).d);
   $$('#fs-board button').forEach(b => {
-    const i = b.dataset.v, q = hand[i], on = i === k, f7 = q && !q.b && q.n.length === 7;
+    const i = b.dataset.v; b.hidden = !ks.includes(i); if (b.hidden) return;
+    const q = fsShown(i, r), on = i === k, f7 = !q.b && q.n.length === 7;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     b.innerHTML = `${top > 0 && tot[i] === top ? '<span class="cr" aria-label="領先">👑</span>' : ''}${spAv(i)}<span>${esc(spName(i))}</span><b class="tt">${tot[i]}</b>`
-      + `<span class="fs-chip${!fsHas(q) ? '' : q.b ? ' bu' : f7 ? ' f7' : ' in'}">${!fsHas(q) ? '未輸入' : q.b ? '爆牌' : (ed ? '' : '+') + fsPts(q)}</span>`;
+      + `<span class="fs-chip${q.b ? ' bu' : f7 ? ' f7' : fsHas(q) || q.d ? ' in' : ''}${q.d && !ed ? ' ok' : ''}">${q.b ? '爆牌' : fsHas(q) || q.d ? (ed ? '' : '+') + fsPts(q) : '翻牌中'}</span>`;
   });
+  $('#fs-board').style.gridTemplateColumns = `repeat(${ks.length},minmax(0,1fr))`;
   $('#fs-board').hidden = $('#fs-in').hidden = over; $('#fs-over').hidden = !over;
   if (over) {
-    const last = FS.rounds[FS.rounds.length - 1], lp = i => fsPts(last[i]), rk = [...SP_IDS].sort((a, b) => tot[b] - tot[a] || lp(b) - lp(a));
+    const lp = i => fsPts(fsHand(i, cur - 1)), rk = [...ks].sort((a, b) => tot[b] - tot[a] || lp(b) - lp(a));
     const same = rk.filter(i => tot[i] === top), win = same.filter(i => lp(i) === lp(rk[0]));
     $('#fs-over').innerHTML = `<h3>🏁 ${win.map(i => esc(spName(i))).join('、')} ${win.length > 1 ? '平手' : '獲勝！'}</h3>`
       + (same.length > 1 ? `<p class="note">${win.length > 1 ? '總分和最後一回合都同分，猜拳決定。' : '總分同分，最後一回合得分高的人勝。'}</p>` : '')
-      + (miss.length < SP_IDS.length ? `<p class="note">第 ${no} 回合輸入到一半的牌沒有算進去。</p>` : '')
       + rk.map(i => `<div class="rk">${spAv(i, 's')}<span>${esc(spName(i))}</span><b>${tot[i]} 分</b></div>`).join('')
-      + `<button type="button" class="gold-btn" data-fs="zero">${FS.arm === 'zero' ? '確定重新開始？分數會清掉' : '開始新的一場'}</button>`;
+      + (S.owner ? `<button type="button" class="gold-btn" data-fs="zero">${FS.arm === 'zero' ? '確定重新開始？大家的分數都會清掉' : '開始新的一場'}</button>` : '');
   } else {
-    const p = fsPts(h), full = h && h.n.length === 7, warn = FS.full ? '翻滿 7 張這回合就結束，不會有第 8 張' : fsTwice(hand, k), next = fsAfter(k).find(i => miss.includes(i)) || fsAfter(k)[0];
+    const full = h.n.length === 7, open = can && (ed || !h.d), warn = FS.full ? '翻滿 7 張這回合就結束，不會有第 8 張' : open ? fsTwice(k, r) : '';
+    $('#fs-in').classList.toggle('ro', !open);
     $('#fs-hd').className = 'fs-hd' + (ed ? ' ed' : '');
-    $('#fs-hd').textContent = `${ed ? '修改' : ''}第 ${no} 回合：點 ${spName(k)} 翻到的牌`;
+    $('#fs-hd').textContent = `${ed ? '修改' : ''}第 ${r} 回合：` + (!can ? `${spName(k)} 的牌` : k === me ? '點你翻到的牌' : `幫 ${spName(k)} 點牌`);
     $$('#fs-nums [data-fs="n"],#fs-mods button').forEach(b => {
-      const v = b.dataset.v, on = !!h && (b.dataset.fs === 'n' ? h.n.includes(Number(v)) : h.m.includes(v === 'x2' ? v : Number(v)));
-      b.setAttribute('aria-pressed', on); b.disabled = !!h && h.b;
+      const v = b.dataset.v, on = b.dataset.fs === 'n' ? h.n.includes(Number(v)) : h.m.includes(v === 'x2' ? v : Number(v));
+      b.setAttribute('aria-pressed', on); b.disabled = h.b;
     });
     $('#fs-ex').textContent = fsSum(h);
     $('#fs-note').className = warn ? 'w' : '';
-    $('#fs-note').textContent = warn || (h && h.b ? '' : full ? '🎉 Flip 7！多 15 分，這回合結束' : fsHas(h) ? `數字牌 ${h.n.length}／7 張` : '數字牌相加，×2 只乘數字牌');
-    $('#fs-pt').textContent = p;
-    $('#fs-bust').setAttribute('aria-pressed', !!h && h.b);
-    $('#fs-next').textContent = `下一位：${spName(next)} ›`; $('#fs-next').dataset.v = next;
-    $('#fs-next').className = !miss.filter(i => i !== k).length || ed ? 'ghost' : '';
-    const sv = $('#fs-save');
-    $('#fs-cancel').hidden = !ed;
-    sv.disabled = miss.length === SP_IDS.length; sv.className = ed || !miss.length ? 'gold-btn' : 'ghost';
-    sv.textContent = ed ? `存好第 ${no} 回合` : FS.arm === 'save' ? `確定結算？${miss.map(spName).join('、')}算 0 分` : `結算第 ${no} 回合`;
+    $('#fs-note').textContent = warn || (h.b ? '' : full ? '🎉 Flip 7！多 15 分，這回合結束' : fsHas(h) ? `數字牌 ${h.n.length}／7 張` : '數字牌相加，×2 只乘數字牌');
+    $('#fs-pt').textContent = fsPts(h);
+    const sv = $('#fs-save'), bu = $('#fs-bust');
+    $('#fs-ctl').hidden = !can; bu.hidden = !open; $('#fs-cancel').hidden = !ed;
+    bu.setAttribute('aria-pressed', h.b);
+    sv.className = open ? 'gold-btn' : 'ghost'; sv.dataset.fs = open ? 'save' : 'undo';
+    sv.textContent = ed ? '存好' : !open ? '改一下' : FS.arm === 'save' ? '確定這回合 0 分？' : '這回合完成';
+    $('#fs-wait').textContent = ed || !fsHand(k, r).d && can ? '' : miss.length ? `等 ${miss.map(spName).join('、')} 按「這回合完成」` + (S.owner ? '。可以點頭像幫他輸入。' : '') : '';
   }
-  const cell = q => !fsHas(q) ? '0' : q.b ? '<span class="bu">爆</span>' : q.n.length === 7 ? `<span class="f7">${fsPts(q)}</span>` : fsPts(q);
-  $('#fs-log').innerHTML = !FS.rounds.length ? '' : `<div class="fs-log"><div class="h"><span>回合</span>${SP_IDS.map(i => `<span>${esc(spName(i))}</span>`).join('')}<span></span></div>`
-    + fsRounds().map((r, i) => `<button type="button" data-fs="edit" data-v="${i}" class="${i === FS.ed ? 'on' : ''}" aria-label="修改第 ${i + 1} 回合"><span>${i + 1}</span>${SP_IDS.map(j => `<span>${cell(r[j])}</span>`).join('')}<i>改</i></button>`).reverse().join('') + '</div>'
-    + (over || ed ? '' : `<button type="button" class="ghost small" id="fs-zero" data-fs="zero">${FS.arm === 'zero' ? '確定歸零？所有回合都會清掉' : '全部歸零'}</button>`);
-  $('#fs-mem').textContent = FS.mem ? '這支手機存不了分數，重新整理網頁就會不見。' : '分數只存在這支手機，由一個人負責輸入。';
+  const cell = q => q.b ? '<span class="bu">爆</span>' : q.n.length === 7 ? `<span class="f7">${fsPts(q)}</span>` : fsPts(q), fix = S.owner || !!me && ks.includes(me);
+  $('#fs-log').innerHTML = !past.length ? '' : `<div class="fs-log" style="--n:${ks.length}"><div class="h"><span>回合</span>${ks.map(i => `<span>${esc(spName(i))}</span>`).join('')}<span></span></div>`
+    + past.map(q => `<button type="button" data-fs="edit" data-v="${q}" class="${ed && q === ed.r ? 'on' : ''}" aria-label="修改第 ${q} 回合"${fix ? '' : ' disabled'}><span>${q}</span>${ks.map(j => `<span>${cell(fsShown(j, q))}</span>`).join('')}<i>${fix ? '改' : ''}</i></button>`).reverse().join('') + '</div>'
+    + (over || ed || !S.owner ? '' : `<button type="button" class="ghost small" id="fs-zero" data-fs="zero">${FS.arm === 'zero' ? '確定歸零？大家的分數都會清掉' : '全部歸零'}</button>`);
 }
-const fsPut = f => {  // change the hand of the player who is open
-  const all = fsHand(), h = all[FS.who] || {n: [], m: [], b: false};
-  f(h); if (fsHas(h)) all[FS.who] = h; else delete all[FS.who];
-};
-const fsFlip = (a, x) => { const i = a.indexOf(x); if (i < 0) a.push(x); else a.splice(i, 1); };
+const fsFlip = (a, x) => a.includes(x) ? a.filter(i => i !== x) : [...a, x];
+function fsTap(f) {  // change the hand on show
+  const k = fsWho(), ed = FS.ed, r = ed ? ed.r : fsRound(), h = fsShown(k, r);
+  if (!fsCan(k) || (!ed && h.d)) return;
+  const x = f(h); if (!x) return;
+  if (ed) ed.h[k] = {...h, ...x}; else fsPut(k, r, {...h, ...x}, true);
+}
 const FS_ACT = {
   who: v => { FS.who = v; },
-  next: v => { FS.who = v; },
-  n: v => fsPut(h => { const x = Number(v); if (h.n.length === 7 && !h.n.includes(x)) FS.full = true; else fsFlip(h.n, x); }),
-  m: v => fsPut(h => { fsFlip(h.m, v === 'x2' ? v : Number(v)); h.m = FS_MODS.filter(x => h.m.includes(x)); }),
-  bust: () => fsPut(h => { h.b = !h.b; }),
-  clear: () => { delete fsHand()[FS.who]; },
+  n: v => fsTap(h => { const x = Number(v); if (h.n.length === 7 && !h.n.includes(x)) { FS.full = true; return null; } return {n: fsFlip(h.n, x)}; }),
+  m: v => fsTap(h => { const a = fsFlip(h.m, v === 'x2' ? v : Number(v)); return {m: FS_MODS.filter(x => a.includes(x))}; }),
+  bust: () => fsTap(h => ({b: !h.b})),
+  clear: () => fsTap(() => ({n: [], m: [], b: false})),
   save: (v, arm) => {
-    if (FS.ed !== null) { FS.rounds[FS.ed] = FS.draft; FS.ed = null; }
-    else if (arm !== 'save' && SP_IDS.some(k => !fsHas(FS.cur[k]))) { FS.arm = 'save'; return; }
-    else { FS.rounds.push(FS.cur); FS.cur = {}; }
-    FS.who = SP_IDS[0];
+    const ed = FS.ed, k = fsWho(), r = ed ? ed.r : fsRound(), h = fsShown(k, r);
+    if (ed) {
+      FS.ed = null; FS.who = null;
+      act(async () => { for (const [i, q] of Object.entries(ed.h)) await fsWrite(i, r, {...q, d: true}); }).finally(renderScore);
+      return;
+    }
+    if (!fsHas(h) && arm !== 'save') { FS.arm = 'save'; return; }
+    fsPut(k, r, {...h, d: true});
+    FS.who = null;
   },
-  edit: v => { FS.ed = Number(v); FS.draft = fsClean(FS.rounds[FS.ed]); FS.who = SP_IDS[0]; },
-  cancel: () => { FS.ed = null; FS.who = SP_IDS[0]; },
-  zero: (v, arm) => { if (arm !== 'zero') { FS.arm = 'zero'; return; } FS.rounds = []; FS.cur = {}; FS.who = SP_IDS[0]; }
+  undo: () => { const k = fsWho(), r = fsRound(); if (fsCan(k)) fsPut(k, r, {...fsHand(k, r), d: false}); },
+  edit: v => { fsFlush(); FS.ed = {r: Number(v), h: {}}; FS.who = null; },
+  cancel: () => { FS.ed = null; FS.who = null; },
+  zero: (v, arm) => { if (arm !== 'zero') { FS.arm = 'zero'; return; } if (S.owner) act(() => saveCfg({f7: Number(S.cfg.f7 || 0) + 1})); }
 };
 $('[data-view="score"]').addEventListener('click', e => {
   const b = e.target.closest('[data-fs]'); if (!b || b.disabled || performance.now() < FS.hold) return;
-  const a = b.dataset.fs, arm = FS.arm, up = a === 'edit' || a === 'save' || a === 'zero';
-  if (['next', 'save', 'edit', 'cancel'].includes(a)) { const t = performance.now(), dbl = t - FS.at < 500; FS.at = t; if (dbl) return; }  // a double tap must not skip a player or settle the next round
+  const a = b.dataset.fs, arm = FS.arm;
+  if (a !== 'who' && !fsReady()) { alertBox('資料同步中，請稍後再試。'); return; }
+  if (['save', 'undo', 'edit', 'cancel'].includes(a)) { const t = performance.now(), dbl = t - FS.at < 500; FS.at = t; if (dbl) return; }  // a double tap must not undo what the first tap did
   FS.arm = ''; FS.full = false;
+  const saveEd = a === 'save' && !!FS.ed;
   FS_ACT[a](b.dataset.v, arm);
-  fsStore(); renderScore();
-  if (up && !FS.arm) { FS.hold = performance.now() + 700; window.scrollTo({top: 0, behavior: 'auto'}); }  // the page moves under the finger: the second tap of a double tap must not pick a card
+  renderScore();
+  if ((a === 'edit' || a === 'zero' || saveEd) && !FS.arm) { FS.hold = performance.now() + 700; window.scrollTo({top: 0, behavior: 'auto'}); }  // the page moves under the finger: the second tap of a double tap must not pick a card
 });
+try { localStorage.removeItem('flip7:score'); } catch (e) {}  // the first version kept the scores on one phone
 
 /* ---------- Firebase Init ---------- */
 const FB_CONFIG = window.FB_CONFIG;
@@ -4878,6 +4912,10 @@ async function init() {
   if (!S.me && !S.owner) { renderAll(); return; }
 
   db.collection('players').onSnapshot(s => {
+    // Flip 7 cards change every few seconds during a round: when nothing else did, only the score sheet is drawn again
+    const rest = JSON.stringify(s.docs.map(d => [d.id, {...d.data(), f7: 0}])), only = S.playersReady && !s.metadata.fromCache && rest === S.plRest;
+    S.plRest = rest;
+    if (only) { s.docs.forEach(d => S.players[d.id] = d.data()); renderScore(); return; }
     if (!s.metadata.fromCache) { clearTimeout(timer); gate(''); S.playersReady = true; }
     S.players = {}; s.docs.forEach(d => S.players[d.id] = d.data()); syncPreds(); watchSums(); syncSum();
     renderAll();
