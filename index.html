@@ -1049,12 +1049,16 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .fs-hd.ed{color:var(--gold)}
 .fs-nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .fs-mods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
-.fs-nums button,.fs-mods button{padding:0;border-radius:9px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.16);color:#cfc6e4;font-weight:900;font-variant-numeric:tabular-nums}
-.fs-nums button{height:58px;font-size:23px}
-.fs-mods button{height:46px;font-size:18px;border-style:dashed}
-.fs-nums button[aria-pressed="true"]{background:linear-gradient(180deg,#fffef6,#f6ecd0);border-color:var(--c);color:var(--c);box-shadow:0 0 0 1.5px var(--c),0 4px 12px rgba(0,0,0,.45)}
-.fs-mods button[aria-pressed="true"]{background:linear-gradient(135deg,#ffb347,#f2711c);border:1.5px solid #ffe0ac;color:#241000}
-.fs-nums button.clr{font-size:13px;background:none;border-color:var(--line);color:var(--mute)}
+/* coloured like the real cards, so a button is found by the card on the table: cream number cards, orange + cards. Dimmed = not in the hand */
+.fs-nums button,.fs-mods button{position:relative;flex-direction:column;gap:0;padding:0;border-radius:8px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;transition:filter .12s,transform .12s,box-shadow .12s}
+.fs-nums button{height:64px;font-size:29px;letter-spacing:-.02em;background:linear-gradient(180deg,#fbf5e4,#e4dac2);border:2px solid var(--c);color:var(--c)}
+.fs-nums button span,.fs-mods button span{text-shadow:-1px -1px 0 #2b2140,1px -1px 0 #2b2140,-1px 1px 0 #2b2140,1px 1px 0 #2b2140,0 1.5px 0 #2b2140,0 -1.5px 0 #2b2140,1.5px 0 0 #2b2140,-1.5px 0 0 #2b2140}
+.fs-nums small{margin-top:5px;font-size:8px;letter-spacing:.03em;color:#4b3f5e}
+.fs-mods button{height:48px;font-size:20px;background:linear-gradient(180deg,#ffbe3d,#f5920f);border:2px solid #d8232f;color:#ff3b3b}
+.fs-nums button[aria-pressed="false"],.fs-mods button[aria-pressed="false"]{filter:brightness(.6) saturate(.85)}
+.fs-mods button[aria-pressed="false"]{filter:brightness(.72) saturate(.9)}
+.fs-nums button[aria-pressed="true"],.fs-mods button[aria-pressed="true"]{transform:translateY(-3px);box-shadow:0 0 0 2.5px #fff,0 0 16px 3px rgba(255,214,90,.75)}
+.fs-nums button.clr{font-size:13px;letter-spacing:0;background:none;border:1px solid var(--line2);color:var(--ink)}
 .fs-calc{display:flex;align-items:center;gap:12px;min-height:84px;margin-top:10px;padding:9px 14px;border-radius:14px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3)}
 .fs-calc .g{flex:1}
 .fs-calc b{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
@@ -1956,6 +1960,7 @@ function route() {
   const v = VIEWS.includes(h) ? h : h.startsWith('timer-') ? 'timer' : h === 'score-flip7' ? 'score' : 'home';
   $$('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
   if (v === 'split' && document.body.dataset.v !== v) SP.at = Date.now();
+  if (v === 'score' && document.body.dataset.v && document.body.dataset.v !== v) FS.hold = performance.now() + 700;
   document.body.dataset.v = v;
   if (v !== 'mission') syncActM();
   if (v !== 'predict') syncActP();
@@ -4701,7 +4706,8 @@ function splitKey(e) {  // called by the page's keydown handler while the form i
 // Official order (The Op Games): number cards, x2 doubles those only, then the + cards, then 15 for seven number cards. Bust = 0.
 // One round = {player: {n: number cards, m: + cards and 'x2', b: bust}}; a player who is not in it has not been entered and counts as 0.
 const FS_KEY = 'flip7:score', FS_GOAL = 200, FS_MODS = [2, 4, 6, 8, 10, 'x2'];
-const FS_INK = ['#6b6480', '#7d6a55', '#5d8a12', '#c2362f', '#0b8a86', '#1b7d3c', '#a3358f', '#b4552d', '#3f7d1f', '#d2640c', '#c81e3a', '#2f5fd0', '#5b4a94'];
+const FS_INK = ['#d8244e', '#b39a86', '#cfd80a', '#e0123a', '#1fb0c4', '#12a03c', '#a8178a', '#dd6a62', '#94d044', '#f5820f', '#e80f14', '#7c9ad6', '#8b7676'];  // the number's colour on the real card
+const FS_WORD = 'ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE'.split(' ');
 const fsPts = h => {
   if (!h || h.b) return 0;
   return h.n.reduce((a, x) => a + x, 0) * (h.m.includes('x2') ? 2 : 1) + h.m.reduce((a, x) => a + (x === 'x2' ? 0 : x), 0) + (h.n.length === 7 ? 15 : 0);
@@ -4716,7 +4722,7 @@ function fsClean(r) {  // what is read back from storage may be old or broken
   }
   return o;
 }
-const FS = {rounds: [], cur: {}, who: SP_IDS[0], ed: null, draft: {}, arm: '', full: false, mem: false, at: -1e9};  // ed: index of the round being corrected, in draft; arm: the button waiting for a second tap; full: an eighth number card was tapped; mem: storage does not work; at: last tap on a button that moves on
+const FS = {rounds: [], cur: {}, who: SP_IDS[0], ed: null, draft: {}, arm: '', full: false, mem: false, at: -1e9, hold: 0};  // ed: index of the round being corrected, in draft; arm: the button waiting for a second tap; full: an eighth number card was tapped; mem: storage does not work; at: last tap on a button that moves on; hold: taps before this time are ignored
 try {
   const d = JSON.parse(localStorage.getItem(FS_KEY) || 'null');
   if (d && Array.isArray(d.rounds)) { FS.rounds = d.rounds.map(fsClean); FS.cur = fsClean(d.cur); }
@@ -4743,9 +4749,9 @@ function fsTwice(hand, who) {  // more of one card on the table than the deck ho
   return '';
 }
 (function fsKeys() {
-  const b = (x, t, s) => `<button type="button" data-fs="${typeof x === 'number' && !s ? 'n' : 'm'}" data-v="${x}" aria-pressed="false"${s ? '' : ` style="--c:${FS_INK[x]}"`}>${t}</button>`;
-  $('#fs-nums').innerHTML = FS_INK.map((c, i) => b(i, i)).join('') + '<button type="button" class="clr" data-fs="clear">清除</button>';
-  $('#fs-mods').innerHTML = FS_MODS.map(x => b(x, x === 'x2' ? '×2' : '+' + x, true)).join('');
+  const b = (a, x, t, more) => `<button type="button" data-fs="${a}" data-v="${x}" aria-pressed="false" aria-label="${t}"${more}`;
+  $('#fs-nums').innerHTML = FS_INK.map((c, i) => b('n', i, i, ` style="--c:${c}"><span>${i}</span><small>${FS_WORD[i]}</small></button>`)).join('') + '<button type="button" class="clr" data-fs="clear">清除</button>';
+  $('#fs-mods').innerHTML = FS_MODS.map(x => { const t = x === 'x2' ? '×2' : '+' + x; return b('m', x, t, `><span>${t}</span></button>`); }).join('');
   $('#fs-board').innerHTML = SP_IDS.map(k => `<button type="button" data-fs="who" data-v="${k}"></button>`).join('');
 })();
 function renderScore() {
@@ -4763,6 +4769,7 @@ function renderScore() {
     const same = rk.filter(i => tot[i] === top), win = same.filter(i => lp(i) === lp(rk[0]));
     $('#fs-over').innerHTML = `<h3>🏁 ${win.map(i => esc(spName(i))).join('、')} ${win.length > 1 ? '平手' : '獲勝！'}</h3>`
       + (same.length > 1 ? `<p class="note">${win.length > 1 ? '總分和最後一回合都同分，猜拳決定。' : '總分同分，最後一回合得分高的人勝。'}</p>` : '')
+      + (miss.length < SP_IDS.length ? `<p class="note">第 ${no} 回合輸入到一半的牌沒有算進去。</p>` : '')
       + rk.map(i => `<div class="rk">${spAv(i, 's')}<span>${esc(spName(i))}</span><b>${tot[i]} 分</b></div>`).join('')
       + `<button type="button" class="gold-btn" data-fs="zero">${FS.arm === 'zero' ? '確定重新開始？分數會清掉' : '開始新的一場'}</button>`;
   } else {
@@ -4814,13 +4821,13 @@ const FS_ACT = {
   zero: (v, arm) => { if (arm !== 'zero') { FS.arm = 'zero'; return; } FS.rounds = []; FS.cur = {}; FS.who = SP_IDS[0]; }
 };
 $('[data-view="score"]').addEventListener('click', e => {
-  const b = e.target.closest('[data-fs]'); if (!b || b.disabled) return;
+  const b = e.target.closest('[data-fs]'); if (!b || b.disabled || performance.now() < FS.hold) return;
   const a = b.dataset.fs, arm = FS.arm, up = a === 'edit' || a === 'save' || a === 'zero';
   if (['next', 'save', 'edit', 'cancel'].includes(a)) { const t = performance.now(), dbl = t - FS.at < 500; FS.at = t; if (dbl) return; }  // a double tap must not skip a player or settle the next round
   FS.arm = ''; FS.full = false;
   FS_ACT[a](b.dataset.v, arm);
   fsStore(); renderScore();
-  if (up && !FS.arm) window.scrollTo(0, 0);
+  if (up && !FS.arm) { FS.hold = performance.now() + 700; window.scrollTo({top: 0, behavior: 'auto'}); }  // the page moves under the finger: the second tap of a double tap must not pick a card
 });
 
 /* ---------- Firebase Init ---------- */
