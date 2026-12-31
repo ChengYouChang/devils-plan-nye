@@ -1068,11 +1068,14 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 .fs-board .a .no{font-size:23px;color:#ffe08a}
 .fs-board .st{position:absolute;left:calc(4px + 27%);bottom:4px;width:19px;height:19px;border-radius:50%;background:var(--ok);color:#06210f;font:900 13px/19px var(--font);text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.6)}
 .fs-board .st.bu{background:none;box-shadow:none;font-size:17px}
-.fs-board .in{position:relative;display:flex;align-items:center;gap:8px}
+.fs-board .in{position:relative;display:grid;grid-template-columns:auto auto;align-items:center;justify-items:end;gap:3px 7px}
+.fs-board .sb{grid-column:1/-1;display:flex;gap:7px;font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#b9abd8;text-shadow:0 1px 3px #000}
+.fs-board .sb:empty{display:none}
+.fs-board .nw{color:#ffd95c}
 .fs-board .nm{font-size:13px;font-weight:700;white-space:nowrap;color:#e6dcfa;text-shadow:0 1px 4px #000}
 .fs-board .tt{font-size:27px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .fs-board .a .tt{color:#ffe28f}
-@media(min-height:720px){.fs-board .in{flex-direction:column;align-items:flex-end;gap:4px}.fs-board .nm{font-size:14px}.fs-board .tt{font-size:min(8.6vw,38px)}.fs-board .a .tt{font-size:min(10.6vw,46px)}}
+@media(min-height:800px){.fs-board .in{grid-template-columns:auto;gap:4px}.fs-board .sb{font-size:13px}.fs-board .nm{font-size:14px}.fs-board .tt{font-size:min(8.6vw,38px)}.fs-board .a .tt{font-size:min(10.6vw,46px)}}
 .fs-pad{flex:none;padding:14px 14px max(20px,calc(8px + env(safe-area-inset-bottom)));border-radius:24px 24px 0 0;border-top:2px solid rgba(168,116,255,.75);background:radial-gradient(100% 70% at 50% 0%,rgba(125,73,240,.38),transparent 75%),linear-gradient(180deg,#1e1240,#0d0820);box-shadow:0 -10px 34px -4px rgba(125,73,240,.45)}
 .fs-pad .in{max-width:528px;margin:0 auto}
 .fs-nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -1112,7 +1115,7 @@ th{white-space:nowrap;font-size:13px;color:var(--mute)}
 @media(max-height:760px){.fs-nums button{height:56px;font-size:26px}.fs-mods button{height:43px}.fs-pad{padding-top:12px}.fs-ctl{margin-top:11px}.fs-ctl button{min-height:50px}}
 @media(max-height:600px){
   [data-view="score"] .v-head{padding:8px 0 6px}
-  .fs-top{gap:8px;padding-bottom:9px}.fs-board{gap:4px}.fs-board .tt{font-size:25px}.fs-board .no{top:1px;font-size:16px}.fs-board .st{bottom:2px}
+  .fs-top{gap:8px;padding-bottom:9px}.fs-board{gap:4px}.fs-board .in{gap:1px 6px}.fs-board .tt{font-size:22px}.fs-board .sb{font-size:11px}.fs-board .no{top:1px;font-size:16px}.fs-board .st{bottom:2px}
   .fs-me b{bottom:27px}.fs-me .bar{bottom:11px;height:7px}
   .fs-pad{padding:9px 12px max(10px,calc(4px + env(safe-area-inset-bottom)));border-radius:18px 18px 0 0}
   .fs-nums{gap:6px 5px}.fs-nums button{height:45px;font-size:22px}.fs-nums button[aria-pressed="true"]{gap:2px;font-size:22px}.fs-nums button[aria-pressed="true"] small{font-size:7px}.fs-mods{margin-top:7px}.fs-mods button{height:36px;font-size:17px}
@@ -4817,19 +4820,20 @@ function renderScore() {
   const sum = Object.fromEntries(ks.map(i => [i, past.reduce((a, q) => a + fsPts(fsShown(i, q)), 0)])), live = Object.fromEntries(ks.map(i => [i, sum[i] + fsPts(fsHand(i, cur))]));
   const over = !ed && Math.max(...Object.values(sum)) >= FS_GOAL, tot = over ? sum : live, top = Math.max(...Object.values(tot));
   const lp = i => cur > 1 ? fsPts(fsHand(i, cur - 1)) : 0, rk = [...ks].sort((a, b) => tot[b] - tot[a] || (over ? lp(b) - lp(a) : 0)), log = FS.log && !ed && !over;
+  const sub = i => { const q = fsHand(i, cur); return past.slice(-3).map(x => { const y = fsShown(i, x); return `<span>${y.b ? '爆' : fsPts(y)}</span>`; }).join('') + (!over && fsHas(q) ? `<span class="nw">${q.b ? '爆' : '+' + fsPts(q)}</span>` : ''); };  // the last three rounds and the one being played; all of them are in 紀錄
   $$('#fs-board button').forEach(b => {
     const i = b.dataset.v; b.hidden = !ks.includes(i); if (b.hidden) return;
     const q = fsShown(i, r), no = rk.indexOf(i) + 1;
     b.style.cssText = spStyle(i); b.classList.toggle('a', no === 1 && top > 0);
     b.classList.toggle('on', i === k && i !== me); b.classList.toggle('me', i === me); b.setAttribute('aria-pressed', i === k);
     b.style.order = no;
-    b.lastChild.innerHTML = `<span class="no">${no}</span>${ed ? '' : q.b ? '<i class="st bu" aria-label="爆牌">💥</i>' : q.d ? '<i class="st" aria-label="完成">✓</i>' : ''}<span class="in"><span class="nm">${esc(spName(i))}</span><b class="tt">${tot[i]}</b></span>`;
+    b.lastChild.innerHTML = `<span class="no">${no}</span>${ed ? '' : q.b ? '<i class="st bu" aria-label="爆牌">💥</i>' : q.d ? '<i class="st" aria-label="完成">✓</i>' : ''}<span class="in"><span class="nm">${esc(spName(i))}</span><b class="tt">${tot[i]}</b><small class="sb">${sub(i)}</small></span>`;
   });
   $('[data-view="score"]').classList.toggle('pg', over || log);
   $('#fs-top').hidden = $('#fs-pad').hidden = over || log; $('#fs-over').hidden = !over; $('#fs-log').hidden = !over && !log;
   $('#fs-logb').hidden = over || !!ed; $('#fs-logb').textContent = log ? '← 計分' : '紀錄';
   $('#fs-hd').className = ed ? 'ed' : !log && !over && k !== me ? 'ot' : '';
-  $('#fs-hd').textContent = ed ? `修改第 ${r} 回合` : log ? '每回合紀錄' : !over && k !== me ? `${spName(k)} 的牌` : 'Flip 7 計分器';
+  $('#fs-hd').textContent = ed ? `修改第 ${r} 回合` : log ? '每回合紀錄' : !over && k !== me ? `${spName(k)} 的牌` : over ? 'Flip 7 計分器' : `第 ${cur} 回合`;
   if (over) {
     const same = rk.filter(i => tot[i] === top), win = same.filter(i => lp(i) === lp(rk[0]));
     $('#fs-over').innerHTML = `<h3>🏁 ${win.map(i => esc(spName(i))).join('、')} ${win.length > 1 ? '平手' : '獲勝！'}</h3>`
@@ -4875,7 +4879,13 @@ const FS_ACT = {
   log: () => { FS.log = !FS.log; FS.who = null; },
   n: v => fsTap(h => { const x = Number(v); if (h.n.length === 7 && !h.n.includes(x)) { FS.full = true; return null; } return {n: fsFlip(h.n, x)}; }),
   m: v => fsTap(h => { const a = fsFlip(h.m, v === 'x2' ? v : Number(v)); return {m: FS_MODS.filter(x => a.includes(x))}; }),
-  bust: () => fsTap(h => ({b: !h.b})),
+  bust: () => {  // a bust ends this player's round at once; 改一下 takes it back
+    const k = fsWho(), r = fsRound(), h = fsHand(k, r);
+    if (FS.ed || h.b) { fsTap(q => ({b: !q.b})); return; }
+    if (!fsCan(k) || h.d) return;
+    fsPut(k, r, {...h, b: true, d: true});
+    FS.who = null;
+  },
   clear: () => fsTap(() => ({n: [], m: [], b: false})),
   save: (v, arm) => {
     const ed = FS.ed, k = fsWho(), r = ed ? ed.r : fsRound(), h = fsShown(k, r);
@@ -4889,21 +4899,21 @@ const FS_ACT = {
     fsPut(k, r, {...h, d: true});
     FS.who = null;
   },
-  undo: () => { const k = fsWho(), r = fsRound(); if (fsCan(k)) fsPut(k, r, {...fsHand(k, r), d: false}); },
+  undo: () => { const k = fsWho(), r = fsRound(); if (fsCan(k)) fsPut(k, r, {...fsHand(k, r), b: false, d: false}); },
   edit: v => { fsFlush(); FS.ed = {r: Number(v), h: {}}; FS.who = null; FS.log = false; },
   cancel: () => { FS.ed = null; FS.who = null; },
   zero: (v, arm) => { if (arm !== 'zero') { FS.arm = 'zero'; return; } if (S.owner) act(() => saveCfg({f7: Number(S.cfg.f7 || 0) + 1})); FS.log = false; }
 };
 $('[data-view="score"]').addEventListener('click', e => {
   const b = e.target.closest('[data-fs]'); if (!b || b.disabled || performance.now() < FS.hold) return;
-  const a = b.dataset.fs, arm = FS.arm;
+  const a = b.dataset.fs, arm = FS.arm, moves = ['save', 'undo', 'edit', 'cancel', 'log'].includes(a) || a === 'bust' && !FS.ed;
   if (a !== 'who' && !fsReady()) { alertBox('資料同步中，請稍後再試。'); return; }
-  if (['save', 'undo', 'edit', 'cancel', 'log'].includes(a)) { const t = performance.now(), dbl = t - FS.at < 500; FS.at = t; if (dbl) return; }  // a double tap must not undo what the first tap did
+  if (moves) { const t = performance.now(), dbl = t - FS.at < 500; FS.at = t; if (dbl) return; }  // a double tap must not undo what the first tap did
   FS.arm = ''; FS.full = false;
   FS_ACT[a](b.dataset.v, arm);
   renderScore();
   // the page or the buttons change under the finger: the second tap of a double tap must not land on something new
-  if (!FS.arm && (['save', 'edit', 'zero', 'log', 'undo', 'cancel'].includes(a) || b.id === 'fs-mine')) { FS.hold = performance.now() + 600; window.scrollTo({top: 0, behavior: 'auto'}); e.currentTarget.scrollTop = 0; }
+  if (!FS.arm && (moves || a === 'zero' || b.id === 'fs-mine')) { FS.hold = performance.now() + 600; window.scrollTo({top: 0, behavior: 'auto'}); e.currentTarget.scrollTop = 0; }
 });
 try { localStorage.removeItem('flip7:score'); } catch (e) {}  // the first version kept the scores on one phone
 
