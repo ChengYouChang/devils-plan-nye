@@ -2287,7 +2287,7 @@ function stepStory(d) {
 function fitStory(sel) {
   const f = $(sel); if (!f || !f.clientHeight) return;
   const cs = getComputedStyle(f), h = f.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const u = Math.max(7, Math.min(13, f.clientWidth / 39, h / 74));
+  const u = Math.max(sel === '#yr-frame' ? 4 : 7, Math.min(13, f.clientWidth / 39, h / 74));
   f.style.setProperty('--u', u.toFixed(2) + 'px');
   f.style.setProperty('--x', Math.max(0, Math.min(130, h - u * 74)).toFixed(1) + 'px');
 }
@@ -3940,7 +3940,7 @@ function recapPages() {
   if (hand.length) out.push(['sum', () => `<div class="yr-c"><p class="yr-up">你完成了</p>${big(ok.length)}<p class="yr-up">個秘密任務</p></div>
     ${row && row.king ? '<div class="yr-king st-pop" style="--d:.5s">👑 任務王</div>' : ''}
     <div class="yr-crd" aria-hidden="true">${hand.map((t, i) => `<span class="st-slip st-pop${t.type === 'acc' ? ' acc' : ''}${recapOk(t) ? '' : ' no'}" style="--d:${(.3 + i * .08).toFixed(2)}s">${recapOk(t) ? '✓' : '✗'}</span>`).join('')}</div>`]);
-  // as many 立即任務 on one page as fit: about 12 characters a line
+  // as many 立即任務 on one page as fit: about 12 characters a line (numbers here and for the messages go with the font sizes of .yr-ls and .yr-ms)
   const packs = []; let room = 0;
   for (const t of now) {
     const need = Math.ceil(t.text.length / 12) * 3.3 + 4.6;
