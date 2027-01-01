@@ -977,10 +977,10 @@ ul.pub-warn{margin-top:4px;padding-left:1.4em}
 #show-card #show-close{color:#1a1424;border-color:#b9b0cc;background:rgba(26,20,36,.05)}
 
 /* ---------- NEW YEAR RECAP (own tasks as full-screen pages, after the results are out) ---------- */
-#yr-go{display:block;position:relative;overflow:hidden;width:100%;height:132px;margin:12px 0 0;padding:0 0 0 18px;border-radius:20px;text-align:left;color:#1d0d3d;background:radial-gradient(circle at 82% 60%,#fff3bd 0 23%,transparent 23.5%),radial-gradient(circle at 82% 60%,#ffdf7a 0 38%,transparent 38.5%),linear-gradient(120deg,#f5c542,#eda92c);border:0;box-shadow:0 10px 30px rgba(245,197,66,.28)}
-#yr-go b{display:block;color:inherit;font-size:25px;line-height:1.2;font-weight:900}
-#yr-go span{display:inline-flex;margin-top:10px;padding:7px 15px;border-radius:99px;background:#1d0d3d;color:#ffe07a;font-size:14px;font-weight:900}
-#yr-go img{position:absolute;right:2%;top:8px;height:210px;width:150px;object-fit:cover;object-position:50% 0}
+#yr-go{display:block;position:relative;overflow:hidden;width:100%;height:188px;margin:0 0 14px;padding:0 0 0 20px;border-radius:20px;text-align:left;color:#1d0d3d;background:radial-gradient(circle at 82% 60%,#fff3bd 0 23%,transparent 23.5%),radial-gradient(circle at 82% 60%,#ffdf7a 0 38%,transparent 38.5%),linear-gradient(120deg,#f5c542,#eda92c);border:0;box-shadow:0 10px 30px rgba(245,197,66,.28)}
+#yr-go b{display:block;color:inherit;font-size:28px;line-height:1.2;font-weight:900}
+#yr-go span{display:inline-flex;margin-top:14px;padding:9px 20px;border-radius:99px;background:#1d0d3d;color:#ffe07a;font-size:16px;font-weight:900}
+#yr-go img{position:absolute;right:0;top:10px;height:270px;width:190px;object-fit:cover;object-position:50% 0}
 .yr{--fg:#fff;--hi:#f5c542;--on:#fff;--off:rgba(255,255,255,.28);color:var(--fg);overflow:hidden;padding-left:18px;padding-right:18px;user-select:none;-webkit-user-select:none}
 .yr b,.yr h2{color:inherit}
 .yr .st-bars{position:relative;z-index:3;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
@@ -1788,7 +1788,6 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
       <a class="btn ghost small" href="#top">← 回大廳</a>
     </div>
     <p class="note" id="intro-hint" hidden></p>
-    <div id="yr-entry"></div>
 
     <ul class="players">
       <li class="pl" data-card="jack"><img src="img/avatar/jack.webp" alt="承祐" width="256" height="256" loading="lazy"><div><p class="pl-t">球員兼裁判</p><h3>承祐 <small>YoBro</small></h3><p>心狠手辣的主持人，一邊主持一邊偷偷收割皮斯。</p><p class="note">嘴上說公平公正，眼神早已鎖定你的布袋。最危險的敵人，就是手握麥克風的那個。</p></div><div class="gb-box" data-gb="jack"></div></li>
@@ -1955,6 +1954,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
     <button type="button" class="ghost small" data-drawer="close" aria-label="收起">收起</button>
   </div>
   <div class="db">
+    <div id="yr-entry"></div>
     <div id="d-me" hidden></div>
     <div class="card joinbox" hidden></div>
     <div class="row" id="d-note" style="margin:0 0 10px">
@@ -3146,7 +3146,7 @@ function alertBox(m) { gate(m); }
 function renderAll() {
   renderTabDots(); renderNow();
   renderJoin(); renderWrite(); renderEx(); renderDraw(); renderHand(); renderMHost(); renderAcc();
-  renderPredForm(); renderResults(); renderPHost(); renderAward(); renderFHost(); renderRoster(); renderIntro(); renderRecapEntry(); renderSplit(); renderScore();
+  renderPredForm(); renderResults(); renderPHost(); renderAward(); renderFHost(); renderRoster(); renderIntro(); renderSplit(); renderScore();
 }
 
 /* ---------- iPhone guide: shown once before login, in the browser only (an installed app never needs it) ---------- */
@@ -3321,7 +3321,8 @@ function renderDrawerBtn() {
   const c = b.querySelector('.cnt'); c.textContent = actCnt; c.hidden = !S.me || actCnt === 0;
   b.classList.toggle('has-act', actCnt > 0);
   const n = $('#d-name'); if (n) n.textContent = S.me ? nameOf(S.me) + ' 的任務' : '先選你的身分';
-  const dn = $('#d-note'); if (dn) dn.hidden = !S.me;
+  const dn = $('#d-note'); if (dn) dn.hidden = !S.me || recapReady();  // nothing left to write or draw: the recap takes the top of the drawer
+  renderRecapEntry();
   const gw = $('#d-go-write'), gd = $('#d-go-draw'), pub = !!(S.results && S.results.published);
   if (gw) gw.classList.toggle('ghost', pub || !S.cfg.writeOpen);
   if (gd) {
@@ -3331,7 +3332,7 @@ function renderDrawerBtn() {
   }
   const me = $('#d-me');
   if (me) {
-    me.hidden = !S.me;
+    me.hidden = !S.me || recapReady();
     if (S.me) {
       const nm = nameOf(S.me), av = avatarOf(nm), hs = curHand();
       const cnt = st => hs.filter(t => t.status === st).length;
@@ -3395,7 +3396,7 @@ function renderHand() {
         ? `<button type="button" class="small" data-st="done" data-id="${esc(t.id)}">${t.type === 'acc' ? '📷 完成了！上傳照片' : '✓ 完成了'}</button><button type="button" class="small ghost" data-st="void" data-id="${esc(t.id)}">${S.voidArm === t.id ? '確定被猜中？' : '被猜中了'}</button>${S.voidArm === t.id ? '<button type="button" class="small ghost" data-void-no="1">先不要</button>' : ''}`
         : `<button type="button" class="small ghost" data-st="active" data-id="${esc(t.id)}">改回進行中</button>`}</div>
       ${wait ? up(t) : ''}</div>`;
-  }).join('') + '<p class="d-warn">提醒：任務若未完成或失敗，結算扣 −1 皮斯！</p>');
+  }).join('') + (recapReady() ? '' : '<p class="d-warn">提醒：任務若未完成或失敗，結算扣 −1 皮斯！</p>'));
 }
 
 function renderAcc() {
@@ -3922,7 +3923,7 @@ function closeMem() {
   const f = S.memFrom; S.memFrom = null; if (f && f.isConnected) f.focus({preventScroll: true});
 }
 
-/* ---------- New Year Recap: the player's own finished tasks as full-screen pages, on 人物介紹 once the results are out ---------- */
+/* ---------- New Year Recap: the player's own finished tasks as full-screen pages, in 我的任務 once the results are out ---------- */
 // Built on this phone from what the player may already read; nothing is saved. Everyone sees only their own.
 const YR = {pages: null, i: 0, from: null, at: 0};
 const recapReady = () => !!(S.me && S.results && S.results.published && S.resReady && S.cfgReady && S.playersReady && S.handReady && S.phReady && S.revealReady && !S.cfg.resetting);
@@ -3996,8 +3997,7 @@ function stepRecap(d) {  // the last page stays open for a screenshot; ✕ close
 function openRecap() {
   if (!recapReady()) return;
   Object.assign(YR, {pages: recapPages(), i: 0, from: document.activeElement, at: performance.now() + 500});  // at: the second tap of a double tap must not turn the page
-  setDrawer(false);
-  $('#recap').hidden = false;
+  $('#recap').hidden = false;  // the drawer stays open underneath: ✕ goes back to 我的任務
   fitStory('#yr-frame'); renderRecap(); syncShowOpen();
   $('#yr-close').focus({preventScroll: true});
 }
@@ -5180,11 +5180,11 @@ async function init() {
     S.pool = s.docs.map(d => ({id: d.id, ...d.data()})); S.poolLoaded = true; S.poolReady = !s.metadata.fromCache;
     renderEx(); renderWrite(); renderDraw(); renderMHost(); renderFHost(); renderNow();
   }, err);
-  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.revealReady = true; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); renderHand(); renderRecapEntry(); if (S.owner) renderPHost(); }, err);
+  db.doc('config/reveal').onSnapshot(s => { S.reveal = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.revealReady = true; if (S.preview && S.previewBags) S.preview = compute(S.previewBags, S.previewAdj); renderAcc(); renderHand(); if (S.owner) renderPHost(); }, err);
   db.collection('reveal_ph').onSnapshot(s => { S.revealPh = {}; s.docs.forEach(d => S.revealPh[d.id] = d.data().img); renderAcc(); }, err);
   if (S.me) {
-    db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); renderNow(); renderRecapEntry(); cleanStale(); syncSum(); }, err);
-    db.collection('accph/' + S.me + '/items').onSnapshot(s => { S.myPh = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.phReady = true; renderHand(); renderRecapEntry(); }, err);
+    db.collection('data/users/' + S.me).onSnapshot(s => { S.hand = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.handReady = true; renderHand(); renderDraw(); renderNow(); cleanStale(); syncSum(); }, err);
+    db.collection('accph/' + S.me + '/items').onSnapshot(s => { S.myPh = s.docs.map(d => ({id: d.id, ...d.data()})); if (!s.metadata.fromCache) S.phReady = true; renderHand(); }, err);
     db.doc('predictions/' + S.me).onSnapshot(s => { S.myPredRaw = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.predReady = true; syncPreds(); renderPredForm(); renderPSteps(); renderNow(); }, err);
   }
   if (S.owner) db.collection('predictions').onSnapshot(s => { S.allPredsRaw = {}; s.docs.forEach(d => S.allPredsRaw[d.id] = d.data()); syncPreds(); renderPHost(); renderNow(); }, err);
