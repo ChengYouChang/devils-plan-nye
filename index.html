@@ -1631,7 +1631,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
         <small>想衝分隨時加抽</small>
       </button>
 
-      <button type="button" class="mf-tile" data-jump-step="step-h" data-jump-top aria-label="4 完成拿 1 皮斯，跳到完成任務">
+      <button type="button" class="mf-tile" data-jump-step="step-h" data-jump-top aria-label="4 完成拿皮斯，立即任務 1 枚、累積任務 2 枚，跳到完成任務">
         <span class="mf-n" aria-hidden="true">4</span>
         <span class="mf-go" aria-hidden="true">›</span>
         <span class="mf-stage" aria-hidden="true">
@@ -1640,7 +1640,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
             <img src="img/piece.webp" alt="" width="48" height="101">
           </span>
         </span>
-        <b>完成拿 1 皮斯</b>
+        <b>立即 +1・累積 +2</b>
         <small>沒完成結算 −1</small>
       </button>
     </div>
@@ -1758,7 +1758,7 @@ button.spf-amt{display:flex;width:100%;align-items:baseline;justify-content:flex
       <div class="step-body">
         <div class="rule-pills">
           <span class="rp">📸 公開照片討論</span>
-          <span class="rp ok">✓ 成功 +1</span>
+          <span class="rp ok">✓ 成功 +2</span>
           <span class="rp ng">✗ 失敗 −1</span>
           <span class="rp gd">👑 任務王 +3</span>
         </div>
@@ -2038,6 +2038,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VIEWS = ['mission', 'predict', 'award', 'players', 'split'];
 const TYPE = {now: '立即任務', acc: '累積任務'};
+const ACC_PTS = 2;  // 皮斯 for one successful 累積任務, added at settlement; a 立即任務 is 1, taken by hand on the spot
 
 /* ---------- UI state (Story Theater, Carousel, Draw Modal) ---------- */
 const UI = {
@@ -2187,7 +2188,7 @@ const STORY = [
       <span class="s2-ar" aria-hidden="true">→</span>
       <div><div class="s2-v" aria-hidden="true"><span class="st-slip up">?</span><span class="st-slip acc up">?</span><img class="s2-box" src="img/pool-box-cards.webp" alt=""></div><b>抽任務</b><small>內容別讓人知道</small></div>
       <span class="s2-ar" aria-hidden="true">→</span>
-      <div><div class="s2-v" aria-hidden="true"><span class="s2-ok">✅</span>${ST_PC}</div><b>完成任務</b><small>每張拿 1 皮斯</small></div>
+      <div><div class="s2-v" aria-hidden="true"><span class="s2-ok">✅</span>${ST_PC}</div><b>完成任務</b><small>立即 +1・累積 +${ACC_PTS}</small></div>
     </div>
     <div class="s2-m now st-grow">
       <div class="s2-hd"><span>⚡ 立即任務</span><span class="pts gold">達成馬上領 +1</span></div>
@@ -2200,7 +2201,7 @@ const STORY = [
       </div>
     </div>
     <div class="s2-m acc st-grow">
-      <div class="s2-hd"><span>📸 累積任務</span><span class="pts gold">結算判定 +1</span></div>
+      <div class="s2-hd"><span>📸 累積任務</span><span class="pts gold">結算判定 +${ACC_PTS}</span></div>
       <div class="s2-3">
         <div><div class="s2-s"><div class="st-slip acc">拍到 5 張<br>腳掌照片</div></div><small>抽到任務</small></div>
         <span class="s2-ar" aria-hidden="true">›</span>
@@ -2245,8 +2246,8 @@ const STORY = [
     <div class="s5-f">
       <b>要猜的數字怎麼算？以峻賢為例</b>
       <div class="s5-eq">
-        <span class="pf-pill st-pop" style="--i:0"><span class="pi">👜</span><b>布袋</b><em>7</em></span><span class="pf-op">+</span>
-        <span class="pf-pill ok st-pop" style="--i:1"><span class="pi">📸</span><b>累積</b><em>1</em></span><span class="pf-op">−</span>
+        <span class="pf-pill st-pop" style="--i:0"><span class="pi">👜</span><b>布袋</b><em>6</em></span><span class="pf-op">+</span>
+        <span class="pf-pill ok st-pop" style="--i:1"><span class="pi">📸</span><b>累積</b><em>${ACC_PTS}</em></span><span class="pf-op">−</span>
         <span class="pf-pill ng st-pop" style="--i:2"><span class="pi">✗</span><b>失敗</b><em>2</em></span><span class="pf-op">+</span>
         <span class="pf-pill gd st-pop" style="--i:3"><span class="pi">👑</span><b>任務王</b><em>0</em></span><span class="pf-op">=</span>
         <span class="pf-pill gd st-pop" style="--i:4"><span class="pi">🎯</span><b>實際</b><em>6</em></span>
@@ -2307,7 +2308,7 @@ function predGuideHTML() {
         <span class="pf-op">=</span>
         <span class="pf-pill gd"><span class="pi">🎯</span><b>目標數</b></span>
       </div>
-      <p class="note" style="text-align:center;margin:8px 0 0;font-size:12px">最低扣到 0 枚，猜中一人就額外 +1 皮斯</p>
+      <p class="note" style="text-align:center;margin:8px 0 0;font-size:12px">累積任務成功一張算 ${ACC_PTS} 皮斯，最低扣到 0 枚<br>猜中一人就額外 +1 皮斯</p>
     </div>
     <div class="dn-seg" style="margin:0">
       <button type="button" class="${hit ? 'on gold-tab' : ''}" data-pex="hit">🎯 完全命中舉例</button>
@@ -2319,7 +2320,7 @@ function predGuideHTML() {
         <b>舉例・峻賢結算</b>
       </div>
       <div class="pf-math">
-        <span>👜 7</span>+<span>📸 1</span>−<span style="color:#ff94a4">✗ 2</span>+<span style="color:var(--gold)">👑 0</span>=<span style="color:var(--gold)">6 枚</span>
+        <span>👜 6</span>+<span>📸 ${ACC_PTS}</span>−<span style="color:#ff94a4">✗ 2</span>+<span style="color:var(--gold)">👑 0</span>=<span style="color:var(--gold)">6 枚</span>
       </div>
       <div class="pf-vs">
         <div class="pf-box"><small>峻賢目標數</small><b>6 枚</b></div>
@@ -2471,7 +2472,7 @@ function openExtraDrawReveal(task) {
       <span class="ex-rarity">${UI.exGold ? '★ SSR 金卡 ★' : '◆ 機密任務卡'}</span>
       <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
         <span class="tag ${isAcc ? 'acc' : 'now'}" style="margin:0">${TYPE[task.type] || '秘密任務'}</span>
-        <span style="font-size:12px;font-weight:900;color:${UI.exGold ? '#7a4504' : '#5a2fc0'}">完成 +1 皮斯</span>
+        <span style="font-size:12px;font-weight:900;color:${UI.exGold ? '#7a4504' : '#5a2fc0'}">完成 +${isAcc ? ACC_PTS : 1} 皮斯</span>
       </div>
     </div>
     <div class="dr-tx${sz}">${esc(task.text)}</div>
@@ -3404,7 +3405,7 @@ function renderAcc() {
   const el = $('#p-acc'); if (!el) return;
   if (!S.cfg.revealAcc || !S.reveal) { setHTML(el, '<div class="wait-bar"><span class="wi" aria-hidden="true">📸</span><span>等待主持人公開累積任務與照片</span></div>'); return; }
   const ts = S.reveal.tasks || [];
-  const J = t => t.ok === true ? '<span class="tag judge ok">✓ 成功 +1</span>' : t.ok === false ? '<span class="tag judge ng">✗ 失敗 −1</span>' : '<span class="tag judge">⏳ 待判定</span>';
+  const J = t => t.ok === true ? '<span class="tag judge ok">✓ 成功 +' + ACC_PTS + '</span>' : t.ok === false ? '<span class="tag judge ng">✗ 失敗 −1</span>' : '<span class="tag judge">⏳ 待判定</span>';
   const pend = ts.filter(t => t.ok === undefined).length;
   const canJudge = S.owner && !(S.results && S.results.published);
   const late = canJudge ? lateAcc().length : 0;
@@ -3520,7 +3521,7 @@ function renderPredForm() {
   if (!others.length) { setHTML(el, '<p class="note">等其他玩家加入後才能預言。</p>'); return; }
   // Closed without a sent prediction: do not show the typed numbers, they were never sent (drafts stay, in case the host reopens).
   if (!open && !S.myPred && predClosed()) { setHTML(el, S.predReady ? '<p class="pub-warn">⚠️ 預言已截止，你沒有送出預言，所以沒有預言獎勵。</p>' : ''); return; }
-  const strip = `<div class="f-strip" aria-label="布袋加累積成功減未完成加任務王，完全猜中加1皮斯"><span class="fp">👜布袋</span>+<span class="fp ok">📸累積</span>−<span class="fp ng">✗失敗</span>+<span class="fp gd">👑王</span><span class="ftgt">🎯 命中 +1 <img src="img/piece.webp" alt=""></span></div>`;
+  const strip = `<div class="f-strip" aria-label="布袋加累積成功每張 ${ACC_PTS} 皮斯，減未完成，加任務王，完全猜中加1皮斯"><span class="fp">👜布袋</span>+<span class="fp ok">📸累積×${ACC_PTS}</span>−<span class="fp ng">✗失敗</span>+<span class="fp gd">👑王</span><span class="ftgt">🎯 命中 +1 <img src="img/piece.webp" alt=""></span></div>`;
   const stMsg = open ? '' : predClosed()
     ? '<p class="note">🔒 預言已截止，無法修改。</p>'
     : '<div class="wait-bar"><span class="wi" aria-hidden="true">🔮</span><span>等待主持人開放預言</span></div>';
@@ -3597,7 +3598,8 @@ function renderResults() {
     : '<div class="wait-bar"><span class="wi" aria-hidden="true">🏆</span><span>等待主持人公布最終結果</span></div>';
 }
 
-function accBonus() {
+// successful accumulated tasks of each player, in cards
+function accOk() {
   const a = {};
   if (S.reveal) (S.reveal.tasks || []).forEach(t => { if (t.ok === true) a[t.uid] = (a[t.uid] || 0) + 1; });
   return a;
@@ -3634,7 +3636,7 @@ function judgeOf(uid, hid) {
   return t ? t.ok : undefined;
 }
 function missionStats(ids) {
-  const acc = accBonus(), st = {};
+  const ok = accOk(), st = {};
   for (const uid of ids) {
     const sm = S.sums[uid];
     const cards = sm && Number(sm.round || 0) === round() && Number(sm.epoch || 0) === epoch() ? (sm.cards || []) : [];
@@ -3647,7 +3649,7 @@ function missionStats(ids) {
       if (j === undefined && c.type === 'acc' && c.status === 'done') pending++;
       else if (j === false || c.status !== 'done') confirmedFail++;
     }
-    st[uid] = {acc: acc[uid] || 0, done: nowDone + (acc[uid] || 0), pending, confirmedFail, extraFail: confirmedFail + pending, king: 0, reported: !!cards.length || !!(sm && Number(sm.round || 0) === round())};
+    st[uid] = {acc: (ok[uid] || 0) * ACC_PTS, done: nowDone + (ok[uid] || 0), pending, confirmedFail, extraFail: confirmedFail + pending, king: 0, reported: !!cards.length || !!(sm && Number(sm.round || 0) === round())};
   }
   const max = Math.max(0, ...ids.map(id => st[id].done));
   const top = ids.filter(id => st[id].done === max);
