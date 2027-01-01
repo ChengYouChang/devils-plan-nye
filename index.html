@@ -166,6 +166,8 @@ body.sp-on .tb-mid.tb-sp{display:flex}
 .now-bar b{display:block;font-size:18px;line-height:1.3;color:#fff}
 .now-bar i{display:block;margin-top:1px;font-style:normal;font-size:13px;color:#d8cdf2}.now-bar i.miss{color:var(--gold)}
 .now-bar .btn,.now-bar button{flex:none;min-height:44px}
+.now-bar{flex-wrap:wrap}.now-bar .nb-gb{flex:0 0 100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-bottom:-8px;border-top:1px solid rgba(245,197,66,.28);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.now-bar .nb-gb em{font-style:normal;color:var(--gold)}
 
 /* ---------- 2x2 ANIMATED PIECE BENTO ---------- */
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -2913,7 +2915,7 @@ function renderNow() {
   const ready = S.me && S.cfgReady && S.resReady && S.poolReady && S.handReady && S.predReady && !S.cfg.resetting;
   const s = ready ? nowState() : null, miss = ready ? nowMissing() : '';
   setHTML(el, s ? `<div class="now-bar"><span class="nb"><small>現在</small><b>${s.t}</b><i>${s.d}</i>${miss ? `<i class="miss">${esc(miss)}</i>` : ''}</span>${s.to[0] === '#'
-    ? `<a class="btn gold-btn" href="${s.to}">${s.go} ›</a>` : `<button type="button" class="gold-btn" ${s.to === 'drawer' ? 'data-drawer="open"' : 'data-story="0"'}>${s.go} ›</button>`}</div>` : '');
+    ? `<a class="btn gold-btn" href="${s.to}">${s.go} ›</a>` : `<button type="button" class="gold-btn" ${s.to === 'drawer' ? 'data-drawer="open"' : 'data-story="0"'}>${s.go} ›</button>`}<a class="nb-gb" href="#players"><span>💬 個人介紹的留言板，盡量寫！</span><em aria-hidden="true">›</em></a></div>` : '');
   $$('.j-pill').forEach((e, i) => {
     const on = !!s && i + 1 === s.k;
     e.classList.toggle('on', on); e.classList.toggle('ok', !!s && i + 1 < s.k);
